@@ -5608,6 +5608,1083 @@ body.full-page-view #view-monitoring-ujian .wrap {
     padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
 }
 
+
+/* === INPUT JURNAL === */
+
+#view-input-jurnal { 
+      --primary: #11998e; 
+      --secondary: #38ef7d; 
+      --dark: #0f172a;
+    }
+
+#view-input-jurnal * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+#view-input-jurnal, #view-input-jurnal {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--dark);
+      overflow-x: hidden;
+      overflow-y: auto; 
+    }
+
+#view-input-jurnal {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center; 
+      justify-content: center;
+    }
+
+#view-input-jurnal .form-card {
+      width: 90%;
+      max-width: 900px;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      margin: auto;
+    }
+
+#view-input-jurnal .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+#view-input-jurnal .header h1 { font-size: 20px; margin: 0; color: var(--primary); font-weight: 800; display: flex; align-items: center; gap: 10px; }
+
+#view-input-jurnal .header h1 i { color: var(--primary); font-size: 18px; }
+
+#view-input-jurnal .btn-cek-jurnal {
+      background: white;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+#view-input-jurnal .btn-cek-jurnal:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+#view-input-jurnal .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+#view-input-jurnal .form-group { display: flex; flex-direction: column; }
+
+#view-input-jurnal .span-2 { grid-column: span 2; }
+
+#view-input-jurnal .full-width { grid-column: span 3; }
+
+#view-input-jurnal label { font-weight: 600; font-size: 10px; margin-bottom: 4px; color: #64748b; text-transform: uppercase; }
+
+#view-input-jurnal input, #view-input-jurnal select, #view-input-jurnal textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1.5px solid #e2e8f0;
+      font-size: 14px;
+      outline: none;
+      background: #f8fafc;
+      font-family: inherit;
+      width: 100%;
+      transition: border 0.2s;
+    }
+
+#view-input-jurnal input:focus, #view-input-jurnal select:focus, #view-input-jurnal textarea:focus { border-color: var(--primary); }
+
+#view-input-jurnal .input-readonly { background: #e2e8f0 !important; cursor: not-allowed; color: #475569; font-weight: 600; }
+
+#view-input-jurnal textarea { height: 120px; resize: none; line-height: 1.5; }
+
+#view-input-jurnal .countdown-timer { text-align: center; font-size: 13px; font-weight: 600; color: #64748b; margin-top: 15px; margin-bottom: -5px;}
+
+#view-input-jurnal .countdown-timer span { font-weight: 800; }
+
+#view-input-jurnal button.btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+#view-input-jurnal button.btn-primary:hover { opacity: 0.9; }
+
+#view-input-jurnal button.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+#view-input-jurnal .modal-overlay-pass, #view-input-jurnal .toast-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center;
+        z-index: 1001; backdrop-filter: blur(4px);
+        opacity: 0; transition: opacity 0.3s ease;
+    }
+
+#view-input-jurnal #toastErrorOverlay { z-index: 1005; }
+
+#view-input-jurnal .modal-content-pass, #view-input-jurnal .toast-card {
+        background: #fff; padding: 30px; border-radius: 24px; width: 90%; max-width: 360px; text-align: center;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        transform: scale(0.85) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+#view-input-jurnal .modal-overlay-pass.active, #view-input-jurnal .toast-overlay.active { display: flex; opacity: 1; }
+
+#view-input-jurnal .modal-overlay-pass.active .modal-content-pass, #view-input-jurnal .toast-overlay.active .toast-card { transform: scale(1) translateY(0); }
+
+#view-input-jurnal .modal-content-pass h3 { margin-top: 0; color: var(--primary); font-size: 19px; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.5px; }
+
+#view-input-jurnal .modal-content-pass p { font-size: 13px; color: #64748b; margin-bottom: 20px; font-weight: 500; }
+
+#view-input-jurnal .modal-content-pass input { text-align: center; font-weight: bold; letter-spacing: 3px; font-size: 16px; margin-bottom: 10px; padding: 12px; border-radius: 10px; border: 2px solid #e2e8f0; background: white;}
+
+#view-input-jurnal .modal-content-pass input:focus { border-color: var(--primary); outline: none; }
+
+#view-input-jurnal .pass-input-wrap { position: relative; display: flex; align-items: center; margin-bottom: 10px; }
+
+#view-input-jurnal .pass-input-wrap input { margin-bottom: 0; padding-right: 42px; }
+
+#view-input-jurnal .btn-toggle-eye { position: absolute; right: 10px; background: transparent; border: none; color: #64748b; cursor: pointer; font-size: 16px; padding: 6px; display: flex; align-items: center; justify-content: center; }
+
+#view-input-jurnal .btn-toggle-eye:hover { color: var(--primary); }
+
+#view-input-jurnal .btn-group-pass { display: flex; gap: 10px; margin-top: 15px; }
+
+#view-input-jurnal .btn-cancel { background: #cbd5e1; color: #475569; width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top:0;}
+
+#view-input-jurnal .btn-cancel:hover { background: #94a3b8; }
+
+#view-input-jurnal .btn-verify { background: var(--primary); color: white; width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top:0;}
+
+#view-input-jurnal .btn-verify:hover { background: #0f867c; }
+
+#view-input-jurnal .icon-success-circle {
+        width: 64px; height: 60px; background: linear-gradient(135deg, #11998e, #38ef7d); color: white;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-size: 28px; margin: 0 auto 16px;
+        box-shadow: 0 10px 20px rgba(17, 153, 142, 0.3);
+    }
+
+#view-input-jurnal .toast-card h3 { margin: 0 0 8px; color: #1e293b; font-weight: 800; font-size: 18px; }
+
+#view-input-jurnal .toast-card p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.6; }
+
+#view-input-jurnal .icon-error-circle {
+        width: 64px; height: 60px; background: linear-gradient(135deg, #ef4444, #f87171); color: white;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-size: 28px; margin: 0 auto 16px;
+        box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+    }
+
+#view-input-jurnal .error-card h3 { color: #991b1b; }
+
+#view-input-jurnal .btn-error-close { background: #fef2f2; color: #ef4444; border: 1px solid #fca5a5; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; width: 100%; transition: 0.2s; font-size: 14px;}
+
+#view-input-jurnal .btn-error-close:hover { background: #fee2e2; }
+
+#view-input-jurnal #errorMsg {
+        display: none; background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px; border-radius: 6px; color: #991b1b; margin-top: 15px; font-size: 13px; line-height: 1.5; font-weight: 500;
+    }
+
+#view-input-jurnal .judul-wrapper { position: relative; }
+
+#view-input-jurnal .judul-label-hint {
+      color: var(--primary);
+      text-transform: none;
+      font-weight: 500;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+#view-input-jurnal .judul-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+#view-input-jurnal .judul-input-box input { padding-right: 38px; }
+
+#view-input-jurnal .judul-toggle-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+#view-input-jurnal .judul-toggle-btn:hover { color: var(--primary); }
+
+#view-input-jurnal .judul-toggle-btn i { font-size: 12px; transition: transform 0.2s ease; }
+
+#view-input-jurnal .judul-toggle-btn i.rotate-180 { transform: rotate(180deg); }
+
+#view-input-jurnal .judul-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      margin-top: 4px;
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      max-height: 224px;
+      overflow-y: auto;
+      z-index: 60;
+    }
+
+#view-input-jurnal .judul-dropdown.open { display: block; }
+
+#view-input-jurnal .judul-dropdown-item {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s, color 0.15s;
+    }
+
+#view-input-jurnal .judul-dropdown-item:last-child { border-bottom: none; }
+
+#view-input-jurnal .judul-dropdown-item:hover, #view-input-jurnal .judul-dropdown-item:active {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+#view-input-jurnal .judul-dropdown-item i { font-size: 11px; color: var(--primary); flex-shrink: 0; }
+
+#view-input-jurnal .judul-dropdown-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#view-input-jurnal .judul-dropdown-empty {
+      padding: 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-style: italic;
+      text-align: center;
+    }
+
+@media (max-width: 768px) {
+#view-input-jurnal { display: block; padding: 20px 0; }
+
+#view-input-jurnal .form-card { width: 95%; }
+
+#view-input-jurnal .grid-container { grid-template-columns: 1fr 1fr; }
+
+#view-input-jurnal .full-width, #view-input-jurnal .span-2 { grid-column: span 2; }
+
+#view-input-jurnal textarea { height: 180px; }
+
+    }
+
+  
+#view-input-jurnal { background: #e6f2f1; min-height: 100vh; padding: 14px 10px 80px; }
+#view-input-jurnal .form-card { margin: 0 auto; }
+#view-input-jurnal .ij-back-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; }
+#view-input-jurnal .ij-back-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* === INPUT NILAI === */
+
+#view-input-nilai { --tosca-primary: #008080; --tosca-dark: #006666; }
+
+#view-input-nilai .navbar-brand { font-size: 17px; font-weight: bold; }
+
+#view-input-nilai { background-color: #f4f7f6; font-size: 13px; }
+
+#view-input-nilai .navbar { background-color: var(--tosca-primary) !important; box-shadow: 0 2px 10px #0000001a; }
+
+#view-input-nilai .card { border: none; border-radius: 12px; box-shadow: 0 5px 15px #0000000d; }
+
+#view-input-nilai .card-header { background-color: var(--tosca-primary); color: white; font-weight: bold; font-size: 14px; }
+
+#view-input-nilai .btn-tosca { background-color: var(--tosca-primary); color: white; }
+
+#view-input-nilai .btn-tosca:hover { background-color: var(--tosca-dark); color: white; }
+
+#view-input-nilai .section-panel { display: none; }
+
+#view-input-nilai .section-panel.active { display: block; }
+
+#view-input-nilai .input-nilai { width: 60px; font-size: 13px; text-align: center; }
+
+#view-input-nilai .table td { font-size: 13px; vertical-align: middle; }
+
+#view-input-nilai .form-select-sm, #view-input-nilai .form-control-sm { font-size: 12px; padding-right: 20px; }
+
+#view-input-nilai /* Style Tipe Nilai (PH, #view-input-nilai PTS, #view-input-nilai PAS) Buttons */
+        .btn-tipe { background-color: var(--tosca-primary); color: white; border: 1px solid white; font-weight: 600; padding: 6px 15px; border-radius: 25px; transition: all 0.3s; }
+
+#view-input-nilai .btn-tipe:hover { background-color: var(--tosca-dark); color: white; }
+
+#view-input-nilai .active-tipe { background-color: #ff8c00 !important; border-color: #ff8c00 !important; color: white !important; }
+
+#view-input-nilai /* Pengaturan Header agar Sangat Rapat */
+        .header-controls { 
+            display: flex; 
+            align-items: center; 
+            gap: 4px; 
+            flex-wrap: nowrap; 
+            width: 100%;
+        }
+
+#view-input-nilai /* Ukuran Kotak yang Dioptimalkan untuk Layar HP Kecil */
+        .sel-kls { width: 62px !important; flex-shrink: 0; }
+
+#view-input-nilai .sel-jk { width: 85px !important; flex-shrink: 0; }
+
+#view-input-nilai .sel-mapel { flex-grow: 1; min-width: 80px; }
+
+#view-input-nilai .sel-guru { flex-grow: 1; min-width: 80px; }
+
+#view-input-nilai .sel-kategori { width: 108px !important; flex-shrink: 0; height: 34px; transition: all 0.3s ease; }
+
+#view-input-nilai .btn-edit-no { 
+            cursor: pointer; 
+            color: inherit; 
+            display: inline-block;
+            width: 100%;
+            font-size: 13px;
+            text-align: center;
+        }
+
+#view-input-nilai /* Style untuk Password Modal */
+        .modal-content { border-radius: 15px; border: none; }
+
+#view-input-nilai .modal-header { background: var(--tosca-primary); color: white; border-radius: 15px 15px 0 0; }
+
+#view-input-nilai /* Style Tambahan untuk Input Judul Tugas */
+        .input-judul-tugas {
+            font-size: 12px;
+            height: 34px;
+            padding: 4px 10px;
+            transition: all 0.3s ease;
+        }
+
+    
+#view-input-nilai { background-color: #f4f7f6; min-height: 100vh; padding-bottom: 85px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; color: #212529; }
+#view-input-nilai * { box-sizing: border-box; }
+#view-input-nilai .container { width: 100%; max-width: 960px; margin: 0 auto; padding-left: 12px; padding-right: 12px; }
+#view-input-nilai .container-fluid { width: 100%; padding-left: 8px; padding-right: 8px; }
+#view-input-nilai .d-flex { display: flex !important; }
+#view-input-nilai .flex-column { flex-direction: column !important; }
+#view-input-nilai .flex-fill { flex: 1 1 auto !important; }
+#view-input-nilai .flex-grow-1 { flex-grow: 1 !important; }
+#view-input-nilai .justify-content-center { justify-content: center !important; }
+#view-input-nilai .gap-2 { gap: 0.5rem !important; }
+#view-input-nilai .w-100 { width: 100% !important; }
+#view-input-nilai .mx-auto { margin-left: auto !important; margin-right: auto !important; }
+#view-input-nilai .mb-0 { margin-bottom: 0 !important; }
+#view-input-nilai .mb-1 { margin-bottom: 0.25rem !important; }
+#view-input-nilai .mb-2 { margin-bottom: 0.5rem !important; }
+#view-input-nilai .mb-3 { margin-bottom: 1rem !important; }
+#view-input-nilai .mt-1 { margin-top: 0.25rem !important; }
+#view-input-nilai .mt-2 { margin-top: 0.5rem !important; }
+#view-input-nilai .me-1 { margin-right: 0.25rem !important; }
+#view-input-nilai .p-0 { padding: 0 !important; }
+#view-input-nilai .p-2 { padding: 0.5rem !important; }
+#view-input-nilai .p-3 { padding: 1rem !important; }
+#view-input-nilai .pt-3 { padding-top: 1rem !important; }
+#view-input-nilai .pb-3 { padding-bottom: 1rem !important; }
+#view-input-nilai .px-2 { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+#view-input-nilai .px-4 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+#view-input-nilai .py-2 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+#view-input-nilai .py-3 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+#view-input-nilai .text-center { text-align: center !important; }
+#view-input-nilai .text-end { text-align: right !important; }
+#view-input-nilai .text-muted { color: #6c757d !important; }
+#view-input-nilai .text-danger { color: #dc3545 !important; }
+#view-input-nilai .text-dark { color: #212529 !important; }
+#view-input-nilai .fw-bold { font-weight: 700 !important; }
+#view-input-nilai .small { font-size: 0.875em !important; }
+#view-input-nilai .bg-light { background-color: #f8f9fa !important; }
+#view-input-nilai .border-top { border-top: 1px solid #dee2e6 !important; }
+#view-input-nilai .shadow { box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important; }
+#view-input-nilai .position-relative { position: relative !important; }
+#view-input-nilai .position-absolute { position: absolute !important; }
+#view-input-nilai .sticky-top { position: sticky; top: 0; z-index: 1020; }
+#view-input-nilai .navbar { display: flex; align-items: center; }
+#view-input-nilai .navbar-brand { color: #fff; text-decoration: none; display: inline-block; }
+#view-input-nilai .in-back-btn { position: absolute; left: 12px; top: 14px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; z-index: 5; }
+#view-input-nilai .in-back-btn:hover { background: rgba(255,255,255,0.32); }
+#view-input-nilai .btn { display: inline-block; font-weight: 400; text-align: center; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.375rem 0.75rem; font-size: 0.9rem; line-height: 1.5; border-radius: 0.375rem; cursor: pointer; }
+#view-input-nilai .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 0.25rem; }
+#view-input-nilai .card { position: relative; display: flex; flex-direction: column; background-color: #fff; border: 1px solid rgba(0,0,0,.125); border-radius: 0.5rem; }
+#view-input-nilai .card-body { flex: 1 1 auto; padding: 1rem; }
+#view-input-nilai .form-control, #view-input-nilai .form-select { display: block; width: 100%; padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 400; line-height: 1.5; color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: 0.375rem; }
+#view-input-nilai .form-control-sm, #view-input-nilai .form-select-sm { padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 0.25rem; }
+#view-input-nilai .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#view-input-nilai .table { width: 100%; border-collapse: collapse; margin-bottom: 0; }
+#view-input-nilai .table th, #view-input-nilai .table td { padding: 0.5rem; vertical-align: middle; border-bottom: 1px solid #dee2e6; }
+#view-input-nilai .table-light th { background-color: #f8f9fa; color: #000; }
+#view-input-nilai .table-hover tbody tr:hover { background-color: rgba(0,0,0,.04); }
+#view-input-nilai .modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 16px; }
+#view-input-nilai .modal.show { display: flex !important; }
+#view-input-nilai .modal-dialog { width: 100%; max-width: 340px; margin: auto; }
+#view-input-nilai .modal-content { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+#view-input-nilai .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+#view-input-nilai .modal-title { margin: 0; font-size: 1rem; font-weight: 700; }
+#view-input-nilai .modal-body { padding: 16px; }
+#view-input-nilai .btn-close { background: transparent; border: none; font-size: 18px; color: #fff; cursor: pointer; line-height: 1; }
+#view-input-nilai .btn-close::before { content: "×"; font-size: 22px; font-weight: bold; }
+
+/* === BANK SOAL === */
+
+#view-bank-soal {
+      --tosca-primary: #0a9898;
+      --tosca-hover: #087f7f;
+      --tosca-light: #e6f5f5;
+      --tosca-border: #99d6d6;
+      --dark-text: #2d3748;
+      --light-bg: #f0f4f4;
+      --white: #ffffff;
+      --danger: #e53e3e;
+      --warning: #d97706;
+      --warning-hover: #b45309;
+      --radius: 12px;
+    }
+
+#view-bank-soal * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+#view-bank-soal {
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+#view-bank-soal .mobile-frame {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+#view-bank-soal header {
+      background-color: var(--tosca-primary);
+      color: var(--white);
+      padding: 16px 18px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(10, 152, 152, 0.25);
+    }
+
+#view-bank-soal .header-top {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+#view-bank-soal header h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      text-align: center;
+      width: 100%;
+    }
+
+#view-bank-soal .nav-menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+#view-bank-soal .nav-btn {
+      background-color: transparent;
+      color: var(--white);
+      border: none;
+      padding: 8px 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+#view-bank-soal .nav-btn.active {
+      background-color: var(--white);
+      color: var(--tosca-primary);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+#view-bank-soal .content-area {
+      padding: 16px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+#view-bank-soal .section-divider {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--tosca-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 16px 0 10px 0;
+      padding-bottom: 4px;
+      border-bottom: 1.5px dashed var(--tosca-border);
+    }
+
+#view-bank-soal .form-group {
+      margin-bottom: 14px;
+    }
+
+#view-bank-soal .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+#view-bank-soal label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.83rem;
+      color: #4a5568;
+    }
+
+#view-bank-soal input[type="text"], #view-bank-soal input[type="password"], #view-bank-soal input[type="number"], #view-bank-soal select, #view-bank-soal textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #d2d6dc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      background-color: #fafbfc;
+      transition: all 0.2s;
+    }
+
+#view-bank-soal input[type="text"]:focus, #view-bank-soal input[type="password"]:focus, #view-bank-soal input[type="number"]:focus, #view-bank-soal select:focus, #view-bank-soal textarea:focus {
+      border-color: var(--tosca-primary);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(10, 152, 152, 0.15);
+    }
+
+#view-bank-soal .input-locked {
+      background-color: #edf2f7 !important;
+      color: #718096 !important;
+      border-color: #cbd5e0 !important;
+      cursor: not-allowed;
+      user-select: none;
+      font-weight: 600;
+    }
+
+#view-bank-soal .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+
+#view-bank-soal .option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+#view-bank-soal .option-item span {
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 22px;
+      color: var(--tosca-primary);
+    }
+
+#view-bank-soal .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+
+#view-bank-soal .btn:active { opacity: 0.85; }
+
+#view-bank-soal .btn-primary { background-color: var(--tosca-primary); color: var(--white); }
+
+#view-bank-soal .btn-secondary { background: #edf2f7; color: #4a5568; }
+
+#view-bank-soal .btn-warning { background-color: var(--warning); color: var(--white); }
+
+#view-bank-soal .btn-warning:hover { background-color: var(--warning-hover); }
+
+#view-bank-soal .filter-box {
+      background: var(--tosca-light);
+      padding: 15px;
+      border-radius: var(--radius);
+      margin-bottom: 15px;
+      border: 1px solid var(--tosca-border);
+    }
+
+#view-bank-soal .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+#view-bank-soal .modal-overlay.show { display: flex; }
+
+#view-bank-soal .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.2s ease-out;
+    }
+
+@keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+#view-bank-soal .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--tosca-primary);
+      margin-bottom: 16px;
+    }
+
+#view-bank-soal .modal-desc {
+      font-size: 0.82rem;
+      color: #718096;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+#view-bank-soal .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+#view-bank-soal .identity-header {
+      background-color: var(--tosca-light);
+      border: 1px solid var(--tosca-border);
+      border-left: 5px solid var(--tosca-primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--dark-text);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+#view-bank-soal .identity-header table { width: 100%; border-collapse: collapse; }
+
+#view-bank-soal .identity-header td { padding: 3px 0; vertical-align: top; }
+
+#view-bank-soal .identity-header td:first-child { 
+      font-weight: 600; 
+      width: 115px; 
+      color: var(--tosca-primary); 
+    }
+
+#view-bank-soal .identity-header strong { font-weight: 600; color: var(--dark-text); }
+
+#view-bank-soal .question-card {
+      background-color: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+#view-bank-soal .action-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+#view-bank-soal .cetak-select {
+      width: auto;
+      border-radius: 6px;
+      border: 1px solid var(--tosca-primary);
+      color: var(--tosca-primary);
+      background: var(--tosca-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+#view-bank-soal .btn-sm {
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+    }
+
+#view-bank-soal .btn-edit {
+      background: var(--tosca-light);
+      border-color: var(--tosca-primary);
+      color: var(--tosca-primary);
+    }
+
+#view-bank-soal .btn-edit:hover { 
+      background: var(--tosca-primary); 
+      color: var(--white);
+    }
+
+#view-bank-soal .btn-delete {
+      background: #fef2f2;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+#view-bank-soal .btn-delete:hover {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+#view-bank-soal .question-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      white-space: pre-line;
+      color: #1a202c;
+    }
+
+#view-bank-soal .question-image-box {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+#view-bank-soal .question-image-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      object-fit: contain;
+    }
+
+#view-bank-soal .options-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+#view-bank-soal .options-list li { 
+      padding: 6px 10px; 
+      margin-bottom: 6px;
+      border-radius: 6px;
+      background-color: #f7fafc;
+      border: 1px solid #edf2f7;
+    }
+
+#view-bank-soal .options-list li.correct { 
+      font-weight: 600; 
+      color: var(--tosca-primary); 
+      background-color: var(--tosca-light);
+      border-color: var(--tosca-border);
+    }
+
+#view-bank-soal .key-box {
+      background-color: var(--tosca-light);
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      border-left: 3px solid var(--tosca-primary);
+    }
+
+#view-bank-soal .timestamp-tag {
+      font-size: 0.72rem;
+      color: #a0aec0;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-top: 1px dashed #edf2f7;
+      padding-top: 8px;
+    }
+
+#view-bank-soal .empty-state {
+      text-align: center;
+      padding: 50px 15px;
+      color: #a0aec0;
+      font-size: 0.9rem;
+    }
+
+#view-bank-soal .tab-content { display: none; }
+
+#view-bank-soal .tab-content.active { display: block; }
+
+#view-bank-soal .essay-item {
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+
+#view-bank-soal .essay-header {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--tosca-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+#view-bank-soal .btn-remove-essay {
+      background: rgba(229, 62, 62, 0.1);
+      border: none;
+      color: var(--danger);
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+#view-bank-soal .btn-remove-essay:hover {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+#view-bank-soal .btn-add-gambar {
+      background: none;
+      border: none;
+      color: var(--tosca-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+#view-bank-soal .btn-add-gambar:hover {
+      background: var(--tosca-light);
+    }
+
+#view-bank-soal /* Rumus & Simbol Matematika */
+    .math-toggle-btn {
+      width: 100%;
+      padding: 8px 12px;
+      background-color: var(--tosca-primary);
+      color: var(--white);
+      border: 1px solid var(--tosca-hover);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      transition: background-color 0.2s;
+    }
+
+#view-bank-soal .math-toggle-btn:hover { background-color: var(--tosca-hover); }
+
+#view-bank-soal .math-modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.2s ease-out;
+    }
+
+#view-bank-soal .math-modal-header {
+      background: linear-gradient(90deg, #066e6e, var(--tosca-primary));
+      color: var(--white);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+#view-bank-soal .math-modal-close {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+#view-bank-soal .math-modal-close:hover { background: rgba(255, 255, 255, 0.15); }
+
+#view-bank-soal .math-modal-body {
+      padding: 14px 16px 16px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+#view-bank-soal .math-modal-hint {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+#view-bank-soal .math-modal-warn {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+#view-bank-soal .math-panel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+#view-bank-soal .math-group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      width: 100%;
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+#view-bank-soal .math-sym-btn {
+      padding: 5px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      color: #334155;
+      cursor: pointer;
+      min-width: 36px;
+      transition: all 0.15s;
+    }
+
+#view-bank-soal .math-sym-btn:hover {
+      background: var(--tosca-light);
+      border-color: var(--tosca-primary);
+      color: var(--tosca-primary);
+    }
+
+#view-bank-soal .math-sym-btn:active { transform: scale(0.92); }
+
+#view-bank-soal .opt-info-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+  
+#view-bank-soal { background-color: #eef2f5; min-height: 100vh; padding-bottom: 85px; font-family: 'Poppins', sans-serif; }
+#view-bank-soal .mobile-frame { margin: 0 auto; }
+#view-bank-soal .header-top { position: relative; }
+#view-bank-soal .bs-back-btn { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+#view-bank-soal .bs-back-btn:hover { background: rgba(255,255,255,0.32); }
+
 </style>
 </head>
 <body>
@@ -7603,17 +8680,17 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <span>Absen KBM</span>
     </div>
 
-    <div class="menu-item" onclick="window.open('https://6b18deb59fac785ade1a05ea--jovial-phoenix-7cbbed.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('input-jurnal', event)">
       <i class="fa-solid fa-pen-to-square" style="color: #ff9800;"></i>
       <span>Jurnal KBM</span>
     </div>
 
-    <div class="menu-item" onclick="window.open('https://6b0ef4b7d2ace51bc82dd9bc--singular-sunflower-19b51e.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('input-nilai', event)">
       <i class="fa-solid fa-file-pen" style="color: #ff9800;"></i>
       <span>Input Nilai</span>
     </div>
 
-      <div class="menu-item" onclick="window.open('https://6b0ef57429bf4f4a38401a4e--creative-paletas-306963.netlify.app/', '_blank')">
+      <div class="menu-item" onclick="switchMainView('bank-soal', event)">
       <i class="fa-solid fa-folder-open" style="color: #ff9800;"></i>
       <span>Bank Soal</span>
     </div>
@@ -7674,6 +8751,668 @@ body.full-page-view #view-monitoring-ujian .wrap {
       </div>
   </div>
     </div>
+</div>
+
+
+<!-- ==================== VIEW: INPUT JURNAL KBM ==================== -->
+<div id="view-input-jurnal" class="spa-view">
+<div class="form-card">
+    <div class="header">
+      <button type="button" class="ij-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+      <h1><i class="fas fa-pen-nib"></i> JURNAL KBM</h1>
+      <a href="#" onclick="switchMainView('cek-jurnal', event)" class="btn-cek-jurnal">
+        <i class="fas fa-list-alt"></i> Cek Jurnal
+      </a>
+    </div>
+
+    <form id="kbmForm">
+        <div class="grid-container">
+            <div class="form-group span-2">
+                <label>Tahun Pelajaran</label>
+                <select id="tahunPelajaran" required>
+                    <option value="">-- Pilih TP --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Semester</label>
+                <select id="ijSemester" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="Ganjil">Ganjil</option>
+                    <option value="Genap">Genap</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Nama Guru</label>
+                <select id="guru" required>
+                    <option value="">Memuat Data Guru...</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Sebagai Guru</label>
+                <select id="sebagaiGuru" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="Guru Mapel Asli">Guru Mapel Asli</option>
+                    <option value="Guru Pengganti">Guru Pengganti</option>
+                </select>
+            </div>
+            
+            <div class="form-group span-2">
+                <label>Tanggal</label>
+                <input type="date" id="ijTanggal" class="input-readonly" readonly required>
+            </div>
+
+            <div class="form-group">
+                <label>Mata Pelajaran</label>
+                <select id="ijMapel" required>
+                    <option value="">Memuat Data Mapel...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Kelas</label>
+                <select id="ijKelas" required>
+                    <option value="">-- Pilih --</option>
+                    <option>7 Putra</option>
+                    <option>8 Putra</option>
+                    <option>9 Putra</option>
+                    <option>7 Putri</option>
+                    <option>8 Putri</option>
+                    <option>9 Putri</option>
+                    <option>10</option>
+                    <option>11</option>
+                    <option>12</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="wrapperJamMasuk">
+                <label>Jam Masuk</label>
+                <select id="jamMasuk" required>
+                    <option value="">-- Tunggu Pilihan --</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="wrapperPertemuan">
+                <label>Pertemuan</label>
+                <input type="text" id="pertemuan" class="input-readonly" placeholder="Otomatis" readonly required>
+            </div>
+
+            <div class="form-group full-width judul-wrapper" id="judulWrapper">
+                <label>Judul Materi Pokok <span class="judul-label-hint">(klik untuk melihat materi yang pernah diinput)</span></label>
+                <div class="judul-input-box">
+                    <input type="text" id="judul" placeholder="Ketikkan judul materi, atau klik untuk memilih dari materi sebelumnya..." autocomplete="off" required>
+                    <button type="button" id="judulToggleBtn" class="judul-toggle-btn" tabindex="-1" title="Pilih dari materi sebelumnya">
+                        <i id="judulChevron" class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div id="judulDropdown" class="judul-dropdown"></div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Ringkasan Pembelajaran</label>
+                <textarea id="ringkasan" placeholder="Ketikkan..." required></textarea>
+            </div>
+        </div>
+
+        <div id="errorMsg"></div>
+        <div id="ijTimerDisplay" class="countdown-timer">Memuat waktu...</div>
+        <button type="submit" id="btnSimpan" class="btn-primary">💾 Simpan Catatan</button>
+    </form>
+  </div>
+
+  <div id="modalPassword" class="modal-overlay-pass" onclick="ij_klikLuarModal(event)">
+      <div class="modal-content-pass">
+          <h3>Verifikasi Keamanan</h3>
+          <p id="labelGuruModal">Guru: -</p>
+          <div class="pass-input-wrap">
+              <input type="password" id="ijInputPass" placeholder="••••" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+              <button type="button" class="btn-toggle-eye" onclick="ij_toggleLihatPass()" title="Lihat/Sembunyikan Password" aria-label="Lihat Password">
+                  <i class="fas fa-eye" id="iconEyePass"></i>
+              </button>
+          </div>
+          <div class="btn-group-pass">
+              <button type="button" class="btn-cancel" onclick="ij_tutupModal()">Batal</button>
+              <button type="button" class="btn-verify" onclick="ij_verifikasiLaluSimpan()">Verifikasi</button>
+          </div>
+      </div>
+  </div>
+
+  <div id="toastSuccessOverlay" class="toast-overlay">
+      <div class="toast-card">
+          <div class="icon-success-circle"><i class="fas fa-check"></i></div>
+          <h3>Berhasil Disimpan</h3>
+          <p id="toastMsgContent"></p>
+      </div>
+  </div>
+
+  <div id="toastErrorOverlay" class="toast-overlay" onclick="ij_klikLuarError(event)">
+      <div class="toast-card error-card">
+          <div class="icon-error-circle"><i class="fas fa-exclamation-triangle"></i></div>
+          <h3 id="toastErrorTitle">Akses Ditolak</h3>
+          <p id="toastErrorMsgContent"></p>
+          <button type="button" onclick="ij_tutupError()" class="btn-error-close">Mengerti</button>
+      </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: INPUT NILAI KBM ==================== -->
+<div id="view-input-nilai" class="spa-view">
+<nav class="navbar navbar-dark sticky-top mb-2 pt-3 pb-3 flex-column position-relative">
+    <button type="button" class="in-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+    <div class="container d-flex justify-content-center">
+        <a class="navbar-brand text-center mb-2" href="#"><i class="bi bi-mortarboard-fill me-1"></i>INPUT NILAI MAPEL KBM | IZY</a>
+    </div>
+    <div class="container d-flex w-100 gap-2 mt-1">
+        <button class="btn btn-sm btn-tipe active-tipe flex-fill" onclick="in_changeTipe('PH', this)">PH</button>
+        <button class="btn btn-sm btn-tipe flex-fill" onclick="in_changeTipe('PTS', this)">PTS</button>
+        <button class="btn btn-sm btn-tipe flex-fill" onclick="in_changeTipe('PAS', this)">PAS</button>
+    </div>
+</nav>
+
+<div class="container-fluid px-2">
+    <div id="section-input-nilai" class="section-panel active">
+        <div class="card mb-2">
+            <div class="card-body py-2 px-2">
+                <div class="header-controls">
+                    <select id="inFilterKelas" class="form-select form-select-sm sel-kls" onchange="in_updateJKOptions(); in_loadDaftarSantri();">
+                        <option value="" disabled selected>KLS</option>
+                        
+                    </select>
+
+                    <select id="inFilterJK" class="form-select form-select-sm sel-jk" onchange="in_loadDaftarSantri();">
+                        <option value="" disabled selected>JK</option>
+                        <option value="L">L</option>
+                        <option value="P">P</option>
+                    </select>
+
+                    <select id="headerMapel" class="form-select form-select-sm sel-mapel">
+                        <option value="">Mapel</option>
+                    </select>
+
+                    <select id="headerGuru" class="form-select form-select-sm sel-guru">
+                        <option value="">Guru</option>
+                    </select>
+                </div>
+                
+                <div class="header-controls mt-2">
+                    <select id="headerKategori" class="form-select form-select-sm sel-kategori" required onchange="this.style.border=''; this.style.backgroundColor='';">
+                        <option value="" disabled selected>Kategori</option>
+                        <option value="Lisan">Lisan</option>
+                        <option value="Tulis">Tulis</option>
+                        <option value="Praktek">Praktek</option>
+                    </select>
+
+                    <input type="text" id="inputJudulTugas" class="form-control form-control-sm input-judul-tugas flex-grow-1" placeholder="Tuliskan Judul Tugas Anda.." oninput="this.style.border=''; this.style.backgroundColor='';">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center" style="width: 45px; font-size: 11px;">NO</th>
+                                <th style="font-size: 11px;">NAMA SANTRI</th>
+                                <th class="text-center" style="font-size: 11px;">KLS</th>
+                                <th class="text-center" style="width: 80px; font-size: 11px;">NILAI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelNilaiBody">
+                            <tr><td colspan="4" class="text-center py-3 text-muted">Sinkronisasi data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-2 border-top bg-light text-end">
+                    <button id="btnSimpanNilai" class="btn btn-tosca btn-sm px-4" onclick="in_mintaPasswordGuru()">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalAuth" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content shadow">
+            <div class="modal-header py-2">
+                <h6 class="modal-title small" id="modalAuthTitle"><i class="bi bi-shield-lock-fill"></i> Verifikasi Guru</h6>
+                <button type="button" class="btn-close btn-close-white" onclick="document.getElementById('modalAuthGuru').classList.remove('show')" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3 text-center">
+                <p class="mb-1 small text-muted" id="modalAuthDesc">Verifikasi Akun:</p>
+                <h6 id="displayNamaGuru" class="fw-bold text-dark mb-3">Nama Guru</h6>
+
+                <div class="position-relative mb-3">
+                    <input type="password" id="inInputPass" class="form-control form-control-sm text-center" placeholder="Password Anda" style="padding-right: 30px;">
+                    <i class="bi bi-eye position-absolute" id="toggleEye" onclick="in_togglePass()" style="right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d;"></i>
+                </div>
+
+                <button type="button" class="btn btn-tosca btn-sm w-100" id="btnAuthSubmit" onclick="in_checkAuth()">Verifikasi & Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- ==================== VIEW: BANK SOAL KBM ==================== -->
+<div id="view-bank-soal" class="spa-view">
+<div class="mobile-frame">
+    <header>
+      <div class="header-top">
+        <button type="button" class="bs-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+        <h1>BANK SOAL GURU MAPEL | IZY</h1>
+      </div>
+      <div class="nav-menu">
+        <button class="nav-btn active" id="btnTabInput">Input Soal</button>
+        <button class="nav-btn" id="btnTabView">Daftar Soal</button>
+        <button class="nav-btn" id="btnTabSetting">⚙️ Setting</button>
+        <button class="nav-btn" id="btnDownloadBtn" style="background-color: var(--warning); color: #fff;">📥 Unduh</button>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- TAB 1: FORM INPUT SOAL -->
+      <div id="tabInput" class="tab-content active">
+        <form id="formSoal">
+          
+          <div class="form-group">
+            <label for="namaGuru">Nama Guru :</label>
+            <select id="namaGuru" required>
+              <option value="" selected>Memuat data guru...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bsMapel">Mata Pelajaran :</label>
+            <select id="bsMapel" required>
+              <option value="" selected>Memuat mata pelajaran...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bsKelas">Kelas :</label>
+            <select id="bsKelas" required>
+              <option value="" selected>-- Pilih --</option>
+              <option value="7 Putra">7 Putra</option>
+              <option value="7 Putri">7 Putri</option>
+              <option value="8 Putra">8 Putra</option>
+              <option value="8 Putri">8 Putri</option>
+              <option value="9 Putra">9 Putra</option>
+              <option value="9 Putri">9 Putri</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bsSemester">Semester :</label>
+              <select id="bsSemester" required>
+                <option value="" selected>-- Pilih --</option>
+                <option value="Ganjil">Ganjil</option>
+                <option value="Genap">Genap</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tahunAjaran">Tahun Ajaran :</label>
+              <input type="text" id="tahunAjaran" value="2026/2027" class="input-locked" readonly tabindex="-1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="jenisSoal">Bentuk Soal :</label>
+            <select id="jenisSoal">
+              <option value="pg">Choice</option>
+              <option value="essay">Essay</option>
+            </select>
+          </div>
+
+          <div id="sectionGeneralPG">
+            <div class="form-group">
+              <label for="teksSoal">Pertanyaannya :</label>
+              <div data-scope="default">
+                <button type="button" class="math-toggle-btn">√ Buka Menu Rumus &amp; Simbol Matematika</button>
+              </div>
+              <textarea id="teksSoal" rows="4" placeholder="Tuliskan pertanyaan di sini..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="linkGambar">Link Gambar (Opsional):</label>
+              <input type="text" id="linkGambar" placeholder="Contoh: https://i.ibb.co.com/image.jpg">
+            </div>
+          </div>
+
+          <div id="sectionEssayDynamic" style="display: none;">
+            <div class="form-group">
+              <label>Pertanyaannya :</label>
+              <div id="essayListContainer" style="margin-top: 8px;"></div>
+              
+              <button type="button" id="btnTambahEssay" class="btn btn-secondary" style="margin-top: 10px; border: 1.5px dashed var(--tosca-primary); color: var(--tosca-primary); background: var(--tosca-light);">
+                ➕ Tambah Soal Essay
+              </button>
+            </div>
+          </div>
+
+          <div id="sectionPG">
+            <div class="form-group">
+              <label>Pilihan Jawaban:</label>
+              <div class="options-grid">
+                <div class="option-item"><span>A.</span><input type="text" id="optA" required placeholder="Opsi jawaban A..."></div>
+                <div class="option-item"><span>B.</span><input type="text" id="optB" required placeholder="Opsi jawaban B..."></div>
+                <div class="option-item"><span>C.</span><input type="text" id="optC" placeholder="Opsi jawaban C (Opsional)..."></div>
+                <div class="option-item"><span>D.</span><input type="text" id="optD" placeholder="Opsi jawaban D (Opsional)..."></div>
+                <div class="option-item"><span>E.</span><input type="text" id="optE" placeholder="Opsi jawaban E (Opsional)..."></div>
+              </div>
+              <div class="opt-info-box">
+                ℹ️ <strong>WAJIB DIISI:</strong> Opsi A &amp; B. &nbsp;<strong>OPSIONAL:</strong> C, D, dan E (boleh dikosongkan).
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="kunciPG">Kunci Jawaban Benar:</label>
+              <select id="kunciPG">
+                <option value="A">Kunci A</option>
+                <option value="B">Kunci B</option>
+                <option value="C">Kunci C</option>
+                <option value="D">Kunci D</option>
+                <option value="E">Kunci E</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <button type="submit" id="btnSubmit" class="btn btn-primary">
+              Simpan Soal
+            </button>
+            <button type="button" id="btnCancelEdit" class="btn btn-secondary" style="display: none;">
+              Batal Edit
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: DAFTAR SOAL TERSIMPAN -->
+      <div id="tabView" class="tab-content">
+        
+        <div class="filter-box" id="filterSection">
+          <div style="font-size: 0.9rem; font-weight: 600; color: var(--tosca-primary); margin-bottom: 12px; text-align: center;">
+            TAHUN AJARAN : 2026/2027
+          </div>
+          <div class="form-group">
+            <label>Nama Guru:</label>
+            <select id="filterGuru"><option value="">-- Pilih --</option></select>
+          </div>
+          <div class="form-group">
+            <label>Mata Pelajaran:</label>
+            <select id="bsFilterMapel"><option value="">-- Pilih --</option></select>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Kelas:</label>
+              <select id="bsFilterKelas">
+                <option value="">-- Pilih --</option>
+                <option value="7 Putra">7 Putra</option>
+                <option value="7 Putri">7 Putri</option>
+                <option value="8 Putra">8 Putra</option>
+                <option value="8 Putri">8 Putri</option>
+                <option value="9 Putra">9 Putra</option>
+                <option value="9 Putri">9 Putri</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Semester:</label>
+              <select id="filterSemester">
+                <option value="">-- Pilih --</option>
+                <option value="Ganjil">Ganjil</option>
+                <option value="Genap">Genap</option>
+              </select>
+            </div>
+          </div>
+          
+          <button id="btnAuthenticateView" class="btn btn-primary" style="margin-top: 10px;">
+            Tampilkan Hasil
+          </button>
+        </div>
+
+        <div id="viewContentArea" style="display: none; position: relative; padding-bottom: 80px;">
+          
+          <div class="identity-header" id="infoIdentity"></div>
+          
+          <div id="questionsContainer"></div>
+          
+          <div style="display: flex; gap: 8px; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--white); padding: 12px 16px; border-top: 1px solid var(--tosca-border); z-index: 99; box-shadow: 0 -4px 15px rgba(0,0,0,0.05);">
+            <button id="btnBukaMenuCetak" class="btn btn-warning" style="flex: 1; padding: 10px 4px; font-size: 0.85rem; background: var(--warning);">
+              🖨️ Cek Hasil
+            </button>
+            <button id="btnKonfirmWA" class="btn btn-primary" style="flex: 1; padding: 10px 4px; font-size: 0.85rem; background: var(--tosca-primary);">
+              📲 Konfirm
+            </button>
+            <button id="btnResetView" class="btn btn-secondary" style="flex: 1; padding: 10px 4px; font-size: 0.85rem; background: #e2e8f0; color: var(--dark-text);">
+              Keluar
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TAB 3: PENGATURAN UJIAN -->
+      <div id="tabSetting" class="tab-content">
+        <div class="filter-box">
+          <div style="font-size: 1rem; font-weight: 700; color: var(--tosca-primary); margin-bottom: 16px; text-align: center;">
+            SETING PASSWORD & WAKTU
+          </div>
+          <form id="formSetting">
+            
+            <!-- TAMBAHAN: VERIFIKASI GURU -->
+            <div class="form-group">
+              <label for="settingGuru">Verifikasi Guru :</label>
+              <select id="settingGuru" required>
+                <option value="" selected>-- Pilih Nama Anda --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="settingMapel">Mata Pelajaran :</label>
+              <select id="settingMapel" required>
+                <option value="" selected>-- Pilih Mapel --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="settingKelas">Kelas :</label>
+              <select id="settingKelas" required>
+                <option value="" selected>-- Pilih Kelas --</option>
+              </select>
+            </div>
+
+            <div class="section-divider" style="margin-top: 15px;">Pengaturan PH</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="passPH">Password PH :</label>
+                <input type="text" id="passPH" placeholder="Pass PH...">
+              </div>
+              <div class="form-group">
+                <label for="durasiPH">Durasi (Menit) :</label>
+                <input type="number" id="durasiPH" placeholder="Cth: 60">
+              </div>
+            </div>
+
+            <div class="section-divider" style="margin-top: 15px;">Pengaturan PTS</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="passPTS">Password PTS :</label>
+                <input type="text" id="passPTS" placeholder="Pass PTS...">
+              </div>
+              <div class="form-group">
+                <label for="durasiPTS">Durasi (Menit) :</label>
+                <input type="number" id="durasiPTS" placeholder="Cth: 90">
+              </div>
+            </div>
+
+            <div class="section-divider" style="margin-top: 15px;">Pengaturan PAS</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="passPAS">Password PAS :</label>
+                <input type="text" id="passPAS" placeholder="Pass PAS...">
+              </div>
+              <div class="form-group">
+                <label for="durasiPAS">Durasi (Menit) :</label>
+                <input type="number" id="durasiPAS" placeholder="Cth: 120">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 15px;">
+              💾 Simpan Pengaturan
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal Verifikasi -->
+  <div class="modal-overlay" id="bsPasswordModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">Verifikasi Guru</div>
+      <div class="modal-desc" id="modalGuruDesc">Masukkan password untuk melanjutkan.</div>
+      
+      <div class="form-group">
+        <input type="password" id="inputGuruPassword" placeholder="Password Anda..." autocomplete="off">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancelModal">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmAction">Oke</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Verifikasi Download -->
+  <div class="modal-overlay" id="downloadModal">
+    <div class="modal-box">
+      <div class="modal-title" style="text-align: center;">Verifikasi Download</div>
+      
+      <div class="form-group">
+        <label>Nama Anda:</label>
+        <select id="downloadUserSelect">
+          <option value="">Memuat data staf...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Password:</label>
+        <input type="password" id="inputDownloadPassword" placeholder="Password Anda..." autocomplete="off">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancelDownload">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmDownload">Kirim ke WA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Menu Cetak -->
+  <div class="modal-overlay" id="cetakModal">
+    <div class="modal-box">
+      <div class="modal-title" style="text-align: center; margin-bottom: 15px;">JUMLAH SOAL YANG DIPILIH</div>
+      
+      <div style="background: var(--tosca-light); padding: 15px; border-radius: 8px; font-size: 0.85rem; border: 1px solid var(--tosca-border); line-height: 1.6; color: var(--dark-text);">
+        <strong>Jumlah Soal PH :</strong><br>
+        - Choice : <span id="countPhPg">0</span><br>
+        - Essay : <span id="countPhEssay">0</span><br><br>
+        <strong>Jumlah Soal PTS :</strong><br>
+        - Choice : <span id="countPtsPg">0</span><br>
+        - Essay : <span id="countPtsEssay">0</span><br><br>
+        <strong>Jumlah Soal PAS :</strong><br>
+        - Choice : <span id="countPasPg">0</span><br>
+        - Essay : <span id="countPasEssay">0</span>
+      </div>
+      
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnTutupCetak" style="width: 100%;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi WA -->
+  <div class="modal-overlay" id="konfirmModal">
+    <div class="modal-box">
+      <div class="modal-title" style="text-align: center;">KONFIRMASI</div>
+      <div class="modal-desc" style="text-align: center;">Pilih ujian yang ingin Anda konfirmasi:</div>
+      
+      <div class="form-group">
+        <select id="pilihJenisKonfirm" style="text-align: center; font-weight: 600; color: var(--tosca-primary);">
+          <option value="PH">Ujian PH</option>
+          <option value="PTS">Ujian PTS</option>
+          <option value="PAS">Ujian PAS</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnBatalKonfirm">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnKirimKonfirm">Kirim ke WA</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Modal Rumus & Simbol Matematika -->
+  <div class="modal-overlay" id="mathModal">
+    <div class="math-modal-box">
+      <div class="math-modal-header">
+        <span>√ Rumus &amp; Simbol Matematika</span>
+        <button type="button" id="mathModalClose" class="math-modal-close">&times;</button>
+      </div>
+      <div class="math-modal-body">
+        <p class="math-modal-hint">Pilih simbol untuk menyisipkan ke soal.</p>
+        <div id="mathModalWarn" class="math-modal-warn">Blok/select angka atau huruf pada soal terlebih dahulu, lalu klik tombol pangkat/index.</div>
+        <div id="mathModalPanel" class="math-panel-grid">
+          <span class="math-group-label">Pangkat / Index</span>
+          <button type="button" class="math-sym-btn" data-insert="²" title="Pangkat 2 (kuadrat)">x²</button>
+          <button type="button" class="math-sym-btn" data-insert="³" title="Pangkat 3 (kubik)">x³</button>
+          <button type="button" class="math-sym-btn" data-action="superscript" title="Blok teks lalu klik → jadikan pangkat atas (xⁿ)">xⁿ</button>
+          <button type="button" class="math-sym-btn" data-action="subscript" title="Blok teks lalu klik → jadikan index bawah (xₙ)">xₙ</button>
+          <span class="math-group-label">Akar &amp; Pecahan</span>
+          <button type="button" class="math-sym-btn" data-insert="√" title="Akar kuadrat">√</button>
+          <button type="button" class="math-sym-btn" data-insert="∛" title="Akar pangkat 3">∛</button>
+          <button type="button" class="math-sym-btn" data-insert="½" title="1/2">½</button>
+          <button type="button" class="math-sym-btn" data-insert="⅓" title="1/3">⅓</button>
+          <button type="button" class="math-sym-btn" data-insert="¼" title="1/4">¼</button>
+          <button type="button" class="math-sym-btn" data-insert="¾" title="3/4">¾</button>
+          <span class="math-group-label">Operasi Hitung</span>
+          <button type="button" class="math-sym-btn" data-insert="×" title="Kali">×</button>
+          <button type="button" class="math-sym-btn" data-insert="÷" title="Bagi">÷</button>
+          <button type="button" class="math-sym-btn" data-insert="±" title="Plus-minus">±</button>
+          <button type="button" class="math-sym-btn" data-insert="−" title="Minus">−</button>
+          <span class="math-group-label">Perbandingan</span>
+          <button type="button" class="math-sym-btn" data-insert="≤" title="Kurang dari / sama dengan">≤</button>
+          <button type="button" class="math-sym-btn" data-insert="≥" title="Lebih dari / sama dengan">≥</button>
+          <button type="button" class="math-sym-btn" data-insert="≠" title="Tidak sama dengan">≠</button>
+          <button type="button" class="math-sym-btn" data-insert="≈" title="Hampir sama dengan">≈</button>
+          <span class="math-group-label">Lainnya</span>
+          <button type="button" class="math-sym-btn" data-insert="π" title="Pi">π</button>
+          <button type="button" class="math-sym-btn" data-insert="°" title="Derajat">°</button>
+          <button type="button" class="math-sym-btn" data-insert="∞" title="Tak hingga">∞</button>
+          <button type="button" class="math-sym-btn" data-insert="Σ" title="Sigma (jumlah)">Σ</button>
+          <button type="button" class="math-sym-btn" data-insert="Δ" title="Delta (perubahan)">Δ</button>
+          <button type="button" class="math-sym-btn" data-insert="θ" title="Theta (sudut)">θ</button>
+          <button type="button" class="math-sym-btn" data-insert="α" title="Alpha">α</button>
+          <button type="button" class="math-sym-btn" data-insert="β" title="Beta">β</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ==================== VIEW 15: FORM INPUT KST ==================== -->
@@ -10111,7 +11850,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     function switchMainView(viewName, event) {
         if (event) event.preventDefault();
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'ranking-kelas'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'ranking-kelas', 'input-jurnal', 'input-nilai', 'bank-soal'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -10126,7 +11865,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
         // Highlight link kategori atas & footer HOME
         document.querySelectorAll('.link-kategori > a, #tabLinkAudio').forEach(a => a.classList.remove('active-tab'));
-        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', 'ujian-online': 'navKbmBtn', 'monitoring-ujian': 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn' };
+        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', 'ujian-online': 'navKbmBtn', 'monitoring-ujian': 'navKbmBtn', 'input-jurnal': 'navKbmBtn', 'input-nilai': 'navKbmBtn', 'bank-soal': 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn' };
         Object.values(footerMap).forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.remove('active');
@@ -10176,6 +11915,12 @@ body.full-page-view #view-monitoring-ujian .wrap {
                 adzanInitialized = true;
                 loadAdzan();
             }
+        } else if (viewName === 'input-jurnal') {
+            initInputJurnalView();
+        } else if (viewName === 'input-nilai') {
+            initInputNilaiView();
+        } else if (viewName === 'bank-soal') {
+            initBankSoalView();
         } else if (viewName === 'cek-jurnal') {
             initCekJurnalView();
         } else if (viewName === 'ranking-kelas') {
@@ -20085,6 +21830,2555 @@ Ustadz/ah, saya mau tanya tentang :
     loadRankings();
 
     }
+
+</script>
+
+<script>
+
+let inputJurnalInitialized = false;
+function initInputJurnalView() {
+  if (inputJurnalInitialized) return;
+  inputJurnalInitialized = true;
+  (function() {
+
+    // =========================================================================
+    // 1. KONFIGURASI FIREBASE BARU KHUSUS JURNAL KBM (REST API - SUPER CEPAT)
+    // =========================================================================
+    const JURNAL_DB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    // =========================================================================
+    // 2. KONFIGURASI DATABASE BIODATA / JADWAL / PASSWORD
+    // =========================================================================
+    const BIODATA_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const MASTER_CACHE_KEY = "izy_hp_master_kbm_cache_v2";
+    const MASTER_CACHE_TTL = 12 * 60 * 60 * 1000; // 12 jam
+
+    let globalPasswordStaf = {};
+    let globalJadwalKBM = [];
+    let rekapMateriCache = {};
+    let activeMetaData = { key: "", lastPertemuan: 0, juduls: [] };
+    let pendingPayload = null;
+
+
+    function getDefaultTpSemester(dateObj) {
+      const d = dateObj || new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      if (m >= 7) {
+        return { tp: `TP.${y}/${y + 1}`, semester: "Ganjil" };
+      } else {
+        return { tp: `TP.${y - 1}/${y}`, semester: "Genap" };
+      }
+    }
+
+    function getDaftarTahunPelajaran() {
+      return ["TP.2026/2027"];
+    }
+
+    function getBulanByTpSemester(tpStr, semesterStr) {
+      const match = String(tpStr || "").match(/TP\.(\d{4})\/(\d{4})/);
+      const startY = match ? parseInt(match[1], 10) : 2026;
+      const endY = match ? parseInt(match[2], 10) : 2027;
+      const namaBulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const result = [];
+      if (semesterStr === "Ganjil") {
+        for (let m = 7; m <= 12; m++) {
+          result.push({
+            value: `${startY}-${String(m).padStart(2, '0')}`,
+            label: `${namaBulan[m - 1]} ${startY}`
+          });
+        }
+      } else {
+        for (let m = 1; m <= 6; m++) {
+          result.push({
+            value: `${endY}-${String(m).padStart(2, '0')}`,
+            label: `${namaBulan[m - 1]} ${endY}`
+          });
+        }
+      }
+      return result;
+    }
+
+
+    function formatWaktuDetailWIB(dateObj) {
+      const d = dateObj || new Date();
+      const wib = new Date(d.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      const yyyy = wib.getFullYear();
+      const mm = String(wib.getMonth() + 1).padStart(2, '0');
+      const dd = String(wib.getDate()).padStart(2, '0');
+      const hh = String(wib.getHours()).padStart(2, '0');
+      const min = String(wib.getMinutes()).padStart(2, '0');
+      const ss = String(wib.getSeconds()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss} WIB`;
+    }
+
+    function parseTimestampToDate(ts) {
+      if (!ts) return null;
+      if (typeof ts === 'number') return new Date(ts);
+      const str = String(ts).trim();
+      if (/^\d+$/.test(str)) return new Date(Number(str));
+      // Handle "YYYY-MM-DD HH:mm:ss WIB" or ISO string
+      const cleaned = str.replace(/\s*WIB$/i, '').replace(' ', 'T');
+      const d = new Date(cleaned);
+      return isNaN(d) ? null : d;
+    }
+
+    function setupDateTime() {
+        const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        document.getElementById("ijTanggal").value = `${yyyy}-${mm}-${dd}`;
+        const tpSelect = document.getElementById("tahunPelajaran");
+        const semSelect = document.getElementById("ijSemester");
+        const defInfo = getDefaultTpSemester(now);
+        const daftarTp = getDaftarTahunPelajaran();
+        tpSelect.innerHTML = '<option value="">-- Pilih TP --</option>';
+        daftarTp.forEach(tp => tpSelect.appendChild(new Option(tp, tp)));
+        tpSelect.value = defInfo.tp;
+        semSelect.value = defInfo.semester;
+    }
+
+    function getHariIndo(dateString) {
+        if (!dateString) return "";
+        const parts = dateString.split('-');
+        const date = parts.length === 3
+            ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+            : new Date(dateString);
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        return days[date.getDay()];
+    }
+
+    function konversiKeJamBlok(jamStr) {
+        if (!jamStr) return "";
+        let str = jamStr.trim();
+        if (str.includes("08.00") || str.includes("08.40") || str.includes("09.20") || str === "08.00-09.20") return "08.00-09.20";
+        if (str.includes("09.35") || str.includes("10.15") || str.includes("10.55") || str === "09.35-10.55") return "09.35-10.55";
+        if (str.includes("11.10") || str.includes("11.50") || str.includes("12.30") || str === "11.10-12.30") return "11.10-12.30";
+        return str;
+    }
+
+    function slugKey(str) {
+        return String(str || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "") || "none";
+    }
+
+    function buildRekapKey(guru, mapel, kelas, tp, semester) {
+        const tpVal = tp || (document.getElementById('tahunPelajaran') ? document.getElementById('tahunPelajaran').value : 'TP.2026/2027');
+        const semVal = semester || (document.getElementById("ijSemester") ? document.getElementById("ijSemester").value : 'Ganjil');
+        return `${slugKey(tpVal)}_${slugKey(semVal)}__${slugKey(guru)}__${slugKey(mapel)}__${slugKey(kelas)}`;
+    }
+
+    function buildSlotKey(tanggal, mapel, kelas, jamMasuk) {
+        const t = String(tanggal || "").trim().split("T")[0];
+        const j = konversiKeJamBlok(jamMasuk);
+        return `${t}_${slugKey(mapel)}_${slugKey(kelas)}_${slugKey(j)}`;
+    }
+
+    function updateTimer() {
+        const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const day = now.getDay();
+
+        const btnSimpan = document.getElementById('btnSimpan');
+        const timerDisplay = document.getElementById("ijTimerDisplay");
+
+        if (day !== 0 && hours >= 8 && hours < 23) {
+            let diffHours = 22 - hours;
+            let diffMinutes = 59 - minutes;
+            timerDisplay.innerHTML = `<i class="fas fa-clock"></i> Sisa waktu penginputan: <span style="color: #11998e;">${diffHours} Jam ${diffMinutes} Menit</span>`;
+            if (!btnSimpan.innerText.includes("Menyimpan...") && !btnSimpan.innerText.includes("Memeriksa")) {
+                btnSimpan.disabled = false;
+                btnSimpan.innerHTML = '💾 Simpan Catatan';
+                btnSimpan.style.background = '';
+                btnSimpan.style.cursor = 'pointer';
+            }
+        } else {
+            timerDisplay.innerHTML = day === 0
+                ? `<i class="fas fa-lock"></i> (Hari Minggu Libur)`
+                : `<i class="fas fa-lock"></i> (Buka: Senin-Sabtu 08:00 - 23:00 WIB)`;
+            btnSimpan.disabled = true;
+            btnSimpan.innerHTML = '<i class="fas fa-times-circle"></i> Waktu Input Ditutup';
+            btnSimpan.style.background = '#94a3b8';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    }
+
+    
+      setupDateTime();
+      updateTimer();
+      setInterval(updateTimer, 60000);
+
+      document.getElementById("ijInputPass").addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+              e.preventDefault();
+              verifikasiLaluSimpan();
+          }
+      });
+
+    const guruSelect = document.getElementById('guru');
+    const sebagaiGuruSelect = document.getElementById('sebagaiGuru');
+    const mapelSelect = document.getElementById("ijMapel");
+    const kelasSelect = document.getElementById("ijKelas");
+    const pertemuanInput = document.getElementById('pertemuan');
+    const jamMasukSelect = document.getElementById('jamMasuk');
+    
+    const wrapperPertemuan = document.getElementById('wrapperPertemuan');
+
+    sebagaiGuruSelect.addEventListener('change', function() {
+        if (this.value === 'Guru Pengganti') {
+            wrapperPertemuan.style.display = 'none';
+            pertemuanInput.removeAttribute('required');
+        } else {
+            wrapperPertemuan.style.display = 'flex';
+            pertemuanInput.setAttribute('required', 'true');
+        }
+        updateJamMasuk();
+    });
+
+    function terapkanMasterBiodata(jamMapelObj, passwordStafObj) {
+        globalJadwalKBM = [];
+        globalPasswordStaf = {};
+        let daftarGuruMentah = [];
+        let daftarMapelMentah = [];
+
+        if (jamMapelObj && typeof jamMapelObj === 'object') {
+            for (let id in jamMapelObj) {
+                const jadwal = jamMapelObj[id];
+                if (!jadwal) continue;
+                globalJadwalKBM.push(jadwal);
+                if (jadwal.namaGuru) daftarGuruMentah.push(String(jadwal.namaGuru).trim());
+                if (jadwal.namaMapel) daftarMapelMentah.push(String(jadwal.namaMapel).trim());
+            }
+        }
+
+        if (passwordStafObj && typeof passwordStafObj === 'object') {
+            for (let id in passwordStafObj) {
+                const stafData = passwordStafObj[id];
+                if (!stafData) continue;
+                if (stafData.namaAsli) {
+                    const namaStaf = String(stafData.namaAsli).trim();
+                    daftarGuruMentah.push(namaStaf);
+                    if (stafData.password !== undefined && stafData.password !== null && String(stafData.password).trim() !== '') {
+                        globalPasswordStaf[namaStaf] = String(stafData.password).trim();
+                    }
+                }
+            }
+        }
+
+        const prevGuru = guruSelect.value;
+        const prevMapel = mapelSelect.value;
+
+        let uniqueGuru = [...new Set(daftarGuruMentah)].filter(Boolean).sort((a, b) => a.localeCompare(b));
+        guruSelect.innerHTML = '<option value="">-- Pilih --</option>';
+        uniqueGuru.forEach(nama => guruSelect.appendChild(new Option(nama, nama)));
+        if (prevGuru && uniqueGuru.includes(prevGuru)) guruSelect.value = prevGuru;
+
+        let uniqueMapel = [...new Set(daftarMapelMentah)].filter(Boolean).sort((a, b) => a.localeCompare(b));
+        mapelSelect.innerHTML = '<option value="">-- Pilih --</option>';
+        uniqueMapel.forEach(nama => mapelSelect.appendChild(new Option(nama, nama)));
+        if (prevMapel && uniqueMapel.includes(prevMapel)) mapelSelect.value = prevMapel;
+        updateOpsiKelas();
+    }
+
+    async function muatMasterDataKbm() {
+        let punyaCacheSegar = false;
+        try {
+            const cached = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || 'null');
+            if (cached && (cached.jam_mapel || cached.password_staf)) {
+                terapkanMasterBiodata(cached.jam_mapel, cached.password_staf);
+                if (cached.savedAt && (Date.now() - cached.savedAt) < MASTER_CACHE_TTL) {
+                    punyaCacheSegar = true;
+                }
+            }
+        } catch (e) {}
+
+        if (punyaCacheSegar) return;
+
+        try {
+            const [resJam, resPass] = await Promise.all([
+                fetch(`${BIODATA_DB_URL}/jam_mapel.json`, { cache: 'no-store' }),
+                fetch(`${BIODATA_DB_URL}/password_staf.json`, { cache: 'no-store' })
+            ]);
+            const jamMapelData = resJam.ok ? await resJam.json() : null;
+            const passStafData = resPass.ok ? await resPass.json() : null;
+
+            if (jamMapelData || passStafData) {
+                terapkanMasterBiodata(jamMapelData, passStafData);
+                try {
+                    localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify({
+                        savedAt: Date.now(),
+                        jam_mapel: jamMapelData,
+                        password_staf: passStafData
+                    }));
+                } catch (e) {}
+            }
+        } catch (err) {
+            console.warn("Gagal sinkronisasi master data:", err);
+            if (!localStorage.getItem(MASTER_CACHE_KEY)) {
+                guruSelect.innerHTML = '<option value="">Gagal memuat data guru (cek internet)</option>';
+                mapelSelect.innerHTML = '<option value="">Gagal memuat data mapel (cek internet)</option>';
+            }
+        }
+    }
+
+    muatMasterDataKbm();
+
+    function updateJamMasuk() {
+        const tanggalVal = document.getElementById("ijTanggal").value;
+        const guruVal = guruSelect.value;
+        const sebagaiGuruVal = sebagaiGuruSelect.value;
+        const mapelVal = mapelSelect.value;
+        const kelasVal = kelasSelect.value;
+
+        jamMasukSelect.innerHTML = '<option value="">-- Tunggu Pilihan --</option>';
+
+        if (tanggalVal && mapelVal && kelasVal) {
+            let parts = kelasVal.split(" ");
+            let kelasAngka = parts[0];
+            let jenisKelamin = parts[1] ? parts[1] : "";
+            let hariIni = getHariIndo(tanggalVal);
+
+            let jadwalTersedia = globalJadwalKBM.filter(j => {
+                let matchMapel = j.namaMapel === mapelVal;
+                let matchKelas = String(j.kelas) === String(kelasAngka);
+                let matchGender = jenisKelamin !== "" ? String(j.jenisKelamin).toLowerCase() === String(jenisKelamin).toLowerCase() : true;
+                let matchHari = j.hari === hariIni;
+                let matchGuru = (sebagaiGuruVal !== 'Guru Pengganti') ? (guruVal ? j.namaGuru === guruVal : true) : true;
+                return matchMapel && matchKelas && matchGender && matchHari && matchGuru;
+            });
+
+            let jamUnik = [...new Set(jadwalTersedia.map(j => konversiKeJamBlok(j.jamMasuk)))].filter(Boolean);
+
+            if (jamUnik.length > 0) {
+                jamMasukSelect.innerHTML = '';
+                if (jamUnik.length > 1) {
+                    jamMasukSelect.innerHTML = '<option value="">-- Pilih Jam --</option>';
+                    jamUnik.forEach(jam => jamMasukSelect.appendChild(new Option(jam, jam)));
+                } else {
+                    jamMasukSelect.appendChild(new Option(jamUnik[0], jamUnik[0]));
+                    jamMasukSelect.value = jamUnik[0];
+                }
+            } else {
+                jamMasukSelect.innerHTML = '<option value="">Tidak ada jadwal aktif</option>';
+            }
+        }
+    }
+
+    function isMapelPisahPutraPutri(mapel) {
+        const m = String(mapel || '').trim().toLowerCase();
+        return m.includes('komputer') || m.includes('pkwu');
+    }
+
+    function updateOpsiKelas() {
+        if (!kelasSelect) return;
+        const pisah = isMapelPisahPutraPutri(mapelSelect ? mapelSelect.value : '');
+        const modeTarget = pisah ? 'pisah' : 'gabung';
+        if (kelasSelect.dataset.kelasMode === modeTarget) return;
+        const prevVal = kelasSelect.value;
+        kelasSelect.dataset.kelasMode = modeTarget;
+
+        const opsi = pisah
+            ? ['7 Putra', '8 Putra', '9 Putra', '7 Putri', '8 Putri', '9 Putri', '10 Putra', '11 Putra', '12 Putra', '10 Putri', '11 Putri', '12 Putri']
+            : ['7 Putra', '8 Putra', '9 Putra', '7 Putri', '8 Putri', '9 Putri', '10', '11', '12'];
+
+        kelasSelect.innerHTML = '<option value="">-- Pilih --</option>';
+        opsi.forEach(k => kelasSelect.appendChild(new Option(k, k)));
+        kelasSelect.value = (prevVal && opsi.includes(prevVal)) ? prevVal : '';
+    }
+
+    async function ambilRekapMateriSpesifik(guruVal, mapelVal, kelasVal, forceReload = false) {
+        const tpVal = document.getElementById('tahunPelajaran').value;
+        const semVal = document.getElementById("ijSemester").value;
+        const rKey = buildRekapKey(guruVal, mapelVal, kelasVal, tpVal, semVal);
+        if (!forceReload && rekapMateriCache[rKey]) {
+            return rekapMateriCache[rKey];
+        }
+
+        const pisah = isMapelPisahPutraPutri(mapelVal);
+        const kaBase = String(kelasVal).trim().split(' ')[0];
+        const urls = [`${JURNAL_DB_URL}/rekap_materi/${rKey}.json`];
+
+        if (pisah && /^(10|11|12)$/.test(kaBase)) {
+            urls.push(`${JURNAL_DB_URL}/rekap_materi/${buildRekapKey(guruVal, mapelVal, kaBase, tpVal, semVal)}.json`);
+        }
+
+        const results = await Promise.all(
+            urls.map(u => fetch(u, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null))
+        );
+
+        let maxPertemuan = 0;
+        let judulSet = new Set();
+
+        results.forEach(obj => {
+            if (!obj || typeof obj !== 'object') return;
+            const lp = parseInt(obj.lastPertemuan) || 0;
+            if (lp > maxPertemuan) maxPertemuan = lp;
+            if (Array.isArray(obj.juduls)) {
+                obj.juduls.forEach(j => { if (j) judulSet.add(String(j).trim()); });
+            } else if (obj.juduls && typeof obj.juduls === 'object') {
+                Object.values(obj.juduls).forEach(j => { if (j) judulSet.add(String(j).trim()); });
+            }
+        });
+
+        const meta = {
+            key: rKey,
+            lastPertemuan: maxPertemuan,
+            juduls: [...judulSet].sort((a, b) => a.localeCompare(b, 'id'))
+        };
+        rekapMateriCache[rKey] = meta;
+        return meta;
+    }
+
+    async function hitungPertemuan() {
+        const guruVal = guruSelect.value;
+        const mapelVal = mapelSelect.value;
+        const kelasVal = kelasSelect.value;
+
+        if (guruVal && mapelVal && kelasVal) {
+            pertemuanInput.value = "Mencari...";
+            try {
+                const meta = await ambilRekapMateriSpesifik(guruVal, mapelVal, kelasVal);
+                activeMetaData = meta;
+                pertemuanInput.value = meta.lastPertemuan + 1;
+                refreshJudulDropdownJikaTerbuka();
+            } catch (error) {
+                console.error("Error mengambil data pertemuan:", error);
+                pertemuanInput.value = "1";
+            }
+        } else {
+            activeMetaData = { key: "", lastPertemuan: 0, juduls: [] };
+            pertemuanInput.value = "";
+        }
+    }
+
+    document.getElementById('tahunPelajaran').addEventListener('change', () => { hitungPertemuan(); refreshJudulDropdownJikaTerbuka(); });
+    document.getElementById("ijSemester").addEventListener('change', () => { hitungPertemuan(); refreshJudulDropdownJikaTerbuka(); });
+    guruSelect.addEventListener('change', () => { hitungPertemuan(); updateJamMasuk(); refreshJudulDropdownJikaTerbuka(); });
+    mapelSelect.addEventListener('change', () => { updateOpsiKelas(); hitungPertemuan(); updateJamMasuk(); refreshJudulDropdownJikaTerbuka(); });
+    kelasSelect.addEventListener('change', () => { hitungPertemuan(); updateJamMasuk(); refreshJudulDropdownJikaTerbuka(); });
+
+    const judulInput = document.getElementById('judul');
+    const judulToggleBtn = document.getElementById('judulToggleBtn');
+    const judulChevron = document.getElementById('judulChevron');
+    const judulDropdown = document.getElementById('judulDropdown');
+    const judulWrapper = document.getElementById('judulWrapper');
+    let judulDropdownOpen = false;
+
+    function escapeHtmlSafe(txt) {
+        return String(txt || '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+    }
+
+    function renderJudulDropdownItems(filterByInputText) {
+        if (!judulDropdown) return;
+        const guru = guruSelect.value.trim();
+        const mapel = mapelSelect.value.trim();
+        const kelas = kelasSelect.value.trim();
+
+        if (!guru || !mapel || !kelas) {
+            judulDropdown.innerHTML = '<div class="judul-dropdown-empty">Pilih Guru, Mata Pelajaran, dan Kelas terlebih dahulu untuk melihat riwayat materi.</div>';
+            return;
+        }
+
+        const rKey = buildRekapKey(guru, mapel, kelas, document.getElementById('tahunPelajaran').value, document.getElementById("ijSemester").value);
+        if (!rekapMateriCache[rKey]) {
+            judulDropdown.innerHTML = '<div class="judul-dropdown-empty"><i class="fas fa-spinner fa-spin"></i> Memuat riwayat materi...</div>';
+            ambilRekapMateriSpesifik(guru, mapel, kelas).then(() => {
+                if (judulDropdownOpen) renderJudulDropdownItems(filterByInputText);
+            });
+            return;
+        }
+
+        const keyword = filterByInputText ? judulInput.value.trim().toLowerCase() : '';
+        let juduls = rekapMateriCache[rKey].juduls || [];
+        if (keyword) {
+            const filtered = juduls.filter(j => j.toLowerCase().includes(keyword));
+            if (filtered.length > 0) juduls = filtered;
+        }
+
+        if (juduls.length === 0) {
+            judulDropdown.innerHTML = '<div class="judul-dropdown-empty">Belum ada riwayat materi untuk pilihan Guru/Mapel/Kelas ini. Silakan ketik manual.</div>';
+            return;
+        }
+
+        judulDropdown.innerHTML = juduls.map(j => {
+            const safeAttr = j.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `<div class="judul-dropdown-item" data-judul="${safeAttr}"><i class="fas fa-book-open"></i><span>${safeAttr}</span></div>`;
+        }).join('');
+    }
+
+    function bukaJudulDropdown(filterByInputText = false) {
+        renderJudulDropdownItems(filterByInputText);
+        judulDropdown.classList.add('open');
+        if (judulChevron) judulChevron.classList.add('rotate-180');
+        judulDropdownOpen = true;
+    }
+
+    function tutupJudulDropdown() {
+        judulDropdown.classList.remove('open');
+        if (judulChevron) judulChevron.classList.remove('rotate-180');
+        judulDropdownOpen = false;
+    }
+
+    function refreshJudulDropdownJikaTerbuka() {
+        if (judulDropdownOpen) renderJudulDropdownItems(false);
+    }
+
+    judulInput.addEventListener('click', (e) => { e.stopPropagation(); bukaJudulDropdown(false); });
+    judulInput.addEventListener('focus', () => bukaJudulDropdown(false));
+    judulInput.addEventListener('input', () => bukaJudulDropdown(true));
+
+    judulToggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (judulDropdownOpen) tutupJudulDropdown();
+        else { judulInput.focus(); bukaJudulDropdown(false); }
+    });
+
+    judulDropdown.addEventListener('mousedown', (e) => e.preventDefault());
+    judulDropdown.addEventListener('click', (e) => {
+        const item = e.target.closest('.judul-dropdown-item');
+        if (item) {
+            judulInput.value = item.getAttribute('data-judul') || '';
+            judulInput.dispatchEvent(new Event('change', { bubbles: true }));
+            tutupJudulDropdown();
+        }
+    });
+
+    document.addEventListener('mousedown', (e) => {
+        if (judulDropdownOpen && judulWrapper && !judulWrapper.contains(e.target)) tutupJudulDropdown();
+    });
+    document.addEventListener('touchstart', (e) => {
+        if (judulDropdownOpen && judulWrapper && !judulWrapper.contains(e.target)) tutupJudulDropdown();
+    }, { passive: true });
+
+    window.ij_klikLuarModal = function(e) { if (e.target.id === 'modalPassword') tutupModal(); };
+    window.ij_toggleLihatPass = function() {
+        const inp = document.getElementById("ijInputPass");
+        const ico = document.getElementById('iconEyePass');
+        if (!inp || !ico) return;
+        const isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        ico.className = isPass ? 'fas fa-eye-slash' : 'fas fa-eye';
+    };
+    window.ij_tutupModal = function() {
+        const modal = document.getElementById('modalPassword');
+        modal.classList.remove('active');
+        setTimeout(() => { modal.style.display = 'none'; }, 300);
+        const inp = document.getElementById("ijInputPass");
+        const ico = document.getElementById('iconEyePass');
+        if (inp) { inp.value = ''; inp.type = 'password'; }
+        if (ico) ico.className = 'fas fa-eye';
+    };
+
+    window.ij_klikLuarError = function(e) { if (e.target.id === 'toastErrorOverlay') tutupError(); };
+    window.ij_tutupError = function() {
+        const overlay = document.getElementById('toastErrorOverlay');
+        overlay.classList.remove('active');
+        setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    };
+    window.tampilkanError = function(pesanHTML, judulError = 'Akses Ditolak') {
+        const overlay = document.getElementById('toastErrorOverlay');
+        const titleEl = document.getElementById('toastErrorTitle');
+        if (titleEl) titleEl.textContent = judulError || 'Akses Ditolak';
+        document.getElementById('toastErrorMsgContent').innerHTML = pesanHTML;
+        overlay.style.display = 'flex';
+        setTimeout(() => { overlay.classList.add('active'); }, 10);
+    };
+
+    async function cekSlotDuplikatFirebase(tanggal, mapel, kelas, jamMasuk, guru, sebagaiGuru) {
+        const bulanStr = String(tanggal || '').substring(0, 7);
+        const slotKey = buildSlotKey(tanggal, mapel, kelas, jamMasuk);
+        const res = await fetch(`${JURNAL_DB_URL}/slot_jurnal/${bulanStr}/${slotKey}.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const existing = await res.json();
+
+        if (!existing) return { isDuplicate: false };
+
+        const jNorm = konversiKeJamBlok(jamMasuk || '');
+        const tNorm = String(tanggal || '').trim().split('T')[0];
+        const isSubmitPengganti = (sebagaiGuru === 'Guru Pengganti');
+        const isExistingPengganti = existing.sebagaiGuru === 'Guru Pengganti';
+        const isSameGuru = slugKey(existing.guru) === slugKey(guru);
+        const infoSlot = `<b>${escapeHtmlSafe(mapel)}</b> kelas <b>${escapeHtmlSafe(kelas)}</b>${jNorm ? ` jam <b>${escapeHtmlSafe(jNorm)}</b>` : ''} pada tanggal <b>${escapeHtmlSafe(tNorm)}</b>`;
+
+        if (!isSubmitPengganti) {
+            if (isExistingPengganti) {
+                return {
+                    isDuplicate: true,
+                    title: 'Jurnal Sudah Diisi Guru Pengganti',
+                    html: `Jurnal ${infoSlot} sudah diisi oleh Guru Pengganti (<b>${escapeHtmlSafe(existing.guru || '-')}</b>). Guru Mapel Asli tidak dapat mengisi lagi agar data tidak double.`
+                };
+            }
+            return {
+                isDuplicate: true,
+                title: 'Anda Sudah Mengisi Jurnal ini Sebelumnya',
+                html: `Jurnal ${infoSlot} sudah terisi sebelumnya atas nama <b>${escapeHtmlSafe(existing.guru || guru)}</b>.`
+            };
+        } else {
+            if (isSameGuru) {
+                return {
+                    isDuplicate: true,
+                    title: 'Anda Sudah Mengisi Jurnal ini Sebelumnya',
+                    html: `Jurnal ${infoSlot} sudah Anda isi sebelumnya sebagai Guru Pengganti.`
+                };
+            }
+            if (!isExistingPengganti) {
+                return {
+                    isDuplicate: true,
+                    title: 'Jurnal Sudah Diisi Guru Asli',
+                    html: `Jurnal ${infoSlot} sudah diisi oleh Guru Mapel Asli (<b>${escapeHtmlSafe(existing.guru || '-')}</b>), sehingga tidak dapat diisi lagi agar tidak double.`
+                };
+            }
+            return {
+                isDuplicate: true,
+                title: 'Jurnal Sudah Diisi Guru Pengganti',
+                html: `Jurnal ${infoSlot} sudah diisi oleh Guru Pengganti lain (<b>${escapeHtmlSafe(existing.guru || '-')}</b>), sehingga tidak dapat diisi lagi agar tidak double.`
+            };
+        }
+    }
+
+    const formKBM = document.getElementById('kbmForm');
+
+    formKBM.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const tanggalVal = document.getElementById("ijTanggal").value;
+        const tpTerpilih = document.getElementById('tahunPelajaran').value;
+        const semesterTerpilih = document.getElementById("ijSemester").value;
+        const namaGuru = document.getElementById('guru').value;
+        const kelasTerpilih = document.getElementById("ijKelas").value;
+        const mapelTerpilih = document.getElementById("ijMapel").value;
+        const jamMasukTerpilih = document.getElementById('jamMasuk').value;
+        const sebagaiGuruVal = document.getElementById('sebagaiGuru').value;
+        const isPengganti = (sebagaiGuruVal === 'Guru Pengganti');
+
+        if (isMapelPisahPutraPutri(mapelTerpilih) && /^(10|11|12)$/.test(String(kelasTerpilih || '').trim())) {
+            tampilkanError(`Khusus mapel <b>${escapeHtmlSafe(mapelTerpilih)}</b> kelas 10–12 dipisah Putra dan Putri. Silakan pilih kelas Putra atau Putri.`, 'Perhatian');
+            return;
+        }
+
+        let parts = kelasTerpilih.split(" ");
+        let kelasAngka = parts[0];
+        let jenisKelamin = parts[1] ? parts[1] : "";
+
+        const isTerjadwal = globalJadwalKBM.some(j => {
+            let matchGuru = j.namaGuru === namaGuru;
+            let matchMapel = j.namaMapel === mapelTerpilih;
+            let matchKelas = String(j.kelas) === String(kelasAngka);
+            let matchGender = jenisKelamin !== "" ? String(j.jenisKelamin).toLowerCase() === String(jenisKelamin).toLowerCase() : true;
+            return matchGuru && matchMapel && matchKelas && matchGender;
+        });
+
+        if (!isPengganti && !isTerjadwal) {
+            tampilkanError(`Maaf, <b>${namaGuru}</b> tidak terdaftar mengajar mapel <b>${mapelTerpilih}</b> di kelas <b>${kelasTerpilih}</b>.<br><br>Sistem menolak penyimpanan! Hubungi Admin jika ini adalah perubahan jadwal baru.`);
+            return;
+        }
+
+        if (!jamMasukTerpilih) {
+            tampilkanError("Pilih Jam Masuk terlebih dahulu. Jika tertulis tidak ada jadwal, pastikan data jadwal hari ini sudah benar.");
+            return;
+        }
+
+        if (!globalPasswordStaf[namaGuru]) {
+            tampilkanError(`Ustadz/ah ini belum memiliki password di sistem. Harap hubungi Admin via <br><br> <a href="https://wa.me/6285270455277" target="_blank" style="color: var(--primary); font-weight: 800; text-decoration: none; background: #e2e8f0; padding: 6px 12px; border-radius: 20px; display: inline-flex; align-items: center; justify-content:center; gap: 6px; font-size: 12px;"><i class="fab fa-whatsapp" style="color: #25D366; font-size: 16px;"></i> WhatsApp Admin</a>`);
+            return;
+        }
+
+        const btn = document.getElementById('btnSimpan');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa Data...';
+        try {
+            const cekServer = await cekSlotDuplikatFirebase(tanggalVal, mapelTerpilih, kelasTerpilih, jamMasukTerpilih, namaGuru, sebagaiGuruVal);
+            if (cekServer.isDuplicate) {
+                tampilkanError(cekServer.html, cekServer.title);
+                return;
+            }
+        } catch (errCek) {
+            tampilkanError("Gagal memeriksa slot jurnal di server. Periksa koneksi internet Anda.", "Koneksi Bermasalah");
+            return;
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '💾 Simpan Catatan';
+            updateTimer();
+        }
+
+        pendingPayload = {
+            tahunPelajaran: tpTerpilih,
+            semester: semesterTerpilih,
+            tanggal: tanggalVal,
+            guru: namaGuru,
+            sebagaiGuru: sebagaiGuruVal,
+            mapel: mapelTerpilih,
+            kelas: kelasTerpilih,
+            jamMasuk: jamMasukTerpilih,
+            pertemuan: isPengganti ? "-" : document.getElementById('pertemuan').value,
+            judul: document.getElementById('judul').value.trim(),
+            ringkasan: document.getElementById('ringkasan').value.trim(),
+            timestamp: formatWaktuDetailWIB(new Date())
+        };
+
+        const modal = document.getElementById('modalPassword');
+        document.getElementById('labelGuruModal').innerText = `Guru: ${namaGuru}`;
+        modal.style.display = 'flex';
+        setTimeout(() => {
+            modal.classList.add('active');
+            document.getElementById("ijInputPass").focus();
+        }, 10);
+    });
+
+    async function refreshPasswordTerbaru() {
+        try {
+            const res = await fetch(`${BIODATA_DB_URL}/password_staf.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+                const passObj = await res.json();
+                if (passObj && typeof passObj === 'object') {
+                    for (let id in passObj) {
+                        const stafData = passObj[id];
+                        if (stafData && stafData.namaAsli && stafData.password !== undefined && stafData.password !== null) {
+                            globalPasswordStaf[String(stafData.namaAsli).trim()] = String(stafData.password).trim();
+                        }
+                    }
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || '{}');
+                        cached.password_staf = passObj;
+                        cached.savedAt = Date.now();
+                        localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify(cached));
+                    } catch (e) {}
+                }
+            }
+        } catch (err) {
+            console.warn('Gagal menyegarkan password_staf:', err);
+        }
+    }
+
+    window.ij_verifikasiLaluSimpan = async function() {
+        const inputPass = String(document.getElementById("ijInputPass").value || '').trim();
+        const namaGuru = pendingPayload ? pendingPayload.guru : '';
+
+        if (!inputPass) {
+            tampilkanError('Password tidak boleh kosong!', 'Perhatian');
+            return;
+        }
+
+        let dbPass = String(globalPasswordStaf[namaGuru] ?? '').trim();
+
+        if (inputPass !== dbPass) {
+            const btnVerify = document.querySelector('#modalPassword .btn-verify');
+            if (btnVerify) { btnVerify.disabled = true; btnVerify.textContent = 'Mengecek...'; }
+            try {
+                await refreshPasswordTerbaru();
+                dbPass = String(globalPasswordStaf[namaGuru] ?? '').trim();
+            } finally {
+                if (btnVerify) { btnVerify.disabled = false; btnVerify.textContent = 'Verifikasi'; }
+            }
+        }
+
+        if (dbPass && inputPass === dbPass) {
+            tutupModal();
+            eksekusiSimpanFirebase();
+        } else {
+            tutupModal();
+            tampilkanError('Password yang Anda masukkan <b>SALAH</b>!<br>Pastikan huruf besar/kecil sesuai dan tidak ada spasi tambahan.');
+        }
+    };
+
+    async function eksekusiSimpanFirebase() {
+        const btn = document.getElementById('btnSimpan');
+        const toast = document.getElementById('toastSuccessOverlay');
+        const toastMsg = document.getElementById('toastMsgContent');
+        
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+        try {
+            const cekAkhir = await cekSlotDuplikatFirebase(
+                pendingPayload.tanggal,
+                pendingPayload.mapel,
+                pendingPayload.kelas,
+                pendingPayload.jamMasuk,
+                pendingPayload.guru,
+                pendingPayload.sebagaiGuru
+            );
+            if (cekAkhir.isDuplicate) {
+                tampilkanError(cekAkhir.html, cekAkhir.title);
+                return;
+            }
+
+            const nowObj = new Date();
+            const nowTs = nowObj.getTime();
+            const waktuDetailStr = formatWaktuDetailWIB(nowObj);
+            const idUnik = `jurnal_${nowTs}_${Math.random().toString(36).substring(2, 8)}`;
+            const bulanStr = pendingPayload.tanggal
+                ? pendingPayload.tanggal.substring(0, 7)
+                : new Date().toISOString().substring(0, 7);
+            const slotKey = buildSlotKey(pendingPayload.tanggal, pendingPayload.mapel, pendingPayload.kelas, pendingPayload.jamMasuk);
+            const rKey = buildRekapKey(pendingPayload.guru, pendingPayload.mapel, pendingPayload.kelas, pendingPayload.tahunPelajaran, pendingPayload.semester);
+
+            pendingPayload.timestamp = waktuDetailStr;
+            pendingPayload.id = idUnik;
+            pendingPayload.bulan = bulanStr;
+
+            const metaSaatIni = await ambilRekapMateriSpesifik(pendingPayload.guru, pendingPayload.mapel, pendingPayload.kelas);
+            const isPengganti = (pendingPayload.sebagaiGuru === 'Guru Pengganti');
+            const pertemuanBaru = isPengganti
+                ? metaSaatIni.lastPertemuan
+                : Math.max(metaSaatIni.lastPertemuan, parseInt(pendingPayload.pertemuan) || 0);
+            const judulsBaru = [...new Set([...(metaSaatIni.juduls || []), pendingPayload.judul])].filter(Boolean);
+
+            const patchPayload = {
+                [`jurnal_kbm/${bulanStr}/${idUnik}`]: pendingPayload,
+                [`slot_jurnal/${bulanStr}/${slotKey}`]: {
+                    id: idUnik,
+                    guru: pendingPayload.guru,
+                    sebagaiGuru: pendingPayload.sebagaiGuru,
+                    tanggal: pendingPayload.tanggal,
+                    jamMasuk: pendingPayload.jamMasuk
+                },
+                [`rekap_materi/${rKey}`]: {
+                    lastPertemuan: pertemuanBaru,
+                    juduls: judulsBaru
+                }
+            };
+
+            let response = null;
+            let lastFetchErr = null;
+            for (let attempt = 1; attempt <= 3; attempt++) {
+                try {
+                    response = await fetch(`${JURNAL_DB_URL}/.json`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(patchPayload)
+                    });
+                    lastFetchErr = null;
+                    break;
+                } catch (netErr) {
+                    lastFetchErr = netErr;
+                    if (attempt < 3) await new Promise(r => setTimeout(r, 800 * attempt));
+                }
+            }
+            if (lastFetchErr) throw lastFetchErr;
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            rekapMateriCache[rKey] = {
+                key: rKey,
+                lastPertemuan: pertemuanBaru,
+                juduls: judulsBaru.sort((a, b) => a.localeCompare(b, 'id'))
+            };
+
+            toastMsg.innerHTML = `Ustadz <b>${pendingPayload.guru}</b>, materi <u>${pendingPayload.judul}</u> berhasil disimpan.`;
+            toast.style.display = 'flex';
+            setTimeout(() => { toast.classList.add('active'); }, 10);
+
+            document.getElementById("judul").value = "";
+            document.getElementById("ringkasan").value = "";
+            document.getElementById("sebagaiGuru").value = "";
+            document.getElementById("jamMasuk").innerHTML = '<option value="">-- Tunggu Pilihan --</option>';
+            
+            wrapperPertemuan.style.display = 'flex';
+            
+            hitungPertemuan();
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+                setTimeout(() => { toast.style.display = 'none'; }, 300);
+            }, 4000);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+            tampilkanError("Gagal terhubung ke server Firebase (<b>" + escapeHtmlSafe(error.message) + "</b>).<br><br>Periksa koneksi internet HP Anda lalu tekan <b>Simpan Catatan</b> kembali.", "Koneksi Bermasalah");
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '💾 Simpan Catatan';
+            btn.style.background = '';
+            btn.style.cursor = 'pointer';
+            updateTimer();
+        }
+    }
+  
+  })();
+}
+
+
+let inputNilaiInitialized = false;
+function ensureInputNilaiAssets() {
+  if (!document.querySelector('link[href*="bootstrap-icons"]')) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css';
+    document.head.appendChild(l);
+  }
+  if (typeof Swal === 'undefined' && !document.querySelector('script[src*="sweetalert2"]')) {
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+      s.onload = resolve;
+      s.onerror = resolve;
+      document.head.appendChild(s);
+    });
+  }
+  return Promise.resolve();
+}
+async function initInputNilaiView() {
+  if (inputNilaiInitialized) return;
+  inputNilaiInitialized = true;
+  await ensureInputNilaiAssets();
+  (function() {
+
+    // Gunakan REST API langsung (tanpa WebSocket SDK) + Cache Lokal agar hemat kuota & cepat
+    const DB_KBM_URL = "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_BIO_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const BIO_CACHE_KEY = "izy_input_kbm_master_v2";
+    const BIO_CACHE_TTL_MS = 30 * 60 * 1000; // Cache 30 menit di localStorage
+
+    let currentType = 'PH';
+    let isSavingNilai = false;
+
+    const kbmSanitizeKey = (str) => String(str || '').trim().replace(/[.#$\[\]\/]/g, '_') || 'Lainnya';
+    window.globalSantri = []; 
+    window.globalMapel = [];
+    window.globalAuthGuru = []; 
+
+    window.in_changeTipe = function(type, btn) {
+        document.querySelectorAll('.btn-tipe').forEach(b => b.classList.remove('active-tipe'));
+        btn.classList.add('active-tipe');
+        currentType = type;
+        window.loadDaftarSantri();
+    }
+
+    const toTitleCase = (str) => {
+        if (!str) return "";
+        let text = str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        if (text.includes("Ja'Far")) {
+            text = text.replace("Ja'Far", "Ja'far");
+        }
+        if (text === "Ppkn") return "PPKn";
+        if (text === "Pkwu") return "PKWU";
+        if (text === "Ipa") return "IPA";
+        if (text === "Ilmu Faro`Idh") return "Ilmu Faro`idh";
+        return text;
+    };
+    
+    window.in_togglePass = function() {
+        const input = document.getElementById("inInputPass");
+        const icon = document.getElementById('toggleEye');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.replace('bi-eye', 'bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.replace('bi-eye-slash', 'bi-eye');
+        }
+    }
+
+    // =========================================================================
+    // UPDATE OPSI JENIS KELAMIN BERDASARKAN KELAS
+    // =========================================================================
+    window.in_updateJKOptions = function() {
+        const klsRaw = document.getElementById("inFilterKelas").value;
+        const jkSelect = document.getElementById("inFilterJK");
+        const currentVal = jkSelect.value;
+        
+        let targetKelas = 0;
+        if(klsRaw) targetKelas = parseInt(klsRaw.replace('Kelas ', ''));
+
+        let optionsHTML = `<option value="" disabled ${currentVal === "" ? "selected" : ""}>JK</option>
+                           <option value="L" ${currentVal === "L" ? "selected" : ""}>L</option>
+                           <option value="P" ${currentVal === "P" ? "selected" : ""}>P</option>`;
+
+        if(targetKelas >= 10 && targetKelas <= 12) {
+            optionsHTML += `<option value="Bergabung" ${currentVal === "Bergabung" ? "selected" : ""}>Bergabung</option>`;
+        } else if (currentVal === "Bergabung") {
+            optionsHTML = `<option value="" disabled selected>JK</option>
+                           <option value="L">L</option>
+                           <option value="P">P</option>`;
+        }
+        
+        jkSelect.innerHTML = optionsHTML;
+    }
+
+    function applyMasterDataToUI(parsed) {
+        window.globalAuthGuru = parsed.daftarGuruAuth || [];
+        window.globalSantri = parsed.uniqueSantri || [];
+        window.globalMapel = parsed.uniqueMapel || [];
+
+        const mainGuruSelect = document.getElementById('headerGuru');
+        const prevGuru = mainGuruSelect.value;
+        mainGuruSelect.innerHTML = '<option value="" disabled selected>Guru</option>' +
+            window.globalAuthGuru.map(g => `<option value="${g.id}">${g.namaAsli}</option>`).join('');
+        if (prevGuru) mainGuruSelect.value = prevGuru;
+
+        window.loadMapelHeader();
+        window.loadDaftarSantri();
+    }
+
+    function prosesRawBiodata(santriRaw, mapelRaw, jamMapelRaw, passStafRaw) {
+        let santriList = [];
+        let daftarMapelMentah = [];
+        let daftarGuruAuth = [];
+
+        function scanDBSantri(obj) {
+            if (typeof obj === 'object' && obj !== null) {
+                if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri') && obj.namaSantri) {
+                    let namaAsli = String(obj.namaSantri).trim();
+                    let namaFormat = toTitleCase(namaAsli);
+                    let kelasSantri = obj.sekarangKelas ? String(obj.sekarangKelas).trim() : "";
+                    let genderSantri = obj.kelamin ? String(obj.kelamin).trim() : "";
+
+                    if (namaAsli.toLowerCase() === "h. nauli ara" || namaFormat === "H. Nauli Ara") {
+                        kelasSantri = "11";
+                    }
+
+                    santriList.push({
+                        nama: namaFormat,
+                        kelas: kelasSantri,
+                        gender: genderSantri
+                    });
+                } else {
+                    for (let k in obj) scanDBSantri(obj[k]);
+                }
+            }
+        }
+        scanDBSantri(santriRaw);
+
+        if (mapelRaw) {
+            for (let key in mapelRaw) {
+                if (mapelRaw[key] && mapelRaw[key].namaMapel) {
+                    daftarMapelMentah.push(toTitleCase(mapelRaw[key].namaMapel.trim()));
+                }
+            }
+        }
+
+        let guruJadwalRelasi = {};
+        if (jamMapelRaw) {
+            for (let key in jamMapelRaw) {
+                let jadwal = jamMapelRaw[key];
+                if (jadwal && jadwal.namaGuru && jadwal.namaMapel && jadwal.kelas && jadwal.jenisKelamin) {
+                    let namaG = jadwal.namaGuru.trim();
+                    let namaM = jadwal.namaMapel.trim().toLowerCase();
+                    let kls = String(jadwal.kelas).trim().toLowerCase();
+                    let jk = jadwal.jenisKelamin.trim().toLowerCase();
+                    let comboKey = `${namaM}|${kls}|${jk}`;
+                    if (!guruJadwalRelasi[namaG]) guruJadwalRelasi[namaG] = new Set();
+                    guruJadwalRelasi[namaG].add(comboKey);
+                }
+            }
+        }
+
+        if (passStafRaw) {
+            for (let key in passStafRaw) {
+                if (!passStafRaw[key] || !passStafRaw[key].namaAsli) continue;
+                let namaAsliGuru = passStafRaw[key].namaAsli.trim();
+                let allowedJadwals = guruJadwalRelasi[namaAsliGuru] ? Array.from(guruJadwalRelasi[namaAsliGuru]) : [];
+                daftarGuruAuth.push({
+                    id: key,
+                    namaAsli: namaAsliGuru,
+                    password: passStafRaw[key].password,
+                    jadwalAllowed: allowedJadwals
+                });
+            }
+        }
+
+        daftarGuruAuth.sort((a, b) => a.namaAsli.localeCompare(b.namaAsli));
+
+        let uniqueSantri = [];
+        let seenSantri = new Set();
+        santriList.forEach(s => {
+            if (!seenSantri.has(s.nama)) {
+                seenSantri.add(s.nama);
+                uniqueSantri.push(s);
+            }
+        });
+        uniqueSantri.sort((a, b) => a.nama.localeCompare(b.nama));
+
+        let uniqueMapel = [...new Set(daftarMapelMentah)].sort((a, b) => a.localeCompare(b));
+
+        return { daftarGuruAuth, uniqueSantri, uniqueMapel };
+    }
+
+    // =========================================================================
+    // PENGAMBILAN DATA BIODATA SANTRI, MAPEL, DAN PASSWORD STAF (PARALEL + CACHE)
+    // =========================================================================
+    async function initDataMaster() {
+        let hasValidCache = false;
+        try {
+            const cachedStr = localStorage.getItem(BIO_CACHE_KEY);
+            if (cachedStr) {
+                const cached = JSON.parse(cachedStr);
+                if (cached && cached.data && (Date.now() - cached.ts) < BIO_CACHE_TTL_MS) {
+                    applyMasterDataToUI(cached.data);
+                    hasValidCache = true;
+                }
+            }
+        } catch (e) {}
+
+        if (hasValidCache) return; // Hemat kuota: tidak perlu download ulang jika cache masih fresh
+
+        try {
+            const fetchJson = (path) => fetch(`${DB_BIO_URL}${path}`).then(r => r.ok ? r.json() : null);
+            const [santriNode, mapelNode, jamMapelNode, passStafNode] = await Promise.all([
+                fetchJson('/santri.json'),
+                fetchJson('/mapel.json'),
+                fetchJson('/jam_mapel.json'),
+                fetchJson('/password_staf.json')
+            ]);
+
+            let finalSantri = santriNode;
+            let finalMapel = mapelNode;
+            let finalJamMapel = jamMapelNode;
+            let finalPassStaf = passStafNode;
+
+            // Fallback ke root jika struktur data-guru-santri berbeda
+            if (!finalSantri) {
+                const rootData = await fetchJson('/.json') || {};
+                finalSantri = rootData;
+                finalMapel = finalMapel || rootData.mapel;
+                finalJamMapel = finalJamMapel || rootData.jam_mapel;
+                finalPassStaf = finalPassStaf || rootData.password_staf;
+            }
+
+            const parsed = prosesRawBiodata(finalSantri, finalMapel, finalJamMapel, finalPassStaf);
+            applyMasterDataToUI(parsed);
+
+            try {
+                localStorage.setItem(BIO_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: parsed }));
+            } catch (e) {}
+        } catch (err) {
+            console.error("Gagal memuat Biodata:", err);
+            document.getElementById('tabelNilaiBody').innerHTML = `<tr><td colspan="4" class="text-center py-3 text-danger">Gagal memuat data.</td></tr>`;
+            document.getElementById('headerGuru').innerHTML = '<option value="">Gagal</option>';
+        }
+    }
+
+    window.loadMapelHeader = function() {
+        const hMapel = document.getElementById('headerMapel');
+        const prevVal = hMapel.value;
+        if (window.globalMapel.length > 0) {
+            hMapel.innerHTML = '<option value="" disabled selected>Mapel</option>' +
+                window.globalMapel.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (prevVal) hMapel.value = prevVal;
+        } else {
+            hMapel.innerHTML = '<option value="">(Kosong)</option>';
+        }
+    };
+
+    window.in_loadDaftarSantri = function() {
+        const kls = document.getElementById("inFilterKelas").value;
+        const gen = document.getElementById("inFilterJK").value;
+        const tbody = document.getElementById('tabelNilaiBody');
+        
+        if(!kls || !gen) {
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center py-3 text-muted">Pilih KLS & JK</td></tr>`;
+            return;
+        }
+
+        if(window.globalSantri.length === 0) return;
+
+        const targetKelas = kls.replace('Kelas ', ''); 
+        let i = 1;
+        const rows = [];
+
+        window.globalSantri.forEach(s => {
+            const isMatchKls = s.kelas === targetKelas || s.kelas.startsWith(targetKelas + " ");
+            
+            let isMatchGen = false;
+            const genderLower = s.gender.toLowerCase();
+            
+            if (gen === 'L' && (genderLower.startsWith('l') || genderLower === 'putra')) isMatchGen = true;
+            if (gen === 'P' && (genderLower.startsWith('p') || genderLower === 'putri')) isMatchGen = true;
+            if (gen === 'Bergabung') isMatchGen = true;
+
+            if(isMatchKls && isMatchGen) {
+                rows.push(`
+                    <tr>
+                        <td class="text-center"><span class="btn-edit-no">${i++}</span></td>
+                        <td class="fw-bold">${s.nama}</td>
+                        <td class="text-center text-muted">${targetKelas}</td>
+                        <td class="text-center">
+                            <input type="number" class="form-control form-control-sm input-nilai mx-auto" data-id="${s.nama}" data-nama="${s.nama}" data-gender="${s.gender}" placeholder="...">
+                        </td>
+                    </tr>`);
+            }
+        });
+
+        tbody.innerHTML = rows.length > 0
+            ? rows.join('')
+            : `<tr><td colspan="4" class="text-center py-3">Tidak ada santri di kelas ini</td></tr>`;
+    }
+
+    // =========================================================================
+    // Fungsi Validasi & Autentikasi Saat Menyimpan
+    // =========================================================================
+    window.in_mintaPasswordGuru = function() {
+        const mpl = document.getElementById('headerMapel').value;
+        const guruId = document.getElementById('headerGuru').value;
+        const klsRaw = document.getElementById("inFilterKelas").value; 
+        const genRaw = document.getElementById("inFilterJK").value; 
+        const selectKategoriEl = document.getElementById('headerKategori');
+        const kategoriNilai = selectKategoriEl.value;
+        const inputJudulEl = document.getElementById('inputJudulTugas');
+        const judulTugas = inputJudulEl.value.trim();
+        
+        if(!klsRaw || !genRaw) {
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Pilih Kelas dan JK terlebih dahulu!', confirmButtonColor: '#008080' }); 
+            return;
+        }
+        if(!mpl) { 
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Pilih Mapel terlebih dahulu!', confirmButtonColor: '#008080' }); 
+            return; 
+        }
+        if(!guruId) { 
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Pilih Nama Guru terlebih dahulu di samping Mapel!', confirmButtonColor: '#008080' }); 
+            return; 
+        }
+
+        if(!kategoriNilai) {
+            selectKategoriEl.style.border = "2px solid red";
+            selectKategoriEl.style.backgroundColor = "#ffe6e6";
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Harap pilih Kategori (Lisan, Tulis, atau Praktek) terlebih dahulu!', confirmButtonColor: '#008080' });
+            return;
+        } else {
+            selectKategoriEl.style.border = "";
+            selectKategoriEl.style.backgroundColor = "";
+        }
+
+        if(!judulTugas) { 
+            inputJudulEl.style.border = "2px solid red";
+            inputJudulEl.style.backgroundColor = "#ffe6e6";
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Harap isi Judul Tugas terlebih dahulu!', confirmButtonColor: '#008080' }); 
+            return; 
+        } else {
+            inputJudulEl.style.border = "";
+            inputJudulEl.style.backgroundColor = "";
+        }
+
+        const guruData = window.globalAuthGuru.find(g => g.id === guruId);
+        if (guruData) {
+            const klsDipilih = klsRaw.replace('Kelas ', '').trim().toLowerCase(); 
+            const genDipilih = genRaw === 'L' ? 'putra' : (genRaw === 'P' ? 'putri' : 'bergabung'); 
+            const mapelDipilih = mpl.trim().toLowerCase();
+            
+            let isAllowed = false;
+            if (genDipilih === 'bergabung') {
+                isAllowed = guruData.jadwalAllowed.includes(`${mapelDipilih}|${klsDipilih}|bergabung`) ||
+                            guruData.jadwalAllowed.includes(`${mapelDipilih}|${klsDipilih}|putra`) ||
+                            guruData.jadwalAllowed.includes(`${mapelDipilih}|${klsDipilih}|putri`);
+            } else {
+                isAllowed = guruData.jadwalAllowed.includes(`${mapelDipilih}|${klsDipilih}|${genDipilih}`);
+            }
+            
+            if (guruData.jadwalAllowed.length === 0) {
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'Akses Ditolak!', 
+                    text: `Maaf, ${guruData.namaAsli} belum memiliki jadwal mengajar sama sekali.`, 
+                    confirmButtonColor: '#008080' 
+                });
+                return;
+            } else if (!isAllowed) {
+                let jkDisplay = genRaw === 'L' ? 'Putra' : (genRaw === 'P' ? 'Putri' : 'Bergabung');
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'Akses Ditolak!', 
+                    text: `Maaf ${guruData.namaAsli}, mapel ${mpl} di Kelas ${klsDipilih} (${jkDisplay}) bukan mapel anda.`, 
+                    confirmButtonColor: '#008080' 
+                });
+                return;
+            }
+        }
+
+        const inps = document.querySelectorAll('.input-nilai');
+        let salahInput = false;
+
+        inps.forEach(inp => {
+            if(inp.value !== "") {
+                const nilai = parseInt(inp.value);
+                if (nilai > 100 || nilai < 10) {
+                    salahInput = true;
+                    inp.style.border = "2px solid red";
+                    inp.style.backgroundColor = "#ffe6e6";
+                } else {
+                    inp.style.border = ""; 
+                    inp.style.backgroundColor = "";
+                }
+            }
+        });
+
+        if (salahInput) { 
+            Swal.fire({ 
+                icon: 'error', 
+                title: 'Nilai Tidak Valid', 
+                text: 'Nilai harus di antara 10 sampai 100. Silakan perbaiki nilai yang berwarna merah.', 
+                confirmButtonColor: '#008080' 
+            }); 
+            return; 
+        }
+
+        document.getElementById('displayNamaGuru').innerText = guruData ? guruData.namaAsli : "";
+        document.getElementById("inInputPass").value = '';
+        const myModal = new bootstrap.Modal(document.getElementById('modalAuth'));
+        myModal.show();
+    }
+
+    window.in_checkAuth = function() {
+        if (isSavingNilai) return;
+        const passInput = document.getElementById("inInputPass").value;
+        const guruId = document.getElementById('headerGuru').value;
+
+        if (!passInput) { 
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Password tidak boleh kosong!', confirmButtonColor: '#008080' }); 
+            return; 
+        }
+
+        const guruData = window.globalAuthGuru.find(g => g.id === guruId);
+
+        if (guruData && passInput === guruData.password) {
+            tutupModalAuth();
+            executeSimpanMasal(); 
+        } else {
+            Swal.fire({ icon: 'error', title: 'Gagal', text: 'Password yang Anda masukkan salah!', confirmButtonColor: '#008080' });
+        }
+    }
+
+    function tutupModalAuth() {
+        const modalEl = document.getElementById('modalAuth');
+        const modalInst = bootstrap.Modal.getInstance(modalEl);
+        if(modalInst) modalInst.hide();
+    }
+
+    // Generate Push ID standar Firebase secara lokal agar semua data bisa dikirim dalam 1x PATCH
+    const PUSH_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+    let lastPushTime = 0;
+    const lastRandChars = [];
+    function generateFirebasePushId() {
+        let now = Date.now();
+        const duplicateTime = (now === lastPushTime);
+        lastPushTime = now;
+
+        const timeStampChars = new Array(8);
+        for (let i = 7; i >= 0; i--) {
+            timeStampChars[i] = PUSH_CHARS.charAt(now % 64);
+            now = Math.floor(now / 64);
+        }
+        let id = timeStampChars.join('');
+
+        if (!duplicateTime) {
+            for (let i = 0; i < 12; i++) lastRandChars[i] = Math.floor(Math.random() * 64);
+        } else {
+            let i;
+            for (i = 11; i >= 0 && lastRandChars[i] === 63; i--) lastRandChars[i] = 0;
+            lastRandChars[i]++;
+        }
+        for (let i = 0; i < 12; i++) id += PUSH_CHARS.charAt(lastRandChars[i]);
+        return id;
+    }
+
+    async function executeSimpanMasal() {
+        if (isSavingNilai) return;
+        isSavingNilai = true;
+
+        const btnSimpan = document.getElementById('btnSimpanNilai');
+        const btnAuth = document.getElementById('btnAuthSubmit');
+        if (btnSimpan) {
+            btnSimpan.disabled = true;
+            btnSimpan.innerText = 'Menyimpan...';
+        }
+        if (btnAuth) btnAuth.disabled = true;
+
+        try {
+            const inps = document.querySelectorAll('.input-nilai');
+            const kls = document.getElementById("inFilterKelas").value;
+            const mpl = document.getElementById('headerMapel').value;
+            const kategoriNilai = document.getElementById('headerKategori').value;
+            const judulTugas = document.getElementById('inputJudulTugas').value.trim();
+
+            const guruId = document.getElementById('headerGuru').value;
+            const guruData = window.globalAuthGuru.find(g => g.id === guruId);
+            const namaGuru = guruData ? guruData.namaAsli : "Tidak Diketahui";
+
+            const klsKey = kbmSanitizeKey(kls);
+            const mplKey = kbmSanitizeKey(mpl);
+            const nowTs = Date.now();
+
+            // Multi-path update tunggal: kirim seluruh nilai santri + akademik_index dalam 1 request HTTP PATCH
+            const multiPathUpdates = {};
+            const genderFlags = {};
+
+            inps.forEach(inp => {
+                const nilaiInput = inp.value.trim();
+                const skor = nilaiInput === "" ? "-" : parseInt(nilaiInput);
+
+                let genderAsli = inp.dataset.gender ? inp.dataset.gender.toUpperCase() : "L";
+                if (genderAsli.startsWith('P') || genderAsli === 'PUTRI') {
+                    genderAsli = "P";
+                } else {
+                    genderAsli = "L";
+                }
+                genderFlags[genderAsli] = true;
+
+                const pushId = generateFirebasePushId();
+                multiPathUpdates[`akademik/${currentType}/${klsKey}/${mplKey}/${pushId}`] = {
+                    id_santri: inp.dataset.id,
+                    nama: inp.dataset.nama,
+                    kelas: kls,
+                    gender: genderAsli,
+                    skor: skor,
+                    mapel: mpl,
+                    nama_guru: namaGuru,
+                    kategori: kategoriNilai,
+                    nama_tugas: judulTugas,
+                    timestamp: nowTs
+                };
+            });
+
+            multiPathUpdates[`akademik_index/${currentType}/${klsKey}/${mplKey}/updatedAt`] = nowTs;
+            Object.keys(genderFlags).forEach(g => {
+                multiPathUpdates[`akademik_index/${currentType}/${klsKey}/${mplKey}/g/${g}`] = true;
+            });
+
+            const res = await fetch(`${DB_KBM_URL}/.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(multiPathUpdates)
+            });
+
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: 'Nilai berhasil ditambahkan ke database. Santri tanpa nilai tersimpan dengan tanda "-".',
+                showConfirmButton: false,
+                timer: 2000
+            });
+
+            inps.forEach(inp => {
+                inp.value = "";
+                inp.style.border = "";
+                inp.style.backgroundColor = "";
+            });
+            document.getElementById('inputJudulTugas').value = "";
+        } catch (err) {
+            console.error("Gagal menyimpan nilai:", err);
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal Menyimpan',
+                text: 'Terjadi kesalahan saat menyimpan ke database: ' + (err.message || err),
+                confirmButtonColor: '#008080'
+            });
+        } finally {
+            isSavingNilai = false;
+            if (btnSimpan) {
+                btnSimpan.disabled = false;
+                btnSimpan.innerText = 'Simpan';
+            }
+            if (btnAuth) btnAuth.disabled = false;
+        }
+    }
+
+    initDataMaster();
+
+window.in_changeTipe = window.in_changeTipe || in_changeTipe;
+window.in_togglePass = window.in_togglePass || in_togglePass;
+window.in_updateJKOptions = window.in_updateJKOptions || in_updateJKOptions;
+window.in_loadDaftarSantri = in_loadDaftarSantri;
+window.in_mintaPasswordGuru = in_mintaPasswordGuru;
+window.in_checkAuth = in_checkAuth;
+
+  })();
+}
+
+
+let bankSoalInitialized = false;
+async function initBankSoalView() {
+  if (bankSoalInitialized) return;
+  bankSoalInitialized = true;
+  (async function() {
+
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+    const { getDatabase, ref, push, onValue, update, remove } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+    const firebaseBankSoalConfig = {
+      apiKey: "AIzaSyChmL34vnVGBIOLAmrWqBEnVmo59dNxPOk",
+      authDomain: "qurban-59d3d.firebaseapp.com",
+      databaseURL: "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "qurban-59d3d",
+      storageBucket: "qurban-59d3d.firebasestorage.app",
+      messagingSenderId: "232162742112",
+      appId: "1:232162742112:web:90d98c22d3dfc6a1d15805"
+    };
+    const appBankSoal = initializeApp(firebaseBankSoalConfig, "bankSoalApp");
+    const dbBankSoal = getDatabase(appBankSoal);
+    const dbRefBankSoal = ref(dbBankSoal, 'bank_soal');
+    const dbRefSetting = ref(dbBankSoal, 'setting_password');
+
+    const appBiodata = initializeApp({
+      databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+    }, "biodataBankSoalApp");
+    const dbBiodata = getDatabase(appBiodata);
+    
+    const mapelRef = ref(dbBiodata, 'mapel');
+    const stafRef = ref(dbBiodata, 'password_staf');
+    const jadwalRef = ref(dbBiodata, 'jam_mapel');
+
+    let bankSoalList = [];
+    let filteredSoalList = [];
+    let stafAuthMap = {}; 
+    let validJadwalList = [];
+    let activeModalMode = null; 
+    let pendingSoalDataList = []; 
+    let pendingSettingData = {}; // Variabel untuk menyimpan konfigurasi PTS/PAS sebelum password divalidasi
+    let editingKey = null; 
+    let allMapelsDatabase = []; 
+
+    const baseKelasOptions = [
+      "7 Putra", "7 Putri", "8 Putra", "8 Putri", "9 Putra", "9 Putri", "10", "11", "12"
+    ];
+
+    const selectGuru = document.getElementById('namaGuru');
+    const selectMapel = document.getElementById("bsMapel");
+    const selectKelas = document.getElementById("bsKelas");
+    const selectSemester = document.getElementById("bsSemester");
+    
+    const filterGuru = document.getElementById('filterGuru');
+    const filterMapel = document.getElementById("bsFilterMapel");
+    const filterKelas = document.getElementById("bsFilterKelas");
+    const filterSemester = document.getElementById('filterSemester');
+    
+    const viewContentArea = document.getElementById('viewContentArea');
+    const filterSection = document.getElementById('filterSection');
+    const btnCancelEdit = document.getElementById('btnCancelEdit');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    // === Event Listener Tabs ===
+    document.getElementById('btnTabInput').addEventListener('click', () => switchTab('input'));
+    document.getElementById('btnTabView').addEventListener('click', () => switchTab('view'));
+    document.getElementById('btnTabSetting').addEventListener('click', () => switchTab('setting'));
+
+    function switchTab(tabName) {
+      document.getElementById('tabInput').classList.remove('active');
+      document.getElementById('tabView').classList.remove('active');
+      document.getElementById('tabSetting').classList.remove('active');
+      
+      document.getElementById('btnTabInput').classList.remove('active');
+      document.getElementById('btnTabView').classList.remove('active');
+      document.getElementById('btnTabSetting').classList.remove('active');
+
+      if (tabName === 'input') {
+        document.getElementById('tabInput').classList.add('active');
+        document.getElementById('btnTabInput').classList.add('active');
+      } else if (tabName === 'view') {
+        document.getElementById('tabView').classList.add('active');
+        document.getElementById('btnTabView').classList.add('active');
+      } else if (tabName === 'setting') {
+        document.getElementById('tabSetting').classList.add('active');
+        document.getElementById('btnTabSetting').classList.add('active');
+      }
+    }
+
+    // === Logika Sinkronisasi Mapel/Kelas di Tab Setting ===
+    function populateSettingDropdowns() {
+      const guruSelect = document.getElementById('settingGuru');
+      const mapelSelect = document.getElementById('settingMapel');
+      const selectedGuru = guruSelect.value;
+      const currentMapel = mapelSelect.value;
+      
+      mapelSelect.innerHTML = '<option value="">-- Pilih Mapel --</option>';
+
+      if (selectedGuru) {
+        // Filter data dari bankSoal yang gurunya cocok DAN memiliki soal bertipe 'pg' (Choice)
+        const soalTersedia = bankSoalList.filter(s => s.guru === selectedGuru && s.type === 'pg');
+        const uniqueMapels = [...new Set(soalTersedia.map(s => s.mapel).filter(Boolean))].sort();
+        
+        uniqueMapels.forEach(m => {
+          mapelSelect.innerHTML += `<option value="${m}">${m}</option>`;
+        });
+
+        if (uniqueMapels.includes(currentMapel)) {
+          mapelSelect.value = currentMapel;
+        }
+      }
+      
+      updateSettingKelasDropdown();
+    }
+
+    function updateSettingKelasDropdown() {
+      const guruSelect = document.getElementById('settingGuru');
+      const mapelSelect = document.getElementById('settingMapel');
+      const kelasSelect = document.getElementById('settingKelas');
+      const selectedGuru = guruSelect.value;
+      const selectedMapel = mapelSelect.value;
+      const currentKelas = kelasSelect.value;
+
+      kelasSelect.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+
+      if (selectedGuru && selectedMapel) {
+        // Filter data dari bankSoal yang guru & mapelnya cocok, DAN memiliki soal bertipe 'pg'
+        const soalTersedia = bankSoalList.filter(s => 
+          s.guru === selectedGuru && 
+          s.mapel === selectedMapel && 
+          s.type === 'pg'
+        );
+        const uniqueKelas = [...new Set(soalTersedia.map(s => s.kelas).filter(Boolean))].sort();
+        
+        uniqueKelas.forEach(k => {
+          kelasSelect.innerHTML += `<option value="${k}">${k}</option>`;
+        });
+
+        if (uniqueKelas.includes(currentKelas)) {
+          kelasSelect.value = currentKelas;
+        }
+      }
+      updateSettingFormUI();
+    }
+
+    document.getElementById('settingGuru').addEventListener('change', populateSettingDropdowns);
+    document.getElementById('settingMapel').addEventListener('change', updateSettingKelasDropdown);
+    document.getElementById('settingKelas').addEventListener('change', updateSettingFormUI);
+
+    let allSettingsData = {};
+
+    onValue(dbRefSetting, (snapshot) => {
+      allSettingsData = snapshot.val() || {};
+      updateSettingFormUI();
+    });
+
+    function updateSettingFormUI() {
+      const mapel = document.getElementById('settingMapel').value;
+      const kelas = document.getElementById('settingKelas').value;
+
+      document.getElementById('passPH').value = '';
+      document.getElementById('durasiPH').value = '';
+      document.getElementById('passPTS').value = '';
+      document.getElementById('durasiPTS').value = '';
+      document.getElementById('passPAS').value = '';
+      document.getElementById('durasiPAS').value = '';
+
+      if (mapel && kelas && allSettingsData[mapel] && allSettingsData[mapel][kelas]) {
+        const data = allSettingsData[mapel][kelas];
+        if (data.PH) {
+          document.getElementById('passPH').value = data.PH.password || '';
+          document.getElementById('durasiPH').value = data.PH.durasi || '';
+        }
+        if (data.PTS) {
+          document.getElementById('passPTS').value = data.PTS.password || '';
+          document.getElementById('durasiPTS').value = data.PTS.durasi || '';
+        }
+        if (data.PAS) {
+          document.getElementById('passPAS').value = data.PAS.password || '';
+          document.getElementById('durasiPAS').value = data.PAS.durasi || '';
+        }
+      }
+    }
+
+    document.getElementById('formSetting').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const guru = document.getElementById('settingGuru').value;
+      const mapel = document.getElementById('settingMapel').value;
+      const kelas = document.getElementById('settingKelas').value;
+
+      if (!guru) return alert('Silakan pilih Nama Anda untuk proses verifikasi!');
+      if (!mapel || !kelas) return alert('Silakan pilih Mata Pelajaran dan Kelas terlebih dahulu!');
+
+      const passPH = document.getElementById('passPH').value.trim();
+      const durasiPH = document.getElementById('durasiPH').value.trim();
+      const passPTS = document.getElementById('passPTS').value.trim();
+      const durasiPTS = document.getElementById('durasiPTS').value.trim();
+      const passPAS = document.getElementById('passPAS').value.trim();
+      const durasiPAS = document.getElementById('durasiPAS').value.trim();
+
+      const updates = {};
+      let hasData = false;
+
+      // Mengecek mana saja yang diisi (PH, PTS, atau PAS)
+      if (passPH || durasiPH) {
+        if (!passPH || !durasiPH) return alert('Password dan Durasi PH harus diisi lengkap jika ingin disimpan.');
+        updates[`setting_password/${mapel}/${kelas}/PH`] = { password: passPH, durasi: durasiPH };
+        hasData = true;
+      }
+
+      if (passPTS || durasiPTS) {
+        if (!passPTS || !durasiPTS) return alert('Password dan Durasi PTS harus diisi lengkap jika ingin disimpan.');
+        updates[`setting_password/${mapel}/${kelas}/PTS`] = { password: passPTS, durasi: durasiPTS };
+        hasData = true;
+      }
+
+      if (passPAS || durasiPAS) {
+        if (!passPAS || !durasiPAS) return alert('Password dan Durasi PAS harus diisi lengkap jika ingin disimpan.');
+        updates[`setting_password/${mapel}/${kelas}/PAS`] = { password: passPAS, durasi: durasiPAS };
+        hasData = true;
+      }
+
+      if (!hasData) {
+        return alert('Silakan isi minimal salah satu pengaturan (PH, PTS atau PAS) terlebih dahulu!');
+      }
+
+      // Simpan pembaruan sementara
+      pendingSettingData = updates;
+
+      // Ubah mode ke 'setting' & Tampilkan modal
+      activeModalMode = 'setting';
+      document.getElementById('modalTitle').innerText = 'Verifikasi Keamanan';
+      document.getElementById('modalGuruDesc').innerHTML = `Masukkan password akun <strong>${escapeHtml(guru)}</strong> untuk menyimpan pengaturan:`;
+      
+      const passwordModal = document.getElementById("bsPasswordModal");
+      const inputGuruPassword = document.getElementById('inputGuruPassword');
+      passwordModal.classList.add('show');
+      inputGuruPassword.value = '';
+      inputGuruPassword.focus();
+    });
+
+    // =======================================================
+    // FUNGSI LAINNYA 
+    // =======================================================
+
+    function addEssayItem(soal = '', gambar = '') {
+      const container = document.getElementById('essayListContainer');
+      const isPG = document.getElementById('jenisSoal').value === 'pg';
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'essay-item';
+      
+      itemDiv.innerHTML = `
+        <div class="essay-header">
+          <span>Soal No. <span class="essay-number"></span></span>
+          <button type="button" class="btn-remove-essay" title="Hapus Soal">&times;</button>
+        </div>
+        <div data-scope="item">
+          <button type="button" class="math-toggle-btn">√ Buka Menu Rumus &amp; Simbol Matematika</button>
+        </div>
+        <textarea class="essay-teks" rows="3" placeholder="Tuliskan pertanyaan essay..." ${isPG ? '' : 'required'} style="width: 100%; padding: 10px; border: 1.5px solid #d2d6dc; border-radius: 6px; margin-bottom: 8px; font-family: 'Poppins', sans-serif; resize: vertical; outline: none;">${escapeHtml(soal)}</textarea>
+        
+        <div class="gambar-container" style="${gambar ? 'display:block;' : 'display:none;'}">
+          <input type="text" class="essay-gambar" placeholder="Link Gambar (Opsional)" value="${escapeHtml(gambar)}" style="width: 100%; padding: 10px; border: 1.5px solid #d2d6dc; border-radius: 6px; font-family: 'Poppins', sans-serif; outline: none;">
+        </div>
+        
+        <button type="button" class="btn-add-gambar" style="display: ${gambar ? 'none' : 'inline-flex'};">
+          🖼️ Tambah Gambar
+        </button>
+      `;
+
+      const btnRemove = itemDiv.querySelector('.btn-remove-essay');
+      btnRemove.addEventListener('click', () => {
+        if (document.querySelectorAll('.essay-item').length > 1) {
+          itemDiv.remove();
+          updateEssayNumbers();
+        } else {
+          alert('Minimal harus ada 1 form pertanyaan essay.');
+        }
+      });
+
+      const btnAddGambar = itemDiv.querySelector('.btn-add-gambar');
+      const containerGambar = itemDiv.querySelector('.gambar-container');
+      btnAddGambar.addEventListener('click', () => {
+        containerGambar.style.display = 'block';
+        btnAddGambar.style.display = 'none';
+      });
+
+      const textInputs = itemDiv.querySelectorAll('textarea, input');
+      textInputs.forEach(input => {
+        input.addEventListener('focus', () => { input.style.borderColor = 'var(--tosca-primary)'; input.style.boxShadow = '0 0 0 3px rgba(10, 152, 152, 0.15)'; });
+        input.addEventListener('blur', () => { input.style.borderColor = '#d2d6dc'; input.style.boxShadow = 'none'; });
+      });
+
+      container.appendChild(itemDiv);
+      updateEssayNumbers();
+    }
+
+    function updateEssayNumbers() {
+      const items = document.querySelectorAll('.essay-number');
+      items.forEach((span, index) => { span.innerText = index + 1; });
+    }
+
+    document.getElementById('jenisSoal').addEventListener('change', (e) => {
+      const isPG = e.target.value === 'pg';
+      document.getElementById('sectionGeneralPG').style.display = isPG ? 'block' : 'none';
+      document.getElementById('sectionPG').style.display = isPG ? 'block' : 'none';
+      document.getElementById('sectionEssayDynamic').style.display = isPG ? 'none' : 'block';
+      
+      ['teksSoal', 'optA', 'optB'].forEach(id => {
+        const el = document.getElementById(id);
+        if (isPG) el.setAttribute('required', 'true');
+        else el.removeAttribute('required');
+      });
+
+      document.querySelectorAll('.essay-teks').forEach(el => {
+        if (isPG) el.removeAttribute('required');
+        else el.setAttribute('required', 'true');
+      });
+    });
+
+    document.getElementById('btnTambahEssay').addEventListener('click', () => addEssayItem());
+
+    function updateFilterDropdowns() {
+      const selectedGuru = filterGuru.value;
+      const currentMapel = filterMapel.value; 
+      const currentKelas = filterKelas.value;
+      const currentSemester = filterSemester.value; 
+      
+      filterMapel.innerHTML = '<option value="">-- Pilih --</option>';
+      filterKelas.innerHTML = '<option value="">-- Pilih --</option>';
+      filterSemester.innerHTML = '<option value="">-- Pilih --</option>';
+      
+      if (selectedGuru) {
+        const matchingSchedulesGuru = validJadwalList.filter(j => j.namaGuru === selectedGuru);
+        const guruMapels = [...new Set(matchingSchedulesGuru.map(j => j.namaMapel).filter(Boolean))].sort();
+        guruMapels.forEach(m => filterMapel.innerHTML += `<option value="${m}">${m}</option>`);
+      } else {
+        allMapelsDatabase.forEach(m => filterMapel.innerHTML += `<option value="${m}">${m}</option>`);
+      }
+
+      if ([...filterMapel.options].some(o => o.value === currentMapel)) filterMapel.value = currentMapel;
+      
+      const mapelTerkini = filterMapel.value;
+      let jadwalUntukKelas = validJadwalList;
+      if (selectedGuru) jadwalUntukKelas = jadwalUntukKelas.filter(j => j.namaGuru === selectedGuru);
+      if (mapelTerkini) jadwalUntukKelas = jadwalUntukKelas.filter(j => j.namaMapel === mapelTerkini);
+
+      if (selectedGuru || mapelTerkini) {
+        const kelasOptions = [...new Set(jadwalUntukKelas.map(j => formatKelasDB(j.kelas, j.jenisKelamin)).filter(Boolean))].sort();
+        kelasOptions.forEach(k => filterKelas.innerHTML += `<option value="${k}">${k}</option>`);
+      } else {
+        baseKelasOptions.forEach(k => filterKelas.innerHTML += `<option value="${k}">${k}</option>`);
+      }
+
+      if ([...filterKelas.options].some(o => o.value === currentKelas)) filterKelas.value = currentKelas;
+
+      const kelasTerkini = filterKelas.value;
+      let soalTersedia = bankSoalList;
+      if (selectedGuru) soalTersedia = soalTersedia.filter(s => s.guru === selectedGuru);
+      if (mapelTerkini) soalTersedia = soalTersedia.filter(s => s.mapel === mapelTerkini);
+      if (kelasTerkini) soalTersedia = soalTersedia.filter(s => s.kelas === kelasTerkini);
+
+      const semesterOptions = [...new Set(soalTersedia.map(s => s.semester).filter(Boolean))].sort();
+
+      if (semesterOptions.length > 0) {
+        semesterOptions.forEach(s => filterSemester.innerHTML += `<option value="${s}">${s}</option>`);
+      } else if (!selectedGuru && !mapelTerkini && !kelasTerkini) {
+        filterSemester.innerHTML += `<option value="Ganjil">Ganjil</option><option value="Genap">Genap</option>`;
+      }
+
+      if ([...filterSemester.options].some(o => o.value === currentSemester)) filterSemester.value = currentSemester;
+    }
+
+    filterGuru.addEventListener('change', updateFilterDropdowns);
+    filterMapel.addEventListener('change', updateFilterDropdowns);
+    filterKelas.addEventListener('change', updateFilterDropdowns);
+
+    onValue(mapelRef, (snapshot) => {
+      const opsi = '<option value="" selected>-- Pilih --</option>';
+      selectMapel.innerHTML = opsi;
+      
+      const data = snapshot.val();
+      if (data) {
+        allMapelsDatabase = Object.values(data).map(i => i.namaMapel).filter(Boolean).sort();
+        allMapelsDatabase.forEach(nama => {
+          selectMapel.innerHTML += `<option value="${nama}">${nama}</option>`;
+        });
+      }
+      updateFilterDropdowns(); 
+    });
+
+    onValue(stafRef, (snapshot) => {
+      const opsi = '<option value="" selected>-- Pilih --</option>';
+      selectGuru.innerHTML = opsi;
+      filterGuru.innerHTML = opsi;
+      
+      const settingGuruDropdown = document.getElementById('settingGuru');
+      settingGuruDropdown.innerHTML = '<option value="" selected>-- Pilih Nama Anda --</option>';
+
+      const downloadSelect = document.getElementById('downloadUserSelect');
+      if(downloadSelect) downloadSelect.innerHTML = '<option value="" selected>-- Pilih Nama Anda --</option>';
+
+      stafAuthMap = {};
+      const data = snapshot.val();
+      if (data) {
+        const daftarGuru = [];
+        Object.keys(data).forEach(key => {
+          const staf = data[key];
+          if (staf) {
+            const nama = (staf.namaAsli || key).trim();
+            stafAuthMap[nama] = String(staf.password || '').trim();
+            daftarGuru.push(nama);
+          }
+        });
+        
+        const adminKeywords = ["Rahmat Saleh", "Sabta Bukhari", "Nur Walad"];
+        daftarGuru.sort().forEach(nama => {
+          selectGuru.innerHTML += `<option value="${nama}">${nama}</option>`;
+          filterGuru.innerHTML += `<option value="${nama}">${nama}</option>`;
+          settingGuruDropdown.innerHTML += `<option value="${nama}">${nama}</option>`; // Tambahan di tab setting
+          
+          if(downloadSelect) {
+            const isAllowedAdmin = adminKeywords.some(kw => nama.includes(kw));
+            if(isAllowedAdmin) downloadSelect.innerHTML += `<option value="${nama}">${nama}</option>`;
+          }
+        });
+      }
+    });
+
+    onValue(jadwalRef, (snapshot) => {
+      validJadwalList = [];
+      const data = snapshot.val();
+      if (data) Object.values(data).forEach(item => validJadwalList.push(item));
+      updateFilterDropdowns(); 
+      populateSettingDropdowns(); // Tambahkan ini agar form setting ikut tersinkronisasi jadwal
+    });
+
+    onValue(dbRefBankSoal, (snapshot) => {
+      bankSoalList = [];
+      const data = snapshot.val();
+      if (data) Object.keys(data).forEach(key => bankSoalList.push({ firebaseKey: key, ...data[key] }));
+      updateFilterDropdowns();
+      populateSettingDropdowns(); // Update Setting Maps sesuai data di bank soal
+      if (viewContentArea.style.display === 'block') renderFilteredQuestions();
+    });
+
+    function formatKelasDB(kelas, jk) {
+      let k = String(kelas || '').trim();
+      let g = String(jk || '').trim();
+      if (k === '10' || k === '11' || k === '12') return k;
+      return g ? `${k} ${g}` : k;
+    }
+
+    const passwordModal = document.getElementById("bsPasswordModal");
+    const inputGuruPassword = document.getElementById('inputGuruPassword');
+    const btnConfirmAction = document.getElementById('btnConfirmAction');
+
+    document.getElementById('btnCancelModal').addEventListener('click', () => {
+      passwordModal.classList.remove('show');
+      inputGuruPassword.value = '';
+    });
+
+    window.bs_editQuestion = function(key) {
+      const item = bankSoalList.find(q => q.firebaseKey === key);
+      if (!item) return;
+
+      switchTab('input');
+      editingKey = key;
+
+      document.getElementById('namaGuru').value = item.guru || '';
+      document.getElementById("bsMapel").value = item.mapel || '';
+      document.getElementById("bsKelas").value = item.kelas || '';
+      document.getElementById("bsSemester").value = item.semester || '';
+      
+      const jenisSoal = document.getElementById('jenisSoal');
+      jenisSoal.value = item.type || 'pg';
+      jenisSoal.dispatchEvent(new Event('change'));
+
+      if (item.type === 'pg') {
+        document.getElementById('teksSoal').value = item.question || '';
+        document.getElementById('linkGambar').value = item.gambar || ''; 
+        if (item.options) {
+          document.getElementById('optA').value = item.options.A || '';
+          document.getElementById('optB').value = item.options.B || '';
+          document.getElementById('optC').value = item.options.C || '';
+          document.getElementById('optD').value = item.options.D || '';
+          document.getElementById('optE').value = item.options.E || '';
+          document.getElementById('kunciPG').value = item.answer || 'A';
+        }
+      } else {
+        document.getElementById('essayListContainer').innerHTML = '';
+        addEssayItem(item.question || '', item.gambar || '');
+        document.getElementById('btnTambahEssay').style.display = 'none';
+      }
+
+      btnSubmit.innerText = 'Update Soal';
+      btnSubmit.classList.remove('btn-primary');
+      btnSubmit.classList.add('btn-warning');
+      btnCancelEdit.style.display = 'block';
+    };
+
+    window.bs_deleteQuestion = function(key) {
+      if(confirm('Apakah Anda yakin ingin menghapus soal ini? Tindakan ini tidak dapat dibatalkan.')) {
+        remove(ref(dbBankSoal, `bank_soal/${key}`))
+          .then(() => alert('Soal berhasil dihapus!'))
+          .catch(err => alert('Gagal menghapus soal: ' + err.message));
+      }
+    };
+
+    btnCancelEdit.addEventListener('click', resetEditMode);
+
+    function resetEditMode() {
+      editingKey = null;
+      btnSubmit.innerText = 'Simpan Soal';
+      btnSubmit.classList.remove('btn-warning');
+      btnSubmit.classList.add('btn-primary');
+      btnCancelEdit.style.display = 'none';
+      
+      document.getElementById('teksSoal').value = '';
+      document.getElementById('linkGambar').value = '';
+      document.getElementById('optA').value = '';
+      document.getElementById('optB').value = '';
+      document.getElementById('optC').value = '';
+      document.getElementById('optD').value = '';
+      document.getElementById('optE').value = '';
+      document.getElementById('kunciPG').value = 'A';
+      
+      document.getElementById('essayListContainer').innerHTML = '';
+      addEssayItem(); 
+      document.getElementById('btnTambahEssay').style.display = 'inline-block';
+    }
+
+    document.getElementById('formSoal').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const namaGuru = selectGuru.value;
+      const mapelSelected = selectMapel.value;
+      const kelasSelected = selectKelas.value;
+
+      if (!namaGuru) return alert('Pilih Guru Pengampu!');
+
+      const isJadwalValid = validJadwalList.some(jadwal => {
+        return (jadwal.namaGuru === namaGuru) && 
+               (jadwal.namaMapel === mapelSelected) && 
+               (formatKelasDB(jadwal.kelas, jadwal.jenisKelamin) === kelasSelected);
+      });
+
+      if (!isJadwalValid) {
+        alert(`AKSES DITOLAK!\n\nData jadwal sinkronisasi menunjukkan bahwa:\n${namaGuru}\nTidak mengajar mapel ${mapelSelected} untuk ${kelasSelected}.\n\nSilakan sesuaikan pilihan dengan jadwal asli Anda.`);
+        return;
+      }
+
+      const now = new Date();
+      const tgl = String(now.getDate()).padStart(2, '0');
+      const bln = String(now.getMonth() + 1).padStart(2, '0');
+      const formattedTimestamp = `${tgl}/${bln}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+
+      const existingData = editingKey ? bankSoalList.find(q => q.firebaseKey === editingKey) : null;
+      const finalWaktuInput = existingData ? existingData.waktuInput : formattedTimestamp;
+
+      const baseData = {
+        guru: namaGuru,
+        mapel: mapelSelected,
+        kelas: kelasSelected,
+        semester: selectSemester.value,
+        tahunAjaran: "2026/2027", 
+        waktuInput: finalWaktuInput,
+        cetakUntuk: existingData ? (existingData.cetakUntuk || '') : ''
+      };
+
+      pendingSoalDataList = [];
+
+      if (document.getElementById('jenisSoal').value === 'pg') {
+        const pgData = {
+          ...baseData,
+          type: 'pg',
+          question: document.getElementById('teksSoal').value.trim(),
+          gambar: document.getElementById('linkGambar').value.trim()
+        };
+        const optA = document.getElementById('optA').value.trim();
+        const optB = document.getElementById('optB').value.trim();
+        if (!pgData.question) return alert('Pertanyaan wajib diisi!');
+        if (!optA || !optB) return alert('Opsi jawaban A dan B wajib diisi. C, D, dan E bersifat opsional.');
+        pgData.options = { A: optA, B: optB };
+        ['C', 'D', 'E'].forEach(letter => {
+          const v = document.getElementById('opt' + letter).value.trim();
+          if (v) pgData.options[letter] = v;
+        });
+        const kunci = document.getElementById('kunciPG').value;
+        if (!pgData.options[kunci]) {
+          return alert(`Kunci jawaban dipilih ${kunci}, tetapi opsi ${kunci} masih kosong. Isi opsi ${kunci} terlebih dahulu atau pilih kunci lain yang sudah terisi.`);
+        }
+        pgData.answer = kunci;
+        
+        pendingSoalDataList.push(pgData);
+      } else {
+        const essayItems = document.querySelectorAll('.essay-item');
+        essayItems.forEach(item => {
+          const teks = item.querySelector('.essay-teks').value.trim();
+          const gbr = item.querySelector('.essay-gambar').value.trim();
+          if (teks) {
+            pendingSoalDataList.push({
+              ...baseData,
+              type: 'essay',
+              question: teks,
+              gambar: gbr
+            });
+          }
+        });
+
+        if (pendingSoalDataList.length === 0) {
+          return alert('Silakan isi minimal 1 pertanyaan essay!');
+        }
+      }
+
+      activeModalMode = 'save';
+      document.getElementById('modalTitle').innerText = editingKey ? 'Update Soal' : 'Simpan Soal';
+      document.getElementById('modalGuruDesc').innerHTML = `Masukkan password akun <strong>${escapeHtml(namaGuru)}</strong>:`;
+      passwordModal.classList.add('show');
+      inputGuruPassword.focus();
+    });
+
+    document.getElementById('btnAuthenticateView').addEventListener('click', () => {
+      const guruDipilih = filterGuru.value;
+      const mapelDipilih = filterMapel.value;
+      const kelasDipilih = filterKelas.value;
+
+      if (!guruDipilih) return alert('Silakan pilih Nama Guru terlebih dahulu untuk memverifikasi akses!');
+
+      if (mapelDipilih || kelasDipilih) {
+         const hasValidJadwalView = validJadwalList.some(jadwal => {
+           let match = (jadwal.namaGuru === guruDipilih);
+           if (mapelDipilih) match = match && (jadwal.namaMapel === mapelDipilih);
+           if (kelasDipilih) match = match && (formatKelasDB(jadwal.kelas, jadwal.jenisKelamin) === kelasDipilih);
+           return match;
+         });
+
+         if (!hasValidJadwalView) {
+           alert(`AKSES DITOLAK!\n\nGuru bersangkutan tidak memiliki jadwal mengajar dengan kombinasi Mapel / Kelas yang Anda filter.`);
+           return;
+         }
+      }
+
+      activeModalMode = 'view';
+      document.getElementById('modalTitle').innerText = 'Akses Daftar Soal';
+      document.getElementById('modalGuruDesc').innerHTML = `Masukkan password akun <strong>${escapeHtml(guruDipilih)}</strong> untuk melihat hasil:`;
+      passwordModal.classList.add('show');
+      inputGuruPassword.focus();
+    });
+
+    btnConfirmAction.addEventListener('click', async () => {
+      const inputPass = inputGuruPassword.value.trim();
+      let targetGuru = '';
+      
+      // Deteksi aksi modal dari 'save' soal, 'view' hasil soal, atau 'setting' ujian
+      if (activeModalMode === 'save') targetGuru = pendingSoalDataList[0].guru;
+      else if (activeModalMode === 'view') targetGuru = filterGuru.value;
+      else if (activeModalMode === 'setting') targetGuru = document.getElementById('settingGuru').value;
+
+      const correctPass = stafAuthMap[targetGuru];
+
+      if (!inputPass) return alert('Password wajib diisi!');
+      if (inputPass !== correctPass) {
+        inputGuruPassword.value = '';
+        inputGuruPassword.focus();
+        return alert('Password salah! Verifikasi gagal.');
+      }
+
+      passwordModal.classList.remove('show');
+      inputGuruPassword.value = '';
+
+      if (activeModalMode === 'save') {
+        btnConfirmAction.disabled = true;
+        try {
+          if (editingKey) {
+            await update(ref(dbBankSoal, `bank_soal/${editingKey}`), pendingSoalDataList[0]);
+            alert('Soal berhasil diupdate!');
+          } else {
+            const promises = pendingSoalDataList.map(data => push(dbRefBankSoal, data));
+            await Promise.all(promises);
+            
+            if (pendingSoalDataList.length > 1) alert(`${pendingSoalDataList.length} Soal essay berhasil disimpan!`);
+            else alert('Soal berhasil disimpan!');
+          }
+          resetEditMode(); 
+        } catch (err) { alert('Gagal memproses ke Firebase: ' + err.message); }
+        btnConfirmAction.disabled = false;
+
+      } else if (activeModalMode === 'view') {
+        filterSection.style.display = 'none';
+        viewContentArea.style.display = 'block';
+        renderFilteredQuestions();
+      
+      } else if (activeModalMode === 'setting') {
+        // Jika mode setting, simpan updates di object global `pendingSettingData`
+        btnConfirmAction.disabled = true;
+        const originalText = btnConfirmAction.innerHTML;
+        btnConfirmAction.innerHTML = 'Menyimpan...';
+
+        try {
+          await update(ref(dbBankSoal), pendingSettingData);
+          alert('Berhasil: Data pengaturan telah disimpan!');
+          
+          document.getElementById('passPH').value = '';
+          document.getElementById('durasiPH').value = '';
+          document.getElementById('passPTS').value = '';
+          document.getElementById('durasiPTS').value = '';
+          document.getElementById('passPAS').value = '';
+          document.getElementById('durasiPAS').value = '';
+          updateSettingFormUI(); 
+        } catch (error) {
+          alert('Gagal menyimpan pengaturan: ' + error.message);
+        } finally {
+          btnConfirmAction.innerHTML = originalText;
+          btnConfirmAction.disabled = false;
+        }
+      }
+    });
+
+    document.getElementById('btnResetView').addEventListener('click', () => {
+      viewContentArea.style.display = 'none';
+      filterSection.style.display = 'block';
+      document.getElementById('questionsContainer').innerHTML = '';
+      inputGuruPassword.value = ''; 
+    });
+
+    document.getElementById('questionsContainer').addEventListener('change', (e) => {
+      if (e.target.classList.contains('cetak-select')) {
+        const key = e.target.getAttribute('data-key');
+        const val = e.target.value;
+        update(ref(dbBankSoal, `bank_soal/${key}`), { cetakUntuk: val });
+      }
+    });
+
+    document.getElementById('btnBukaMenuCetak').addEventListener('click', () => {
+      let phPg = 0, phEssay = 0, ptsPg = 0, ptsEssay = 0, pasPg = 0, pasEssay = 0;
+      
+      filteredSoalList.forEach(item => {
+        const target = item.cetakUntuk || '';
+        if (target === 'PH' || target === 'Ketiganya') {
+          if (item.type === 'pg') phPg++;
+          else if (item.type === 'essay') phEssay++;
+        }
+        if (target === 'PTS' || target === 'Ketiganya') {
+          if (item.type === 'pg') ptsPg++;
+          else if (item.type === 'essay') ptsEssay++;
+        }
+        if (target === 'PAS' || target === 'Ketiganya') {
+          if (item.type === 'pg') pasPg++;
+          else if (item.type === 'essay') pasEssay++;
+        }
+      });
+
+      document.getElementById('countPhPg').innerText = phPg;
+      document.getElementById('countPhEssay').innerText = phEssay;
+      document.getElementById('countPtsPg').innerText = ptsPg;
+      document.getElementById('countPtsEssay').innerText = ptsEssay;
+      document.getElementById('countPasPg').innerText = pasPg;
+      document.getElementById('countPasEssay').innerText = pasEssay;
+
+      document.getElementById('cetakModal').classList.add('show');
+    });
+
+    document.getElementById('btnTutupCetak').addEventListener('click', () => {
+      document.getElementById('cetakModal').classList.remove('show');
+    });
+
+    function renderFilteredQuestions() {
+      const fguru = filterGuru.value;
+      const fmapel = filterMapel.value;
+      const fkelas = filterKelas.value;
+      const fsemester = filterSemester.value;
+
+      filteredSoalList = bankSoalList.filter(item => {
+        let cocok = true;
+        if (fguru && item.guru !== fguru) cocok = false;
+        if (fmapel && item.mapel !== fmapel) cocok = false;
+        if (fkelas && item.kelas !== fkelas) cocok = false;
+        if (fsemester && item.semester !== fsemester) cocok = false;
+        return cocok;
+      });
+      renderQuestionsList();
+    }
+
+    function renderQuestionsList() {
+      const fguru = filterGuru.value;
+      const fmapel = filterMapel.value;
+      const fkelas = filterKelas.value;
+      const fsemester = filterSemester.value;
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      const listToRender = filteredSoalList;
+      const listPG = listToRender.filter(item => item.type === 'pg');
+      const listEssay = listToRender.filter(item => item.type === 'essay');
+
+      document.getElementById('infoIdentity').innerHTML = `
+        <table>
+          <tr><td>Nama Guru</td><td>: <strong>${escapeHtml(fguru || '-')}</strong></td></tr>
+          <tr><td>Mapel</td><td>: <strong>${escapeHtml(fmapel || 'Semua')}</strong></td></tr>
+          <tr><td>Kelas</td><td>: <strong>${escapeHtml(fkelas || 'Semua')}</strong></td></tr>
+          <tr><td>Semester</td><td>: <strong>${escapeHtml(fsemester || 'Semua')}</strong></td></tr>
+          <tr><td>Tahun Ajaran</td><td>: <strong>2026/2027</strong></td></tr>
+          <tr><td>Total Choice</td><td>: <strong>${listPG.length}</strong></td></tr>
+          <tr><td>Total Essay</td><td>: <strong>${listEssay.length}</strong></td></tr>
+        </table>
+      `;
+
+      if (listToRender.length === 0) {
+        container.innerHTML = `<div class="empty-state">Belum ada soal yang tersimpan untuk filter ini.</div>`;
+        return;
+      }
+
+      listPG.forEach((item, index) => { container.appendChild(createQuestionCard(item, index + 1)); });
+
+      if (listEssay.length > 0) {
+        const essayTitle = document.createElement('div');
+        essayTitle.className = 'section-divider';
+        essayTitle.style.marginTop = '24px';
+        essayTitle.style.marginBottom = '12px';
+        essayTitle.style.textAlign = 'center';
+        essayTitle.innerText = 'SOAL ESSAY';
+        container.appendChild(essayTitle);
+
+        listEssay.forEach((item, index) => { container.appendChild(createQuestionCard(item, index + 1)); });
+      }
+    }
+
+    function createQuestionCard(item, number) {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      
+      const currentCetak = item.cetakUntuk || '';
+      
+      let contentHTML = `
+        <div class="action-buttons">
+          <select class="cetak-select" data-key="${item.firebaseKey}">
+            <option value="">- Pilih Cetak -</option>
+            <option value="PH" ${currentCetak === 'PH' ? 'selected' : ''}>PH</option>
+            <option value="PTS" ${currentCetak === 'PTS' ? 'selected' : ''}>PTS</option>
+            <option value="PAS" ${currentCetak === 'PAS' ? 'selected' : ''}>PAS</option>
+            <option value="Ketiganya" ${currentCetak === 'Ketiganya' ? 'selected' : ''}>Ketiganya</option>
+          </select>
+          <button class="btn-sm btn-edit" onclick="bs_editQuestion('${item.firebaseKey}')" title="Edit Soal">✏️ Edit</button>
+          <button class="btn-sm btn-delete" onclick="bs_deleteQuestion('${item.firebaseKey}')" title="Hapus Soal">🗑️ Hapus</button>
+        </div>
+        <div class="question-text">${number}. ${escapeHtml(item.question)}</div>
+      `;
+
+      if (item.gambar) {
+        contentHTML += `
+          <div class="question-image-box">
+            <img src="${escapeHtml(item.gambar)}" alt="Gambar Pendukung Soal" referrerpolicy="no-referrer" onerror="this.onerror=null; this.alt='Gambar tidak dapat dimuat, pastikan link valid dan dapat diakses publik.'">
+          </div>
+        `;
+      }
+
+      if (item.type === 'pg') {
+        contentHTML += `<ul class="options-list">`;
+        for (let key in item.options) {
+          if (item.options[key]) {
+            const isCorrect = key === item.answer;
+            contentHTML += `<li class="${isCorrect ? 'correct' : ''}"><strong>${key}.</strong> ${escapeHtml(item.options[key])} ${isCorrect ? '✓' : ''}</li>`;
+          }
+        }
+        contentHTML += `</ul>`;
+      } else if (item.answer) {
+        contentHTML += `<div class="key-box"><strong>Kunci:</strong><br>${escapeHtml(item.answer)}</div>`;
+      }
+
+      contentHTML += `
+        <div class="timestamp-tag">
+          <span>⏱️ Waktu Input: ${escapeHtml(item.waktuInput || '-')}</span>
+        </div>
+      `;
+
+      card.innerHTML = contentHTML;
+      return card;
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    const downloadModal = document.getElementById('downloadModal');
+    const btnDownloadBtn = document.getElementById('btnDownloadBtn');
+    const btnCancelDownload = document.getElementById('btnCancelDownload');
+    const btnConfirmDownload = document.getElementById('btnConfirmDownload');
+    const downloadUserSelect = document.getElementById('downloadUserSelect');
+    const inputDownloadPassword = document.getElementById('inputDownloadPassword');
+
+    btnDownloadBtn.addEventListener('click', () => {
+      downloadModal.classList.add('show');
+      downloadUserSelect.value = '';
+      inputDownloadPassword.value = '';
+    });
+
+    btnCancelDownload.addEventListener('click', () => { downloadModal.classList.remove('show'); });
+
+    btnConfirmDownload.addEventListener('click', () => {
+      const selectedUser = downloadUserSelect.value;
+      const inputPass = inputDownloadPassword.value.trim();
+
+      if (!selectedUser) return alert('Silakan pilih nama Anda!');
+      if (!inputPass) return alert('Password wajib diisi!');
+
+      const correctPass = stafAuthMap[selectedUser];
+      if (inputPass !== correctPass) {
+        inputDownloadPassword.value = '';
+        inputDownloadPassword.focus();
+        return alert('Password salah! Akses ditolak.');
+      }
+
+      downloadModal.classList.remove('show');
+
+      const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      
+      const now = new Date();
+      const hari = namaHari[now.getDay()];
+      const tanggal = now.getDate();
+      const bulan = namaBulan[now.getMonth()];
+      const tahun = now.getFullYear();
+      const jam = String(now.getHours()).padStart(2, '0');
+      const menit = String(now.getMinutes()).padStart(2, '0');
+
+      const waktuLengkap = `${hari}, ${tanggal} ${bulan} ${tahun}, | ${jam}:${menit} WIB`;
+      const teksWA = `*DOWNLOAD SOAL-SOAL KBM* | IZY\n\nhttps://6aa7c0a451176842862ba54f--incomparable-clafoutis-47213c.netlify.app/\n\nData ini ditarik dari Apk. IZY pada ${waktuLengkap}.`;
+      const linkWA = `https://api.whatsapp.com/send?text=${encodeURIComponent(teksWA)}`;
+      
+      window.location.href = linkWA;
+    });
+
+    const konfirmModal = document.getElementById('konfirmModal');
+    const btnKonfirmWA = document.getElementById('btnKonfirmWA');
+    const btnBatalKonfirm = document.getElementById('btnBatalKonfirm');
+    const btnKirimKonfirm = document.getElementById('btnKirimKonfirm');
+    const pilihJenisKonfirm = document.getElementById('pilihJenisKonfirm');
+
+    btnKonfirmWA.addEventListener('click', () => {
+      konfirmModal.classList.add('show');
+    });
+
+    btnBatalKonfirm.addEventListener('click', () => {
+      konfirmModal.classList.remove('show');
+    });
+
+    btnKirimKonfirm.addEventListener('click', () => {
+      const guru = filterGuru.value || '-';
+      const mapel = filterMapel.value || '-';
+      const kelas = filterKelas.value || '-';
+      const semester = filterSemester.value || '-';
+      const jenisPilihan = pilihJenisKonfirm.value;
+
+      let pgCount = 0;
+      let essayCount = 0;
+
+      filteredSoalList.forEach(item => {
+        const target = item.cetakUntuk || '';
+        if (target === jenisPilihan || target === 'Ketiganya') {
+          if (item.type === 'pg') pgCount++;
+          else if (item.type === 'essay') essayCount++;
+        }
+      });
+
+      const teksWA = `*KONFIRMASI PRINT SOAL ${jenisPilihan}*\nSemester ${semester} TA. 2026/2027\n\n_Assalaamu’alaikum Wr. Wb._\nUst, izin mengonfirmasi bahwa soal ${jenisPilihan} saya sebagai berikut:\n\n- *${guru}*\n- Mapel : ${mapel}\n- Kelas : ${kelas}\n-------------------------------\n- Choice : ${pgCount} soal\n- Essay : ${essayCount} soal\n\nDengan ini, soal tersebut dinyatakan siap untuk dicetak (print). Demikian konfirmasi ini disampaikan. _Syukron wa jazaakumullaahu khairan._ 🙏🏼`;
+      
+      const linkWA = `https://api.whatsapp.com/send?text=${encodeURIComponent(teksWA)}`;
+      window.open(linkWA, '_blank');
+      
+      konfirmModal.classList.remove('show');
+    });
+
+    addEssayItem();
+    
+  
+  })();
+  
+    (function() {
+      const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','f':'ᶠ','g':'ᵍ','h':'ʰ','i':'ⁱ','j':'ʲ','k':'ᵏ','l':'ˡ','m':'ᵐ','n':'ⁿ','o':'ᵒ','p':'ᵖ','r':'ʳ','s':'ˢ','t':'ᵗ','u':'ᵘ','v':'ᵛ','w':'ʷ','x':'ˣ','y':'ʸ','z':'ᶻ','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾'};
+      const SUB = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','a':'ₐ','e':'ₑ','h':'ₕ','i':'ᵢ','j':'ⱼ','k':'ₖ','l':'ₗ','m':'ₘ','n':'ₙ','o':'ₒ','p':'ₚ','r':'ᵣ','s':'ₛ','t':'ₜ','u':'ᵤ','v':'ᵥ','x':'ₓ','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎'};
+
+      let lastActiveTextarea = null;
+      let activeMathTarget = null;
+
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (t && (t.id === 'teksSoal' || (t.classList && t.classList.contains('essay-teks')))) {
+          lastActiveTextarea = t;
+        }
+      });
+
+      document.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.math-sym-btn, .math-toggle-btn')) e.preventDefault();
+      });
+
+      function resolveTargetFromTrigger(triggerBtn) {
+        const wrap = triggerBtn.closest('[data-scope]');
+        const scope = wrap ? (wrap.dataset.scope || 'default') : 'default';
+        if (scope === 'item') {
+          const item = triggerBtn.closest('.essay-item');
+          if (lastActiveTextarea && item && item.contains(lastActiveTextarea)) return lastActiveTextarea;
+          return item ? item.querySelector('.essay-teks') : null;
+        }
+        if (lastActiveTextarea && lastActiveTextarea.id === 'teksSoal') return lastActiveTextarea;
+        return document.getElementById('teksSoal');
+      }
+
+      function insertAtCursor(ta, text) {
+        if (!ta) return;
+        const s = (ta.selectionStart != null) ? ta.selectionStart : ta.value.length;
+        const e = (ta.selectionEnd != null) ? ta.selectionEnd : ta.value.length;
+        ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
+        const pos = s + text.length;
+        try { ta.setSelectionRange(pos, pos); } catch (err) {}
+        ta.focus();
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      function convertSelection(ta, map) {
+        if (!ta) return false;
+        const s = ta.selectionStart, e = ta.selectionEnd;
+        const warn = document.getElementById('mathModalWarn');
+        if (s == null || e == null || s === e) {
+          if (warn) warn.style.display = 'block';
+          return false;
+        }
+        if (warn) warn.style.display = 'none';
+        const sel = ta.value.slice(s, e);
+        const conv = sel.split('').map(c => map[c] || map[c.toLowerCase()] || c).join('');
+        ta.value = ta.value.slice(0, s) + conv + ta.value.slice(e);
+        try { ta.setSelectionRange(s, s + conv.length); } catch (err) {}
+        ta.focus();
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        return true;
+      }
+
+      function openMathModal(triggerBtn) {
+        activeMathTarget = resolveTargetFromTrigger(triggerBtn);
+        const warn = document.getElementById('mathModalWarn');
+        if (warn) warn.style.display = 'none';
+        const m = document.getElementById('mathModal');
+        if (m) m.classList.add('show');
+      }
+
+      function closeMathModal() {
+        const m = document.getElementById('mathModal');
+        if (m) m.classList.remove('show');
+      }
+
+      document.addEventListener('click', (ev) => {
+        if (ev.target.closest('#mathModalClose') || ev.target.id === 'mathModal') {
+          closeMathModal();
+          return;
+        }
+        const tgl = ev.target.closest('.math-toggle-btn');
+        if (tgl) {
+          openMathModal(tgl);
+          return;
+        }
+        const btn = ev.target.closest('.math-sym-btn');
+        if (btn) {
+          const ta = activeMathTarget;
+          let ok = false;
+          if (btn.dataset.action === 'superscript') ok = convertSelection(ta, SUP);
+          else if (btn.dataset.action === 'subscript') ok = convertSelection(ta, SUB);
+          else if (btn.dataset.insert) { insertAtCursor(ta, btn.dataset.insert); ok = true; }
+          if (ok) closeMathModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMathModal();
+      });
+    })();
+  
+}
 
 </script>
 </body>
