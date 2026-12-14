@@ -4982,6 +4982,632 @@ body.full-page-view #view-monitoring-ujian .wrap {
     border-radius: 0; min-height: calc(100vh - 80px);
 }
 
+
+/* === VIEW: CEK JURNAL & RANKING KELAS === */
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal {
+      --tosca-dark: #00695c;
+      --tosca-mid: #00897b;
+      --tosca-light: #e0f2f1;
+      --tosca-accent: #b2dfdb;
+      --white: #ffffff;
+      --text-main: #334155;
+      --border: #cbd5e1;
+    }
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .container { width: 100%; padding: 15px 10px 0 10px; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .dashboard-sticky { background-color: var(--white); }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal #tableContainer { padding-bottom: 15px; }
+
+
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal h1 {
+      text-align: center; color: var(--tosca-dark); font-size: 16px; margin-top: 5px;
+      border-bottom: 2px solid var(--tosca-accent); padding-bottom: 15px; text-transform: uppercase;
+    }
+
+
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .time-warning-box {
+      background-color: #fff3cd; color: #856404; padding: 12px; border: 1px solid #ffeeba;
+      border-radius: 6px; margin-bottom: 15px; text-align: center; font-weight: 500;
+      font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .time-warning-box.closed { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+
+
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .filter-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .filter-section { display: flex; flex-wrap: nowrap; gap: 6px; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .filter-section select {
+      flex: 1; min-width: 0; padding: 9px 6px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 12px; font-weight: 600; outline: none; color: var(--text-main); background: #f8fafc;
+    }
+
+
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .btn-refresh {
+      flex: 0 0 auto; padding: 0 12px; border: 1px solid var(--tosca-mid); border-radius: 6px;
+      background: var(--white); color: var(--tosca-dark); font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .btn-refresh:hover { background: var(--tosca-light); }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .btn-refresh:disabled { opacity: 0.5; cursor: not-allowed; }
+
+
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 0; table-layout: fixed; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal th, #view-cek-jurnal td { padding: 10px 5px; text-align: left; border-bottom: 1px solid #f1f5f9; word-wrap: break-word; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal th { background-color: var(--tosca-mid); color: var(--white); font-size: 11px; text-transform: uppercase; position: sticky; top: 0; z-index: 5; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal tr:nth-child(even) { background-color: #f8fafc; }
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .status-icon { font-size: 16px; text-align: center; font-weight: bold; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .status-ok { color: #16a34a; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .status-no { color: #dc2626; }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .loading-info { text-align: center; padding: 20px; font-weight: bold; color: var(--tosca-mid); }
+
+
+ 
+ 
+ 
+ 
+#view-cek-jurnal .no-data { text-align: center; padding: 20px; color: #94a3b8; font-style: italic; }
+
+
+ 
+ 
+#view-cek-jurnal { background: #fff; min-height: calc(100vh - 80px); font-size: 13px; color: #334155; }
+#view-cek-jurnal .cj-top-row { position: relative; display: flex; align-items: center; justify-content: center; }
+#view-cek-jurnal .cj-back-btn {
+    position: absolute; left: 0; top: 4px; background: #e0f2f1; color: #00695c;
+    border: 1px solid #b2dfdb; border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+#view-cek-jurnal h1 { padding-left: 72px; padding-right: 72px; width: 100%; }
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas { 
+            --tosca: #008080; 
+            --tosca-dark: #005a5a; 
+            --bg: #f4f7f6; 
+        }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .header { 
+            background: linear-gradient(135deg, var(--tosca), var(--tosca-dark)); 
+            color: white; 
+            padding: 18px 12px; 
+            text-align: center; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .header h1 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .header p { margin: 4px 0 0 0; font-size: 11px; opacity: 0.8; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .header .badge-tp { background: white; color: var(--tosca-dark); display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; margin-top: 6px; }
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .container { width: 100%; max-width: 100%; padding: 12px 8px; margin: auto; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .filter-container { 
+            display: flex; 
+            gap: 8px; 
+            margin-bottom: 12px; 
+        }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .select-custom { 
+            flex: 1; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 13px; 
+            font-weight: 600; 
+            outline: none; 
+            background-color: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+            font-family: 'Inter', sans-serif;
+        }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .select-custom:focus { border-color: var(--tosca); }
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .card-kelas {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            width: 100%;
+        }
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .card-header-kelas {
+            padding: 10px 12px;
+            font-weight: 700;
+            font-size: 13px;
+            color: white;
+            background: var(--tosca-dark);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas th { background: #f8faf9; color: #666; padding: 8px 4px; text-align: center; font-size: 10px; text-transform: uppercase; border-bottom: 1px solid #eee; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas td { padding: 11px 4px; border-bottom: 1px solid #eee; text-align: center; }
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .col-rank { width: 14%; font-weight: 800; color: #666; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .col-nama { width: 50%; text-align: left; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .col-jumlah { width: 18%; color: #444; font-size: 11px; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .col-rata { width: 18%; font-weight: bold; background: #f0f8f8; color: var(--tosca-dark); font-size: 11px; }
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas tr:nth-child(1) .col-rank { color: #d4af37; font-size: 14px; }
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas tr:nth-child(2) .col-rank { color: #aaa9ad; font-size: 14px; }
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas tr:nth-child(3) .col-rank { color: #b08d57; font-size: 14px; }
+ 
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas tr:hover { background-color: #fafafa; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas tr:last-child td { border-bottom: none; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .loading { padding: 40px 10px; text-align: center; color: #666; font-size: 13px; font-weight: 600; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .empty-row { padding: 20px 10px; text-align: center; color: #999; font-style: italic; font-size: 12px; }
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#view-ranking-kelas .sync-badge { font-size: 10px; text-align: center; color: #008080; margin-bottom: 6px; display: none; font-weight: 600; }
+
+
+ 
+ 
+ 
+ 
+#view-ranking-kelas { min-height: calc(100vh - 80px); }
+#view-ranking-kelas .header { position: relative; padding-left: 74px; padding-right: 74px; }
+#view-ranking-kelas .rk-back-btn {
+    position: absolute; left: 10px; top: 14px; background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 8px;
+    padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+
 </style>
 </head>
 <body>
@@ -5829,7 +6455,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 10. Ranking Kelas -->
-    <div class="menu-item" onclick="window.open('https://6b1b5f285a98a7e7924e1acc--funny-babka-440b96.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('ranking-kelas', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="24" ry="3.8" fill="#0f172a" opacity="0.14"/>
@@ -5902,7 +6528,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 14. Cek Jurnal -->
-    <div class="menu-item" onclick="window.open('https://6b18e098578ef564cd8e547c--startling-cannoli-9a6180.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('cek-jurnal', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="31" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -7519,6 +8145,97 @@ body.full-page-view #view-monitoring-ujian .wrap {
 </div>
 
 <div id="customToastWrap" class="custom-toast-wrap" aria-live="polite"></div>
+</div>
+
+<!-- ==================== VIEW 21: CEK JURNAL KBM ==================== -->
+<div id="view-cek-jurnal" class="spa-view">
+<div class="container">
+    <div class="dashboard-sticky">
+      <div class="cj-top-row"><button type="button" class="cj-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button><h1 id="mainTitle">Cek Kepatuhan Jurnal KBM</h1></div>
+      <div id="timeWarningBox" class="time-warning-box">
+        <span id="timeWarningText">Menghitung sisa waktu...</span>
+      </div>
+      <div class="filter-grid">
+        <div class="filter-section">
+          <select id="tpSelect" title="Tahun Pelajaran"></select>
+          <select id="semesterSelect" title="Semester">
+            <option value="Ganjil">Semester Ganjil</option>
+            <option value="Genap">Semester Genap</option>
+          </select>
+          <select id="bulanSelect" title="Bulan"></select>
+        </div>
+        <div class="filter-section">
+          <select id="guruSelect">
+            <option value="">-- Tunggu Sebentar...</option>
+          </select>
+          <button type="button" id="cjBtnRefresh" class="btn-refresh" title="Muat Ulang Data">🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading-info">Memuat data dari database...</div>
+
+    <div id="tableContainer" style="display: none; width: 100%;">
+      <table id="resultTable">
+        <thead id="tableHead"></thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 22: RANKING KELAS ==================== -->
+<div id="view-ranking-kelas" class="spa-view">
+<div class="header">
+    <button type="button" class="rk-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <h1>PERINGKAT KELAS SANTRI IZY</h1>
+    <p>PONDOK PESANTREN IBNUL JAUZY - LANGKAT</p>
+    <div class="badge-tp">SEMESTER GANJIL - TP. 2026/2027</div>
+</div>
+
+<div class="container">
+    <div class="filter-container">
+        <select id="rkSelectKelas" class="select-custom" onchange="handleFilterChange()">
+            <option value="7">Kelas 7</option>
+            <option value="8">Kelas 8</option>
+            <option value="9">Kelas 9</option>
+            <option value="10">Kelas 10</option>
+            <option value="11">Kelas 11</option>
+            <option value="12">Kelas 12</option>
+        </select>
+        <select id="selectGender" class="select-custom" onchange="handleFilterChange()">
+            <option value="L">PUTRA</option>
+            <option value="P">PUTRI</option>
+            <option value="GABUNGAN">GABUNGAN</option>
+        </select>
+    </div>
+
+    <div id="syncBadge" class="sync-badge">Memperbarui data terbaru...</div>
+
+    <div id="loadingState" class="loading">
+        Memuat peringkat kelas...
+    </div>
+
+    <div id="mainContent" style="display: none;">
+        <div class="card-kelas">
+            <div class="card-header-kelas" id="tableHeaderTitle">
+                KELAS 7 PUTRA
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-rank">Rank</th>
+                        <th class="col-nama">Nama Santri</th>
+                        <th class="col-jumlah">Jumlah</th>
+                        <th class="col-rata">Rata"</th>
+                    </tr>
+                </thead>
+                <tbody id="rkTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 </div>
 
 <!-- TEMPLATE GAME 8: IZY PESAWAT -->
@@ -9394,7 +10111,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     function switchMainView(viewName, event) {
         if (event) event.preventDefault();
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'ranking-kelas'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -9459,6 +10176,10 @@ body.full-page-view #view-monitoring-ujian .wrap {
                 adzanInitialized = true;
                 loadAdzan();
             }
+        } else if (viewName === 'cek-jurnal') {
+            initCekJurnalView();
+        } else if (viewName === 'ranking-kelas') {
+            initRankingKelasView();
         } else if (viewName === 'santri-berprestasi') {
             initSantriBerprestasiView();
         } else if (viewName === 'rekap-nilai-mapel') {
@@ -18434,6 +19155,934 @@ Ustadz/ah, saya mau tanya tentang :
     }
 
     loadMapelList();
+
+    }
+
+
+
+    let cekJurnalInitialized = false;
+    function initCekJurnalView() {
+        if (cekJurnalInitialized) return;
+        cekJurnalInitialized = true;
+
+
+
+    function formatWaktuDetailWIB(dateObj) {
+      const d = dateObj || new Date();
+      const wib = new Date(d.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      const yyyy = wib.getFullYear();
+      const mm = String(wib.getMonth() + 1).padStart(2, '0');
+      const dd = String(wib.getDate()).padStart(2, '0');
+      const hh = String(wib.getHours()).padStart(2, '0');
+      const min = String(wib.getMinutes()).padStart(2, '0');
+      const ss = String(wib.getSeconds()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss} WIB`;
+    }
+
+    function parseTimestampToDate(ts) {
+      if (!ts) return null;
+      if (typeof ts === 'number') return new Date(ts);
+      const str = String(ts).trim();
+      if (/^\d+$/.test(str)) return new Date(Number(str));
+      // Handle "YYYY-MM-DD HH:mm:ss WIB" or ISO string
+      const cleaned = str.replace(/\s*WIB$/i, '').replace(' ', 'T');
+      const d = new Date(cleaned);
+      return isNaN(d) ? null : d;
+    }
+
+    function getDefaultTpSemester(dateObj) {
+      const d = dateObj || new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      if (m >= 7) {
+        return { tp: `TP.${y}/${y + 1}`, semester: "Ganjil" };
+      } else {
+        return { tp: `TP.${y - 1}/${y}`, semester: "Genap" };
+      }
+    }
+
+    function getDaftarTahunPelajaran() {
+      return ["TP.2026/2027"];
+    }
+
+    function getBulanByTpSemester(tpStr, semesterStr) {
+      const match = String(tpStr || "").match(/TP\.(\d{4})\/(\d{4})/);
+      const startY = match ? parseInt(match[1], 10) : 2026;
+      const endY = match ? parseInt(match[2], 10) : 2027;
+      const namaBulan = [
+        "JAN", "FEB", "MAR", "APR", "MEI", "JUN",
+        "JUL", "AGU", "SEP", "OKT", "NOV", "DES"
+      ];
+      const result = [];
+      if (semesterStr === "Ganjil") {
+        for (let m = 7; m <= 12; m++) {
+          result.push({
+            value: `${startY}-${String(m).padStart(2, '0')}`,
+            label: `${namaBulan[m - 1]}-${startY}`
+          });
+        }
+      } else {
+        for (let m = 1; m <= 6; m++) {
+          result.push({
+            value: `${endY}-${String(m).padStart(2, '0')}`,
+            label: `${namaBulan[m - 1]}-${endY}`
+          });
+        }
+      }
+      return result;
+    }
+
+    function syncBulanDropdownCek(preferCurrentBulan = false) {
+      const tpSelect = document.getElementById("tpSelect");
+      const semesterSelect = document.getElementById("semesterSelect");
+      const bulanSelect = document.getElementById("bulanSelect");
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      const currentValue = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const prevVal = bulanSelect.value;
+
+      const list = getBulanByTpSemester(tpSelect.value, semesterSelect.value);
+      bulanSelect.innerHTML = "";
+      list.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.value;
+        opt.textContent = item.label;
+        bulanSelect.appendChild(opt);
+      });
+
+      if (preferCurrentBulan && list.some(x => x.value === currentValue)) {
+        bulanSelect.value = currentValue;
+      } else if (prevVal && list.some(x => x.value === prevVal)) {
+        bulanSelect.value = prevVal;
+      } else if (list.length > 0) {
+        bulanSelect.value = list[0].value;
+      }
+    }
+
+    (function initTpSemesterBulanCek() {
+      const tpSelect = document.getElementById("tpSelect");
+      const semesterSelect = document.getElementById("semesterSelect");
+      const def = getDefaultTpSemester();
+      const daftarTp = getDaftarTahunPelajaran();
+      tpSelect.innerHTML = "";
+      daftarTp.forEach(tp => {
+        const opt = document.createElement("option");
+        opt.value = tp;
+        opt.textContent = tp;
+        tpSelect.appendChild(opt);
+      });
+      tpSelect.value = def.tp;
+      semesterSelect.value = def.semester;
+      syncBulanDropdownCek(true);
+    })();
+
+    const JURNAL_DB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const JADWAL_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    let jadwalData = {};
+    let jurnalArray = [];
+    let jurnalCacheByBulan = {};
+    let guruList = new Set();
+    let usedJurnalTracker = new Set();
+    let isJadwalLoaded = false;
+
+    const START_DATE = new Date("2026-07-14T00:00:00");
+    const namaHariArr = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+    const tpSelect = document.getElementById("tpSelect");
+    const semesterSelect = document.getElementById("semesterSelect");
+    const guruSelect = document.getElementById("guruSelect");
+    const bulanSelect = document.getElementById("bulanSelect");
+    const btnRefresh = document.getElementById("cjBtnRefresh");
+    const resultBody = document.getElementById("resultBody");
+    const tableHead = document.getElementById("tableHead");
+    const loading = document.getElementById("loading");
+    const tableContainer = document.getElementById("tableContainer");
+    const mainTitle = document.getElementById("mainTitle");
+
+    const initialDayOfWeek = new Date().getDay();
+    if (initialDayOfWeek === 5) mainTitle.textContent = "EVALUASI HARI KAMIS";
+    else if (initialDayOfWeek === 0) mainTitle.textContent = "EVALUASI HARI SABTU";
+    else mainTitle.textContent = "CEK KEPATUHAN JURNAL KBM";
+
+    startCountdown();
+
+    function getTargetDateHarian() {
+      const now = new Date();
+      const targetDate = new Date();
+      const dayOfWeek = now.getDay();
+      if (dayOfWeek === 5 || dayOfWeek === 0) targetDate.setDate(targetDate.getDate() - 1);
+
+      const year = targetDate.getFullYear();
+      const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+      const date = String(targetDate.getDate()).padStart(2, '0');
+
+      return { targetDate, dayOfWeek, targetDateStr: `${year}-${month}-${date}`, bulanStr: `${year}-${month}` };
+    }
+
+    async function muatJurnalBulan(bulanStr, forceReload = false) {
+      if (!forceReload && jurnalCacheByBulan[bulanStr]) {
+        return jurnalCacheByBulan[bulanStr];
+      }
+
+      const res = await fetch(`${JURNAL_DB_URL}/jurnal_kbm/${encodeURIComponent(bulanStr)}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rawObj = await res.json();
+
+      const parsed = [];
+      if (rawObj && typeof rawObj === 'object') {
+        Object.values(rawObj).forEach(item => {
+          if (!item || !item.guru || !item.tanggal) return;
+          parsed.push({
+            tanggal: String(item.tanggal).split('T')[0],
+            guru: item.guru,
+            mapel: item.mapel || "",
+            kelas: item.kelas || "",
+            timestamp: item.timestamp || 0
+          });
+        });
+      }
+
+      jurnalCacheByBulan[bulanStr] = parsed;
+      return parsed;
+    }
+
+    async function muatJadwal() {
+      const res = await fetch(`${JADWAL_DB_URL}/jam_mapel.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      jadwalData = {};
+      guruList.clear();
+
+      function getBlokWaktu(w) {
+        if (!w) return "";
+        if (w.includes("08.00") || w.includes("08.40")) return "1";
+        if (w.includes("09.35") || w.includes("10.15")) return "2";
+        if (w.includes("11.10") || w.includes("11.50")) return "3";
+        if (w.includes("13.30") || w.includes("14.10")) return "4";
+        return w;
+      }
+
+      if (data && typeof data === 'object') {
+        Object.values(data).forEach(item => {
+          if (!item || !item.namaGuru) return;
+          const guruName = item.namaGuru;
+          const hari = item.hari;
+          const mapel = item.namaMapel || "-";
+          const kelas = item.kelas || "-";
+          const waktuBlok = getBlokWaktu(item.jamMasuk || "");
+
+          guruList.add(guruName);
+
+          if (!jadwalData[guruName]) jadwalData[guruName] = {};
+          if (!jadwalData[guruName][hari]) jadwalData[guruName][hari] = [];
+
+          const exists = jadwalData[guruName][hari].find(x => x.originalMapel === mapel && x.kelas === kelas && x.waktu === waktuBlok);
+          if (!exists) {
+            jadwalData[guruName][hari].push({ mapel, originalMapel: mapel, kelas, waktu: waktuBlok });
+          }
+        });
+
+        for (const guru in jadwalData) {
+          for (const hari in jadwalData[guru]) {
+            const frekuensi = {};
+            jadwalData[guru][hari].forEach(jadwal => {
+              const kunci = jadwal.kelas + "_" + jadwal.originalMapel;
+              frekuensi[kunci] = (frekuensi[kunci] || 0) + 1;
+            });
+
+            let sesiKe = 1;
+            jadwalData[guru][hari].forEach(jadwal => {
+              const kunci = jadwal.kelas + "_" + jadwal.originalMapel;
+              if (frekuensi[kunci] > 1) {
+                if (jadwal.waktu) jadwal.mapel = `${jadwal.originalMapel} (${jadwal.waktu})`;
+                else { jadwal.mapel = `${jadwal.originalMapel} (Sesi ${sesiKe})`; sesiKe++; }
+              }
+            });
+
+            jadwalData[guru][hari].sort((a, b) => (a.waktu || "99").localeCompare(b.waktu || "99"));
+          }
+        }
+      }
+
+      updateGuruDropdown();
+      isJadwalLoaded = true;
+    }
+
+    function updateGuruDropdown() {
+      const currentVal = guruSelect.value;
+      guruSelect.innerHTML = '<option value="">-- Pilih Nama Anda --</option>';
+      Array.from(guruList).sort().forEach(guru => {
+        const opt = document.createElement("option");
+        opt.value = guru;
+        opt.textContent = guru;
+        guruSelect.appendChild(opt);
+      });
+      if (currentVal) guruSelect.value = currentVal;
+    }
+
+    async function initApp() {
+      loading.style.display = "block";
+      loading.textContent = "Memuat data jadwal & jurnal...";
+      tableContainer.style.display = "none";
+      btnRefresh.disabled = true;
+
+      try {
+        const bulanAwal = getTargetDateHarian().bulanStr;
+        await Promise.all([muatJadwal(), muatJurnalBulan(bulanAwal)]);
+        await handleRenderChoice(false);
+      } catch (err) {
+        console.error("Gagal memuat data awal:", err);
+        loading.style.display = "block";
+        loading.style.color = "#dc2626";
+        loading.textContent = "Gagal memuat data dari server: " + err.message;
+      } finally {
+        btnRefresh.disabled = false;
+      }
+    }
+
+    function cleanText(str) {
+      return (str || "").toString().toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function isMatchFlexible(str1, str2) {
+      const s1 = cleanText(str1);
+      const s2 = cleanText(str2);
+      if (!s1 || !s2) return false;
+      return s1.includes(s2) || s2.includes(s1);
+    }
+
+    function isMatchKelas(kelasJadwal, kelasRPP) {
+      let j = (kelasJadwal || "").toString().toLowerCase().trim();
+      let r = (kelasRPP || "").toString().toLowerCase().trim();
+      if (j === r) return true;
+      let numJ = j.match(/\d+/);
+      let numR = r.match(/\d+/);
+      if (numJ && numR && numJ[0] !== numR[0]) return false;
+      if (numJ && (numJ[0] === '10' || numJ[0] === '11' || numJ[0] === '12')) return true;
+      let cleanJ = j.replace(/\s+/g, '');
+      let cleanR = r.replace(/\s+/g, '');
+      return cleanJ.includes(cleanR) || cleanR.includes(cleanJ);
+    }
+
+    function getStatusJurnal(targetDateStr, guruName, jadwalItem) {
+      const mapelTarget = jadwalItem.originalMapel || jadwalItem.mapel;
+      const matchedIndex = jurnalArray.findIndex((jurnal, index) => {
+        if (usedJurnalTracker.has(index)) return false;
+        if (jurnal.tanggal !== targetDateStr) return false;
+        return isMatchFlexible(guruName, jurnal.guru)
+          && isMatchFlexible(mapelTarget, jurnal.mapel)
+          && isMatchKelas(jadwalItem.kelas, jurnal.kelas);
+      });
+
+      if (matchedIndex === -1) return "NONE";
+      usedJurnalTracker.add(matchedIndex);
+
+      const matchedJurnal = jurnalArray[matchedIndex];
+      if (matchedJurnal.timestamp) {
+        const dTs = parseTimestampToDate(matchedJurnal.timestamp);
+        if (dTs) {
+          const jamInput = dTs.getHours();
+          if (jamInput >= 23 || jamInput < 8) return "LATE";
+        }
+      }
+      return "OK";
+    }
+
+    async function handleRenderChoice(forceReload = false) {
+      if (!isJadwalLoaded) return;
+
+      const targetBulan = !guruSelect.value ? getTargetDateHarian().bulanStr : bulanSelect.value;
+
+      if (forceReload || !jurnalCacheByBulan[targetBulan]) {
+        loading.style.display = "block";
+        loading.style.color = "";
+        loading.textContent = "Memuat data jurnal...";
+        tableContainer.style.display = "none";
+        btnRefresh.disabled = true;
+      }
+
+      try {
+        jurnalArray = await muatJurnalBulan(targetBulan, forceReload);
+        loading.style.display = "none";
+        tableContainer.style.display = "block";
+        if (!guruSelect.value) renderRingkasanHarian();
+        else renderTable();
+      } catch (err) {
+        console.error("Gagal memuat jurnal:", err);
+        loading.style.display = "block";
+        loading.style.color = "#dc2626";
+        loading.textContent = "Gagal memuat data dari Firebase: " + err.message;
+        tableContainer.style.display = "none";
+      } finally {
+        btnRefresh.disabled = false;
+      }
+    }
+
+    function renderRingkasanHarian() {
+      usedJurnalTracker.clear();
+      resultBody.innerHTML = "";
+      window.scrollTo(0, 0);
+
+      const now = new Date();
+      let targetDate = new Date();
+      const dayOfWeek = now.getDay();
+      if (dayOfWeek === 5 || dayOfWeek === 0) targetDate.setDate(targetDate.getDate() - 1);
+
+      tableHead.innerHTML = `
+        <tr>
+          <th width="35%">Nama Guru</th>
+          <th width="15%" style="text-align: center;">Kelas</th>
+          <th width="35%">Mata Pelajaran</th>
+          <th width="15%" style="text-align: center;">Status</th>
+        </tr>
+      `;
+
+      const year = targetDate.getFullYear();
+      const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+      const date = String(targetDate.getDate()).padStart(2, '0');
+      const targetDateStr = `${year}-${month}-${date}`;
+      const targetDayName = namaHariArr[targetDate.getDay()];
+
+      let hasData = false;
+      Array.from(guruList).sort().forEach(guru => {
+        const jadwalTarget = (jadwalData[guru] && jadwalData[guru][targetDayName]) ? jadwalData[guru][targetDayName] : [];
+        jadwalTarget.forEach(jadwalItem => {
+          const status = getStatusJurnal(targetDateStr, guru, jadwalItem);
+          if (status === "NONE" || status === "LATE") {
+            hasData = true;
+            const labelSilang = status === "LATE" ? "❌<div style='font-size:9px; font-weight:normal; color:#dc2626;'>Lewat 23:00</div>" : "❌";
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong>${guru}</strong></td>
+              <td style="text-align: center;">${jadwalItem.kelas}</td>
+              <td>${jadwalItem.mapel}</td>
+              <td class="status-icon status-no">${labelSilang}</td>
+            `;
+            resultBody.appendChild(tr);
+          }
+        });
+      });
+
+      if (!hasData) {
+        let noDataMsg = "Hebat! Hari ini semua guru sudah melengkapi jurnal. 🎉";
+        if (dayOfWeek === 5) noDataMsg = "Laporan hari Kamis, sebagai evaluasi bagi guru.";
+        else if (dayOfWeek === 0) noDataMsg = "Laporan hari Sabtu, sebagai evaluasi bagi guru.";
+        resultBody.innerHTML = `<tr><td colspan="4" class="no-data">${noDataMsg}</td></tr>`;
+      }
+    }
+
+    function renderTable() {
+      usedJurnalTracker.clear();
+      resultBody.innerHTML = "";
+      window.scrollTo(0, 0);
+      tableHead.innerHTML = `
+        <tr>
+          <th width="24%">Tanggal</th>
+          <th width="16%" style="text-align: center;">Kelas</th>
+          <th width="45%">Mata Pelajaran</th>
+          <th width="15%" style="text-align: center;">Status</th>
+        </tr>
+      `;
+
+      const selectedBulan = bulanSelect.value;
+      const selectedGuru = guruSelect.value;
+      const [year, month] = selectedBulan.split('-');
+      const daysInMonth = new Date(year, month, 0).getDate();
+      let hasData = false;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${month}-${String(d).padStart(2, '0')}`;
+        const currentDate = new Date(`${dateStr}T00:00:00`);
+        if (currentDate < START_DATE) continue;
+
+        const hariName = namaHariArr[currentDate.getDay()];
+        const jadwalHariIni = (jadwalData[selectedGuru] && jadwalData[selectedGuru][hariName]) ? jadwalData[selectedGuru][hariName] : [];
+
+        if (jadwalHariIni.length > 0) {
+          jadwalHariIni.forEach(jadwalItem => {
+            hasData = true;
+            const status = getStatusJurnal(dateStr, selectedGuru, jadwalItem);
+            let iconHTML = "";
+            if (status === "OK") iconHTML = `<td class="status-icon status-ok">✅</td>`;
+            else if (status === "LATE") iconHTML = `<td class="status-icon status-no" style="line-height:1;">❌<br><span style="font-size:9px; font-weight:normal;">(Lewat Waktu)</span></td>`;
+            else iconHTML = `<td class="status-icon status-no">❌</td>`;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${dateStr}</td>
+              <td style="text-align: center;"><strong>${jadwalItem.kelas}</strong></td>
+              <td>${jadwalItem.mapel}</td>
+              ${iconHTML}
+            `;
+            resultBody.appendChild(tr);
+          });
+        }
+      }
+
+      if (!hasData) {
+        resultBody.innerHTML = `<tr><td colspan="4" class="no-data">Tidak ada jadwal KBM untuk <b>${selectedGuru}</b> di bulan ini.</td></tr>`;
+      }
+    }
+
+    function startCountdown() {
+      const timeWarningBox = document.getElementById("timeWarningBox");
+      const timeWarningText = document.getElementById("timeWarningText");
+
+      setInterval(() => {
+        if (window.currentMainView !== "cek-jurnal") return;
+        const now = new Date();
+        const dayOfWeek = now.getDay();
+        if (dayOfWeek === 0 || dayOfWeek === 5) {
+          timeWarningBox.style.display = "none";
+          return;
+        }
+        timeWarningBox.style.display = "block";
+
+        const target = new Date();
+        target.setHours(23, 0, 0, 0);
+        const diff = target - now;
+
+        if (diff <= 0) {
+          timeWarningBox.className = "time-warning-box closed";
+          timeWarningText.innerHTML = "Sudah Pkl. 23:00 WIB. Input jurnal KBM hari ini <strong>Ditutup</strong>.";
+        } else {
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const minutes = Math.floor((diff / 1000 / 60) % 60);
+          const seconds = Math.floor((diff / 1000) % 60);
+          timeWarningBox.className = "time-warning-box";
+          timeWarningText.innerHTML = `Sisa Waktu Input Jurnal: <strong>${String(hours).padStart(2, '0')} Jam ${String(minutes).padStart(2, '0')} Menit ${String(seconds).padStart(2, '0')} Detik</strong>`;
+        }
+      }, 1000);
+    }
+
+    tpSelect.addEventListener("change", () => {
+      syncBulanDropdownCek(false);
+      if (guruSelect.value) handleRenderChoice(false);
+    });
+    semesterSelect.addEventListener("change", () => {
+      syncBulanDropdownCek(false);
+      if (guruSelect.value) handleRenderChoice(false);
+    });
+    guruSelect.addEventListener("change", () => handleRenderChoice(false));
+    bulanSelect.addEventListener("change", () => { if (guruSelect.value) handleRenderChoice(false); });
+    btnRefresh.addEventListener("click", () => handleRenderChoice(true));
+
+    initApp();
+  
+    }
+
+
+    let rankingKelasInitialized = false;
+    function initRankingKelasView() {
+        if (rankingKelasInitialized) return;
+        rankingKelasInitialized = true;
+
+    // Gunakan REST API langsung (tanpa memuat SDK Firebase & tanpa tunggu handshake WebSocket)
+    const DB_KBM_URL = "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_BIO_URL = "https://biodata-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const CACHE_KEY_PREFIX = "izy_rank_kelas_v3_";
+
+    let masterData = {};
+    let globalRankingData = {};
+    const loadedClasses = {};
+    let baseDataPromise = null;
+
+    const namaDihilangkan = [
+        "muhammad ulil albab",
+        "fatir al-fachri",
+        "nama santri lainnya"
+    ];
+
+    const toTitleCase = (str) => {
+        if (!str) return "";
+        let text = str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        if (text.includes("Ja'Far")) {
+            text = text.replace("Ja'Far", "Ja'far");
+        }
+        return text;
+    };
+
+    async function fetchJson(url, timeoutMs = 12000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(url, { signal: controller.signal });
+            if (!res.ok) return null;
+            return await res.json();
+        } catch (err) {
+            console.warn("Fetch gagal:", url, err);
+            return null;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function bacaRecordsAka(node, out = []) {
+        if (!node || typeof node !== "object") return out;
+        if (node.nama !== undefined && node.skor !== undefined) {
+            out.push(node);
+            return out;
+        }
+        const vals = Object.values(node);
+        for (let i = 0; i < vals.length; i++) {
+            bacaRecordsAka(vals[i], out);
+        }
+        return out;
+    }
+
+    function hitungRankingUntukGKey(gKey) {
+        if (!masterData[gKey]) {
+            globalRankingData[gKey] = [];
+            return;
+        }
+        const mapelList = masterData[gKey].mapels;
+        const santriData = masterData[gKey].santri;
+        const santriKeys = Object.keys(santriData);
+
+        // Hitung max PH per mapel sekali saja (O(N*M), jauh lebih cepat)
+        const maxPhPerMapel = {};
+        for (let i = 0; i < mapelList.length; i++) {
+            const m = mapelList[i];
+            let maxC = 0;
+            for (let j = 0; j < santriKeys.length; j++) {
+                const c = (santriData[santriKeys[j]].ph[m] || []).length;
+                if (c > maxC) maxC = c;
+            }
+            maxPhPerMapel[m] = maxC || 1;
+        }
+
+        const totalMapel = mapelList.length || 1;
+
+        let rankFinal = santriKeys.map(namaKey => {
+            const s = santriData[namaKey];
+            let sumTotalRapor = 0;
+            let sumPHAvg = 0;
+            let sumPTS = 0;
+            let sumPAS = 0;
+
+            for (let i = 0; i < mapelList.length; i++) {
+                const m = mapelList[i];
+                const phArr = s.ph[m] || [];
+                let phSum = 0;
+                for (let k = 0; k < phArr.length; k++) phSum += phArr[k];
+                const avgPH = phSum / maxPhPerMapel[m];
+                const valPTS = s.pts[m] || 0;
+                const valPAS = s.pas[m] || 0;
+
+                sumPHAvg += avgPH;
+                sumPTS += valPTS;
+                sumPAS += valPAS;
+                sumTotalRapor += parseFloat(((avgPH + valPTS + valPAS) / 3).toFixed(1));
+            }
+
+            const avgTotalRapor = sumTotalRapor / totalMapel;
+            const totalKolomPeringkat = (sumPHAvg + sumPTS + sumPAS) / totalMapel;
+
+            return { 
+                nama: s.namaTampil, 
+                sortKey: totalKolomPeringkat, 
+                jumlah: sumTotalRapor,
+                mean: avgTotalRapor
+            };
+        });
+
+        rankFinal = rankFinal.filter(santri =>
+            !namaDihilangkan.includes(santri.nama.toLowerCase())
+        );
+
+        rankFinal.sort((a, b) => {
+            if (b.sortKey !== a.sortKey) return b.sortKey - a.sortKey;
+            return a.nama.localeCompare(b.nama);
+        });
+
+        globalRankingData[gKey] = rankFinal;
+    }
+
+    function simpanCacheKelas(kelas) {
+        try {
+            const payload = {
+                ts: Date.now(),
+                L: globalRankingData[`${kelas}L`] || [],
+                P: globalRankingData[`${kelas}P`] || []
+            };
+            localStorage.setItem(CACHE_KEY_PREFIX + kelas, JSON.stringify(payload));
+        } catch (e) {}
+    }
+
+    function bacaCacheKelas(kelas) {
+        try {
+            const raw = localStorage.getItem(CACHE_KEY_PREFIX + kelas);
+            if (!raw) return null;
+            return JSON.parse(raw);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function prosesBiodataDanMapel(dataBio, dataMapel) {
+        masterData = {};
+
+        function scanBiodata(obj) {
+            if (typeof obj === 'object' && obj !== null) {
+                if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri') && obj.namaSantri) {
+                    const namaRaw = String(obj.namaSantri).trim();
+                    const namaKey = namaRaw.toUpperCase();
+                    const namaTampil = toTitleCase(namaRaw);
+
+                    let kelasRaw = obj.sekarangKelas ? String(obj.sekarangKelas).trim() : "";
+                    const genderRaw = obj.kelamin ? String(obj.kelamin).trim().toLowerCase() : "";
+
+                    if (namaKey === "H. NAULI ARA") {
+                        kelasRaw = "11";
+                    }
+
+                    const klsNum = kelasRaw.replace(/\D/g, '');
+                    const jk = (genderRaw.startsWith('p') || genderRaw === 'putri') ? "P" : "L";
+
+                    if (klsNum) {
+                        const gKey = `${klsNum}${jk}`;
+                        if (!masterData[gKey]) {
+                            masterData[gKey] = { santri: {}, mapels: new Set() };
+                        }
+                        if (!masterData[gKey].santri[namaKey]) {
+                            masterData[gKey].santri[namaKey] = {
+                                namaTampil: namaTampil,
+                                ph: {}, pts: {}, pas: {}
+                            };
+                        }
+                    }
+                } else {
+                    for (const k in obj) scanBiodata(obj[k]);
+                }
+            }
+        }
+
+        if (dataBio) scanBiodata(dataBio);
+
+        if (dataMapel) {
+            Object.values(dataMapel).forEach(m => {
+                if (!m) return;
+                const kls = String(m.kelas || "").replace(/\D/g, '');
+                const jk = String(m.gender || "L").toUpperCase();
+                const namaMpl = String(m.mapel || "Lainnya").trim();
+                if (!kls) return;
+
+                if (jk === "SEMUA") {
+                    if (masterData[`${kls}L`]) masterData[`${kls}L`].mapels.add(namaMpl);
+                    if (masterData[`${kls}P`]) masterData[`${kls}P`].mapels.add(namaMpl);
+                } else {
+                    const gKey = `${kls}${jk.startsWith('P') ? 'P' : 'L'}`;
+                    if (masterData[gKey]) masterData[gKey].mapels.add(namaMpl);
+                }
+            });
+        }
+
+        Object.keys(masterData).forEach(gKey => {
+            masterData[gKey].mapels = Array.from(masterData[gKey].mapels).sort();
+        });
+    }
+
+    function gabungNilaiKelas(kelas, dataPH, dataPTS, dataPAS) {
+        const perTipe = { PH: dataPH, PTS: dataPTS, PAS: dataPAS };
+
+        ["PH", "PTS", "PAS"].forEach(type => {
+            if (!perTipe[type]) return;
+            const records = bacaRecordsAka(perTipe[type]);
+            for (let i = 0; i < records.length; i++) {
+                const v = records[i];
+                const klsNum = String(v.kelas || kelas).replace(/\D/g, '');
+                const jk = String(v.gender || "L").toUpperCase().startsWith('P') ? "P" : "L";
+                if (!klsNum) continue;
+
+                const gKey = `${klsNum}${jk}`;
+                if (!masterData[gKey]) {
+                    masterData[gKey] = { santri: {}, mapels: [] };
+                }
+
+                const namaRaw = String(v.nama || "NONAME").trim();
+                const namaKey = namaRaw.toUpperCase();
+                const mapel = String(v.mapel || "").trim();
+                const skor = parseInt(v.skor) || 0;
+                if (!mapel) continue;
+
+                if (!masterData[gKey].mapels.includes(mapel)) {
+                    masterData[gKey].mapels.push(mapel);
+                    masterData[gKey].mapels.sort();
+                }
+
+                if (!masterData[gKey].santri[namaKey]) {
+                    masterData[gKey].santri[namaKey] = {
+                        namaTampil: toTitleCase(namaRaw),
+                        ph: {}, pts: {}, pas: {}
+                    };
+                }
+
+                if (type === "PH") {
+                    if (!masterData[gKey].santri[namaKey].ph[mapel]) {
+                        masterData[gKey].santri[namaKey].ph[mapel] = [];
+                    }
+                    masterData[gKey].santri[namaKey].ph[mapel].push(skor);
+                } else {
+                    masterData[gKey].santri[namaKey][type.toLowerCase()][mapel] = skor;
+                }
+            }
+        });
+
+        hitungRankingUntukGKey(`${kelas}L`);
+        hitungRankingUntukGKey(`${kelas}P`);
+        loadedClasses[kelas] = true;
+        simpanCacheKelas(kelas);
+    }
+
+    async function ensureClassLoaded(kelas) {
+        if (loadedClasses[kelas]) return;
+        const klsEncoded = encodeURIComponent(`Kelas ${kelas}`);
+
+        const [dataPH, dataPTS, dataPAS] = await Promise.all([
+            fetchJson(`${DB_KBM_URL}/akademik/PH/${klsEncoded}.json`),
+            fetchJson(`${DB_KBM_URL}/akademik/PTS/${klsEncoded}.json`),
+            fetchJson(`${DB_KBM_URL}/akademik/PAS/${klsEncoded}.json`)
+        ]);
+
+        if (baseDataPromise) await baseDataPromise;
+        gabungNilaiKelas(kelas, dataPH, dataPTS, dataPAS);
+    }
+
+    async function loadRankings() {
+        const defaultKelas = document.getElementById("rkSelectKelas").value || "7";
+        const defaultGender = document.getElementById("selectGender").value || "L";
+        const syncBadge = document.getElementById("syncBadge");
+
+        // 1. TAMPILKAN CACHE INSTAN (0 detik) jika pernah dibuka sebelumnya
+        const cached = bacaCacheKelas(defaultKelas);
+        if (cached && (cached.L.length > 0 || cached.P.length > 0)) {
+            globalRankingData[`${defaultKelas}L`] = cached.L;
+            globalRankingData[`${defaultKelas}P`] = cached.P;
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            renderSelectedTable(defaultKelas, defaultGender);
+            syncBadge.style.display = 'block';
+        }
+
+        try {
+            // 2. TARIK SEMUA DATA SECARA PARALEL DALAM 1 GELOMBANG (bukan antri satu-satu)
+            const klsEncoded = encodeURIComponent(`Kelas ${defaultKelas}`);
+            baseDataPromise = Promise.all([
+                fetchJson(`${DB_BIO_URL}/santri.json`).then(d => d || fetchJson(`${DB_BIO_URL}/.json`)),
+                fetchJson(`${DB_KBM_URL}/master_mapel.json`)
+            ]).then(([dataBio, dataMapel]) => {
+                prosesBiodataDanMapel(dataBio, dataMapel);
+            });
+
+            const [, dataPH, dataPTS, dataPAS] = await Promise.all([
+                baseDataPromise,
+                fetchJson(`${DB_KBM_URL}/akademik/PH/${klsEncoded}.json`),
+                fetchJson(`${DB_KBM_URL}/akademik/PTS/${klsEncoded}.json`),
+                fetchJson(`${DB_KBM_URL}/akademik/PAS/${klsEncoded}.json`)
+            ]);
+
+            gabungNilaiKelas(defaultKelas, dataPH, dataPTS, dataPAS);
+
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            syncBadge.style.display = 'none';
+
+            // Render ulang sesuai filter yang sedang aktif saat ini
+            const curKelas = document.getElementById("rkSelectKelas").value;
+            const curGender = document.getElementById("selectGender").value;
+            if (curKelas === defaultKelas) {
+                renderSelectedTable(curKelas, curGender);
+            }
+        } catch (e) {
+            console.error(e);
+            syncBadge.style.display = 'none';
+            if (!cached) {
+                document.getElementById('loadingState').innerHTML = `Gagal memuat data. Periksa koneksi internet lalu muat ulang.`;
+            }
+        }
+    }
+
+    function renderSelectedTable(kelas, gender) {
+        const tbody = document.getElementById('rkTableBody');
+        const headerTitle = document.getElementById('tableHeaderTitle');
+        
+        let listSantri = [];
+        let genderText = "";
+
+        if (gender === "GABUNGAN") {
+            genderText = "GABUNGAN";
+            const listL = globalRankingData[`${kelas}L`] || [];
+            const listP = globalRankingData[`${kelas}P`] || [];
+            listSantri = [...listL, ...listP];
+            listSantri.sort((a, b) => {
+                if (b.sortKey !== a.sortKey) return b.sortKey - a.sortKey;
+                return a.nama.localeCompare(b.nama);
+            });
+        } else {
+            genderText = gender === "L" ? "PUTRA" : "PUTRI";
+            listSantri = globalRankingData[`${kelas}${gender}`] || [];
+        }
+        
+        headerTitle.innerText = `KELAS ${kelas} ${genderText}`;
+
+        if (listSantri.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="empty-row">Belum ada data santri/nilai di kelas ini</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = listSantri.map((santri, index) => {
+            let rankDisplay = index + 1;
+            if (rankDisplay === 1) rankDisplay = "Ⅰ";
+            if (rankDisplay === 2) rankDisplay = "Ⅱ";
+            if (rankDisplay === 3) rankDisplay = "Ⅲ";
+
+            return `
+                <tr>
+                    <td class="col-rank">${rankDisplay}</td>
+                    <td class="col-nama">${santri.nama}</td>
+                    <td class="col-jumlah">${santri.jumlah.toFixed(1)}</td>
+                    <td class="col-rata">${santri.mean.toFixed(1)}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+    
+    window.handleFilterChange = async () => {
+        const kelas = document.getElementById("rkSelectKelas").value;
+        const gender = document.getElementById("selectGender").value;
+
+        if (!loadedClasses[kelas]) {
+            const cached = bacaCacheKelas(kelas);
+            if (cached && (cached.L.length > 0 || cached.P.length > 0)) {
+                globalRankingData[`${kelas}L`] = cached.L;
+                globalRankingData[`${kelas}P`] = cached.P;
+                renderSelectedTable(kelas, gender);
+                document.getElementById('syncBadge').style.display = 'block';
+            } else {
+                const tbody = document.getElementById('rkTableBody');
+                const headerTitle = document.getElementById('tableHeaderTitle');
+                const genderText = gender === "GABUNGAN" ? "GABUNGAN" : (gender === "L" ? "PUTRA" : "PUTRI");
+                headerTitle.innerText = `KELAS ${kelas} ${genderText}`;
+                tbody.innerHTML = `<tr><td colspan="4" class="empty-row">Memuat nilai Kelas ${kelas}...</td></tr>`;
+            }
+
+            try {
+                await ensureClassLoaded(kelas);
+                document.getElementById('syncBadge').style.display = 'none';
+            } catch (err) {
+                console.error(err);
+                document.getElementById('syncBadge').style.display = 'none';
+                if (!cached) {
+                    document.getElementById('rkTableBody').innerHTML = `<tr><td colspan="4" class="empty-row" style="color:red;">Gagal memuat nilai Kelas ${kelas}</td></tr>`;
+                    return;
+                }
+            }
+        }
+        renderSelectedTable(kelas, gender);
+    };
+
+    loadRankings();
 
     }
 
