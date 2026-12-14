@@ -782,59 +782,13 @@
 
 
 /* === VIEW: MENU SEKOLAH === */
-.sekolah-wrapper {
+.sekolah-wrapper, .tahfizh-wrapper {
     width: 100%;
     max-width: 540px;
     margin: 5px auto 15px;
     padding: 0 12px;
 }
-.sekolah-header-card {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
-    color: white;
-    text-align: center;
-    padding: 16px 12px 18px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    border-radius: 18px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-.sekolah-info-bar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: 340px;
-    margin-top: 2px;
-    gap: 8px;
-}
-.sekolah-mini-box {
-    flex: 1;
-    justify-content: center;
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 600;
-    background: rgba(0, 0, 0, 0.15);
-    padding: 7px 10px;
-    border-radius: 8px;
-    letter-spacing: 0.2px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    white-space: nowrap;
-}
-.sekolah-mini-box span {
-    color: var(--accent-gold);
-    font-weight: 800;
-    font-size: 11px;
-}
-#view-sekolah .menu-grid {
+#view-sekolah .menu-grid, #view-tahfizh .menu-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -843,7 +797,7 @@
     animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     transform-origin: center center;
 }
-#view-sekolah .menu-item {
+#view-sekolah .menu-item, #view-tahfizh .menu-item {
     background-color: white;
     border-radius: 16px;
     text-align: center;
@@ -859,18 +813,18 @@
     -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
-    #view-sekolah .menu-item:hover {
+    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover {
         transform: translateY(-3px);
         box-shadow: 0 7px 14px rgba(15, 23, 42, 0.12);
         background-color: #fcfcfc;
     }
 }
-#view-sekolah .menu-item:active {
+#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active {
     transform: scale(0.94) !important;
     box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
     background-color: #f4f9f7;
 }
-#view-sekolah .icon-3d {
+#view-sekolah .icon-3d, #view-tahfizh .icon-3d {
     width: 44px;
     height: 44px;
     margin-bottom: 8px;
@@ -880,13 +834,13 @@
     filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.16));
     flex-shrink: 0;
 }
-#view-sekolah .icon-3d svg {
+#view-sekolah .icon-3d svg, #view-tahfizh .icon-3d svg {
     width: 100%;
     height: 100%;
     display: block;
     overflow: visible;
 }
-#view-sekolah .menu-item span:not(.icon-3d) {
+#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d) {
     display: block;
     font-size: 11px;
     line-height: 1.3;
@@ -989,7 +943,7 @@
         </span>
         <span>Sekolah</span>
     </a>
-    <a href="https://jgjk.mobi/m/06590935925694df9fa015aa6.27867662">
+    <a href="#" onclick="switchMainView('tahfizh', event)">
         <span class="icon-3d" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none">
                 <defs>
@@ -1548,22 +1502,7 @@
     </div>
 </div>
 
-<!-- ==================== VIEW 6: MENU SEKOLAH ==================== -->
-<div id="view-sekolah" class="spa-view">
-    <div class="sekolah-wrapper">
-        <div class="sekolah-header-card">
-            <span>LAPORAN SEKOLAH | PESANTREN IZY</span>
-            <div class="sekolah-info-bar">
-                <div class="sekolah-mini-box">
-                    <i class="fas fa-eye"></i> Viewer : <span id="sekolahAksesVal">...</span>
-                </div>
-                <div class="sekolah-mini-box">
-                    <i class="fa-solid fa-calendar-day"></i>
-                    <span id="sekolahTanggalHariIni" style="color: white; font-weight: 600;">Memuat...</span>
-                </div>
-            </div>
-        </div>
-        <!-- Shared 3D SVG Gradients (ringan, 0 request tambahan) -->
+<!-- Shared 3D SVG Gradients (ringan, 0 request tambahan) -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
       <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="55%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
@@ -1576,10 +1515,14 @@
       <linearGradient id="gDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
       <linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fdba74"/></linearGradient>
       <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient>
+      <linearGradient id="gCream" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient>
     </defs>
   </svg>
 
-  <div class="menu-grid">
+<!-- ==================== VIEW 6: MENU SEKOLAH ==================== -->
+<div id="view-sekolah" class="spa-view">
+    <div class="sekolah-wrapper">
+        <div class="menu-grid">
 
     <!-- 1. Absensi KBM Santri Hari Ini -->
     <div class="menu-item" onclick="window.open('https://6b1aba0b4f942df6ba7219b0--lively-muffin-74f141.netlify.app/', '_blank')">
@@ -1903,6 +1846,179 @@
         </svg>
       </span>
       <span>Identitas Santri</span>
+    </div>
+
+  </div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 7: MENU TAHFIZH ==================== -->
+<div id="view-tahfizh" class="spa-view">
+    <div class="tahfizh-wrapper">
+        <div class="menu-grid">
+
+    <!-- 1. Setoran Harian -->
+    <div class="menu-item" onclick="window.open('https://6a7667b87038063458148ce5--verdant-sundae-956571.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.8" fill="#0f172a" opacity="0.14"/>
+          <path d="M18 52L32 42L46 52L42 54L32 47L22 54Z" fill="url(#gTealD)"/>
+          <path d="M8 21C8 18.8 9.8 17 12 17H28C30.2 17 32 18.8 32 21V46C30 44 27 43 23 43H12C9.8 43 8 41.2 8 39V21Z" fill="url(#gTeal)"/>
+          <path d="M56 21C56 18.8 54.2 17 52 17H36C33.8 17 32 18.8 32 21V46C34 44 37 43 41 43H52C54.2 43 56 41.2 56 39V21Z" fill="url(#gTealD)"/>
+          <path d="M11 15C11 13.3 12.3 12 14 12H27C29.8 12 32 14.2 32 17V42C30 40.2 27.5 39.5 24 39.5H14C12.3 39.5 11 38.2 11 36.5V15Z" fill="url(#gCream)"/>
+          <path d="M53 15C53 13.3 51.7 12 50 12H37C34.2 12 32 14.2 32 17V42C34 40.2 36.5 39.5 40 39.5H50C51.7 39.5 53 38.2 53 36.5V15Z" fill="#fffbeb"/>
+          <path d="M16 20H26M16 25.5H26M16 31H24M38 20H48M38 25.5H47" stroke="#0d9488" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="46" cy="40" r="10" fill="url(#gGreen)"/>
+          <path d="M41.8 40L44.8 43L50.5 37" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Setoran Harian</span>
+    </div>
+
+    <!-- 2. Tasmi' Juz`iyyah -->
+    <div class="menu-item" onclick="window.open('https://6a686ca7ab932400b76e7236--cute-sunshine-ed84fc.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="23" y="9" width="18" height="27" rx="9" fill="url(#gTeal)"/>
+          <path d="M27 16H37M27 21H37M27 26H37" stroke="#ccfbf1" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <path d="M17 27C17 35.3 23.7 42 32 42C40.3 42 47 35.3 47 27" stroke="url(#gGold)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="29.5" y="42" width="5" height="9" fill="url(#gDark)"/>
+          <rect x="21" y="49" width="22" height="5" rx="2.5" fill="url(#gTealD)"/>
+          <path d="M11 21C9 24 9 28 11 31" stroke="#f97316" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M53 21C55 24 55 28 53 31" stroke="#f97316" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>Tasmi' Juz`iyyah</span>
+    </div>
+
+    <!-- 3. Cek Keaktifan Tahfizh -->
+    <div class="menu-item" onclick="window.open('https://6aba30b84c421a2a033b4349--voluble-lebkuchen-410f51.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
+          <rect x="9" y="12" width="46" height="40" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+          <rect x="15" y="34" width="7" height="13" rx="2.5" fill="url(#gBlue)"/>
+          <rect x="25" y="28" width="7" height="19" rx="2.5" fill="url(#gTeal)"/>
+          <rect x="35" y="23" width="7" height="24" rx="2.5" fill="url(#gOrg)"/>
+          <rect x="45" y="17" width="6" height="30" rx="2.5" fill="url(#gGreen)"/>
+          <path d="M15 27L26 21L36 18L47 11" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="11" r="3.8" fill="url(#gGold)"/>
+        </svg>
+      </span>
+      <span>Cek Keaktifan Tahfizh</span>
+    </div>
+
+    <!-- 4. Nilai Tahfizh Terbaik -->
+    <div class="menu-item" onclick="window.open('https://6a0a071add96f758cddbaf27--dulcet-dango-4e81be.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#0f172a" opacity="0.16"/>
+          <path d="M18 17H11C11 26 15 31 21 31" stroke="url(#gOrg)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M46 17H53C53 26 49 31 43 31" stroke="url(#gOrg)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 12H46V26C46 34.5 39.8 40 32 40C24.2 40 18 34.5 18 26V12Z" fill="url(#gGold)"/>
+          <rect x="28" y="39" width="8" height="9" fill="url(#gOrg)"/>
+          <rect x="21" y="47" width="22" height="7" rx="3" fill="url(#gDark)"/>
+          <path d="M32 18L34.1 22.3L38.8 23L35.4 26.3L36.2 31L32 28.8L27.8 31L28.6 26.3L25.2 23L29.9 22.3L32 18Z" fill="#fff"/>
+        </svg>
+      </span>
+      <span>Nilai Tahfizh Terbaik</span>
+    </div>
+
+    <!-- 5. Absen Halaqoh Hari Ini -->
+    <div class="menu-item" onclick="window.open('https://6a445d44d274b86aaa388197--tiny-hummingbird-7eeae1.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="10" y="13" width="44" height="41" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.2"/>
+          <path d="M10 21C10 16.6 13.6 13 18 13H46C50.4 13 54 16.6 54 21V25H10V21Z" fill="url(#gTeal)"/>
+          <rect x="19" y="8" width="5" height="10" rx="2.5" fill="url(#gDark)"/>
+          <rect x="40" y="8" width="5" height="10" rx="2.5" fill="url(#gDark)"/>
+          <circle cx="32" cy="39" r="10.5" fill="url(#gGreen)"/>
+          <path d="M27.2 39L30.5 42.3L37 35.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Absen Halaqoh Hari Ini</span>
+    </div>
+
+    <!-- 6. Rekap Absen Halaqoh -->
+    <div class="menu-item" onclick="window.open('https://6969a5e86bf8014171fd0538--gilded-lollipop-5563c4.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="11" y="9" width="38" height="45" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.4"/>
+          <rect x="17" y="16" width="18" height="4" rx="2" fill="url(#gOrg)"/>
+          <rect x="17" y="25" width="24" height="3" rx="1.5" fill="#cbd5e1"/>
+          <rect x="17" y="32" width="20" height="3" rx="1.5" fill="#cbd5e1"/>
+          <rect x="17" y="39" width="14" height="3" rx="1.5" fill="#cbd5e1"/>
+          <circle cx="45" cy="43" r="10.5" fill="url(#gRed)"/>
+          <path d="M41 39L49 47M49 39L41 47" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>Rekap Absen Halaqoh</span>
+    </div>
+
+    <!-- 7. Rekap Hadir Halaqoh -->
+    <div class="menu-item" onclick="window.open('https://6a4451a071ec7a5af52491d9--courageous-brioche-f91ba9.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="11" y="9" width="38" height="45" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.4"/>
+          <rect x="17" y="16" width="18" height="4" rx="2" fill="url(#gTeal)"/>
+          <rect x="17" y="25" width="24" height="3" rx="1.5" fill="#cbd5e1"/>
+          <rect x="17" y="32" width="20" height="3" rx="1.5" fill="#cbd5e1"/>
+          <rect x="17" y="39" width="14" height="3" rx="1.5" fill="#cbd5e1"/>
+          <circle cx="45" cy="43" r="10.5" fill="url(#gGreen)"/>
+          <path d="M40.5 43L43.6 46.2L49.8 39.8" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Rekap Hadir Halaqoh</span>
+    </div>
+
+    <!-- 8. Beban Tahfizh Semester ini -->
+    <div class="menu-item" onclick="window.open('https://6a8cd7941943a984fc09d786--roaring-snickerdoodle-569259.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <circle cx="30" cy="34" r="20" fill="url(#gTeal)"/>
+          <circle cx="30" cy="34" r="14" fill="url(#gPaper)"/>
+          <circle cx="30" cy="34" r="8.5" fill="url(#gOrg)"/>
+          <circle cx="30" cy="34" r="3.5" fill="#fff"/>
+          <path d="M30 34L51 13" stroke="url(#gDark)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M47 10L54 10L54 17L49.5 14.5L47 10Z" fill="url(#gGold)"/>
+        </svg>
+      </span>
+      <span>Beban Tahfizh Semester ini</span>
+    </div>
+
+    <!-- 9. Tilawah Ramadhan -->
+    <div class="menu-item" onclick="window.open('https://69fce83cdc327c8166b58190--inquisitive-sundae-1cbd18.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <circle cx="32" cy="32" r="21" fill="url(#gTealD)"/>
+          <path d="M36 16C27.2 16 20 23.2 20 32C20 40.8 27.2 48 36 48C40.5 48 44.5 46.1 47.4 43.1C45.3 43.9 43 44.3 40.6 44.3C32.5 44.3 26 37.8 26 29.7C26 23.7 29.6 18.5 34.8 16.2C35.2 16.1 35.6 16 36 16Z" fill="url(#gGold)"/>
+          <path d="M42 20L43.5 23.2L47 23.7L44.5 26.1L45.1 29.6L42 27.9L38.9 29.6L39.5 26.1L37 23.7L40.5 23.2L42 20Z" fill="#fef08a"/>
+          <circle cx="46" cy="34" r="1.8" fill="#fef08a"/>
+        </svg>
+      </span>
+      <span>Tilawah Ramadhan</span>
+    </div>
+
+    <!-- 10. Yang Belum Setoran Hari Ini -->
+    <div class="menu-item" onclick="window.open('https://6a565f8817daf5180e9a1b35--gilded-naiad-9a665f.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <path d="M32 10C22.6 10 16 17.2 16 26.5V37L11 43V46H53V43L48 37V26.5C48 17.2 41.4 10 32 10Z" fill="url(#gOrg)"/>
+          <circle cx="32" cy="48.5" r="5" fill="url(#gGold)"/>
+          <path d="M23 19C24.5 16.2 27 14.5 30 14" stroke="#ffedd5" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="48" cy="18" r="9.5" fill="url(#gRed)"/>
+          <rect x="46.4" y="13" width="3.2" height="6.2" rx="1.6" fill="#fff"/>
+          <circle cx="48" cy="22.3" r="1.7" fill="#fff"/>
+        </svg>
+      </span>
+      <span>Yang Belum Setoran Hari Ini</span>
     </div>
 
   </div>
@@ -2818,7 +2934,6 @@
     let cuacaInitialized = false;
     let adzanInitialized = false;
     let audioInitialized = false;
-    let sekolahInitialized = false;
 
     function switchMainView(viewName, event) {
         if (event) event.preventDefault();
@@ -2884,11 +2999,7 @@
                 audioInitialized = true;
                 initMurottalPlayer();
             }
-        } else if (viewName === 'sekolah') {
-            if (!sekolahInitialized) {
-                sekolahInitialized = true;
-                initMenuSekolah();
-            }
+
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3665,57 +3776,6 @@ Ustadz/ah, saya mau tanya tentang :
     // =========================================================================
     // MODUL 5: AUDIO / IZY MUROTTAL (114 SURAH)
     // =========================================================================
-    // =========================================================================
-    // MODUL 6: MENU SEKOLAH (LAPORAN SEKOLAH)
-    // =========================================================================
-    function tampilkanTanggalSekolah() {
-        const sekarang = new Date();
-        const opsiTampilan = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-        const teksTanggal = sekarang.toLocaleDateString('id-ID', opsiTampilan);
-        const el = document.getElementById('sekolahTanggalHariIni');
-        if (el) el.textContent = teksTanggal;
-    }
-
-    async function updateCounterSekolah() {
-        const firebaseUrl = "https://laporan-musyrif-default-rtdb.asia-southeast1.firebasedatabase.app/akses%20laporan%20sekolah.json";
-        const now = new Date();
-        const todayStr = now.getFullYear() + "-" +
-            String(now.getMonth() + 1).padStart(2, '0') + "-" +
-            String(now.getDate()).padStart(2, '0');
-
-        try {
-            let response = await fetch(firebaseUrl);
-            let data = await response.json();
-            let currentCount = 0;
-
-            if (data && typeof data === 'object' && data.date === todayStr) {
-                currentCount = parseInt(data.count) || 0;
-            }
-            currentCount += 1;
-
-            await fetch(firebaseUrl, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    date: todayStr,
-                    count: currentCount
-                })
-            });
-
-            const element = document.getElementById('sekolahAksesVal');
-            if (element) element.textContent = currentCount.toLocaleString('id-ID');
-        } catch (error) {
-            console.error("Gagal terhubung ke Firebase:", error);
-            const element = document.getElementById('sekolahAksesVal');
-            if (element) element.textContent = "---";
-        }
-    }
-
-    function initMenuSekolah() {
-        tampilkanTanggalSekolah();
-        updateCounterSekolah();
-    }
-
     function initMurottalPlayer() {
         const surahData = [
             ["Al-Fatihah", 51], ["Al-Baqarah", 7539], ["Ali 'Imran", 4900], ["An-Nisa'", 5066], ["Al-Ma'idah", 3936],
