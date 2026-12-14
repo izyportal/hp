@@ -4963,6 +4963,25 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
   position: static; transform: none; width: 34px; height: 34px; border-radius: 8px;
   background: var(--tosca-primary); border-color: var(--tosca-primary);
 }
+
+body.full-page-view .sticky-wrapper { display: none !important; }
+body.full-page-view #view-santri-berprestasi .dsb-shell {
+    max-width: 100%; margin: 0; border-radius: 0; min-height: calc(100vh - 80px);
+}
+body.full-page-view #view-santri-berprestasi .table-wrapper {
+    max-height: calc(100vh - 195px);
+}
+body.full-page-view #view-rekap-nilai-mapel {
+    max-width: 100%; margin: 0;
+}
+body.full-page-view #view-rekap-nilai-mapel .navbar {
+    margin: 0 0 8px 0; border-radius: 0;
+}
+body.full-page-view #view-ujian-online .mobile-frame,
+body.full-page-view #view-monitoring-ujian .wrap {
+    border-radius: 0; min-height: calc(100vh - 80px);
+}
+
 </style>
 </head>
 <body>
@@ -9375,6 +9394,9 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
     function switchMainView(viewName, event) {
         if (event) event.preventDefault();
         window.currentMainView = viewName;
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian'];
+        document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
+        window.scrollTo(0, 0);
 
         // Tutup dropdown audio jika terbuka
         const dropAudio = document.getElementById('dropdownAudio');
