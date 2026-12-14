@@ -620,27 +620,201 @@
 .chat-input-wrapper input[type="text"] { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 20px; font-family: 'Poppins', sans-serif; font-size: 11px; outline: none; background: #f8fafc; }
 .btn-kirim-chat { background: var(--primary-green); color: white; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; flex-shrink: 0; font-size: 13px; }
 
-/* === VIEW: INFO PONDOK === */
-.berita-container {
-    width: 92%; max-width: 500px; margin: 5px auto 15px; padding: 15px;
-    background: #fff; border-radius: 18px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-green);
+/* === VIEW: INFO PONDOK (FEED POSTINGAN BARU) === */
+.info-feed-wrapper {
+    width: 92%; max-width: 500px; margin: 5px auto 15px;
+    padding-bottom: 15px;
 }
-.berita-item {
-    padding: 14px; margin-bottom: 12px; background: #f8fafc;
-    border-radius: 12px; border-left: 4px solid var(--primary-green);
+.info-feed-topbar {
+    background: var(--card-white);
+    padding: 12px 15px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--primary-green);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
 }
-.berita-tanggal { font-size: 11px; font-weight: 700; color: #64748b; }
-.berita-judul { font-size: 14px; font-weight: 800; color: var(--dark-green); margin: 4px 0; }
-.berita-isi { font-size: 12px; margin-top: 4px; color: #475569; line-height: 1.5; white-space: pre-line; }
-#form-berita {
-    display: none; margin-top: 15px; padding: 15px; border: 1px solid #e2e8f0;
-    border-radius: 15px; background: #f8fafc;
+.info-feed-title {
+    color: var(--primary-green);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
-#form-berita h3 { margin-top: 0; padding-bottom: 8px; border-bottom: 2px solid var(--accent-gold); color: var(--dark-green); font-size: 14px; }
-#form-berita label { font-size: 11px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; display: block; }
-#form-berita input, #form-berita textarea, #passwordBoxInfo input {
-    border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; font-family: 'Poppins', sans-serif; outline: none;
+.info-mini-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #4b5563;
+    background: #f8fafc;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
 }
+.info-mini-box span.counter-val {
+    color: #d97706;
+    font-weight: 800;
+}
+.info-post-card {
+    background: var(--card-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #f1f5f9;
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    animation: slideUpInfo 0.35s ease-out;
+}
+@keyframes slideUpInfo {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.info-post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.info-post-info .author {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark-green);
+}
+.info-post-info .time {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 2px;
+}
+.info-post-content {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.info-post-actions {
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    padding-top: 6px;
+    gap: 4px;
+}
+.info-action-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 7px 6px;
+    border-radius: 8px;
+    color: #475569;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 11.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+.info-action-btn:hover { background: #f1f5f9; }
+.info-action-btn:active { transform: scale(0.96); }
+
+.info-floating-btn {
+    position: fixed;
+    bottom: 88px;
+    right: 22px;
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+    color: white;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(3, 108, 108, 0.35);
+    cursor: pointer;
+    z-index: 1500;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: transform 0.2s;
+}
+.info-floating-btn:active { transform: scale(0.9); }
+
+.info-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10006;
+}
+.info-modal-content {
+    background: white;
+    width: 92%;
+    max-width: 440px;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    border-top: 4px solid var(--primary-green);
+}
+.info-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--dark-green);
+}
+.info-modal-content input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+.info-modal-content input:focus, .info-modal-content textarea:focus {
+    border-color: var(--primary-green);
+}
+.info-modal-content textarea {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    resize: none;
+    min-height: 115px;
+    margin-bottom: 12px;
+    outline: none;
+}
+.btn-post-info {
+    background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+.btn-post-info:active { transform: scale(0.98); }
 
 /* === VIEW: CUACA === */
 .cuaca-wrapper { width: 92%; max-width: 500px; margin: 5px auto 15px; text-align: center; }
@@ -1238,24 +1412,34 @@
 
 <!-- ==================== VIEW 2: INFO PONDOK ==================== -->
 <div id="view-info" class="spa-view">
-    <div class="berita-container">
-        <div id="list-berita-info"><div style="text-align:center; font-size:12px; color:#64748b; padding:15px;">Memuat info pondok...</div></div>
-
-        <div id="passwordBoxInfo" style="margin-top:15px; display:flex; gap:6px;">
-            <input type="password" id="passwordInfo" placeholder="Password Guru" style="padding:10px; flex:1; max-width:210px;" onkeypress="if(event.key==='Enter') cekPasswordInfo()">
-            <button onclick="cekPasswordInfo()" style="padding:10px 15px; font-size:12px; font-weight:700; font-family:'Poppins',sans-serif; border-radius:8px; border:none; background:var(--primary-green); color:white; cursor:pointer;">Masuk</button>
+    <div class="info-feed-wrapper">
+        <div class="info-feed-topbar">
+            <div class="info-feed-title">
+                <i class="fas fa-bullhorn"></i> informasi-izy
+            </div>
+            <div class="info-mini-box">
+                <span>👁️</span> Akses Halaman ini : <span id="infoAksesVal" class="counter-val">...</span>
+            </div>
         </div>
 
-        <div id="form-berita">
-            <h3>Tambah / Edit Info Pondok</h3>
-            <label>Tanggal</label>
-            <input type="date" id="tanggalBerita" style="width:100%; padding:10px; margin-bottom:10px;">
-            <label>Judul Berita</label>
-            <input type="text" id="judulBerita" placeholder="Judul" style="width:100%; padding:10px; margin-bottom:10px;">
-            <label>Isi Berita</label>
-            <textarea id="isiBerita" placeholder="Tulis berita..." style="width:100%; padding:10px; height:95px; margin-bottom:10px;"></textarea>
-            <button onclick="simpanBerita()" style="background:var(--primary-green); color:white; padding:9px 18px; border:none; border-radius:8px; font-weight:700; font-family:'Poppins',sans-serif; cursor:pointer;">Simpan</button>
-            <button onclick="batalEditBerita()" style="background:#94a3b8; color:white; padding:9px 18px; border:none; border-radius:8px; font-weight:700; font-family:'Poppins',sans-serif; margin-left:5px; cursor:pointer;">Batal</button>
+        <div id="slider-info-feed">
+            <div style="text-align:center; font-size:12px; color:#64748b; padding:20px; background:white; border-radius:16px; box-shadow:var(--shadow);">Memuat info pondok...</div>
+        </div>
+    </div>
+
+    <div id="btnTambahInfoFloat" class="info-floating-btn" onclick="bukaModalTambahInfo()" title="Buat Postingan Info">+</div>
+
+    <div class="info-modal-overlay" id="modalInfoPost" onclick="closeModalInfo()">
+        <div class="info-modal-content" onclick="event.stopPropagation()">
+            <div class="info-modal-header">
+                <span id="modal-info-title">Buat Postingan Info</span>
+                <span style="cursor:pointer; font-size:16px; color:#64748b;" onclick="closeModalInfo()">✕</span>
+            </div>
+            <input type="text" id="infoAuthor" placeholder="Judul Informasi?">
+            <input type="number" id="infoWhatsapp" placeholder="No. WA untuk menanyakan infonya">
+            <input type="password" id="infoPostPassword" placeholder="Password Staf">
+            <textarea id="infoMessage" placeholder="Info apa yang ingin disampaikan?"></textarea>
+            <button class="btn-post-info" id="btnSimpanInfo" onclick="simpanPostinganInfo()">Simpan Postingan</button>
         </div>
     </div>
 </div>
@@ -1492,7 +1676,15 @@
         firebase.initializeApp(biodataConfig);
         window.dbBiodata = firebase.database();
 
-        const quotesizyConfig = { databaseURL: "https://quotesizy-default-rtdb.asia-southeast1.firebasedatabase.app" };
+        const quotesizyConfig = {
+            apiKey: "AIzaSyCT2shqlXN0BslQrY7MouLNAl5OwnuIrWw",
+            authDomain: "quotesizy.firebaseapp.com",
+            databaseURL: "https://quotesizy-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "quotesizy",
+            storageBucket: "quotesizy.appspot.com",
+            messagingSenderId: "722146158158",
+            appId: "1:722146158158:web:d0ca820b4c51569411851f"
+        };
         const quotesizyApp = firebase.initializeApp(quotesizyConfig, "QuotesizyApp");
         window.dbQuotesizy = quotesizyApp.database();
 
@@ -1596,7 +1788,8 @@
             if (sisaPersen <= 25) { badgeBg = '#fee2e2'; badgeColor = '#dc2626'; } 
             else if (sisaPersen <= 50) { badgeBg = '#fef3c7'; badgeColor = '#d97706'; }
 
-            const safeTeks = stat.teks.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, '<br>');
+            const safeTeks = stat.teks.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/
+/g, '<br>');
             const safeNama = stat.nama.replace(/</g, "&lt;").replace(/>/g, "&gt;");
             const isActive = index === 0 ? 'active' : '';
 
@@ -2275,6 +2468,12 @@
         const targetView = document.getElementById('view-' + viewName);
         if (targetView) targetView.classList.add('active-view');
 
+        // Tampilkan / sembunyikan tombol floating tambah info
+        const floatBtnInfo = document.getElementById('btnTambahInfoFloat');
+        if (floatBtnInfo) {
+            floatBtnInfo.style.display = (viewName === 'info') ? 'flex' : 'none';
+        }
+
         // Highlight link kategori atas & footer HOME
         document.querySelectorAll('.link-kategori > a, #tabLinkAudio').forEach(a => a.classList.remove('active-tab'));
         const navHome = document.getElementById('navHomeBtn');
@@ -2714,119 +2913,205 @@
     }
 
     // =========================================================================
-    // MODUL 2: INFO PONDOK (CRUD BERITA)
+    // MODUL 2: INFO PONDOK (FEED INFORMASI-IZY BARU)
     // =========================================================================
-    let editBeritaID = null;
-    const PASSWORD_GURU_INFO = "izy1";
+    let editKeyInfo = null;
+    let dataPostsInfo = {};
 
-    function cekPasswordInfo() {
-        const pass = document.getElementById("passwordInfo").value;
-        if (pass === PASSWORD_GURU_INFO) {
-            document.getElementById("passwordBoxInfo").style.display = "none";
-            document.getElementById("form-berita").style.display = "block";
-        } else {
-            alert("Password salah!");
+    async function cekPasswordStafInfo(inputPwd) {
+        try {
+            const snapshot = await window.dbBiodata.ref("password_staf").once("value");
+            const staffData = snapshot.val();
+            if (staffData) {
+                for (let key in staffData) {
+                    if (String(staffData[key].password) === String(inputPwd)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } catch (error) {
+            console.error("Gagal sinkronisasi data staf:", error);
+            alert("Terjadi kesalahan saat memverifikasi password staf.");
+            return false;
         }
     }
 
-    function simpanBerita() {
-        const tgl = document.getElementById("tanggalBerita").value;
-        const judul = document.getElementById("judulBerita").value;
-        const isi = document.getElementById("isiBerita").value;
-        if (!tgl || !judul || !isi) return alert("Semua kolom harus diisi!");
+    function handleCounterAksesInfo() {
+        const sekarang = new Date();
+        const tahun = sekarang.getFullYear();
+        const bulan = String(sekarang.getMonth() + 1).padStart(2, '0');
+        const tanggal = String(sekarang.getDate()).padStart(2, '0');
+        const keyTanggalHariIni = `${tahun}-${bulan}-${tanggal}`;
 
-        if (editBeritaID) {
-            window.dbLaporan.ref("berita/" + editBeritaID).update({ tanggal: tgl, judul, isi });
-            editBeritaID = null;
-        } else {
-            window.dbLaporan.ref("berita").push().set({ tanggal: tgl, judul, isi });
-        }
-        batalEditBerita();
+        const aksesRef = window.dbQuotesizy.ref('akses cerita hari ini/' + keyTanggalHariIni);
+
+        aksesRef.transaction((currentValue) => {
+            return (currentValue || 0) + 1;
+        }).catch(() => {});
+
+        aksesRef.on('value', (snapshot) => {
+            const data = snapshot.val();
+            const element = document.getElementById('infoAksesVal');
+            if (element) {
+                element.textContent = data !== null ? data : 1;
+            }
+        });
     }
 
-    function batalEditBerita() {
-        editBeritaID = null;
-        document.getElementById("tanggalBerita").value = "";
-        document.getElementById("judulBerita").value = "";
-        document.getElementById("isiBerita").value = "";
-        document.getElementById("form-berita").style.display = "none";
-        document.getElementById("passwordBoxInfo").style.display = "flex";
-        document.getElementById("passwordInfo").value = "";
+    function openModalInfo() {
+        document.getElementById("modalInfoPost").style.display = "flex";
+    }
+
+    function closeModalInfo() {
+        document.getElementById("modalInfoPost").style.display = "none";
+    }
+
+    function bukaModalTambahInfo() {
+        editKeyInfo = null;
+        document.getElementById("modal-info-title").innerText = "Buat Postingan Info";
+        document.getElementById("infoMessage").value = "";
+        document.getElementById("infoAuthor").value = "";
+        document.getElementById("infoWhatsapp").value = "";
+        document.getElementById("infoPostPassword").value = "";
+        openModalInfo();
+    }
+
+    async function simpanPostinganInfo() {
+        const msg = document.getElementById("infoMessage").value.trim();
+        const author = document.getElementById("infoAuthor").value.trim();
+        let whatsapp = document.getElementById("infoWhatsapp").value.trim();
+        const inputPassword = document.getElementById("infoPostPassword").value;
+        const btnSimpan = document.getElementById("btnSimpanInfo");
+
+        if (!msg || !author || !whatsapp || !inputPassword) {
+            return alert("Isi semua kolom termasuk password!");
+        }
+
+        btnSimpan.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+        btnSimpan.disabled = true;
+
+        try {
+            const isValid = await cekPasswordStafInfo(inputPassword);
+            if (!isValid) {
+                alert("Password Staf salah! Gagal memproses.");
+                return;
+            }
+
+            whatsapp = whatsapp.replace(/[^0-9]/g, "");
+            if (whatsapp.startsWith("0")) whatsapp = "62" + whatsapp.slice(1);
+
+            if (editKeyInfo) {
+                await window.dbQuotesizy.ref("informasi/" + editKeyInfo).update({
+                    text: msg,
+                    author: author,
+                    whatsapp: whatsapp,
+                    lastActivity: Date.now()
+                });
+                editKeyInfo = null;
+            } else {
+                await window.dbQuotesizy.ref("informasi").push({
+                    text: msg,
+                    author: author,
+                    whatsapp: whatsapp,
+                    time: Date.now(),
+                    lastActivity: Date.now()
+                });
+            }
+            closeModalInfo();
+        } catch (err) {
+            alert("Gagal menyimpan postingan. Periksa koneksi internet.");
+            console.error(err);
+        } finally {
+            btnSimpan.innerHTML = 'Simpan Postingan';
+            btnSimpan.disabled = false;
+        }
+    }
+
+    async function editPostinganInfo(key) {
+        const pwd = prompt("Masukkan Password Staf untuk Edit postingan:");
+        if (!pwd) return;
+
+        const isValid = await cekPasswordStafInfo(pwd);
+        if (!isValid) {
+            alert("Password Staf salah! Akses ditolak.");
+            return;
+        }
+
+        const d = dataPostsInfo[key];
+        if (d) {
+            editKeyInfo = key;
+            document.getElementById("modal-info-title").innerText = "Edit Postingan";
+            document.getElementById("infoAuthor").value = d.author || "";
+            document.getElementById("infoWhatsapp").value = d.whatsapp || "";
+            document.getElementById("infoMessage").value = d.text || "";
+            document.getElementById("infoPostPassword").value = "";
+            openModalInfo();
+        }
+    }
+
+    async function hapusPostinganInfo(key) {
+        const pwd = prompt("Masukkan Password Staf untuk Hapus postingan:");
+        if (!pwd) return;
+
+        const isValid = await cekPasswordStafInfo(pwd);
+        if (!isValid) {
+            alert("Password Staf salah! Akses ditolak.");
+            return;
+        }
+
+        if (confirm("Yakin ingin menghapus postingan ini secara permanen?")) {
+            window.dbQuotesizy.ref(`informasi/${key}`).remove();
+        }
     }
 
     function initInfoPondok() {
-        const listEl = document.getElementById("list-berita-info");
-        if (!window.dbLaporan) return;
-        window.dbLaporan.ref("berita").on('value', (snapshot) => {
-            listEl.innerHTML = "";
+        if (!window.dbQuotesizy) return;
+        handleCounterAksesInfo();
+
+        window.dbQuotesizy.ref("informasi").on('value', (snapshot) => {
+            const slider = document.getElementById("slider-info-feed");
+            slider.innerHTML = "";
+            const data = [];
+            dataPostsInfo = {};
+
             if (!snapshot.exists()) {
-                listEl.innerHTML = '<div style="text-align:center; font-size:12px; color:#64748b; padding:15px;">Belum ada info pondok.</div>';
+                slider.innerHTML = '<div style="text-align:center; font-size:12px; color:#64748b; padding:20px; background:white; border-radius:16px; box-shadow:var(--shadow);">Belum ada informasi terbaru.</div>';
                 return;
             }
-            snapshot.forEach(item => {
-                const data = item.val();
-                const key = item.key;
-                const box = document.createElement("div");
-                box.className = "berita-item";
 
-                if (data.tanggal) {
-                    const tglEl = document.createElement("div");
-                    tglEl.className = "berita-tanggal";
-                    tglEl.textContent = data.tanggal;
-                    box.appendChild(tglEl);
-                }
+            snapshot.forEach(child => {
+                const d = { key: child.key, ...child.val() };
+                data.push(d);
+                dataPostsInfo[d.key] = d;
+            });
 
-                const judulEl = document.createElement("div");
-                judulEl.className = "berita-judul";
-                judulEl.textContent = data.judul ?? "";
+            data.sort((a, b) => (b.lastActivity || b.time || 0) - (a.lastActivity || a.time || 0));
 
-                const isiEl = document.createElement("div");
-                isiEl.className = "berita-isi";
-                isiEl.textContent = data.isi ?? "";
+            data.forEach(d => {
+                const div = document.createElement("div");
+                div.className = "info-post-card";
+                div.id = `post-${d.key}`;
 
-                const row = document.createElement("div");
-                row.style.cssText = "margin-top:10px; display:flex; gap:8px;";
-                const btnStyle = "padding:6px 11px; border:none; border-radius:6px; font-size:10.5px; font-weight:700; font-family:'Poppins',sans-serif; color:white; cursor:pointer;";
+                const waMessage = `_Assalaamu'alaykum Wa Rahmatulloohi Wa Barokaatuh,_\n\nUstadz/ah, saya mau tanya tentang :\n"${d.text}"`;
+                const waLink = d.whatsapp ? `https://wa.me/${d.whatsapp}?text=${encodeURIComponent(waMessage)}` : '#';
+                const timeStr = d.time ? new Date(d.time).toLocaleString('id-ID') : '-';
 
-                const btnEdit = document.createElement("button");
-                btnEdit.textContent = "Edit";
-                btnEdit.style.cssText = btnStyle + "background-color:#94a3b8;";
-                btnEdit.onclick = () => {
-                    const pass = prompt("Password Guru:");
-                    if (pass !== PASSWORD_GURU_INFO) return alert("Password salah!");
-                    editBeritaID = key;
-                    document.getElementById("tanggalBerita").value = data.tanggal || "";
-                    document.getElementById("judulBerita").value = data.judul || "";
-                    document.getElementById("isiBerita").value = data.isi || "";
-                    document.getElementById("form-berita").style.display = "block";
-                    document.getElementById("passwordBoxInfo").style.display = "none";
-                    document.getElementById("form-berita").scrollIntoView({ behavior: 'smooth' });
-                };
-
-                const btnHapus = document.createElement("button");
-                btnHapus.textContent = "Hapus";
-                btnHapus.style.cssText = btnStyle + "background-color:#ef4444;";
-                btnHapus.onclick = () => {
-                    const pass = prompt("Masukkan password guru untuk hapus:");
-                    if (pass !== PASSWORD_GURU_INFO) return alert("Password salah!");
-                    if (confirm("Yakin ingin menghapus berita ini?")) window.dbLaporan.ref("berita/" + key).remove();
-                };
-
-                const btnTanya = document.createElement("button");
-                btnTanya.textContent = "Tanya Admin";
-                btnTanya.style.cssText = btnStyle + "background-color:#25D366;";
-                btnTanya.onclick = () => {
-                    const pesan = `_Assalaamu'alaykum_ ustadz, saya mau menanyakan info: ${data.judul ?? ""}`;
-                    window.open(`https://wa.me/6282249155627?text=${encodeURIComponent(pesan)}`, "_blank");
-                };
-
-                row.appendChild(btnEdit);
-                row.appendChild(btnHapus);
-                row.appendChild(btnTanya);
-                box.appendChild(judulEl);
-                box.appendChild(isiEl);
-                box.appendChild(row);
-                listEl.prepend(box);
+                div.innerHTML = `
+                    <div class="info-post-header">
+                        <div class="info-post-info">
+                            <div class="author">${d.author || ''}</div>
+                            <div class="time">${timeStr}</div>
+                        </div>
+                    </div>
+                    <div class="info-post-content">${d.text || ''}</div>
+                    <div class="info-post-actions">
+                        <button class="info-action-btn" onclick="editPostinganInfo('${d.key}')">✏️ Edit</button>
+                        <a href="${waLink}" target="_blank" class="info-action-btn" style="text-decoration: none;">🟢 Tanyakan</a>
+                        <button class="info-action-btn" style="color: #ef4444;" onclick="hapusPostinganInfo('${d.key}')">🗑️ Hapus</button>
+                    </div>
+                `;
+                slider.appendChild(div);
             });
         });
     }
