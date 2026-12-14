@@ -4779,6 +4779,190 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 #view-monitoring-ujian .modal { z-index: 10050; }
 #view-monitoring-ujian .wrap { min-height: auto; padding-bottom: 16px; }
 
+
+/* === VIEW: SANTRI BERPRESTASI === */
+#view-santri-berprestasi {
+    --tosca: #008080; --tosca-dark: #005a5a; --blue-scholar: #007bff;
+}
+#view-santri-berprestasi .dsb-shell {
+    max-width: 540px; margin: 4px auto 14px; background: #fff;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    display: flex; flex-direction: column;
+}
+#view-santri-berprestasi .header {
+    background: linear-gradient(135deg, var(--tosca), var(--tosca-dark));
+    color: white; padding: 12px 48px; text-align: center;
+    position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+#view-santri-berprestasi .header h1 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
+#view-santri-berprestasi .dsb-back-btn {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+    color: #fff; border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+#view-santri-berprestasi .search-container {
+    padding: 8px 10px; background: white; display: flex; gap: 5px; align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+#view-santri-berprestasi #searchInput {
+    flex-grow: 1; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px;
+    font-size: 12px; outline: none; width: 100%;
+}
+#view-santri-berprestasi #searchInput:focus {
+    border-color: var(--tosca); box-shadow: 0 0 0 2px rgba(0,128,128,0.15);
+}
+#view-santri-berprestasi .table-wrapper {
+    max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: white;
+}
+#view-santri-berprestasi table { width: 100%; border-collapse: collapse; background: white; font-size: 9px; table-layout: fixed; }
+#view-santri-berprestasi thead { position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+#view-santri-berprestasi th { background: var(--tosca-dark); color: white; padding: 8px 2px; border: 0.5px solid rgba(255,255,255,0.2); font-size: 8px; text-align: center; }
+#view-santri-berprestasi td { padding: 10px 2px; border-bottom: 0.5px solid #eee; text-align: center; word-wrap: break-word; }
+#view-santri-berprestasi th.col-nama-header { color: #fff !important; text-align: center; }
+#view-santri-berprestasi .col-no { width: 9%; font-size: 8px; font-weight: 600; }
+#view-santri-berprestasi .col-nama { width: 36%; padding-left: 8px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; color: #2c3e50; }
+#view-santri-berprestasi .col-pct { width: 13%; font-weight: bold; }
+#view-santri-berprestasi .col-total { width: 16%; background: #e6f2f2; color: var(--tosca-dark); font-weight: 800; border-left: 0.5px solid #d1e5e5; }
+#view-santri-berprestasi .scholarship-row td.col-nama, #view-santri-berprestasi .scholarship-row td.col-no { color: var(--blue-scholar) !important; }
+#view-santri-berprestasi .scholarship-row td.col-no { font-weight: bold; }
+#view-santri-berprestasi tbody tr:nth-child(even) { background: #fcfcfc; }
+#view-santri-berprestasi .loading { padding: 30px; text-align: center; font-size: 11px; color: #666; font-weight: 600; }
+#view-santri-berprestasi .pagination {
+    padding: 10px; background: white; border-top: 1px solid #eee;
+    display: flex; justify-content: center; align-items: center; gap: 15px;
+}
+#view-santri-berprestasi .btn-page {
+    background: var(--tosca); color: white; border: none; padding: 6px 14px;
+    border-radius: 6px; font-size: 10px; cursor: pointer; font-weight: bold;
+}
+#view-santri-berprestasi .btn-page:disabled { background: #ccc; cursor: not-allowed; }
+#view-santri-berprestasi #pageInfo { font-size: 10px; font-weight: 600; color: #555; }
+
+
+/* === VIEW: REKAP NILAI MAPEL === */
+#view-rekap-nilai-mapel {
+    --tosca-primary: #008080; --tosca-dark: #006666;
+    font-size: 13px; max-width: 560px; margin: 4px auto 16px;
+}
+#view-rekap-nilai-mapel .navbar {
+    background-color: var(--tosca-primary); color: #fff; border-radius: 12px;
+    padding: 10px 12px; margin: 0 8px 8px; box-shadow: 0 2px 10px #0000001a;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+#view-rekap-nilai-mapel .navbar .container {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+#view-rekap-nilai-mapel .navbar-brand {
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+#view-rekap-nilai-mapel .d-flex { display: flex; }
+#view-rekap-nilai-mapel .align-items-center { align-items: center; }
+#view-rekap-nilai-mapel .justify-content-between { justify-content: space-between; }
+#view-rekap-nilai-mapel .gap-2 { gap: 6px; }
+#view-rekap-nilai-mapel .container-fluid { padding: 0 8px; }
+#view-rekap-nilai-mapel .card {
+    background: #fff; border: none; border-radius: 12px; box-shadow: 0 4px 12px #0000000d;
+}
+#view-rekap-nilai-mapel .card-body { padding: 8px; }
+#view-rekap-nilai-mapel .p-2 { padding: 8px; }
+#view-rekap-nilai-mapel .p-0 { padding: 0; }
+#view-rekap-nilai-mapel .mb-0 { margin-bottom: 0; }
+#view-rekap-nilai-mapel .mb-1 { margin-bottom: 4px; }
+#view-rekap-nilai-mapel .mb-2 { margin-bottom: 8px; }
+#view-rekap-nilai-mapel .mb-3 { margin-bottom: 12px; }
+#view-rekap-nilai-mapel .mb-4 { margin-bottom: 16px; }
+#view-rekap-nilai-mapel .mt-1 { margin-top: 4px; }
+#view-rekap-nilai-mapel .my-2 { margin: 8px 0; border: 0; border-top: 1px solid #e2e8f0; }
+#view-rekap-nilai-mapel .py-4 { padding-top: 18px; padding-bottom: 18px; }
+#view-rekap-nilai-mapel .sticky-filter { margin-bottom: 8px; }
+#view-rekap-nilai-mapel .row { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+#view-rekap-nilai-mapel .row.g-2 > * { padding: 0 4px; }
+#view-rekap-nilai-mapel .col-2 { flex: 0 0 16.666%; max-width: 16.666%; }
+#view-rekap-nilai-mapel .col-3 { flex: 0 0 25%; max-width: 25%; }
+#view-rekap-nilai-mapel .col-4 { flex: 0 0 33.333%; max-width: 33.333%; }
+#view-rekap-nilai-mapel .col-6 { flex: 0 0 50%; max-width: 50%; }
+#view-rekap-nilai-mapel .col-sm-5 { flex: 0 0 42%; max-width: 42%; font-size: 12px; }
+#view-rekap-nilai-mapel .col-sm-7 { flex: 0 0 58%; max-width: 58%; }
+#view-rekap-nilai-mapel .text-center { text-align: center; }
+#view-rekap-nilai-mapel .small { font-size: 11px; }
+#view-rekap-nilai-mapel .fw-bold { font-weight: 700; }
+#view-rekap-nilai-mapel .d-block { display: block; margin-bottom: 2px; }
+#view-rekap-nilai-mapel .h5 { font-size: 18px; }
+#view-rekap-nilai-mapel .text-muted { color: #6c757d; }
+#view-rekap-nilai-mapel .text-success { color: #198754; }
+#view-rekap-nilai-mapel .text-danger { color: #dc3545 !important; }
+#view-rekap-nilai-mapel .text-primary { color: var(--tosca-primary) !important; }
+#view-rekap-nilai-mapel .form-select, #view-rekap-nilai-mapel .form-control {
+    width: 100%; padding: 5px 6px; font-size: 11.5px; border: 1px solid #ced4da;
+    border-radius: 6px; background: #fff; color: #1e293b; outline: none;
+}
+#view-rekap-nilai-mapel .form-control.is-invalid { border-color: #dc3545; }
+#view-rekap-nilai-mapel .input-group { display: flex; align-items: stretch; width: 100%; }
+#view-rekap-nilai-mapel .input-group .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+#view-rekap-nilai-mapel .input-group .btn { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+#view-rekap-nilai-mapel .btn {
+    border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;
+    text-decoration: none;
+}
+#view-rekap-nilai-mapel .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+#view-rekap-nilai-mapel .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.65); }
+#view-rekap-nilai-mapel .btn-primary { background: var(--tosca-primary); color: #fff; }
+#view-rekap-nilai-mapel .btn-secondary { background: #6c757d; color: #fff; }
+#view-rekap-nilai-mapel .btn-outline-danger { background: #fff; color: #dc3545; border-color: #dc3545; }
+#view-rekap-nilai-mapel .btn-outline-secondary { background: #fff; color: #6c757d; border-color: #6c757d; }
+#view-rekap-nilai-mapel .border-0 { border: 0 !important; background: transparent; }
+#view-rekap-nilai-mapel .table-responsive { width: 100%; overflow-x: auto; }
+#view-rekap-nilai-mapel .table { width: 100%; border-collapse: collapse; }
+#view-rekap-nilai-mapel .table th, #view-rekap-nilai-mapel .table td { padding: 8px 6px; border-bottom: 1px solid #eef2f6; vertical-align: middle; font-size: 12px; }
+#view-rekap-nilai-mapel .table thead th { background: #f8fafc; font-size: 11px !important; font-weight: 600; text-transform: uppercase; color: #232323; padding: 8px 4px !important; }
+#view-rekap-nilai-mapel .nama-santri { font-weight: bold; font-size: 12px; color: #333; cursor: pointer; }
+#view-rekap-nilai-mapel .no-urut { color: #6c757d; font-size: 11px; }
+#view-rekap-nilai-mapel .badge { display: inline-block; padding: 3px 7px; border-radius: 6px; font-weight: 600; }
+#view-rekap-nilai-mapel .badge.bg-light { background: #f8f9fa; color: #212529; border: 1px solid #dee2e6; }
+#view-rekap-nilai-mapel .badge.bg-dark { background: #212529; color: #fff; font-size: 10px; }
+#view-rekap-nilai-mapel .badge-mapel { font-size: 10px; padding: 4px 8px; }
+#view-rekap-nilai-mapel .badge-nilai { font-size: 14px; font-weight: bold; min-width: 40px; display: inline-block; }
+#view-rekap-nilai-mapel .text-detail { font-size: 9px; color: #6c757d; display: block; margin-top: -1px; }
+#view-rekap-nilai-mapel .row-detail { background-color: #fafafa; display: none; }
+#view-rekap-nilai-mapel .detail-container { padding: 5px 10px; border-left: 2px solid var(--tosca-primary); background: #ffffff; }
+#view-rekap-nilai-mapel .detail-item { display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding: 2px 0; font-size: 9px !important; color: #555; }
+#view-rekap-nilai-mapel .modal {
+    position: fixed; inset: 0; z-index: 10050; background: rgba(15,23,42,0.5);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+}
+#view-rekap-nilai-mapel .modal.show { display: flex; }
+#view-rekap-nilai-mapel .modal-dialog { width: 100%; max-width: 420px; }
+#view-rekap-nilai-mapel .modal-content { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.22); }
+#view-rekap-nilai-mapel .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+#view-rekap-nilai-mapel .modal-title { margin: 0; font-size: 14px; font-weight: 700; }
+#view-rekap-nilai-mapel .btn-close { background: none; border: 0; font-size: 18px; line-height: 1; cursor: pointer; color: #64748b; }
+#view-rekap-nilai-mapel .btn-close::before { content: "×"; }
+#view-rekap-nilai-mapel .modal-body { padding: 14px; max-height: 65vh; overflow-y: auto; }
+#view-rekap-nilai-mapel .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+#view-rekap-nilai-mapel .custom-toast-wrap {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10060;
+    width: min(92vw, 380px); pointer-events: none;
+}
+#view-rekap-nilai-mapel .custom-toast {
+    pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border-radius: 12px; background: #fff; color: #1f2937; border-left: 4px solid var(--tosca-primary);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.16); font-size: 13px; font-weight: 500;
+}
+#view-rekap-nilai-mapel .custom-toast.toast-warning { border-left-color: #f59e0b; }
+#view-rekap-nilai-mapel .custom-toast.toast-danger { border-left-color: #dc3545; }
+#view-rekap-nilai-mapel .custom-toast.toast-success { border-left-color: #198754; }
+#view-rekap-nilai-mapel .custom-toast .toast-close { margin-left: auto; background: none; border: none; color: #9ca3af; font-size: 16px; cursor: pointer; }
+#view-rekap-nilai-mapel .nilai-row-deleted .input-nilai-edit { background-color: #fff5f5; color: #dc3545; text-decoration: line-through; }
+@keyframes spinRefresh { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#view-rekap-nilai-mapel .spin-refresh { display: inline-block; animation: spinRefresh 0.7s linear infinite; }
+
+
+#view-ujian-online .question-header .hamburger-btn {
+  position: static; transform: none; width: 34px; height: 34px; border-radius: 8px;
+  background: var(--tosca-primary); border-color: var(--tosca-primary);
+}
 </style>
 </head>
 <body>
@@ -5554,7 +5738,7 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
     </div>
 
     <!-- 6. Rekap Nilai Mapel -->
-    <div class="menu-item" onclick="window.open('https://6b1d1b7b5d191c73c2554b78--clever-sorbet-447cbd.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('rekap-nilai-mapel', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -5590,7 +5774,7 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
     </div>
 
     <!-- 8. Daftar Santri Berprestasi -->
-    <div class="menu-item" onclick="window.open('https://6b163b15b892c03c627f0aad--melodic-naiad-a5c07a.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('santri-berprestasi', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#0f172a" opacity="0.16"/>
@@ -6942,16 +7126,7 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 <!-- ==================== VIEW 17: UJIAN ONLINE ==================== -->
 <div id="view-ujian-online" class="spa-view">
 <div class="mobile-frame">
-    <header>
-      <button type="button" class="uo-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
-      <h1>UJIAN ONLINE IZY</h1>
-      <p>Kerjakan dengan jujur dan teliti</p>
-      <button type="button" id="btnNavSoal" class="hamburger-btn hidden" aria-label="Daftar Nomor Soal" title="Daftar Nomor Soal">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </header>
+
 
     <!-- DRAWER URAIAN BUTIR SOAL -->
     <div id="navDrawerBackdrop" class="nav-drawer-backdrop hidden">
@@ -7046,7 +7221,14 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
         <div class="question-header">
           <div class="question-number">Soal No. <span id="qNumber">1</span></div>
           <div id="timerDisplay" class="timer-badge">⏳ 00:00</div>
-          <div class="question-progress"><span id="qCurrent">1</span> / <span id="qTotal">10</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="question-progress"><span id="qCurrent">1</span> / <span id="qTotal">10</span></div>
+            <button type="button" id="btnNavSoal" class="hamburger-btn hidden" aria-label="Daftar Nomor Soal" title="Daftar Nomor Soal">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
 
         <div id="qText" class="question-text">Memuat pertanyaan...</div>
@@ -7079,28 +7261,19 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 <!-- ==================== VIEW 18: MONITORING UJIAN ==================== -->
 <div id="view-monitoring-ujian" class="spa-view">
 <div class="wrap">
-    <header class="hdr">
-      <div class="hdr-top">
-        <div class="brand">
-          <div class="logo">IZY</div>
-          <div>
-            <h1>MONITORING UJIAN</h1>
-            <p>Ponpes Ibnul Jauzy</p>
-          </div>
-        </div>
-        <div class="hdr-btns">
-          <button type="button" class="btn btn-g" onclick="switchMainView('kbm', event)">← KBM</button>
-          <button type="button" class="btn btn-w" id="btnExcel">Excel</button>
-          <button type="button" class="btn btn-g" id="btnRefresh">Refresh</button>
-        </div>
-      </div>
-      <div class="status-bar">
-        <span><span class="dot wait" id="dot"></span><span id="stText">Memuat data...</span></span>
-        <span id="syncTime">Update: -</span>
-      </div>
-    </header>
+
 
     <main class="main">
+      <div class="panel" style="flex-direction:row;align-items:center;justify-content:space-between;padding:8px 10px;">
+        <div style="font-size:11px;color:var(--mut);min-width:0;">
+          <div><span class="dot wait" id="dot"></span><span id="stText">Memuat data...</span></div>
+          <div id="syncTime" style="font-size:10px;margin-top:2px;">Update: -</div>
+        </div>
+        <div class="hdr-btns">
+          <button type="button" class="btn" id="btnExcel" style="background:#0f766e;color:#fff;">Excel</button>
+          <button type="button" class="btn" id="btnRefresh" style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;">Refresh</button>
+        </div>
+      </div>
       <section class="kpi">
         <div class="kpi-box on" data-st=""><div class="kpi-v" id="kAll">0</div><div class="kpi-l">Peserta</div></div>
         <div class="kpi-box" data-st="selesai"><div class="kpi-v c-ok" id="kDone">0</div><div class="kpi-l">Selesai</div></div>
@@ -7173,6 +7346,160 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
       <button type="button" class="btn-dl" id="eDownload">Download .xlsx</button>
     </div>
   </div>
+</div>
+
+<!-- ==================== VIEW 19: SANTRI BERPRESTASI ==================== -->
+<div id="view-santri-berprestasi" class="spa-view">
+<div class="dsb-shell">
+<div class="header"><button type="button" class="dsb-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button><h1>KLASEMEN SANTRI BERPRESTASI SAAT INI</h1></div>
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="Cari nama santri..." oninput="handleSearch()">
+</div>
+<div class="table-wrapper">
+    <table id="mainTable">
+        <thead>
+            <tr>
+                <th class="col-no">NO</th>
+                <th class="col-nama col-nama-header">NAMA SANTRI</th>
+                <th class="col-pct">KBM<br>(30%)</th>
+                <th class="col-pct">KST<br>(30%)</th>
+                <th class="col-pct">ADAB<br>(40%)</th>
+                <th class="col-total">TOTAL<br>(100%)</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <tr><td colspan="6" class="loading">Memproses Data...</td></tr>
+        </tbody>
+    </table>
+</div>
+<div class="pagination">
+    <button class="btn-page" id="prevBtn" onclick="changePage(-1)">PREV</button>
+    <span id="pageInfo">Halaman 1</span>
+    <button class="btn-page" id="nextBtn" onclick="changePage(1)">NEXT</button>
+</div>
+</div>
+</div>
+
+<!-- ==================== VIEW 20: REKAP NILAI MAPEL ==================== -->
+<div id="view-rekap-nilai-mapel" class="spa-view">
+<nav class="navbar navbar-dark sticky-top mb-0">
+    <div class="container">
+        <a class="navbar-brand" href="#" style="font-size: 16px;"><i class="bi bi-file-earmark-bar-graph-fill me-2"></i>REKAP NILAI MAPEL KBM</a>
+        <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-sm btn-outline-light" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+            <button type="button" id="btnRefreshData" class="btn btn-sm btn-outline-light" onclick="refreshData()" title="Refresh data nilai">
+                <i class="bi bi-arrow-clockwise"></i>
+            </button>
+            <a href="https://6b0ef4b7d2ace51bc82dd9bc--singular-sunflower-19b51e.netlify.app/" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-pencil-square"></i> Input
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid px-2">
+    <div class="sticky-filter">
+        <div class="card">
+            <div class="card-body p-2">
+                <div class="row g-2 text-center">
+                    <div class="col-3">
+                        <label class="small fw-bold d-block">Kelas</label>
+                        <select id="filterKelas" class="form-select form-select-sm" onchange="loadMapelList()">
+                            <option value="">Semua</option>
+                            <option value="Kelas 7" selected>7</option>
+<option value="Kelas 8">8</option>
+<option value="Kelas 9">9</option>
+<option value="Kelas 10">10</option>
+<option value="Kelas 11">11</option>
+<option value="Kelas 12">12</option>
+                        </select>
+                    </div>
+                    <div class="col-2">
+                        <label class="small fw-bold d-block">JK</label>
+                        <select id="filterJK" class="form-select form-select-sm" onchange="fetchData()">
+                            <option value="">Semua</option>
+                            <option value="L" selected>L</option>
+                            <option value="P">P</option>
+                        </select>
+                    </div>
+                    <div class="col-3">
+                        <label class="small fw-bold d-block">Jenis</label>
+                        <select id="filterTipe" class="form-select form-select-sm" onchange="loadMapelList()">
+                            <option value="PH" selected>PH</option>
+                            <option value="PTS">PTS</option>
+                            <option value="PAS">PAS</option>
+                        </select>
+                    </div>
+                    <div class="col-4">
+                        <label class="small fw-bold d-block">Mapel</label>
+                        <select id="filterMapel" class="form-select form-select-sm" onchange="fetchData()">
+                            <option value="" selected>-- Pilih Mapel --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+        <div class="col-6"><div class="card p-2 text-center"><div class="text-muted small">Total Santri</div><div id="statTotal" class="h5 mb-0 fw-bold">0</div></div></div>
+        <div class="col-6"><div class="card p-2 text-center"><div class="text-muted small">Rata-rata Kelas</div><div id="statRata" class="h5 mb-0 fw-bold text-success">0</div></div></div>
+    </div>
+
+    <div class="text-center mb-3 mt-1">
+        <span style="font-size: 11px; color: #6c757d;">Guru Pengampu / Penginput:</span><br>
+        <span id="statGuru" style="color: var(--tosca-primary); font-weight: 800; font-size: 14px; text-transform: uppercase;">-</span>
+    </div>
+
+    <div class="card mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light text-center">
+                    <tr> 
+                        <th style="width: 40px;">NO</th>
+                        <th>NAMA SANTRI</th>
+                        <th>MAPEL</th>
+                        <th>NILAI</th>
+                    </tr>
+                </thead>
+                <tbody id="lapTableBody">
+                    <tr><td colspan="4" class="text-center py-4">Silakan pilih mapel terlebih dahulu</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditNilai" tabindex="-1" aria-labelledby="modalEditLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-light">
+        <h5 class="modal-title fs-6 fw-bold" id="modalEditLabel">Edit Nilai Santri</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+          <p class="mb-2 fw-bold text-primary" id="editNamaSantri"></p>
+          
+          <div id="formEditContainer"></div>
+          
+          <hr class="my-2 text-muted">
+          <div class="mb-2 row">
+              <label class="col-sm-5 col-form-label col-form-label-sm fw-bold text-danger">Password Guru</label>
+              <div class="col-sm-7">
+                  <input type="password" class="form-control form-control-sm" id="inputPasswordGuru" placeholder="Masukkan password..." oninput="this.classList.remove('is-invalid')">
+              </div>
+          </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="simpanEdit()" id="btnSimpanEdit">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="customToastWrap" class="custom-toast-wrap" aria-live="polite"></div>
 </div>
 
 <!-- TEMPLATE GAME 8: IZY PESAWAT -->
@@ -9110,6 +9437,10 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
                 adzanInitialized = true;
                 loadAdzan();
             }
+        } else if (viewName === 'santri-berprestasi') {
+            initSantriBerprestasiView();
+        } else if (viewName === 'rekap-nilai-mapel') {
+            initRekapNilaiMapelView();
         } else if (viewName === 'ujian-online') {
             initUjianOnlineView();
         } else if (viewName === 'monitoring-ujian') {
@@ -17204,6 +17535,886 @@ Ustadz/ah, saya mau tanya tentang :
       window.refreshMonitoringUjian = () => loadData(allLoaded);
     }
   
+
+
+    let santriBerprestasiInitialized = false;
+    async function initSantriBerprestasiView() {
+        if (santriBerprestasiInitialized) return;
+        santriBerprestasiInitialized = true;
+        const [{ initializeApp }, { getDatabase, ref, get }] = await Promise.all([
+            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js")
+        ]);
+    const config = { databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app" };
+    const appAka = initializeApp(config, "appAka");
+    const appAdab = initializeApp({ databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app" }, "appAdab");
+    const firebaseConfigKst = {
+        apiKey: "AIzaSyD3pXFc-Ex6h6AqEuVbPlpENkRAO0qLUac",
+        authDomain: "nilai-ujian-tahfizh.firebaseapp.com",
+        databaseURL: "https://nilai-ujian-tahfizh-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "nilai-ujian-tahfizh",
+        storageBucket: "nilai-ujian-tahfizh.firebasestorage.app",
+        messagingSenderId: "343003245549",
+        appId: "1:343003245549:web:a4d4c32d15c13363cd95e4"
+    };
+    const appKst = initializeApp(firebaseConfigKst, "appKst");
+    const dbAka = getDatabase(appAka);
+    const dbAdab = getDatabase(appAdab);
+    const dbKst = getDatabase(appKst);
+
+    let masterData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const rowsPerPage = 25;
+
+    const fixName = (name) => String(name ?? "")
+        .toUpperCase()
+        .trim()
+        .replace(/\s+/g, " ");
+
+    const normKey = (name) => fixName(name)
+        .replace(/['"`’‘\-.,]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const toNumber = (value) => {
+        if (typeof value === "number") return Number.isFinite(value) ? value : null;
+        if (value === null || value === undefined || value === "") return null;
+        const number = Number(String(value).trim().replace(",", "."));
+        return Number.isFinite(number) ? number : null;
+    };
+
+    // Mendukung struktur terpartisi baru (akademik/{tipe}/{kelas}/{mapel}/{pushId}) maupun struktur lama (flat)
+    const bacaRecordsAka = (node, out = []) => {
+        if (!node || typeof node !== "object") return out;
+        if (node.nama !== undefined && node.skor !== undefined) {
+            out.push(node);
+            return out;
+        }
+        Object.values(node).forEach((child) => bacaRecordsAka(child, out));
+        return out;
+    };
+
+    async function fetchKstData() {
+        let data = null;
+        try {
+            const snap = await get(ref(dbKst, "nilai_ujian_tahfizh"));
+            if (snap && snap.exists()) data = snap.val();
+        } catch (e) {
+            console.error("Error SDK KST:", e);
+        }
+        if (!data || (typeof data === "object" && Object.keys(data).length === 0)) {
+            try {
+                const res = await fetch("https://nilai-ujian-tahfizh-default-rtdb.asia-southeast1.firebasedatabase.app/nilai_ujian_tahfizh.json");
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && typeof json === "object") data = json;
+                }
+            } catch (e2) {
+                console.error("Error REST KST:", e2);
+            }
+        }
+        return data || {};
+    }
+
+    async function loadData() {
+        const tbody = document.getElementById("tableBody");
+        try {
+            let rawAka = {};
+            let rawAdab = {};
+            let rawKst = {};
+            let snapMapel = { exists: () => false, val: () => ({}) };
+
+            await Promise.all([
+                get(ref(dbAka, "akademik")).then((s) => { rawAka = s.val() || {}; }).catch((e) => console.error("Error Aka:", e)),
+                get(ref(dbAdab, "laporan_adab")).then((s) => { rawAdab = s.val() || {}; }).catch((e) => console.error("Error Adab:", e)),
+                fetchKstData().then((d) => { rawKst = d || {}; }).catch((e) => console.error("Error KST:", e)),
+                get(ref(dbAka, "master_mapel")).then((s) => { snapMapel = s; }).catch((e) => console.error("Error Mapel:", e))
+            ]);
+
+            const rekap = new Map();
+            const normKeyToNama = new Map();
+            const masterMapelMap = {};
+
+            if (snapMapel.exists()) {
+                Object.values(snapMapel.val()).forEach((m) => {
+                    const kls = String(m.kelas || "").replace(/\D/g, "");
+                    const jk = String(m.gender || "L").toUpperCase();
+                    const gKey = `${kls}${jk}`;
+                    if (!kls) return;
+                    if (!masterMapelMap[gKey]) masterMapelMap[gKey] = new Set();
+                    masterMapelMap[gKey].add(String(m.mapel || "Lainnya").trim());
+                });
+            }
+
+            const getOrCreateSantri = (nama, klsNum, jk) => {
+                const nKey = normKey(nama);
+                let canonicalNama = nama;
+                if (!rekap.has(canonicalNama) && nKey && normKeyToNama.has(nKey)) {
+                    canonicalNama = normKeyToNama.get(nKey);
+                }
+                if (!rekap.has(canonicalNama)) {
+                    rekap.set(canonicalNama, { akaPH: {}, akaPTS: {}, akaPAS: {}, kstSkor: [], adabPoin: 0, gKey: null });
+                    if (nKey && !normKeyToNama.has(nKey)) normKeyToNama.set(nKey, canonicalNama);
+                }
+                const santri = rekap.get(canonicalNama);
+                if (!santri.gKey && klsNum && jk) santri.gKey = `${klsNum}${jk}`;
+                return santri;
+            };
+
+            const maxPhMap = {};
+            ["PH", "PTS", "PAS"].forEach((type) => {
+                if (!rawAka[type]) return;
+                bacaRecordsAka(rawAka[type]).forEach((v) => {
+                    const nama = fixName(v.nama);
+                    if (!nama) return;
+                    const klsNum = String(v.kelas || "").replace(/\D/g, "");
+                    const jk = String(v.gender || "L").toUpperCase();
+                    const santri = getOrCreateSantri(nama, klsNum, jk);
+                    const mapel = String(v.mapel || "").trim();
+
+                    if (type === "PH") {
+                        if (!santri.akaPH[mapel]) santri.akaPH[mapel] = [];
+                        santri.akaPH[mapel].push(toNumber(v.skor) ?? 0);
+                        if (santri.gKey) {
+                            if (!maxPhMap[santri.gKey]) maxPhMap[santri.gKey] = {};
+                            const count = santri.akaPH[mapel].length;
+                            maxPhMap[santri.gKey][mapel] = Math.max(maxPhMap[santri.gKey][mapel] || 0, count);
+                        }
+                    } else {
+                        santri[`aka${type}`][mapel] = toNumber(v.skor) ?? 0;
+                    }
+                });
+            });
+
+            // KST: membaca nilai dari node nilai_ujian_tahfizh (namaSantri & nilai)
+            let jumlahRecordKst = 0;
+            const bacaRecordKst = (node) => {
+                if (!node || typeof node !== "object") return;
+
+                const rawNama = node.namaSantri ?? node.nama_santri ?? node.nama ?? node.santri;
+                const punyaFieldNilai = Object.prototype.hasOwnProperty.call(node, "nilai") ||
+                    Object.prototype.hasOwnProperty.call(node, "skor") ||
+                    Object.prototype.hasOwnProperty.call(node, "nilaiAsli") ||
+                    Object.prototype.hasOwnProperty.call(node, "nilai_asli");
+
+                if (rawNama !== undefined && punyaFieldNilai) {
+                    const nama = fixName(rawNama);
+                    const nilai = toNumber(node.nilai ?? node.skor ?? node.nilaiAsli ?? node.nilai_asli);
+                    if (nama && nilai !== null) {
+                        getOrCreateSantri(nama, null, null).kstSkor.push(nilai);
+                        jumlahRecordKst++;
+                    }
+                    return;
+                }
+
+                Object.values(node).forEach(bacaRecordKst);
+            };
+            bacaRecordKst(rawKst);
+            console.info(`KST: ${jumlahRecordKst} record nilai berhasil dibaca.`);
+
+            Object.values(rawAdab).forEach((item) => {
+                const nama = fixName(item.nama);
+                if (!nama) return;
+                getOrCreateSantri(nama, null, null).adabPoin += toNumber(item.skor) ?? 0;
+            });
+
+            masterData = Array.from(rekap.keys()).map((nama) => {
+                const santri = rekap.get(nama);
+                const gKey = santri.gKey;
+                let rataKBM = 0;
+
+                if (gKey && masterMapelMap[gKey]) {
+                    const mapelList = Array.from(masterMapelMap[gKey]);
+                    const scoresRapor = mapelList.map((mapel) => {
+                        const maxPhCount = maxPhMap[gKey]?.[mapel] || 0;
+                        const avgPH = (santri.akaPH[mapel] || []).reduce((a, b) => a + b, 0) / (maxPhCount || 1);
+                        const valPTS = santri.akaPTS[mapel] || 0;
+                        const valPAS = santri.akaPAS[mapel] || 0;
+                        return Number(((avgPH + valPTS + valPAS) / 3).toFixed(1));
+                    });
+                    rataKBM = scoresRapor.reduce((a, b) => a + b, 0) / (mapelList.length || 1);
+                } else {
+                    const allMapels = new Set([
+                        ...Object.keys(santri.akaPH),
+                        ...Object.keys(santri.akaPTS),
+                        ...Object.keys(santri.akaPAS)
+                    ]);
+                    let sumNR = 0;
+                    allMapels.forEach((mapel) => {
+                        const nilaiPH = santri.akaPH[mapel] || [];
+                        const avgPH = nilaiPH.length ? nilaiPH.reduce((a, b) => a + b, 0) / nilaiPH.length : 0;
+                        sumNR += (avgPH + (santri.akaPTS[mapel] || 0) + (santri.akaPAS[mapel] || 0)) / 3;
+                    });
+                    rataKBM = allMapels.size ? sumNR / allMapels.size : 0;
+                }
+
+                const kbm30 = Math.round(rataKBM * 0.3 * 10) / 10;
+                const rataKST = santri.kstSkor.length
+                    ? santri.kstSkor.reduce((a, b) => a + b, 0) / santri.kstSkor.length
+                    : 0;
+                const kst30 = Math.round(rataKST * 0.3 * 10) / 10;
+                const adab40 = Math.round((100 - santri.adabPoin) * 0.4 * 10) / 10;
+                const total = Math.round((kbm30 + kst30 + adab40) * 10) / 10;
+
+                return { nama, kbm30, kst30, adab40, total };
+            });
+
+            masterData.sort((a, b) => b.total - a.total || b.adab40 - a.adab40 || b.kbm30 - a.kbm30);
+            masterData.forEach((item, index) => { item.originalRank = index + 1; });
+            filteredData = masterData;
+            renderTable();
+        } catch (error) {
+            console.error(error);
+            tbody.innerHTML = `<tr><td colspan="6" style="padding:20px;color:red;">Error: ${error.message}</td></tr>`;
+        }
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById("tableBody");
+        const start = (currentPage - 1) * rowsPerPage;
+        const pageData = filteredData.slice(start, start + rowsPerPage);
+
+        if (!pageData.length) {
+            tbody.innerHTML = '<tr><td colspan="6" style="padding:30px;font-weight:600;">Data tidak ditemukan</td></tr>';
+            updatePaginationUI();
+            return;
+        }
+
+        tbody.innerHTML = pageData.map((item) => {
+            const isTop20 = item.originalRank <= 20;
+            return `<tr class="${isTop20 ? "scholarship-row" : ""}">
+                <td class="col-no">${item.originalRank}</td>
+                <td class="col-nama">${item.nama}</td>
+                <td class="col-pct">${item.kbm30.toFixed(1)}</td>
+                <td class="col-pct">${item.kst30.toFixed(1)}</td>
+                <td class="col-pct">${item.adab40.toFixed(1)}</td>
+                <td class="col-total">${item.total.toFixed(1)}</td>
+            </tr>`;
+        }).join("");
+        updatePaginationUI();
+    }
+
+    function updatePaginationUI() {
+        const totalPages = Math.ceil(filteredData.length / rowsPerPage) || 1;
+        document.getElementById("pageInfo").textContent = `Hal ${currentPage} / ${totalPages}`;
+        document.getElementById("prevBtn").disabled = currentPage === 1;
+        document.getElementById("nextBtn").disabled = currentPage >= totalPages;
+    }
+
+    window.changePage = (direction) => {
+        const totalPages = Math.ceil(filteredData.length / rowsPerPage) || 1;
+        currentPage = Math.min(totalPages, Math.max(1, currentPage + direction));
+        renderTable();
+        document.querySelector(".table-wrapper").scrollTop = 0;
+    };
+
+    let searchTimeout;
+    window.handleSearch = () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            const query = fixName(document.getElementById("searchInput").value);
+            filteredData = query ? masterData.filter((item) => item.nama.includes(query)) : masterData;
+            currentPage = 1;
+            renderTable();
+            document.querySelector(".table-wrapper").scrollTop = 0;
+        }, 150);
+    };
+
+    loadData();
+
+    }
+
+
+    let rekapNilaiMapelInitialized = false;
+    async function initRekapNilaiMapelView() {
+        if (rekapNilaiMapelInitialized) return;
+        rekapNilaiMapelInitialized = true;
+        if (!document.getElementById('izy-bs-icons-css')) {
+            const l = document.createElement('link');
+            l.id = 'izy-bs-icons-css';
+            l.rel = 'stylesheet';
+            l.href = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css';
+            document.head.appendChild(l);
+        }
+        const [{ initializeApp }, { getDatabase, ref, get, update }] = await Promise.all([
+            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js")
+        ]);
+    const firebaseConfig = {
+        authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+        databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "nilai-absensi-kbm-01"
+    };
+
+    const app = initializeApp(firebaseConfig, "appRekapNilai");
+    const db = getDatabase(app);
+    const mapelDatabaseUrl = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/mapel.json";
+    
+    let loadMapelRequestId = 0;
+    let fetchRequestId = 0;
+    let cachedMasterMapel = null;
+
+    // Cache memori 10 menit untuk menghemat kuota Downloads Firebase
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+    const _cache = {
+        tipe: {},
+        index: {},
+        node: {}
+    };
+
+    window.dataRekapGlobal = {}; 
+    let modalInstance = null; 
+    window.currentGuruEdit = "";
+
+    function sanitizeKey(str) {
+        return String(str || '').trim().replace(/[.#$\[\]\/]/g, '_') || 'Lainnya';
+    }
+
+    function normalizeKelas(val) {
+        const s = String(val || '').trim();
+        const m = s.match(/\d+/);
+        return m ? String(parseInt(m[0], 10)) : s.toLowerCase();
+    }
+
+    function normalizeGender(val) {
+        const g = String(val || '').trim().toUpperCase();
+        if (g.startsWith('P') || g === 'PUTRI') return 'P';
+        if (g.startsWith('L') || g === 'PUTRA') return 'L';
+        return g;
+    }
+
+    function normalizeNama(val) {
+        return String(val || '').trim().toUpperCase().replace(/\s+/g, ' ');
+    }
+
+    function invalidateCache(tipe) {
+        if (tipe) {
+            delete _cache.tipe[tipe];
+            delete _cache.index[tipe];
+            Object.keys(_cache.node).forEach(k => {
+                if (k.startsWith(tipe + '::')) delete _cache.node[k];
+            });
+        } else {
+            _cache.tipe = {};
+            _cache.index = {};
+            _cache.node = {};
+        }
+    }
+
+    // Mendukung struktur baru (akademik/{tipe}/{kelas}/{mapel}/{pushId}) & struktur lama (flat)
+    function flattenAkademikTipe(rawTipe, tipeName) {
+        const out = {};
+        if (!rawTipe || typeof rawTipe !== 'object') return out;
+        Object.entries(rawTipe).forEach(([k1, v1]) => {
+            if (!v1 || typeof v1 !== 'object') return;
+            if (v1.nama !== undefined && v1.skor !== undefined) {
+                const p1 = `akademik/${tipeName}/${k1}`;
+                out[p1] = { ...v1, _fbKey: k1, _fbPath: p1 };
+                return;
+            }
+            Object.entries(v1).forEach(([k2, v2]) => {
+                if (!v2 || typeof v2 !== 'object') return;
+                if (v2.nama !== undefined && v2.skor !== undefined) {
+                    const p2 = `akademik/${tipeName}/${k1}/${k2}`;
+                    out[p2] = { ...v2, _fbKey: k2, _fbPath: p2 };
+                    return;
+                }
+                Object.entries(v2).forEach(([k3, v3]) => {
+                    if (!v3 || typeof v3 !== 'object') return;
+                    const p3 = `akademik/${tipeName}/${k1}/${k2}/${k3}`;
+                    out[p3] = { ...v3, _fbKey: k3, _fbPath: p3 };
+                });
+            });
+        });
+        return out;
+    }
+
+    async function fetchAkademikTipe(tipe, forceRefresh = false) {
+        const now = Date.now();
+        if (!forceRefresh && _cache.tipe[tipe] && (now - _cache.tipe[tipe].ts) < CACHE_TTL_MS) {
+            return _cache.tipe[tipe].data;
+        }
+        const snap = await get(ref(db, `akademik/${tipe}`));
+        const raw = snap.exists() ? (snap.val() || {}) : {};
+        const flat = flattenAkademikTipe(raw, tipe);
+        _cache.tipe[tipe] = { data: flat, ts: now };
+        return flat;
+    }
+
+    window.toggleDetail = function(id) {
+        const row = document.getElementById(id);
+        row.style.display = (row.style.display === "table-row") ? "none" : "table-row";
+    }
+
+    function normalizeNameStr(str) {
+        return (str || "").replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+    }
+
+    window.editSantri = function(event, encodedKey) {
+        event.stopPropagation();
+        const keyRekap = decodeURIComponent(encodedKey);
+        const dataSantri = window.dataRekapGlobal[keyRekap];
+        if(!dataSantri) return;
+
+        window.currentGuruEdit = dataSantri.guru; 
+        
+        if(!modalInstance) {
+            const modalEl = document.getElementById('modalEditNilai');
+            modalInstance = {
+                show: () => modalEl.classList.add('show'),
+                hide: () => modalEl.classList.remove('show')
+            };
+            modalEl.querySelectorAll('[data-bs-dismiss="modal"]').forEach(b => {
+                b.addEventListener('click', () => modalInstance.hide());
+            });
+            modalEl.addEventListener('click', (ev) => {
+                if (ev.target === modalEl) modalInstance.hide();
+            });
+        }
+        
+        document.getElementById('editNamaSantri').innerText = toTitleCase(dataSantri.nama) + ' - ' + dataSantri.mapel;
+        const passEl = document.getElementById('inputPasswordGuru');
+        passEl.value = '';
+        passEl.classList.remove('is-invalid');
+        
+        const formContainer = document.getElementById('formEditContainer');
+        formContainer.innerHTML = dataSantri.rincianData.map((item, idx) => `
+            <div class="mb-2 row">
+                <label class="col-sm-5 col-form-label col-form-label-sm text-muted">Nilai Ke-${idx + 1}</label>
+                <div class="col-sm-7">
+                    <div class="input-group input-group-sm">
+                        <input type="number" class="form-control form-control-sm input-nilai-edit" 
+                               data-key="${item.firebaseKey}" 
+                               data-path="${item.firebasePath || ''}" 
+                               data-deleted="false"
+                               value="${item.skor}">
+                        <button type="button" class="btn btn-outline-danger" 
+                                onclick="toggleHapusNilai(this)" title="Hapus kolom nilai ini">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        modalInstance.show(); 
+    }
+
+    let toastTimer = null;
+    function showNotif(pesan, tipe = 'warning') {
+        const wrap = document.getElementById('customToastWrap');
+        if (!wrap) return;
+        const iconMap = {
+            warning: 'bi-exclamation-triangle-fill',
+            danger: 'bi-x-circle-fill',
+            success: 'bi-check-circle-fill'
+        };
+        const iconClass = iconMap[tipe] || iconMap.warning;
+        wrap.innerHTML = `
+            <div class="custom-toast toast-${tipe}" role="alert">
+                <i class="bi ${iconClass} toast-icon"></i>
+                <span>${pesan}</span>
+                <button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="Tutup">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        `;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            if (wrap.firstElementChild) wrap.innerHTML = '';
+        }, 3200);
+    }
+
+    window.toggleHapusNilai = function(btn) {
+        const row = btn.closest('.row');
+        const input = row.querySelector('.input-nilai-edit');
+        const isDeleted = input.getAttribute('data-deleted') === 'true';
+
+        if (!isDeleted) {
+            input.setAttribute('data-deleted', 'true');
+            input.disabled = true;
+            row.classList.add('nilai-row-deleted');
+            btn.classList.remove('btn-outline-danger');
+            btn.classList.add('btn-outline-secondary');
+            btn.title = 'Batalkan hapus';
+            btn.innerHTML = '<i class="bi bi-arrow-counterclockwise"></i>';
+        } else {
+            input.setAttribute('data-deleted', 'false');
+            input.disabled = false;
+            row.classList.remove('nilai-row-deleted');
+            btn.classList.remove('btn-outline-secondary');
+            btn.classList.add('btn-outline-danger');
+            btn.title = 'Hapus kolom nilai ini';
+            btn.innerHTML = '<i class="bi bi-trash"></i>';
+        }
+    }
+
+    window.simpanEdit = async function() {
+        const passEl = document.getElementById('inputPasswordGuru');
+        const passwordInput = passEl.value.trim();
+        if(!passwordInput) {
+            showNotif("Harap masukkan password guru pengampu!", "warning");
+            passEl.classList.add('is-invalid');
+            passEl.focus();
+            return;
+        }
+        passEl.classList.remove('is-invalid');
+
+        const btnSimpan = document.getElementById('btnSimpanEdit');
+        btnSimpan.disabled = true;
+        btnSimpan.innerText = "Memverifikasi...";
+
+        try {
+            const passUrl = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json";
+            const passResponse = await fetch(passUrl);
+            const passData = await passResponse.json();
+
+            let passwordValid = false;
+            let guruDitemukan = false;
+
+            if (passData) {
+                const guruNormal = normalizeNameStr(window.currentGuruEdit);
+                
+                for (const key in passData) {
+                    const staf = passData[key];
+                    const keyNormal = normalizeNameStr(key);
+                    const namaAsliNormal = normalizeNameStr(staf.namaAsli);
+
+                    if (guruNormal === keyNormal || guruNormal === namaAsliNormal) {
+                        guruDitemukan = true;
+                        if (String(staf.password) === String(passwordInput)) {
+                            passwordValid = true;
+                        }
+                        break;
+                    }
+                }
+            }
+
+            if (!guruDitemukan) {
+                showNotif(`Akses ditolak: Data guru (${window.currentGuruEdit}) tidak ditemukan.`, "danger");
+                return;
+            }
+
+            if (!passwordValid) {
+                showNotif("Password yang Anda masukkan SALAH!", "danger");
+                passEl.classList.add('is-invalid');
+                passEl.focus();
+                return;
+            }
+
+            btnSimpan.innerText = "Menyimpan...";
+            const tipe = document.getElementById('filterTipe').value; 
+            const inputs = document.querySelectorAll('.input-nilai-edit');
+            
+            let dataUpdates = {};
+            const nowTs = Date.now();
+            
+            inputs.forEach(input => {
+                const fbKey = input.getAttribute('data-key');
+                const fbPath = input.getAttribute('data-path') || `akademik/${tipe}/${fbKey}`;
+                if (input.getAttribute('data-deleted') === 'true') {
+                    dataUpdates[fbPath] = null;
+                } else {
+                    let nilaiBaru = input.value.trim();
+                    nilaiBaru = nilaiBaru === '' ? 0 : parseInt(nilaiBaru); 
+                    dataUpdates[`${fbPath}/skor`] = nilaiBaru;
+                    dataUpdates[`${fbPath}/timestamp_update_nilai`] = nowTs;
+                }
+            });
+
+            await update(ref(db), dataUpdates); 
+            invalidateCache(tipe);
+            modalInstance.hide();
+            await window.fetchData(true);
+            showNotif("Perubahan nilai berhasil disimpan!", "success");
+            
+        } catch (error) {
+            console.error("Gagal memproses request:", error);
+            showNotif("Terjadi kesalahan sistem saat menghubungi database!", "danger");
+        } finally {
+            btnSimpan.disabled = false;
+            btnSimpan.innerText = "Simpan Perubahan";
+        }
+    }
+
+    function toTitleCase(str) {
+        if(!str) return "";
+        return str.toLowerCase().split(' ').map(word =>
+            word.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-')
+        ).join(' ');
+    }
+
+    window.loadMapelList = async function() {
+        const kls = document.getElementById('filterKelas').value;
+        const tipe = document.getElementById('filterTipe').value;
+        const select = document.getElementById('filterMapel');
+        const pilihanSebelumnya = select.value;
+        const requestId = ++loadMapelRequestId;
+
+        select.disabled = true;
+        select.innerHTML = '<option value="">Memuat mapel...</option>';
+
+        try {
+            const [mapelData, tipeObj] = await Promise.all([
+                cachedMasterMapel
+                    ? Promise.resolve(cachedMasterMapel)
+                    : fetch(mapelDatabaseUrl).then(res => {
+                        if(!res.ok) throw new Error(`Gagal membaca daftar mapel (${res.status})`);
+                        return res.json();
+                    }).then(d => {
+                        cachedMasterMapel = d || {};
+                        return cachedMasterMapel;
+                    }),
+                fetchAkademikTipe(tipe)
+            ]);
+
+            if(requestId !== loadMapelRequestId) return;
+
+            const klsTargetNorm = kls ? normalizeKelas(kls) : '';
+            const mapelTerisiSet = new Set();
+            const mapelDariData = new Map();
+
+            Object.values(tipeObj || {}).forEach(val => {
+                if (!val || typeof val !== 'object') return;
+                if (klsTargetNorm && normalizeKelas(val.kelas) !== klsTargetNorm) return;
+                const rawM = String(val.mapel || '').trim();
+                const lower = rawM.toLocaleLowerCase('id-ID');
+                if (lower) {
+                    mapelTerisiSet.add(lower);
+                    mapelTerisiSet.add(sanitizeKey(rawM).toLocaleLowerCase('id-ID'));
+                    if (!mapelDariData.has(lower)) mapelDariData.set(lower, rawM);
+                }
+            });
+
+            let daftarMapel = Object.values(mapelData || {})
+                .map(item => item && (item.namaMapel || item.mapel))
+                .filter(Boolean)
+                .map(nama => String(nama).trim())
+                .filter(nama =>
+                    mapelTerisiSet.has(nama.toLocaleLowerCase('id-ID')) ||
+                    mapelTerisiSet.has(sanitizeKey(nama).toLocaleLowerCase('id-ID'))
+                )
+                .filter((nama, index, semua) => semua.findIndex(item => item.toLocaleLowerCase('id-ID') === nama.toLocaleLowerCase('id-ID')) === index)
+                .sort((a, b) => a.localeCompare(b, 'id-ID'));
+
+            // Sertakan juga mapel yang ada di data namun belum terdaftar di master mapel
+            mapelDariData.forEach((rawM, lowerM) => {
+                if (!daftarMapel.some(n => n.toLocaleLowerCase('id-ID') === lowerM || sanitizeKey(n).toLocaleLowerCase('id-ID') === lowerM)) {
+                    daftarMapel.push(rawM);
+                }
+            });
+            daftarMapel.sort((a, b) => a.localeCompare(b, 'id-ID'));
+
+            select.innerHTML = '';
+            select.add(new Option('-- Pilih Mapel --', ''));
+            
+            daftarMapel.forEach(namaMapel => select.add(new Option(namaMapel, namaMapel)));
+
+            const mapelMatch = daftarMapel.find(nama => nama.toLowerCase() === (pilihanSebelumnya || '').toLowerCase());
+            select.value = mapelMatch ? mapelMatch : '';
+        } catch(error) {
+            if(requestId !== loadMapelRequestId) return;
+            console.error('Daftar mapel gagal dimuat:', error);
+            select.innerHTML = '<option value="">Mapel gagal dimuat</option>';
+        } finally {
+            if(requestId !== loadMapelRequestId) return;
+            select.disabled = false;
+            fetchData();
+        }
+    }
+
+    window.fetchData = async function(forceRefresh = false) {
+        const kls = document.getElementById('filterKelas').value;
+        const tipe = document.getElementById('filterTipe').value;
+        const mpl = document.getElementById('filterMapel').value;
+        const filterGender = document.getElementById('filterJK').value;
+        const tbody = document.getElementById('lapTableBody');
+
+        if (!mpl) {
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Silakan pilih mapel terlebih dahulu</td></tr>`;
+            document.getElementById('statTotal').innerText = 0;
+            document.getElementById('statRata').innerText = 0;
+            document.getElementById('statGuru').innerText = "-";
+            return;
+        }
+
+        const currentReq = ++fetchRequestId;
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Memuat nilai ${mpl}...</td></tr>`;
+
+        try {
+            const tipeObj = await fetchAkademikTipe(tipe, forceRefresh);
+            if (currentReq !== fetchRequestId) return;
+
+            const klsTargetNorm = kls ? normalizeKelas(kls) : '';
+            const mplTargetLower = String(mpl || '').trim().toLowerCase();
+            const mplSanitizedLower = sanitizeKey(mpl).toLowerCase();
+            const genderTargetNorm = filterGender ? normalizeGender(filterGender) : '';
+
+            let rekapData = {};
+            let daftarGuru = new Set();
+
+            Object.entries(tipeObj || {}).forEach(([flatKey, val]) => {
+                if (!val || typeof val !== 'object') return;
+                const valKelasNorm = normalizeKelas(val.kelas);
+                const valMapelTrim = String(val.mapel || '').trim();
+                const valGenderNorm = normalizeGender(val.gender || val.jk);
+
+                const matchKelas = !klsTargetNorm || valKelasNorm === klsTargetNorm;
+                const matchMapel = !mplTargetLower || (valMapelTrim && (
+                    valMapelTrim.toLowerCase() === mplTargetLower ||
+                    sanitizeKey(valMapelTrim).toLowerCase() === mplSanitizedLower
+                ));
+                const matchGender = !genderTargetNorm || valGenderNorm === genderTargetNorm;
+
+                if(matchKelas && matchMapel && matchGender) {
+                    let namaGuruInput = String(val.nama_guru || val.guru || "").trim();
+                    if (namaGuruInput) {
+                        daftarGuru.add(namaGuruInput);
+                    }
+
+                    const namaNorm = normalizeNama(val.nama || 'Fulan');
+                    const key = `${namaNorm}_${valMapelTrim.toLowerCase()}_${valKelasNorm}`;
+                    if(!rekapData[key]) {
+                        rekapData[key] = {
+                            keyUnikRekap: key,
+                            nama: String(val.nama || '').trim(),
+                            mapel: valMapelTrim,
+                            kelas: val.kelas,
+                            guru: namaGuruInput, 
+                            rincianData: [], 
+                            totalSkor: 0
+                        };
+                    } else if (!rekapData[key].guru && namaGuruInput) {
+                        rekapData[key].guru = namaGuruInput;
+                    }
+                    
+                    const skor = parseInt(val.skor) || 0;
+                    const fbKey = val._fbKey || flatKey;
+                    const fbPath = val._fbPath || `akademik/${tipe}/${fbKey}`;
+                    rekapData[key].rincianData.push({
+                        firebaseKey: fbKey,
+                        firebasePath: fbPath,
+                        skor: skor,
+                        timestamp: Number(val.timestamp) || 0
+                    });
+                    
+                    rekapData[key].totalSkor += skor;
+                }
+            });
+
+            window.dataRekapGlobal = rekapData;
+
+            let guruText = "-";
+            if (daftarGuru.size > 0) {
+                guruText = Array.from(daftarGuru).join(", ");
+            }
+            document.getElementById('statGuru').innerText = guruText;
+
+            let i = 1;
+            let totalNilaiSeluruh = 0;
+            let totalBaris = 0;
+            
+            let rekapArray = Object.keys(rekapData).map(key => {
+                const item = rekapData[key];
+                item.rincianData.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                item.jmlData = item.rincianData.length;
+                item.nilaiAkhir = Math.round(item.totalSkor / item.jmlData);
+                return item;
+            });
+
+            rekapArray.sort((a, b) => b.nilaiAkhir - a.nilaiAkhir);
+
+            const rowsHtml = rekapArray.map(item => {
+                const jmlData = item.jmlData;
+                const nilaiAkhir = item.nilaiAkhir;
+                const detailId = `detail_${i}`;
+                const encodedKey = encodeURIComponent(item.keyUnikRekap).replace(/'/g, '%27');
+                
+                totalNilaiSeluruh += nilaiAkhir;
+                totalBaris++;
+                const kelasWarna = nilaiAkhir <= 59 ? 'text-danger' : 'text-primary';
+
+                let rincianHtml = item.rincianData.map((dataRincian, idx) => `
+                    <div class="detail-item">
+                        <span>Nilai Ke-${idx + 1}</span>
+                        <span class="fw-bold">${dataRincian.skor}</span>
+                    </div>
+                `).join('');
+
+                const rowStr = `
+                    <tr onclick="toggleDetail('${detailId}')">
+                        <td class="text-center no-urut">${i}</td>
+                        <td>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="nama-santri">${toTitleCase(item.nama)}</div>
+                                    <span class="text-detail">(${jmlData} kali input - Klik rincian)</span>
+                                </div>
+                                <button class="btn btn-sm text-primary p-0 border-0" onclick="editSantri(event, '${encodedKey}')" title="Edit">
+                                    <i class="bi bi-pencil-square fs-6"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-light text-dark border badge-mapel">${item.mapel}</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge-nilai ${kelasWarna}">${nilaiAkhir}</span>
+                        </td>
+                    </tr>
+                    <tr id="${detailId}" class="row-detail">
+                        <td colspan="4">
+                            <div class="detail-container">
+                                <div class="small fw-bold mb-1 text-muted">RINCIAN SKOR:</div>
+                                ${rincianHtml}
+                                <div class="detail-item mt-1 border-0">
+                                    <span class="fw-bold">RATA-RATA AKHIR</span>
+                                    <span class="badge bg-dark">${nilaiAkhir}</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>`;
+                i++;
+                return rowStr;
+            }).join('');
+
+            tbody.innerHTML = totalBaris > 0
+                ? rowsHtml
+                : `<tr><td colspan="4" class="text-center py-4 text-muted">Data tidak ditemukan</td></tr>`;
+
+            document.getElementById('statTotal').innerText = totalBaris;
+            document.getElementById('statRata').innerText = totalBaris > 0 ? (totalNilaiSeluruh / totalBaris).toFixed(1) : 0;
+        } catch (err) {
+            if (currentReq !== fetchRequestId) return;
+            console.error('Gagal memuat rekap nilai:', err);
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-danger">Gagal memuat data nilai</td></tr>`;
+        }
+    }
+
+    window.refreshData = async function() {
+        const btn = document.getElementById('btnRefreshData');
+        const icon = btn ? btn.querySelector('i') : null;
+        if (btn) btn.disabled = true;
+        if (icon) icon.classList.add('spin-refresh');
+        try {
+            invalidateCache();
+            cachedMasterMapel = null;
+            await window.loadMapelList();
+            showNotif("Data nilai berhasil diperbarui!", "success");
+        } catch (err) {
+            console.error("Gagal refresh data:", err);
+            showNotif("Gagal memperbarui data!", "danger");
+        } finally {
+            if (icon) icon.classList.remove('spin-refresh');
+            if (btn) btn.disabled = false;
+        }
+    }
+
+    loadMapelList();
+
+    }
+
 </script>
 </body>
 </html>
