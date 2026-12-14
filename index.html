@@ -497,6 +497,212 @@
         100% { transform: scale(1); }
     }
 
+
+/* === VIEW SWITCHER & ACTIVE TOP NAV === */
+.link-kategori a.active-tab {
+    color: #f97316;
+    border-bottom: 2px solid #f97316;
+    padding-bottom: 2px;
+}
+.spa-view { display: none; width: 100%; }
+.spa-view.active-view { display: block; }
+
+/* === VIEW: INBOX CHAT === */
+.inbox-section { padding: 10px 15px 15px; max-width: 540px; margin: 0 auto; }
+.inbox-tabs {
+    display: flex; width: 100%; margin-bottom: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden;
+}
+.inbox-tab-btn {
+    flex: 1; background-color: #14b8a6; color: white; border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.3); padding: 10px 4px;
+    font-size: 10px; font-weight: 700; font-family: 'Poppins', sans-serif;
+    cursor: pointer; transition: 0.2s; display: flex; justify-content: center;
+    align-items: center; text-align: center; line-height: 1.15;
+}
+.inbox-tab-btn:last-child { border-right: none; }
+.inbox-tab-btn.active { background-color: #f97316; }
+.inbox-list-container { display: none; max-width: 540px; margin: 0 auto; }
+.inbox-items-wrapper { display: flex; flex-direction: column; gap: 10px; padding-bottom: 15px; }
+.inbox-item {
+    display: flex; justify-content: space-between; align-items: center; padding: 14px 15px;
+    background: var(--card-white); border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #f1f5f9; cursor: pointer; transition: 0.2s;
+}
+.inbox-item:active { transform: scale(0.97); }
+.inbox-item-left { display: flex; align-items: center; gap: 12px; }
+.inbox-item-icon {
+    width: 36px; height: 36px; border-radius: 50%; background: #e6f4f4;
+    color: var(--primary-green); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+}
+.inbox-item-name-wrapper { display: flex; flex-direction: column; justify-content: center; }
+.inbox-item-name { font-size: 12px; font-weight: 700; color: var(--text-dark); text-transform: uppercase; line-height: 1.2; }
+.inbox-item-meta { font-size: 10px; color: #64748b; font-weight: 500; margin-top: 3px; }
+.meta-wali { color: #f97316; font-weight: 700; }
+.badge-count {
+    background: #ef4444; color: white; font-size: 10px; font-weight: 800;
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+    display: flex; justify-content: center; align-items: center;
+}
+.inbox-modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.55); z-index: 10005; justify-content: center; align-items: center; backdrop-filter: blur(4px);
+}
+.inbox-modal-card {
+    background: white; padding: 22px 20px; border-radius: 20px; width: 88%; max-width: 340px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2); text-align: center; border-top: 4px solid var(--primary-green);
+}
+.inbox-modal-card h3 { margin: 0 0 4px; color: var(--dark-green); font-size: 15px; font-weight: 800; }
+.inbox-modal-card p { font-size: 11px; color: #64748b; margin-bottom: 14px; font-weight: 600; }
+.inbox-modal-btn-group { display: flex; gap: 10px; margin-top: 14px; }
+.btn-batal-inbox { flex: 1; background: white; color: #ef4444; border: 1.5px solid #ef4444; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+.btn-lanjut-inbox { flex: 1; background: var(--primary-green); color: white; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+
+.login-chat-card { background: var(--card-white); border-radius: 18px; padding: 22px 18px; box-shadow: var(--shadow); border-top: 5px solid var(--primary-green); position: relative; }
+.btn-kembali-list { background: none; border: none; color: #64748b; font-size: 14px; cursor: pointer; position: absolute; top: 18px; left: 16px; padding: 5px; }
+.login-header { text-align: center; margin-bottom: 18px; }
+.login-header h2 { margin: 0; font-size: 15px; color: var(--dark-green); font-weight: 800; }
+.inbox-form-group { margin-bottom: 14px; }
+.inbox-form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--text-dark); margin-bottom: 5px; }
+.inbox-form-group select, .inbox-form-group input {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+    font-family: 'Poppins', sans-serif; font-size: 12px; outline: none; background-color: white;
+}
+.inbox-form-group select:focus, .inbox-form-group input:focus { border-color: var(--primary-green); }
+.login-btn-group { display: flex; gap: 10px; margin-top: 14px; }
+.btn-masuk-inbox { flex: 1; background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+.btn-cek-inbox { flex: 1; background: linear-gradient(135deg, #f59e0b, var(--accent-gold)); color: #78350f; border: none; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+
+.chat-room-container { display: none; flex-direction: column; background: var(--card-white); border-radius: 18px; box-shadow: var(--shadow); border: 1px solid #f1f5f9; overflow: hidden; }
+.chat-room-header { background: #f8fafc; padding: 12px 15px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+.chat-header-profile-area { display: flex; align-items: center; gap: 10px; max-width: 82%; }
+.chat-header-photo { width: 38px; height: 38px; background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 15px; overflow: hidden; flex-shrink: 0; }
+.chat-header-photo img { width: 100%; height: 100%; object-fit: cover; }
+.chat-santri-info { display: flex; flex-direction: column; }
+.chat-santri-name { font-size: 12.5px; font-weight: 800; color: var(--dark-green); text-transform: uppercase; line-height: 1.2; }
+.chat-santri-nis { font-size: 9px; color: #14b8a6; font-weight: 600; }
+.btn-keluar-chat { background: none; border: none; color: #ef4444; font-size: 16px; cursor: pointer; padding: 5px; }
+.chat-messages-area { padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; background-color: #fcfcfc; min-height: 280px; max-height: 52vh; overflow-y: auto; }
+.chat-input-area { background: white; border-top: 1px solid #e2e8f0; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.bubble-wrapper { display: flex; flex-direction: column; max-width: 85%; }
+.bubble-wrapper.mine { align-self: flex-end; align-items: flex-end; }
+.bubble-wrapper.other { align-self: flex-start; align-items: flex-start; }
+.bubble-chat { width: fit-content; padding: 8px 12px; border-radius: 12px; font-size: 11px; line-height: 1.4; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.bubble-chat.mine.santri { background: var(--primary-green); color: white; border-bottom-right-radius: 2px; }
+.bubble-chat.mine.wali { background: #fde047; color: #064e3b; border-bottom-right-radius: 2px; font-weight: 500; }
+.bubble-chat.other { background: white; border: 1px solid #e2e8f0; color: var(--text-dark); border-bottom-left-radius: 2px; }
+.chat-sender-name { font-size: 9px; font-weight: 800; margin-bottom: 3px; display: block; }
+.bubble-chat.mine.santri .chat-sender-name { color: var(--accent-gold); text-align: right; }
+.bubble-chat.mine.wali .chat-sender-name { color: var(--primary-green); text-align: right; }
+.bubble-chat.other .chat-sender-name { color: var(--primary-green); text-align: left; }
+.chat-meta { font-size: 8px; margin-top: 4px; display: block; text-align: right; }
+.bubble-chat.mine.santri .chat-meta { color: rgba(255,255,255,0.75); }
+.bubble-chat.mine.wali .chat-meta { color: rgba(6, 78, 59, 0.65); }
+.bubble-chat.other .chat-meta { color: #94a3b8; }
+.chat-actions { display: flex; gap: 14px; margin-top: 3px; font-size: 10px; font-weight: 600; padding: 0 4px; }
+.action-btn { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.action-reply { color: var(--primary-green); }
+.action-delete { color: #ef4444; }
+.reply-in-bubble { padding: 5px 8px; border-radius: 6px; margin-bottom: 5px; font-size: 10px; background: rgba(255,255,255,0.25); border-left: 3px solid white; cursor: pointer; }
+.bubble-chat.mine.wali .reply-in-bubble { background: rgba(255,255,255,0.5); border-left-color: var(--primary-green); }
+.bubble-chat.mine.santri .reply-in-bubble { background: rgba(0,0,0,0.15); border-left-color: var(--accent-gold); }
+.bubble-chat.other .reply-in-bubble { background: #f1f5f9; border-left-color: var(--primary-green); }
+.reply-in-bubble-sender { font-weight: 800; margin-bottom: 1px; }
+.reply-in-bubble-text { opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.reply-preview-container { display: none; background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 8px 12px; justify-content: space-between; align-items: center; }
+.reply-preview-content { border-left: 3px solid var(--primary-green); padding-left: 10px; font-size: 10px; flex: 1; }
+.reply-preview-sender { font-weight: 800; color: var(--primary-green); }
+.reply-preview-text { color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.btn-close-reply { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 14px; }
+.sender-selector { display: flex; gap: 15px; justify-content: center; }
+.radio-label { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; cursor: pointer; color: var(--text-dark); }
+.chat-input-wrapper { display: flex; gap: 8px; align-items: center; }
+.chat-input-wrapper input[type="text"] { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 20px; font-family: 'Poppins', sans-serif; font-size: 11px; outline: none; background: #f8fafc; }
+.btn-kirim-chat { background: var(--primary-green); color: white; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; flex-shrink: 0; font-size: 13px; }
+
+/* === VIEW: INFO PONDOK === */
+.berita-container {
+    width: 92%; max-width: 500px; margin: 5px auto 15px; padding: 15px;
+    background: #fff; border-radius: 18px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-green);
+}
+.berita-item {
+    padding: 14px; margin-bottom: 12px; background: #f8fafc;
+    border-radius: 12px; border-left: 4px solid var(--primary-green);
+}
+.berita-tanggal { font-size: 11px; font-weight: 700; color: #64748b; }
+.berita-judul { font-size: 14px; font-weight: 800; color: var(--dark-green); margin: 4px 0; }
+.berita-isi { font-size: 12px; margin-top: 4px; color: #475569; line-height: 1.5; white-space: pre-line; }
+#form-berita {
+    display: none; margin-top: 15px; padding: 15px; border: 1px solid #e2e8f0;
+    border-radius: 15px; background: #f8fafc;
+}
+#form-berita h3 { margin-top: 0; padding-bottom: 8px; border-bottom: 2px solid var(--accent-gold); color: var(--dark-green); font-size: 14px; }
+#form-berita label { font-size: 11px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; display: block; }
+#form-berita input, #form-berita textarea, #passwordBoxInfo input {
+    border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; font-family: 'Poppins', sans-serif; outline: none;
+}
+
+/* === VIEW: CUACA === */
+.cuaca-wrapper { width: 92%; max-width: 500px; margin: 5px auto 15px; text-align: center; }
+.select-wilayah-box {
+    width: 100%; max-width: 360px; padding: 11px 14px; margin: 0 auto 14px;
+    border-radius: 12px; border: 2px solid #e2e8f0; font-family: 'Poppins', sans-serif;
+    font-weight: 600; font-size: 12px; display: block; outline: none; background: white; color: var(--dark-green);
+}
+.weather-card {
+    background: white; width: 100%; max-width: 400px; margin: 0 auto;
+    border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #e2e8f0;
+}
+.weather-main { background: linear-gradient(to bottom right, #f0f9ff, #e0f2fe); padding: 22px 18px; text-align: center; }
+.weather-icon-large { font-size: 64px; margin-bottom: 4px; }
+.temp-display { font-family: 'Montserrat', sans-serif; font-size: 44px; font-weight: 800; color: var(--dark-green); line-height: 1; }
+.temp-unit { font-size: 18px; vertical-align: top; color: var(--primary-green); }
+.weather-desc { font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; margin-top: 8px; }
+.weather-details { display: grid; grid-template-columns: 1fr 1fr; background: white; padding: 14px 0; border-top: 1px solid #f1f5f9; }
+.detail-item { text-align: center; padding: 4px 0; }
+.detail-item:first-child { border-right: 1px solid #f1f5f9; }
+.detail-label { display: block; font-size: 10px; color: #94a3b8; font-weight: 600; text-transform: uppercase; }
+.detail-value { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.weather-update { font-size: 9px; color: #94a3b8; text-align: center; padding-bottom: 10px; font-style: italic; }
+
+/* === VIEW: ADZAN === */
+.adzan-wrapper { width: 92%; max-width: 500px; margin: 5px auto 15px; }
+.adzan-list-container {
+    width: 100%; background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #f1f5f9;
+}
+.adzan-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; border-bottom: 1px solid #f1f5f9; }
+.adzan-row:last-child { border-bottom: none; }
+.adzan-row .left-content { display: flex; align-items: center; gap: 12px; }
+.adzan-row i { width: 20px; text-align: center; color: var(--primary-green); font-size: 16px; }
+.adzan-row .label { font-size: 12.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+.adzan-row .time { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: var(--dark-green); }
+.adzan-row.next-sholat { background: linear-gradient(90deg, rgba(5, 150, 105, 0.08), transparent); border-left: 5px solid var(--primary-green); }
+.adzan-row.next-sholat .label, .adzan-row.next-sholat .time, .adzan-row.next-sholat i { color: var(--primary-green); }
+
+/* === VIEW: AUDIO / MUROTTAL === */
+.murottal-container {
+    width: 92%; max-width: 500px; margin: 5px auto 15px; background: white;
+    border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid #f1f5f9;
+}
+.murottal-header {
+    background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+    color: white; text-align: center; padding: 14px;
+}
+.murottal-header h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.5px; }
+.lagu-item { padding: 12px 15px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s; background: #ffffff; }
+.lagu-item:nth-child(even) { background-color: #f8fafc; }
+.main-row { display: flex; align-items: center; }
+.play-btn { color: var(--primary-green); width: 28px; font-size: 13px; }
+.lagu-info { flex: 1; }
+.lagu-judul { font-weight: 600; font-size: 13px; color: #334155; margin: 0; }
+.time-display { font-size: 11px; color: #64748b; font-family: monospace; font-weight: 700; }
+.progress-container { display: none; margin-top: 8px; align-items: center; gap: 10px; }
+.seek-bar { flex: 1; height: 5px; accent-color: var(--primary-green); cursor: pointer; }
+.lagu-item.playing { background-color: #ecfdf5 !important; padding-bottom: 14px; }
+.lagu-item.playing .progress-container { display: flex; }
+.lagu-item.playing .lagu-judul { color: var(--primary-green); font-weight: 700; }
+.lagu-item.playing .play-btn { color: #f97316; }
+
 </style>
 </head>
 <body>
@@ -518,22 +724,25 @@
     </div>
 
     <div class="link-kategori">
-        <a href="https://6b0f04b7b9b341ff81785a6b--stirring-cobbler-ae3bcd.netlify.app/" style="position: relative;">
-    Inbox
-    <span id="notifInbox" class="badge-notif-inbox">0</span>
-</a><span>|</span>
-        <a href="https://jgjk.mobi/m/3608172272568a058a4428ef5.89458054">Info</a><span>|</span>
-        <a href="https://jgjk.mobi/m/094117329256926d945826432.17996158">Cuaca</a><span>|</span>
-        <a href="https://jgjk.mobi/m/4127153312569295cfd11fa83.88775179">Adzan</a><span>|</span>
+        <a href="#" id="tabLinkInbox" onclick="switchMainView('inbox', event)" style="position: relative;">
+            Inbox
+            <span id="notifInbox" class="badge-notif-inbox">0</span>
+        </a><span>|</span>
+        <a href="#" id="tabLinkInfo" onclick="switchMainView('info', event)">Info</a><span>|</span>
+        <a href="#" id="tabLinkCuaca" onclick="switchMainView('cuaca', event)">Cuaca</a><span>|</span>
+        <a href="#" id="tabLinkAdzan" onclick="switchMainView('adzan', event)">Adzan</a><span>|</span>
         <div class="dropdown-audio" id="dropdownAudio">
-            <a onclick="toggleDropdown()">Audio <i class="fas fa-caret-down"></i></a>
+            <a id="tabLinkAudio" onclick="toggleDropdown()">Audio <i class="fas fa-caret-down"></i></a>
             <div class="dropdown-content">
-                <a href="https://jgjk.mobi/m/2314223512569441a4f882f25.17124993">Murottal</a>
+                <a href="#" onclick="switchMainView('audio', event)">Murottal</a>
+                <a href="https://jgjk.mobi/m/015000132266a03684965d432.62985773">Nasyid</a>
             </div>
         </div>
     </div>
-</div> 
+</div>
 
+<!-- ==================== VIEW 0: BERANDA UTAMA ==================== -->
+<div id="view-home" class="spa-view active-view">
 <div class="status-section" id="statusSection">
     <div class="status-header-ui">
         <h3><i class="fas fa-comment-dots"></i> Status Terbaru</h3>
@@ -942,6 +1151,222 @@
     </div>
 </div>
 
+
+</div>
+
+<!-- ==================== VIEW 1: INBOX CHAT ==================== -->
+<div id="view-inbox" class="spa-view">
+    <div class="inbox-section">
+        <div id="inbox-list-container" class="inbox-list-container">
+            <div class="inbox-tabs">
+                <button id="tab-belum-dibuka" class="inbox-tab-btn active" onclick="switchInboxTab('belum_dibuka')">Belum Dibuka</button>
+                <button id="tab-pesan-wali" class="inbox-tab-btn" onclick="switchInboxTab('pesan_wali')">Pesan Wali</button>
+                <button id="tab-pesan-santri" class="inbox-tab-btn" onclick="switchInboxTab('pesan_santri')">Pesan Santri</button>
+                <button id="tab-buat-pesan" class="inbox-tab-btn" onclick="switchInboxTab('buat_pesan')">Buat Pesan</button>
+            </div>
+            <div id="inboxItemsWrapper" class="inbox-items-wrapper"></div>
+            <div id="emptyInboxMessage" style="display:none; text-align:center; padding: 25px 15px; font-size:12px; color:#64748b; background: white; border-radius: 12px; border: 1px dashed #cbd5e1;">
+                Tidak ada pesan dalam kategori ini.
+            </div>
+        </div>
+
+        <div id="login-container" class="login-chat-card" style="display: none;">
+            <button id="btnKembaliKeList" class="btn-kembali-list" onclick="kembaliKeList()" style="display:none;" title="Kembali ke Inbox">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="login-header">
+                <h2>CHAT KHUSUS WALI & SANTRI</h2>
+            </div>
+            <div class="inbox-form-group">
+                <label>Nama Santri</label>
+                <select id="inputNama">
+                    <option value="" disabled selected>Sedang memuat data santri...</option>
+                </select>
+            </div>
+            <div class="inbox-form-group">
+                <label>Password Akun</label>
+                <input type="password" id="inputPassword" placeholder="Masukkan password santri">
+            </div>
+            <div class="login-btn-group">
+                <button id="btnLogin" class="btn-masuk-inbox" onclick="prosesLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Buka
+                </button>
+                <button id="btnCekInbox" class="btn-cek-inbox" onclick="kembaliKeList()">
+                    <i class="fas fa-inbox"></i> Cek Inbox
+                </button>
+            </div>
+        </div>
+
+        <div id="chat-container" class="chat-room-container">
+            <div class="chat-room-header">
+                <div class="chat-header-profile-area">
+                    <div class="chat-header-photo" id="displayFotoProfil">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="chat-santri-info">
+                        <span class="chat-santri-name" id="displayNama">Memuat Nama...</span>
+                        <span class="chat-santri-nis" id="displayStatus">Status: Terhubung</span>
+                    </div>
+                </div>
+                <button class="btn-keluar-chat" onclick="keluarChat()" title="Keluar Chat">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+            <div class="chat-messages-area" id="chatMessages"></div>
+            <div class="reply-preview-container" id="replyPreviewContainer">
+                <div class="reply-preview-content">
+                    <div class="reply-preview-sender" id="replyPreviewSender">Sender</div>
+                    <div class="reply-preview-text" id="replyPreviewText">Text...</div>
+                </div>
+                <button class="btn-close-reply" onclick="batalReply()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-input-area">
+                <div class="sender-selector">
+                    <label class="radio-label"><input type="radio" name="senderRole" value="Wali" checked> Wali Murid</label>
+                    <label class="radio-label"><input type="radio" name="senderRole" value="Santri"> Santri</label>
+                </div>
+                <div class="chat-input-wrapper">
+                    <input type="text" id="inputPesan" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') kirimPesan()">
+                    <button class="btn-kirim-chat" onclick="kirimPesan()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 2: INFO PONDOK ==================== -->
+<div id="view-info" class="spa-view">
+    <div class="berita-container">
+        <div id="list-berita-info"><div style="text-align:center; font-size:12px; color:#64748b; padding:15px;">Memuat info pondok...</div></div>
+
+        <div id="passwordBoxInfo" style="margin-top:15px; display:flex; gap:6px;">
+            <input type="password" id="passwordInfo" placeholder="Password Guru" style="padding:10px; flex:1; max-width:210px;" onkeypress="if(event.key==='Enter') cekPasswordInfo()">
+            <button onclick="cekPasswordInfo()" style="padding:10px 15px; font-size:12px; font-weight:700; font-family:'Poppins',sans-serif; border-radius:8px; border:none; background:var(--primary-green); color:white; cursor:pointer;">Masuk</button>
+        </div>
+
+        <div id="form-berita">
+            <h3>Tambah / Edit Info Pondok</h3>
+            <label>Tanggal</label>
+            <input type="date" id="tanggalBerita" style="width:100%; padding:10px; margin-bottom:10px;">
+            <label>Judul Berita</label>
+            <input type="text" id="judulBerita" placeholder="Judul" style="width:100%; padding:10px; margin-bottom:10px;">
+            <label>Isi Berita</label>
+            <textarea id="isiBerita" placeholder="Tulis berita..." style="width:100%; padding:10px; height:95px; margin-bottom:10px;"></textarea>
+            <button onclick="simpanBerita()" style="background:var(--primary-green); color:white; padding:9px 18px; border:none; border-radius:8px; font-weight:700; font-family:'Poppins',sans-serif; cursor:pointer;">Simpan</button>
+            <button onclick="batalEditBerita()" style="background:#94a3b8; color:white; padding:9px 18px; border:none; border-radius:8px; font-weight:700; font-family:'Poppins',sans-serif; margin-left:5px; cursor:pointer;">Batal</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 3: CUACA ==================== -->
+<div id="view-cuaca" class="spa-view">
+    <div class="cuaca-wrapper">
+        <select id="wilayahCuaca" class="select-wilayah-box" onchange="loadCuaca(this.value)">
+            <option value="medan">Medan</option>
+            <option value="binjai">Binjai</option>
+            <option value="pematangsiantar">Pematang Siantar</option>
+            <option value="sibolga">Sibolga</option>
+            <option value="tanjungbalai">Tanjung Balai</option>
+            <option value="padangsidimpuan">Padang Sidempuan</option>
+            <option value="gunungsitoli">Gunungsitoli</option>
+            <option value="langkat" selected>Langkat</option>
+            <option value="deli_serdang">Deli Serdang</option>
+            <option value="serdang_bedagai">Serdang Bedagai</option>
+            <option value="simalungun">Simalungun</option>
+            <option value="toba_samosir">Toba Samosir</option>
+            <option value="karo">Karo</option>
+            <option value="dairi">Dairi</option>
+            <option value="pakpak_bharat">Pakpak Bharat</option>
+            <option value="humbang_hasundutan">Humbang Hasundutan</option>
+            <option value="samosir">Samosir</option>
+            <option value="asahan">Asahan</option>
+            <option value="labuhanbatu">Labuhanbatu</option>
+            <option value="labuhanbatu_utara">Labuhanbatu Utara</option>
+            <option value="labuhanbatu_selatan">Labuhanbatu Selatan</option>
+            <option value="batubara">Batubara</option>
+            <option value="nias">Nias</option>
+            <option value="nias_selatan">Nias Selatan</option>
+            <option value="nias_utara">Nias Utara</option>
+            <option value="aceh_tamiang">Aceh Tamiang</option>
+            <option value="batam">Batam</option>
+        </select>
+        <div id="cuacaResultBox"><div style="padding:20px; font-size:12px; color:#64748b;">Memuat cuaca...</div></div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 4: ADZAN ==================== -->
+<div id="view-adzan" class="spa-view">
+    <div class="adzan-wrapper">
+        <select id="wilayahAdzan" class="select-wilayah-box" onchange="loadAdzan()">
+            <optgroup label="Kota">
+                <option value="Medan">Medan</option>
+                <option value="Binjai">Binjai</option>
+                <option value="Pematangsiantar">Pematangsiantar</option>
+                <option value="Tanjungbalai">Tanjungbalai</option>
+                <option value="Sibolga">Sibolga</option>
+                <option value="Padangsidimpuan">Padangsidimpuan</option>
+                <option value="Gunungsitoli">Gunungsitoli</option>
+                <option value="Tebing Tinggi">Tebing Tinggi</option>
+            </optgroup>
+            <optgroup label="Kabupaten">
+                <option value="Asahan">Asahan</option>
+                <option value="Batubara">Batubara</option>
+                <option value="Dairi">Dairi</option>
+                <option value="Deli Serdang">Deli Serdang</option>
+                <option value="Humbang Hasundutan">Humbang Hasundutan</option>
+                <option value="Karo">Karo</option>
+                <option value="Labuhanbatu">Labuhanbatu</option>
+                <option value="Labuhanbatu Selatan">Labuhanbatu Selatan</option>
+                <option value="Labuhanbatu Utara">Labuhanbatu Utara</option>
+                <option value="Langkat" selected>Langkat</option>
+                <option value="Mandailing Natal">Mandailing Natal</option>
+                <option value="Nias">Nias</option>
+                <option value="Nias Barat">Nias Barat</option>
+                <option value="Nias Selatan">Nias Selatan</option>
+                <option value="Nias Utara">Nias Utara</option>
+                <option value="Padang Lawas">Padang Lawas</option>
+                <option value="Padang Lawas Utara">Padang Lawas Utara</option>
+                <option value="Pakpak Bharat">Pakpak Bharat</option>
+                <option value="Samosir">Samosir</option>
+                <option value="Serdang Bedagai">Serdang Bedagai</option>
+                <option value="Simalungun">Simalungun</option>
+                <option value="Tapanuli Selatan">Tapanuli Selatan</option>
+                <option value="Tapanuli Tengah">Tapanuli Tengah</option>
+                <option value="Tapanuli Utara">Tapanuli Utara</option>
+                <option value="Toba">Toba</option>
+            </optgroup>
+        </select>
+        <div id="adzanResultBox"><div style="padding:20px; text-align:center; font-size:12px; color:#64748b;">Memuat jadwal adzan...</div></div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 5: AUDIO / MUROTTAL ==================== -->
+<div id="view-audio" class="spa-view">
+    <div class="murottal-container">
+        <div class="murottal-header">
+            <h3><i class="fa-solid fa-book-quran"></i> IZY MUROTTAL (114 SURAH)</h3>
+        </div>
+        <div id="playlistMurottal"></div>
+    </div>
+</div>
+
+<!-- MODAL VERIFIKASI INBOX -->
+<div id="modalPasswordLayer" class="inbox-modal-overlay" onclick="tutupModalInbox()">
+    <div class="inbox-modal-card" onclick="event.stopPropagation()">
+        <h3>Verifikasi Keamanan</h3>
+        <p id="teksModalNama">Nama Santri</p>
+        <div class="inbox-form-group" style="text-align: left;">
+            <input type="password" id="inputModalPassword" placeholder="Masukkan password santri" onkeypress="if(event.key==='Enter') prosesLoginDariList()">
+        </div>
+        <div class="inbox-modal-btn-group">
+            <button class="btn-batal-inbox" onclick="tutupModalInbox()">Batal</button>
+            <button class="btn-lanjut-inbox" id="btnModalVerifikasi" onclick="prosesLoginDariList()">Buka Chat</button>
+        </div>
+    </div>
+</div>
+
 <div class="wa-contact-list" id="waContactList" onclick="event.stopPropagation()">
     <div class="wa-list-header">Hubungi Pengurus Pesantren</div>
 
@@ -1035,7 +1460,7 @@
 </div>
 
 <nav class="footer-nav">
-    <a href="#" class="active"><i class="fa-solid fa-house"></i><span>HOME</span></a>
+    <a href="#" id="navHomeBtn" class="active" onclick="switchMainView('home', event)"><i class="fa-solid fa-house"></i><span>HOME</span></a>
     <a href="https://jgjk.mobi/m/16360835925694de690991229.75900843"><i class="fa-solid fa-file-signature"></i><span>KBM</span></a>
 
     <div class="nav-center-logo" onclick="toggleWaMenu(event)">
@@ -1075,6 +1500,15 @@
         const chatConfig = { databaseURL: "https://amal-yaumi-2f3f8-default-rtdb.asia-southeast1.firebasedatabase.app" };
         const chatApp = firebase.initializeApp(chatConfig, "chatApp");
         window.dbChat = chatApp.database();
+
+        const laporanConfig = {
+            apiKey: "AIzaSyAyS-_wNH22NeqVdvHr2sYAmZ_cfwZmRbg",
+            authDomain: "laporan-musyrif.firebaseapp.com",
+            databaseURL: "https://laporan-musyrif-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "laporan-musyrif"
+        };
+        const laporanApp = firebase.initializeApp(laporanConfig, "laporanApp");
+        window.dbLaporan = laporanApp.database();
 
         window.globalNotes = {}; 
         window.currentStatusIndex = 0;
@@ -1787,13 +2221,13 @@
         if (!window.dbChat) return;
 
         window.dbChat.ref('inbox_chat').on('value', (snapshot) => {
+            window.lastInboxSnapshot = snapshot;
             let totalUnread = 0;
             
             if (snapshot.exists()) {
                 snapshot.forEach(childSantri => {
                     childSantri.forEach(msgSnap => {
                         const msgData = msgSnap.val();
-                        // Jika ada pesan yang belum dibaca (isRead bukan true)
                         if (msgData && msgData.isRead !== true) {
                             totalUnread++;
                         }
@@ -1801,7 +2235,6 @@
                 });
             }
 
-            // Update UI Badge
             const notifBadge = document.getElementById('notifInbox');
             if (notifBadge) {
                 if (totalUnread > 0) {
@@ -1811,9 +2244,860 @@
                     notifBadge.style.display = 'none';
                 }
             }
+
+            if (window.currentMainView === 'inbox') {
+                renderDaftarInbox(snapshot);
+            }
         });
     }
     
+
+    // =========================================================================
+    // NAVIGASI SPA LANGSUNG (BERANDA, INBOX, INFO, CUACA, ADZAN, AUDIO)
+    // =========================================================================
+    window.currentMainView = 'home';
+    let inboxInitialized = false;
+    let infoInitialized = false;
+    let cuacaInitialized = false;
+    let adzanInitialized = false;
+    let audioInitialized = false;
+
+    function switchMainView(viewName, event) {
+        if (event) event.preventDefault();
+        window.currentMainView = viewName;
+
+        // Tutup dropdown audio jika terbuka
+        const dropAudio = document.getElementById('dropdownAudio');
+        if (dropAudio) dropAudio.classList.remove('active');
+
+        // Toggle section aktif
+        document.querySelectorAll('.spa-view').forEach(el => el.classList.remove('active-view'));
+        const targetView = document.getElementById('view-' + viewName);
+        if (targetView) targetView.classList.add('active-view');
+
+        // Highlight link kategori atas & footer HOME
+        document.querySelectorAll('.link-kategori > a, #tabLinkAudio').forEach(a => a.classList.remove('active-tab'));
+        const navHome = document.getElementById('navHomeBtn');
+        if (viewName === 'home') {
+            if (navHome) navHome.classList.add('active');
+        } else {
+            if (navHome) navHome.classList.remove('active');
+            const tabMap = {
+                inbox: 'tabLinkInbox',
+                info: 'tabLinkInfo',
+                cuaca: 'tabLinkCuaca',
+                adzan: 'tabLinkAdzan',
+                audio: 'tabLinkAudio'
+            };
+            const activeTabEl = document.getElementById(tabMap[viewName]);
+            if (activeTabEl) activeTabEl.classList.add('active-tab');
+        }
+
+        // Lazy-init modul saat pertama kali dibuka agar loading awal tetap super cepat
+        if (viewName === 'inbox') {
+            if (!inboxInitialized) {
+                inboxInitialized = true;
+                loadNamaSantriInbox();
+            }
+            if (window.lastInboxSnapshot) renderDaftarInbox(window.lastInboxSnapshot);
+        } else if (viewName === 'info') {
+            if (!infoInitialized) {
+                infoInitialized = true;
+                initInfoPondok();
+            }
+        } else if (viewName === 'cuaca') {
+            if (!cuacaInitialized) {
+                cuacaInitialized = true;
+                const wil = document.getElementById('wilayahCuaca').value;
+                loadCuaca(wil);
+                setInterval(() => {
+                    if (window.currentMainView === 'cuaca') {
+                        loadCuaca(document.getElementById('wilayahCuaca').value);
+                    }
+                }, 600000);
+            }
+        } else if (viewName === 'adzan') {
+            if (!adzanInitialized) {
+                adzanInitialized = true;
+                loadAdzan();
+            }
+        } else if (viewName === 'audio') {
+            if (!audioInitialized) {
+                audioInitialized = true;
+                initMurottalPlayer();
+            }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // MODUL 1: INBOX CHAT WALI & SANTRI
+    // =========================================================================
+    let sesiAktifNamaID = "";
+    let replyData = null;
+    window.lastInboxSnapshot = null;
+    let isFormManualOpened = false;
+    let activeInboxTabFilter = 'belum_dibuka';
+    window.dataFotoProfilInbox = {};
+    let targetNamaDariList = "";
+
+    function encodePathInbox(nama) { return nama.replace(/\./g, '_titik_'); }
+    function decodePathInbox(key) { return key.replace(/_titik_/g, '.'); }
+
+    function switchInboxTab(tabName) {
+        document.querySelectorAll('.inbox-tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (tabName === 'buat_pesan') {
+            document.getElementById('tab-buat-pesan').classList.add('active');
+            bukaFormLoginInbox();
+            return;
+        }
+        const btnMap = {
+            belum_dibuka: 'tab-belum-dibuka',
+            pesan_wali: 'tab-pesan-wali',
+            pesan_santri: 'tab-pesan-santri'
+        };
+        if (btnMap[tabName]) document.getElementById(btnMap[tabName]).classList.add('active');
+        activeInboxTabFilter = tabName;
+        if (window.lastInboxSnapshot) renderDaftarInbox(window.lastInboxSnapshot);
+    }
+
+    function loadNamaSantriInbox() {
+        const selectElement = document.getElementById('inputNama');
+        if (!window.dbBiodata) return;
+        window.dbBiodata.ref('identitas_santri').once('value').then((snapshot) => {
+            if (snapshot.exists()) {
+                selectElement.innerHTML = '<option value="" disabled selected>-- Pilih Nama Santri --</option>';
+                let daftarNama = [];
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    if (data && data.namaSantri) {
+                        let nama = data.namaSantri.trim();
+                        if (nama.toUpperCase().includes("FIRIYAL")) nama = nama.replace(/FIRIYAL/ig, "Firial");
+                        daftarNama.push(nama);
+                        if (data.fotoProfil && data.fotoProfil.trim() !== "-" && data.fotoProfil.trim() !== "") {
+                            window.dataFotoProfilInbox[nama] = data.fotoProfil.trim();
+                        }
+                    }
+                });
+                daftarNama.sort((a, b) => a.localeCompare(b));
+                daftarNama.forEach(nama => {
+                    const opt = document.createElement('option');
+                    opt.value = nama;
+                    opt.textContent = nama;
+                    selectElement.appendChild(opt);
+                });
+                if (window.lastInboxSnapshot) renderDaftarInbox(window.lastInboxSnapshot);
+            }
+        }).catch(() => {
+            selectElement.innerHTML = '<option value="" disabled selected>Gagal memuat data.</option>';
+        });
+    }
+
+    function bukaFormLoginInbox() {
+        isFormManualOpened = true;
+        document.getElementById('inbox-list-container').style.display = 'none';
+        document.getElementById('login-container').style.display = 'block';
+        document.getElementById('btnKembaliKeList').style.display =
+            (window.lastInboxSnapshot && window.lastInboxSnapshot.exists() && window.lastInboxSnapshot.numChildren() > 0) ? 'block' : 'none';
+    }
+
+    function kembaliKeList() {
+        isFormManualOpened = false;
+        document.getElementById('login-container').style.display = 'none';
+        document.querySelectorAll('.inbox-tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (activeInboxTabFilter === 'belum_dibuka') document.getElementById('tab-belum-dibuka').classList.add('active');
+        else if (activeInboxTabFilter === 'pesan_wali') document.getElementById('tab-pesan-wali').classList.add('active');
+        else if (activeInboxTabFilter === 'pesan_santri') document.getElementById('tab-pesan-santri').classList.add('active');
+        if (window.lastInboxSnapshot) renderDaftarInbox(window.lastInboxSnapshot);
+    }
+
+    function renderDaftarInbox(snapshot) {
+        const listContainer = document.getElementById('inbox-list-container');
+        const loginContainer = document.getElementById('login-container');
+        const wrapperList = document.getElementById('inboxItemsWrapper');
+        const chatContainer = document.getElementById('chat-container');
+        const emptyMsg = document.getElementById('emptyInboxMessage');
+
+        if (!listContainer || chatContainer.style.display === 'flex' || isFormManualOpened) return;
+
+        let chatList = [];
+        if (snapshot && snapshot.exists()) {
+            snapshot.forEach(child => {
+                const namaSantri = decodePathInbox(child.key);
+                let unreadCount = 0, lastTimestamp = 0, lastSender = "", hasMessages = false;
+                child.forEach(msgSnap => {
+                    hasMessages = true;
+                    const msgData = msgSnap.val();
+                    if (msgData && msgData.isRead !== true) unreadCount++;
+                    if (msgData && msgData.timestamp && msgData.timestamp >= lastTimestamp) {
+                        lastTimestamp = msgData.timestamp;
+                        lastSender = msgData.pengirim || "";
+                    }
+                });
+                if (hasMessages) chatList.push({ namaSantri, unreadCount, lastTimestamp, lastSender });
+            });
+        }
+
+        chatList.sort((a, b) => b.lastTimestamp - a.lastTimestamp);
+
+        if (activeInboxTabFilter === 'belum_dibuka') chatList = chatList.filter(i => i.unreadCount > 0);
+        else if (activeInboxTabFilter === 'pesan_wali') chatList = chatList.filter(i => i.lastSender.includes('Wali'));
+        else if (activeInboxTabFilter === 'pesan_santri') chatList = chatList.filter(i => i.lastSender.includes('Santri'));
+
+        let htmlList = '';
+        if (chatList.length > 0) {
+            chatList.forEach(item => {
+                const safeNama = item.namaSantri.replace(/'/g, "\\'");
+                const badgeHtml = item.unreadCount > 0 ? `<div class="badge-count">${item.unreadCount}</div>` : '';
+                let rolePengirim = "Sistem", metaClass = "inbox-item-meta";
+                if (item.lastSender.includes("Wali")) { rolePengirim = "Wali"; metaClass = "inbox-item-meta meta-wali"; }
+                else if (item.lastSender.includes("Santri")) { rolePengirim = "Santri"; }
+
+                let infoText = "Belum ada pesan";
+                if (item.lastTimestamp) {
+                    const tglPesan = new Date(item.lastTimestamp);
+                    const tglSekarang = new Date();
+                    const waktuJam = String(tglPesan.getHours()).padStart(2, '0') + ':' + String(tglPesan.getMinutes()).padStart(2, '0');
+                    if (tglPesan.toDateString() === tglSekarang.toDateString()) {
+                        infoText = `Pesan dari ${rolePengirim} | ${waktuJam}`;
+                    } else {
+                        const strTgl = tglPesan.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }).replace('Minggu', 'Ahad');
+                        infoText = `Pesan dari ${rolePengirim} | ${strTgl} | ${waktuJam}`;
+                    }
+                }
+                htmlList += `
+                    <div class="inbox-item" onclick="bukaModalInbox('${safeNama}')">
+                        <div class="inbox-item-left">
+                            <div class="inbox-item-icon"><i class="fas fa-user-graduate"></i></div>
+                            <div class="inbox-item-name-wrapper">
+                                <div class="inbox-item-name">${item.namaSantri}</div>
+                                <div class="${metaClass}">${infoText}</div>
+                            </div>
+                        </div>
+                        ${badgeHtml}
+                    </div>`;
+            });
+            wrapperList.innerHTML = htmlList;
+            emptyMsg.style.display = 'none';
+        } else {
+            wrapperList.innerHTML = '';
+            emptyMsg.style.display = 'block';
+        }
+
+        if (snapshot && snapshot.exists() && snapshot.numChildren() > 0) {
+            listContainer.style.display = 'block';
+            loginContainer.style.display = 'none';
+        } else {
+            listContainer.style.display = 'none';
+            loginContainer.style.display = 'block';
+            document.getElementById('btnKembaliKeList').style.display = 'none';
+        }
+    }
+
+    function bukaModalInbox(nama) {
+        targetNamaDariList = nama;
+        document.getElementById('teksModalNama').textContent = "Akses chat: " + nama;
+        document.getElementById('inputModalPassword').value = "";
+        document.getElementById('modalPasswordLayer').style.display = 'flex';
+        document.getElementById('inputModalPassword').focus();
+    }
+
+    function tutupModalInbox() { document.getElementById('modalPasswordLayer').style.display = 'none'; }
+
+    async function prosesLoginDariList() {
+        const inputPass = document.getElementById('inputModalPassword').value.trim();
+        const btnVerif = document.getElementById('btnModalVerifikasi');
+        if (!inputPass) return alert("Harap masukkan password!");
+        btnVerif.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        btnVerif.disabled = true;
+        try {
+            const snapshot = await window.dbBiodata.ref('password_santri').once('value');
+            let valid = false;
+            if (snapshot.exists()) {
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    if (data.namaAsli && data.namaAsli.toLowerCase() === targetNamaDariList.toLowerCase() && String(data.password) === String(inputPass)) valid = true;
+                });
+            }
+            if (valid) {
+                const namaKeChat = targetNamaDariList;
+                tutupModalInbox();
+                document.getElementById('inbox-list-container').style.display = 'none';
+                bukaRuangChat(namaKeChat);
+            } else alert("Password salah!");
+        } catch (e) {
+            alert("Terjadi kesalahan saat memverifikasi.");
+        } finally {
+            btnVerif.innerHTML = 'Buka Chat';
+            btnVerif.disabled = false;
+        }
+    }
+
+    async function prosesLogin() {
+        const selectNama = document.getElementById('inputNama').value;
+        const inputPass = document.getElementById('inputPassword').value.trim();
+        const btnLogin = document.getElementById('btnLogin');
+        if (!selectNama || !inputPass) return alert("Harap isi Nama dan Password!");
+        btnLogin.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
+        btnLogin.disabled = true;
+        try {
+            const snapshot = await window.dbBiodata.ref('password_santri').once('value');
+            let valid = false;
+            if (snapshot.exists()) {
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    if (data.namaAsli && data.namaAsli.toLowerCase() === selectNama.toLowerCase() && String(data.password) === String(inputPass)) valid = true;
+                });
+            }
+            if (valid) bukaRuangChat(selectNama);
+            else alert("Password salah!");
+        } catch (e) {
+            alert("Gagal terhubung.");
+        } finally {
+            btnLogin.innerHTML = '<i class="fas fa-sign-in-alt"></i> Buka';
+            btnLogin.disabled = false;
+        }
+    }
+
+    function bukaRuangChat(nama) {
+        sesiAktifNamaID = nama;
+        document.getElementById('login-container').style.display = 'none';
+        document.getElementById('chat-container').style.display = 'flex';
+        document.getElementById('displayNama').textContent = nama || "Nama Tidak Ditemukan";
+
+        const headerFoto = document.getElementById('displayFotoProfil');
+        headerFoto.innerHTML = window.dataFotoProfilInbox[nama]
+            ? `<img src="${window.dataFotoProfilInbox[nama]}" alt="Profil">`
+            : '<i class="fas fa-user-graduate"></i>';
+
+        document.getElementById('chatMessages').innerHTML = "";
+        batalReply();
+
+        const dbPath = 'inbox_chat/' + encodePathInbox(sesiAktifNamaID);
+        window.dbChat.ref(dbPath).once('value', snapshot => {
+            let updates = {};
+            snapshot.forEach(child => {
+                const msg = child.val();
+                if (msg && msg.isRead !== true) updates[child.key + '/isRead'] = true;
+            });
+            if (Object.keys(updates).length > 0) window.dbChat.ref(dbPath).update(updates);
+        });
+
+        window.dbChat.ref(dbPath).limitToLast(50).on('child_added', (snapshot) => {
+            renderPesanKeLayar(snapshot.val(), snapshot.key);
+        });
+        window.dbChat.ref(dbPath).on('child_removed', (snapshot) => {
+            const el = document.getElementById('msg-' + snapshot.key);
+            if (el) el.remove();
+        });
+    }
+
+    function renderPesanKeLayar(msg, key) {
+        const chatArea = document.getElementById('chatMessages');
+        if (document.getElementById('msg-' + key) || !msg || typeof msg !== 'object') return;
+
+        const pengirim = msg.pengirim ? String(msg.pengirim) : "Sistem";
+        const teksPesan = msg.teks ? String(msg.teks) : "Data riwayat usang.";
+
+        const wrapper = document.createElement('div');
+        wrapper.id = 'msg-' + key;
+        let namaPengirimSingkat = "", bubbleClass = "bubble-chat";
+
+        if (pengirim.includes('Wali')) {
+            wrapper.className = 'bubble-wrapper mine';
+            bubbleClass += ' mine wali';
+            namaPengirimSingkat = "Wali";
+        } else if (pengirim.includes('Santri')) {
+            wrapper.className = 'bubble-wrapper mine';
+            bubbleClass += ' mine santri';
+            namaPengirimSingkat = "Santri";
+        } else {
+            wrapper.className = 'bubble-wrapper other';
+            bubbleClass += ' other';
+            namaPengirimSingkat = pengirim;
+        }
+
+        let waktuStr = "--:--";
+        if (msg.timestamp) {
+            const tgl = new Date(msg.timestamp);
+            waktuStr = String(tgl.getHours()).padStart(2, '0') + ':' + String(tgl.getMinutes()).padStart(2, '0');
+        }
+
+        const bubble = document.createElement('div');
+        bubble.className = bubbleClass;
+        let htmlContent = `<span class="chat-sender-name">${namaPengirimSingkat}</span>`;
+        if (msg.replyTo) {
+            htmlContent += `
+                <div class="reply-in-bubble" onclick="scrollToMsg('${msg.replyTo.key}')">
+                    <div class="reply-in-bubble-sender">${msg.replyTo.sender || 'Sender'}</div>
+                    <div class="reply-in-bubble-text">${msg.replyTo.text || '...'}</div>
+                </div>`;
+        }
+        htmlContent += `<div>${teksPesan}</div><span class="chat-meta">${waktuStr}</span>`;
+        bubble.innerHTML = htmlContent;
+
+        const actions = document.createElement('div');
+        actions.className = 'chat-actions';
+        const btnReply = document.createElement('span');
+        btnReply.className = "action-btn action-reply";
+        btnReply.innerHTML = '<i class="fas fa-reply"></i> Balas';
+        btnReply.onclick = () => siapkanReply(namaPengirimSingkat, teksPesan, key);
+
+        const btnDelete = document.createElement('span');
+        btnDelete.className = "action-btn action-delete";
+        btnDelete.innerHTML = '<i class="fas fa-trash"></i> Hapus';
+        btnDelete.onclick = () => hapusPesanInbox(key);
+
+        actions.appendChild(btnReply);
+        actions.appendChild(btnDelete);
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(actions);
+        chatArea.appendChild(wrapper);
+        setTimeout(() => { chatArea.scrollTop = chatArea.scrollHeight; }, 120);
+    }
+
+    function scrollToMsg(key) {
+        const el = document.getElementById('msg-' + key);
+        if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            const bubble = el.querySelector('.bubble-chat');
+            bubble.style.transition = "transform 0.3s";
+            bubble.style.transform = "scale(1.04)";
+            setTimeout(() => { bubble.style.transform = "scale(1)"; }, 800);
+        }
+    }
+
+    function hapusPesanInbox(key) {
+        if (confirm('Hapus pesan ini dari riwayat?')) {
+            window.dbChat.ref('inbox_chat/' + encodePathInbox(sesiAktifNamaID) + '/' + key).remove();
+        }
+    }
+
+    function siapkanReply(sender, text, key) {
+        replyData = { sender, text, key };
+        document.getElementById('replyPreviewSender').textContent = sender;
+        document.getElementById('replyPreviewText').textContent = text.replace(/<[^>]*>?/gm, '');
+        document.getElementById('replyPreviewContainer').style.display = 'flex';
+        document.getElementById('inputPesan').focus();
+    }
+
+    function batalReply() {
+        replyData = null;
+        document.getElementById('replyPreviewContainer').style.display = 'none';
+    }
+
+    function kirimPesan() {
+        const inputField = document.getElementById('inputPesan');
+        const teksPesan = inputField.value.trim();
+        if (!teksPesan || !sesiAktifNamaID) return;
+        const radioPengirim = document.querySelector('input[name="senderRole"]:checked').value;
+        const dataPesan = {
+            pengirim: radioPengirim + " - " + sesiAktifNamaID,
+            teks: teksPesan,
+            timestamp: firebase.database.ServerValue.TIMESTAMP
+        };
+        if (replyData) dataPesan.replyTo = replyData;
+        window.dbChat.ref('inbox_chat/' + encodePathInbox(sesiAktifNamaID)).push(dataPesan);
+        inputField.value = "";
+        batalReply();
+    }
+
+    function keluarChat() {
+        if (sesiAktifNamaID) window.dbChat.ref('inbox_chat/' + encodePathInbox(sesiAktifNamaID)).off();
+        sesiAktifNamaID = "";
+        isFormManualOpened = false;
+        document.getElementById('inputPassword').value = '';
+        document.getElementById('chat-container').style.display = 'none';
+        if (window.lastInboxSnapshot) renderDaftarInbox(window.lastInboxSnapshot);
+        else document.getElementById('login-container').style.display = 'block';
+    }
+
+    // =========================================================================
+    // MODUL 2: INFO PONDOK (CRUD BERITA)
+    // =========================================================================
+    let editBeritaID = null;
+    const PASSWORD_GURU_INFO = "izy1";
+
+    function cekPasswordInfo() {
+        const pass = document.getElementById("passwordInfo").value;
+        if (pass === PASSWORD_GURU_INFO) {
+            document.getElementById("passwordBoxInfo").style.display = "none";
+            document.getElementById("form-berita").style.display = "block";
+        } else {
+            alert("Password salah!");
+        }
+    }
+
+    function simpanBerita() {
+        const tgl = document.getElementById("tanggalBerita").value;
+        const judul = document.getElementById("judulBerita").value;
+        const isi = document.getElementById("isiBerita").value;
+        if (!tgl || !judul || !isi) return alert("Semua kolom harus diisi!");
+
+        if (editBeritaID) {
+            window.dbLaporan.ref("berita/" + editBeritaID).update({ tanggal: tgl, judul, isi });
+            editBeritaID = null;
+        } else {
+            window.dbLaporan.ref("berita").push().set({ tanggal: tgl, judul, isi });
+        }
+        batalEditBerita();
+    }
+
+    function batalEditBerita() {
+        editBeritaID = null;
+        document.getElementById("tanggalBerita").value = "";
+        document.getElementById("judulBerita").value = "";
+        document.getElementById("isiBerita").value = "";
+        document.getElementById("form-berita").style.display = "none";
+        document.getElementById("passwordBoxInfo").style.display = "flex";
+        document.getElementById("passwordInfo").value = "";
+    }
+
+    function initInfoPondok() {
+        const listEl = document.getElementById("list-berita-info");
+        if (!window.dbLaporan) return;
+        window.dbLaporan.ref("berita").on('value', (snapshot) => {
+            listEl.innerHTML = "";
+            if (!snapshot.exists()) {
+                listEl.innerHTML = '<div style="text-align:center; font-size:12px; color:#64748b; padding:15px;">Belum ada info pondok.</div>';
+                return;
+            }
+            snapshot.forEach(item => {
+                const data = item.val();
+                const key = item.key;
+                const box = document.createElement("div");
+                box.className = "berita-item";
+
+                if (data.tanggal) {
+                    const tglEl = document.createElement("div");
+                    tglEl.className = "berita-tanggal";
+                    tglEl.textContent = data.tanggal;
+                    box.appendChild(tglEl);
+                }
+
+                const judulEl = document.createElement("div");
+                judulEl.className = "berita-judul";
+                judulEl.textContent = data.judul ?? "";
+
+                const isiEl = document.createElement("div");
+                isiEl.className = "berita-isi";
+                isiEl.textContent = data.isi ?? "";
+
+                const row = document.createElement("div");
+                row.style.cssText = "margin-top:10px; display:flex; gap:8px;";
+                const btnStyle = "padding:6px 11px; border:none; border-radius:6px; font-size:10.5px; font-weight:700; font-family:'Poppins',sans-serif; color:white; cursor:pointer;";
+
+                const btnEdit = document.createElement("button");
+                btnEdit.textContent = "Edit";
+                btnEdit.style.cssText = btnStyle + "background-color:#94a3b8;";
+                btnEdit.onclick = () => {
+                    const pass = prompt("Password Guru:");
+                    if (pass !== PASSWORD_GURU_INFO) return alert("Password salah!");
+                    editBeritaID = key;
+                    document.getElementById("tanggalBerita").value = data.tanggal || "";
+                    document.getElementById("judulBerita").value = data.judul || "";
+                    document.getElementById("isiBerita").value = data.isi || "";
+                    document.getElementById("form-berita").style.display = "block";
+                    document.getElementById("passwordBoxInfo").style.display = "none";
+                    document.getElementById("form-berita").scrollIntoView({ behavior: 'smooth' });
+                };
+
+                const btnHapus = document.createElement("button");
+                btnHapus.textContent = "Hapus";
+                btnHapus.style.cssText = btnStyle + "background-color:#ef4444;";
+                btnHapus.onclick = () => {
+                    const pass = prompt("Masukkan password guru untuk hapus:");
+                    if (pass !== PASSWORD_GURU_INFO) return alert("Password salah!");
+                    if (confirm("Yakin ingin menghapus berita ini?")) window.dbLaporan.ref("berita/" + key).remove();
+                };
+
+                const btnTanya = document.createElement("button");
+                btnTanya.textContent = "Tanya Admin";
+                btnTanya.style.cssText = btnStyle + "background-color:#25D366;";
+                btnTanya.onclick = () => {
+                    const pesan = `_Assalaamu'alaykum_ ustadz, saya mau menanyakan info: ${data.judul ?? ""}`;
+                    window.open(`https://wa.me/6282249155627?text=${encodeURIComponent(pesan)}`, "_blank");
+                };
+
+                row.appendChild(btnEdit);
+                row.appendChild(btnHapus);
+                row.appendChild(btnTanya);
+                box.appendChild(judulEl);
+                box.appendChild(isiEl);
+                box.appendChild(row);
+                listEl.prepend(box);
+            });
+        });
+    }
+
+    // =========================================================================
+    // MODUL 3: CUACA (OPEN-METEO)
+    // =========================================================================
+    const lokasiCuacaMap = {
+        medan: { lat: 3.5952, lon: 98.6722 }, binjai: { lat: 3.6136, lon: 98.5080 },
+        pematangsiantar: { lat: 2.9647, lon: 99.0650 }, sibolga: { lat: 1.7420, lon: 98.7797 },
+        tanjungbalai: { lat: 2.9667, lon: 99.8000 }, padangsidimpuan: { lat: 1.3714, lon: 99.2926 },
+        gunungsitoli: { lat: 1.1780, lon: 97.0168 }, langkat: { lat: 3.8833, lon: 98.3667 },
+        deli_serdang: { lat: 3.5763, lon: 98.6780 }, serdang_bedagai: { lat: 3.2931, lon: 99.0900 },
+        simalungun: { lat: 2.7980, lon: 99.0700 }, toba_samosir: { lat: 2.6663, lon: 99.1280 },
+        karo: { lat: 3.1678, lon: 98.4678 }, dairi: { lat: 2.1097, lon: 98.0158 },
+        pakpak_bharat: { lat: 2.7025, lon: 98.2630 }, humbang_hasundutan: { lat: 2.5730, lon: 99.0310 },
+        samosir: { lat: 2.5144, lon: 99.1263 }, asahan: { lat: 2.9559, lon: 99.0414 },
+        labuhanbatu: { lat: 2.1090, lon: 99.7815 }, labuhanbatu_utara: { lat: 2.6313, lon: 99.1245 },
+        labuhanbatu_selatan: { lat: 1.9311, lon: 99.3128 }, batubara: { lat: 2.6317, lon: 99.1137 },
+        nias: { lat: 1.0749, lon: 97.6943 }, nias_selatan: { lat: 1.5078, lon: 97.6729 },
+        nias_utara: { lat: 1.2381, lon: 97.5206 }, aceh_tamiang: { lat: 4.3568, lon: 97.8250 },
+        batam: { lat: 1.1301, lon: 103.9940 }
+    };
+
+    function getCuacaText(code) {
+        if (code === 0) return "Cerah";
+        if ([1,2].includes(code)) return "Cerah Berawan";
+        if (code === 3) return "Berawan Tebal";
+        if ([51,53,55].includes(code)) return "Gerimis";
+        if ([61,63].includes(code)) return "Hujan Ringan";
+        if ([65].includes(code)) return "Hujan Sedang";
+        if ([80,81].includes(code)) return "Hujan Lebat";
+        if ([82].includes(code)) return "Hujan Sangat Lebat";
+        if ([95].includes(code)) return "Hujan Disertai Guntur";
+        if ([96,99].includes(code)) return "Hujan Lebat + Petir";
+        return "Berawan";
+    }
+
+    function getCuacaIcon(code) {
+        if (code === 0) return "☀️";
+        if ([1,2].includes(code)) return "🌤️";
+        if (code === 3) return "☁️";
+        if ([51,53,61,63].includes(code)) return "🌦️";
+        if ([65,80,81,82].includes(code)) return "🌧️";
+        if ([95,96,99].includes(code)) return "⛈️";
+        return "☁️";
+    }
+
+    async function loadCuaca(kota = "langkat") {
+        const loc = lokasiCuacaMap[kota] || lokasiCuacaMap["langkat"];
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current_weather=true&timezone=Asia%2FJakarta`;
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            const cuaca = data.current_weather;
+            document.getElementById("cuacaResultBox").innerHTML = `
+                <div class="weather-card">
+                    <div class="weather-main">
+                        <div class="weather-icon-large">${getCuacaIcon(cuaca.weathercode)}</div>
+                        <div class="temp-display">${cuaca.temperature}<span class="temp-unit">°C</span></div>
+                        <div class="weather-desc">${getCuacaText(cuaca.weathercode)}</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fa-solid fa-wind"></i> Angin</span>
+                            <span class="detail-value">${cuaca.windspeed} km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Wilayah</span>
+                            <span class="detail-value" style="text-transform:capitalize;">${kota.replace('_',' ')}</span>
+                        </div>
+                    </div>
+                    <div class="weather-update">Terakhir diperbarui: ${new Date().toLocaleTimeString('id-ID')}</div>
+                </div>`;
+        } catch (e) {
+            document.getElementById("cuacaResultBox").innerHTML =
+                "<div style='padding:15px; color:#ef4444; font-size:12px; font-weight:600;'>Gagal memuat cuaca. Periksa koneksi internet.</div>";
+        }
+    }
+
+    // =========================================================================
+    // MODUL 4: ADZAN (ALADHAN API + KOREKSI LANGKAT)
+    // =========================================================================
+    let adzanCountdownInterval;
+    let adzanTargetDate;
+
+    async function loadAdzan() {
+        const kota = document.getElementById("wilayahAdzan").value;
+        const url = `https://api.aladhan.com/v1/timingsByAddress?address=${encodeURIComponent(kota + ', Indonesia')}&method=11`;
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            const t = data.data.timings;
+
+            if (kota === "Langkat") {
+                const tambahMenit = (waktuStr, menit) => {
+                    let [jam, mnt] = waktuStr.split(':').map(Number);
+                    let totalMenit = (jam * 60) + mnt + menit;
+                    if (totalMenit < 0) totalMenit += 24 * 60;
+                    return String(Math.floor(totalMenit / 60) % 24).padStart(2, '0') + ':' + String(totalMenit % 60).padStart(2, '0');
+                };
+                t.Imsak = tambahMenit(t.Imsak, 2);
+                t.Fajr = tambahMenit(t.Fajr, 2);
+                t.Sunrise = tambahMenit(t.Sunrise, -3);
+                t.Dhuhr = tambahMenit(t.Dhuhr, 4);
+                t.Asr = tambahMenit(t.Asr, 1);
+                t.Maghrib = tambahMenit(t.Maghrib, 3);
+                t.Isha = tambahMenit(t.Isha, 2);
+            }
+
+            const now = new Date();
+            const currentTime = now.getHours() * 100 + now.getMinutes();
+            const jadwal = [
+                { id: 'Imsak', time: t.Imsak, icon: 'fa-hourglass-start', isAdzan: false },
+                { id: 'Subuh', time: t.Fajr, icon: 'fa-cloud-moon', isAdzan: true },
+                { id: 'Terbit', time: t.Sunrise, icon: 'fa-sun', isAdzan: false },
+                { id: 'Dzuhur', time: t.Dhuhr, icon: 'fa-sun-plant-wilt', isAdzan: true },
+                { id: 'Ashar', time: t.Asr, icon: 'fa-cloud-sun', isAdzan: true },
+                { id: 'Maghrib', time: t.Maghrib, icon: 'fa-moon', isAdzan: true },
+                { id: 'Isya', time: t.Isha, icon: 'fa-star-and-crescent', isAdzan: true }
+            ];
+
+            let isTomorrow = false;
+            let nextIndex = jadwal.findIndex(s => {
+                const [h, m] = s.time.split(':');
+                return s.isAdzan && (parseInt(h) * 100 + parseInt(m)) > currentTime;
+            });
+            if (nextIndex === -1) { nextIndex = 1; isTomorrow = true; }
+
+            const [nextH, nextM] = jadwal[nextIndex].time.split(':');
+            adzanTargetDate = new Date();
+            adzanTargetDate.setHours(parseInt(nextH), parseInt(nextM), 0, 0);
+            if (isTomorrow) adzanTargetDate.setDate(adzanTargetDate.getDate() + 1);
+
+            let html = '<div class="adzan-list-container">';
+            jadwal.forEach((s, index) => {
+                const isNext = (index === nextIndex) ? 'next-sholat' : '';
+                const countdownHtml = isNext ? `<span id="countdown-timer-adzan" style="font-size: 10px; font-weight: 700; margin-top: 2px; color: #ff7300;">Sisa Waktu Adzan : 00:00:00</span>` : '';
+                html += `
+                    <div class="adzan-row ${isNext}">
+                        <div class="left-content">
+                            <i class="fa-solid ${s.icon}"></i>
+                            <div style="display: flex; flex-direction: column;">
+                                <span class="label">${s.id}</span>
+                                ${countdownHtml}
+                            </div>
+                        </div>
+                        <span class="time">${s.time}</span>
+                    </div>`;
+            });
+            html += '</div>';
+            document.getElementById("adzanResultBox").innerHTML = html;
+
+            if (adzanCountdownInterval) clearInterval(adzanCountdownInterval);
+            adzanCountdownInterval = setInterval(() => {
+                const distance = adzanTargetDate.getTime() - Date.now();
+                if (distance < 0) {
+                    clearInterval(adzanCountdownInterval);
+                    loadAdzan();
+                    return;
+                }
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+                const timerEl = document.getElementById("countdown-timer-adzan");
+                if (timerEl) {
+                    timerEl.textContent = "Sisa Waktu Adzan : " + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+                }
+            }, 1000);
+        } catch (e) {
+            document.getElementById("adzanResultBox").innerHTML = "<div style='text-align:center; padding:20px; font-size:12px; color:#ef4444;'>Gagal memuat jadwal adzan.</div>";
+        }
+    }
+
+    // =========================================================================
+    // MODUL 5: AUDIO / IZY MUROTTAL (114 SURAH)
+    // =========================================================================
+    function initMurottalPlayer() {
+        const surahData = [
+            ["Al-Fatihah", 51], ["Al-Baqarah", 7539], ["Ali 'Imran", 4900], ["An-Nisa'", 5066], ["Al-Ma'idah", 3936],
+            ["Al-An'am", 4199], ["Al-A'raf", 4698], ["Al-Anfal", 1561], ["At-Taubah", 3832], ["Yunus", 2353],
+            ["Hud", 2604], ["Yusuf", 2485], ["Ar-Ra'd", 926], ["Ibrahim", 992], ["Al-Hijr", 810],
+            ["An-Nahl", 2218], ["Al-Isra'", 1614], ["Al-Kahf", 1575], ["Maryam", 1007], ["Thaha", 1259],
+            ["Al-Anbiya'", 1307], ["Al-Hajj", 1446], ["Al-Mu'minun", 1054], ["An-Nur", 1340], ["Al-Furqan", 838],
+            ["Asy-Syu'ara'", 1241], ["An-Naml", 1197], ["Al-Qashash", 1424], ["Al-'Ankabut", 994], ["Ar-Rum", 767],
+            ["Luqman", 532], ["As-Sajdah", 344], ["Al-Ahzab", 1435], ["Saba'", 995], ["Fathir", 902],
+            ["Yasin", 711], ["As-Saffat", 937], ["Sad", 794], ["Az-Zumar", 1252], ["Ghafir", 1211],
+            ["Fushshilat", 888], ["Asy-Syura", 888], ["Az-Zukhruf", 810], ["Ad-Dukhan", 359], ["Al-Jasiyah", 522],
+            ["Al-Ahqaf", 598], ["Muhammad", 552], ["Al-Fath", 584], ["Al-Hujurat", 354], ["Qaf", 410],
+            ["Ad-Zariyat", 400], ["At-Tur", 343], ["An-Najm", 361], ["Al-Qamar", 355], ["Ar-Rahman", 554],
+            ["Al-Waqi'ah", 524], ["Al-Hadid", 663], ["Al-Mujadilah", 474], ["Al-Hasyr", 503], ["Al-Mumtahanah", 381],
+            ["As-Saff", 219], ["Al-Jumu'ah", 169], ["Al-Munafiqun", 183], ["At-Taghabun", 276], ["At-Talaq", 314],
+            ["At-Tahrim", 281], ["Al-Mulk", 383], ["Al-Qalam", 404], ["Al-Haqqah", 315], ["Al-Ma'arij", 286],
+            ["Nuh", 276], ["Al-Jinn", 262], ["Al-Muzzammil", 232], ["Al-Mudassir", 262], ["Al-Qiyamah", 171],
+            ["Al-Insan", 252], ["Al-Mursalat", 221], ["An-Naba'", 220], ["An-Nazi'at", 213], ["'Abasa", 179],
+            ["At-Takwir", 131], ["Al-Infitar", 105], ["Al-Mutaffifin", 286], ["Al-Insyiqaq", 136], ["Al-Buruj", 173],
+            ["At-Tariq", 81], ["Al-A'la", 91], ["Al-Ghasyiyah", 114], ["Al-Fajr", 224], ["Al-Balad", 114],
+            ["Asy-Syams", 77], ["Al-Lail", 120], ["Ad-Duha", 54], ["Asy-Syarh", 36], ["At-Tin", 52],
+            ["Al-'Alaq", 85], ["Al-Qadr", 44], ["Al-Bayyinah", 120], ["Az-Zalzalah", 55], ["Al-'Adiyat", 57],
+            ["Al-Qari'ah", 57], ["At-Takasur", 48], ["Al-'Asr", 26], ["Al-Humazah", 46], ["Al-Fil", 43],
+            ["Quraisy", 47], ["Al-Ma'un", 55], ["Al-Kausar", 25], ["Al-Kafirun", 47], ["An-Nashr", 30],
+            ["Al-Lahab", 36], ["Al-Ikhlas", 21], ["Al-Falaq", 33], ["An-Nas", 44]
+        ];
+
+        const playlist = document.getElementById('playlistMurottal');
+        let currentAudio = null, currentItem = null;
+
+        function formatTimeMurottal(seconds) {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            const hDisp = hrs > 0 ? String(hrs).padStart(2, '0') + ':' : '';
+            return `-${hDisp}${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        surahData.forEach((data, index) => {
+            const num = index + 1;
+            const surahNo = String(num).padStart(3, '0');
+            const duration = data[1];
+
+            const div = document.createElement('div');
+            div.className = 'lagu-item';
+            div.innerHTML = `
+                <div class="main-row">
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <div class="lagu-info"><h3 class="lagu-judul">${num}. ${data[0]}</h3></div>
+                    <div class="time-display">${formatTimeMurottal(duration)}</div>
+                </div>
+                <div class="progress-container">
+                    <input type="range" class="seek-bar" value="0" max="${duration}">
+                </div>
+                <audio preload="none" src="https://server8.mp3quran.net/afs/${surahNo}.mp3"></audio>`;
+            playlist.appendChild(div);
+
+            const audio = div.querySelector('audio');
+            const icon = div.querySelector('.play-btn i');
+            const display = div.querySelector('.time-display');
+            const seekBar = div.querySelector('.seek-bar');
+
+            div.querySelector('.main-row').addEventListener('click', () => {
+                if (currentAudio && currentAudio !== audio) {
+                    currentAudio.pause();
+                    currentItem.classList.remove('playing');
+                    currentItem.querySelector('.play-btn i').className = 'fa-solid fa-play';
+                }
+                if (audio.paused) {
+                    audio.play();
+                    div.classList.add('playing');
+                    icon.className = 'fa-solid fa-pause';
+                    currentAudio = audio;
+                    currentItem = div;
+                } else {
+                    audio.pause();
+                    div.classList.remove('playing');
+                    icon.className = 'fa-solid fa-play';
+                }
+            });
+
+            seekBar.addEventListener('input', () => { audio.currentTime = seekBar.value; });
+            audio.addEventListener('timeupdate', () => {
+                seekBar.value = Math.floor(audio.currentTime);
+                display.textContent = formatTimeMurottal(Math.max(0, duration - Math.floor(audio.currentTime)));
+            });
+            audio.addEventListener('ended', () => {
+                div.classList.remove('playing');
+                icon.className = 'fa-solid fa-play';
+                display.textContent = formatTimeMurottal(duration);
+                seekBar.value = 0;
+            });
+        });
+    }
 </script>
 </body>
 </html>
