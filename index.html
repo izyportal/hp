@@ -780,6 +780,120 @@
 .lagu-item.playing .lagu-judul { color: var(--primary-green); font-weight: 700; }
 .lagu-item.playing .play-btn { color: #f97316; }
 
+
+/* === VIEW: MENU SEKOLAH === */
+.sekolah-wrapper {
+    width: 100%;
+    max-width: 540px;
+    margin: 5px auto 15px;
+    padding: 0 12px;
+}
+.sekolah-header-card {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    color: white;
+    text-align: center;
+    padding: 16px 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.sekolah-info-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 2px;
+    gap: 8px;
+}
+.sekolah-mini-box {
+    flex: 1;
+    justify-content: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 7px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: nowrap;
+}
+.sekolah-mini-box span {
+    color: var(--accent-gold);
+    font-weight: 800;
+    font-size: 11px;
+}
+#view-sekolah .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 4px 0 10px;
+    opacity: 0;
+    animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: center center;
+}
+#view-sekolah .menu-item {
+    background-color: white;
+    border-radius: 16px;
+    text-align: center;
+    padding: 14px 8px 12px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    border: 1px solid #eef2f6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+    #view-sekolah .menu-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 14px rgba(15, 23, 42, 0.12);
+        background-color: #fcfcfc;
+    }
+}
+#view-sekolah .menu-item:active {
+    transform: scale(0.94) !important;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+    background-color: #f4f9f7;
+}
+#view-sekolah .icon-3d {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.16));
+    flex-shrink: 0;
+}
+#view-sekolah .icon-3d svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+#view-sekolah .menu-item span:not(.icon-3d) {
+    display: block;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #334155;
+    font-weight: 700;
+}
+
 </style>
 </head>
 <body>
@@ -852,7 +966,7 @@
 
 <div class="menu-wrapper">
 <div class="menu">
-    <a href="https://jgjk.mobi/m/16131035925694dfd4c34e949.01256181">
+    <a href="#" onclick="switchMainView('sekolah', event)">
         <span class="icon-3d" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none">
                 <defs>
@@ -1431,6 +1545,367 @@
             <h3><i class="fa-solid fa-book-quran"></i> IZY MUROTTAL (114 SURAH)</h3>
         </div>
         <div id="playlistMurottal"></div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 6: MENU SEKOLAH ==================== -->
+<div id="view-sekolah" class="spa-view">
+    <div class="sekolah-wrapper">
+        <div class="sekolah-header-card">
+            <span>LAPORAN SEKOLAH | PESANTREN IZY</span>
+            <div class="sekolah-info-bar">
+                <div class="sekolah-mini-box">
+                    <i class="fas fa-eye"></i> Viewer : <span id="sekolahAksesVal">...</span>
+                </div>
+                <div class="sekolah-mini-box">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    <span id="sekolahTanggalHariIni" style="color: white; font-weight: 600;">Memuat...</span>
+                </div>
+            </div>
+        </div>
+        <!-- Shared 3D SVG Gradients (ringan, 0 request tambahan) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="55%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+      <linearGradient id="gTealD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#134e4a"/></linearGradient>
+      <linearGradient id="gOrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdba74"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#c2410c"/></linearGradient>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+      <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e40af"/></linearGradient>
+      <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+      <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>
+      <linearGradient id="gDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+      <linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fdba74"/></linearGradient>
+      <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient>
+    </defs>
+  </svg>
+
+  <div class="menu-grid">
+
+    <!-- 1. Absensi KBM Santri Hari Ini -->
+    <div class="menu-item" onclick="window.open('https://6b1aba0b4f942df6ba7219b0--lively-muffin-74f141.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="12" y="10" width="40" height="45" rx="8" fill="url(#gTeal)"/>
+          <rect x="16" y="15" width="32" height="35" rx="4" fill="url(#gPaper)"/>
+          <rect x="23" y="6" width="18" height="8" rx="4" fill="url(#gGold)"/>
+          <circle cx="24" cy="25" r="3.2" fill="url(#gGreen)"/>
+          <path d="M22.7 25L23.7 26L25.5 24" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="30" y="23.5" width="13" height="3" rx="1.5" fill="#94a3b8"/>
+          <circle cx="24" cy="34" r="3.2" fill="url(#gGreen)"/>
+          <path d="M22.7 34L23.7 35L25.5 33" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="30" y="32.5" width="13" height="3" rx="1.5" fill="#94a3b8"/>
+          <circle cx="24" cy="43" r="3.2" fill="url(#gOrg)"/>
+          <rect x="30" y="41.5" width="10" height="3" rx="1.5" fill="#cbd5e1"/>
+        </svg>
+      </span>
+      <span>Absensi KBM Santri Hari Ini</span>
+    </div>
+
+    <!-- 2. Rekap Jurnal KBM -->
+    <div class="menu-item" onclick="window.open('https://6b18e00f0b80620f52dde290--classy-naiad-90e05c.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="12" y="10" width="36" height="44" rx="6" fill="url(#gTeal)"/>
+          <rect x="17" y="14" width="27" height="36" rx="3" fill="url(#gPaper)"/>
+          <rect x="9" y="16" width="6" height="4" rx="2" fill="url(#gDark)"/>
+          <rect x="9" y="25" width="6" height="4" rx="2" fill="url(#gDark)"/>
+          <rect x="9" y="34" width="6" height="4" rx="2" fill="url(#gDark)"/>
+          <rect x="9" y="43" width="6" height="4" rx="2" fill="url(#gDark)"/>
+          <rect x="21" y="21" width="16" height="3" rx="1.5" fill="#0d9488"/>
+          <rect x="21" y="28" width="19" height="2.8" rx="1.4" fill="#cbd5e1"/>
+          <rect x="21" y="34" width="15" height="2.8" rx="1.4" fill="#cbd5e1"/>
+          <path d="M53 20L57 24L40 41L34 43L36 37L53 20Z" fill="url(#gOrg)"/>
+          <path d="M51 22L55 26" stroke="#ffedd5" stroke-width="2"/>
+        </svg>
+      </span>
+      <span>Rekap Jurnal KBM</span>
+    </div>
+
+    <!-- 3. Cek Input Nilai Guru Mapel -->
+    <div class="menu-item" onclick="window.open('https://6b06d5f8cb092c64271e6dbb--gilded-longma-b72764.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="11" y="9" width="36" height="45" rx="7" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="16" y="15" width="16" height="4" rx="2" fill="url(#gTeal)"/>
+          <rect x="16" y="23" width="24" height="3" rx="1.5" fill="#cbd5e1"/>
+          <rect x="16" y="30" width="20" height="3" rx="1.5" fill="#cbd5e1"/>
+          <rect x="16" y="37" width="15" height="3" rx="1.5" fill="#cbd5e1"/>
+          <circle cx="44" cy="43" r="11" fill="url(#gTeal)"/>
+          <path d="M39 43L42.5 46.5L49.5 39.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="18" r="6" fill="url(#gGold)"/>
+          <text x="44" y="21" text-anchor="middle" fill="#fff" font-size="8" font-weight="800" font-family="Montserrat,sans-serif">A</text>
+        </svg>
+      </span>
+      <span>Cek Input Nilai Guru Mapel</span>
+    </div>
+
+    <!-- 4. Data Lembaga -->
+    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/295723612669a712f904ce79.53000889', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="23" ry="3.8" fill="#0f172a" opacity="0.14"/>
+          <path d="M8 24L32 9L56 24Z" fill="url(#gTeal)"/>
+          <rect x="10" y="24" width="44" height="4" rx="1.5" fill="url(#gGold)"/>
+          <rect x="14" y="28" width="6" height="21" rx="2" fill="url(#gPaper)"/>
+          <rect x="24" y="28" width="6" height="21" rx="2" fill="url(#gPaper)"/>
+          <rect x="34" y="28" width="6" height="21" rx="2" fill="url(#gPaper)"/>
+          <rect x="44" y="28" width="6" height="21" rx="2" fill="url(#gPaper)"/>
+          <rect x="9" y="49" width="46" height="5" rx="2.5" fill="url(#gTealD)"/>
+          <circle cx="32" cy="18" r="3" fill="#fef08a"/>
+        </svg>
+      </span>
+      <span>Data Lembaga</span>
+    </div>
+
+    <!-- 5. Mapel -->
+    <div class="menu-item" onclick="window.open('https://6b1aba98b04f522319896b5f--chipper-crostata-0f6142.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.8" fill="#0f172a" opacity="0.14"/>
+          <rect x="10" y="38" width="44" height="14" rx="4" fill="url(#gBlue)"/>
+          <rect x="16" y="42" width="34" height="6" rx="2" fill="#eff6ff"/>
+          <rect x="12" y="24" width="42" height="14" rx="4" fill="url(#gOrg)"/>
+          <rect x="16" y="28" width="32" height="6" rx="2" fill="#fff7ed"/>
+          <rect x="10" y="10" width="42" height="14" rx="4" fill="url(#gTeal)"/>
+          <rect x="16" y="14" width="32" height="6" rx="2" fill="#f0fdfa"/>
+          <path d="M40 10V21L43 18.5L46 21V10Z" fill="url(#gGold)"/>
+        </svg>
+      </span>
+      <span>Mapel</span>
+    </div>
+
+    <!-- 6. Rekap Nilai Mapel -->
+    <div class="menu-item" onclick="window.open('https://6b1d1b7b5d191c73c2554b78--clever-sorbet-447cbd.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="11" y="10" width="42" height="44" rx="8" fill="url(#gTeal)"/>
+          <rect x="15" y="14" width="34" height="36" rx="5" fill="url(#gPaper)"/>
+          <rect x="19" y="19" width="26" height="6" rx="2" fill="url(#gTeal)"/>
+          <rect x="19" y="29" width="11" height="4" rx="1.5" fill="#cbd5e1"/>
+          <rect x="34" y="29" width="11" height="4" rx="1.5" fill="url(#gOrg)"/>
+          <rect x="19" y="36" width="11" height="4" rx="1.5" fill="#cbd5e1"/>
+          <rect x="34" y="36" width="11" height="4" rx="1.5" fill="url(#gGreen)"/>
+          <rect x="19" y="43" width="11" height="4" rx="1.5" fill="#cbd5e1"/>
+          <rect x="34" y="43" width="11" height="4" rx="1.5" fill="url(#gBlue)"/>
+        </svg>
+      </span>
+      <span>Rekap Nilai Mapel</span>
+    </div>
+
+    <!-- 7. Rapor Absensi KBM -->
+    <div class="menu-item" onclick="window.open('https://6b06bc968c60b8778df47eb3--tubular-klepon-45496a.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="13" y="9" width="38" height="46" rx="6" fill="url(#gTealD)"/>
+          <rect x="16" y="9" width="35" height="46" rx="6" fill="url(#gTeal)"/>
+          <rect x="22" y="16" width="22" height="10" rx="3" fill="url(#gPaper)"/>
+          <rect x="25" y="19.5" width="16" height="3" rx="1.5" fill="#0d9488"/>
+          <circle cx="33" cy="39" r="9" fill="url(#gGold)"/>
+          <path d="M29 39L32 42L37.5 36.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 9V17L44 15L47 17V9Z" fill="url(#gOrg)"/>
+        </svg>
+      </span>
+      <span>Rapor Absensi KBM</span>
+    </div>
+
+    <!-- 8. Daftar Santri Berprestasi -->
+    <div class="menu-item" onclick="window.open('https://6b163b15b892c03c627f0aad--melodic-naiad-a5c07a.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#0f172a" opacity="0.16"/>
+          <path d="M18 17H11C11 26 15 31 21 31" stroke="url(#gOrg)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M46 17H53C53 26 49 31 43 31" stroke="url(#gOrg)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 12H46V26C46 34.5 39.8 40 32 40C24.2 40 18 34.5 18 26V12Z" fill="url(#gGold)"/>
+          <rect x="28" y="39" width="8" height="9" fill="url(#gOrg)"/>
+          <rect x="21" y="47" width="22" height="7" rx="3" fill="url(#gDark)"/>
+          <path d="M32 18L34.1 22.3L38.8 23L35.4 26.3L36.2 31L32 28.8L27.8 31L28.6 26.3L25.2 23L29.9 22.3L32 18Z" fill="#fff"/>
+        </svg>
+      </span>
+      <span>Daftar Santri Berprestasi</span>
+    </div>
+
+    <!-- 9. Kalender Pendidikan -->
+    <div class="menu-item" onclick="window.open('https://6b0f095308c027d6996e1249--playful-blancmange-b1e2f7.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="10" y="13" width="44" height="41" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.2"/>
+          <path d="M10 21C10 16.6 13.6 13 18 13H46C50.4 13 54 16.6 54 21V25H10V21Z" fill="url(#gOrg)"/>
+          <rect x="19" y="8" width="5" height="10" rx="2.5" fill="url(#gDark)"/>
+          <rect x="40" y="8" width="5" height="10" rx="2.5" fill="url(#gDark)"/>
+          <rect x="16" y="30" width="7" height="7" rx="2" fill="#cbd5e1"/>
+          <rect x="28.5" y="30" width="7" height="7" rx="2" fill="url(#gTeal)"/>
+          <rect x="41" y="30" width="7" height="7" rx="2" fill="#cbd5e1"/>
+          <rect x="16" y="41" width="7" height="7" rx="2" fill="#cbd5e1"/>
+          <rect x="28.5" y="41" width="7" height="7" rx="2" fill="#cbd5e1"/>
+          <rect x="41" y="41" width="7" height="7" rx="2" fill="url(#gGold)"/>
+        </svg>
+      </span>
+      <span>Kalender Pendidikan</span>
+    </div>
+
+    <!-- 10. Ranking Kelas -->
+    <div class="menu-item" onclick="window.open('https://6b1b5f285a98a7e7924e1acc--funny-babka-440b96.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="24" ry="3.8" fill="#0f172a" opacity="0.14"/>
+          <rect x="8" y="33" width="15" height="21" rx="4" fill="url(#gBlue)"/>
+          <rect x="41" y="38" width="15" height="16" rx="4" fill="url(#gOrg)"/>
+          <rect x="23" y="23" width="18" height="31" rx="4" fill="url(#gTeal)"/>
+          <path d="M32 9L34.3 13.7L39.5 14.4L35.7 18L36.6 23L32 20.6L27.4 23L28.3 18L24.5 14.4L29.7 13.7L32 9Z" fill="url(#gGold)"/>
+          <text x="32" y="41" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Montserrat,sans-serif">1</text>
+          <text x="15.5" y="47" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Montserrat,sans-serif">2</text>
+          <text x="48.5" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Montserrat,sans-serif">3</text>
+        </svg>
+      </span>
+      <span>Ranking Kelas</span>
+    </div>
+
+    <!-- 11. Nilai Rata" Akademik -->
+    <div class="menu-item" onclick="window.open('https://6b06d05a725a2093b7be1acd--vocal-mooncake-73fa4c.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
+          <rect x="9" y="12" width="46" height="40" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+          <rect x="15" y="35" width="7" height="12" rx="2.5" fill="url(#gBlue)"/>
+          <rect x="25" y="29" width="7" height="18" rx="2.5" fill="url(#gTeal)"/>
+          <rect x="35" y="24" width="7" height="23" rx="2.5" fill="url(#gOrg)"/>
+          <rect x="45" y="18" width="6" height="29" rx="2.5" fill="url(#gGold)"/>
+          <path d="M16 28L28 22L38 19L48 13" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="13" r="3.5" fill="url(#gGreen)"/>
+        </svg>
+      </span>
+      <span>Nilai Rata" Akademik</span>
+    </div>
+
+    <!-- 12. Jumlah Input Nilai -->
+    <div class="menu-item" onclick="window.open('https://6b06d32657def573a7b96356--reliable-baklava-884a61.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="13" y="9" width="38" height="46" rx="9" fill="url(#gTeal)"/>
+          <rect x="18" y="14" width="28" height="11" rx="3.5" fill="#ecfeff"/>
+          <rect x="30" y="18" width="12" height="3.2" rx="1.5" fill="#0f766e"/>
+          <rect x="18" y="29" width="7.5" height="6.5" rx="2" fill="#fff"/>
+          <rect x="28.2" y="29" width="7.5" height="6.5" rx="2" fill="#fff"/>
+          <rect x="38.5" y="29" width="7.5" height="6.5" rx="2" fill="url(#gGold)"/>
+          <rect x="18" y="38.5" width="7.5" height="6.5" rx="2" fill="#fff"/>
+          <rect x="28.2" y="38.5" width="7.5" height="6.5" rx="2" fill="#fff"/>
+          <rect x="38.5" y="38.5" width="7.5" height="12" rx="2" fill="url(#gOrg)"/>
+          <rect x="18" y="47.5" width="17.7" height="3.2" rx="1.6" fill="#99f6e4"/>
+        </svg>
+      </span>
+      <span>Jumlah Input Nilai</span>
+    </div>
+
+    <!-- 13. Identitas Guru -->
+    <div class="menu-item" onclick="window.open('https://6b1ab818ec6b8992a8b599b6--stunning-pastelito-1bb4cb.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="26" y="7" width="12" height="8" rx="3" fill="url(#gGold)"/>
+          <rect x="11" y="13" width="42" height="41" rx="9" fill="url(#gTeal)"/>
+          <rect x="14" y="21" width="36" height="30" rx="6" fill="url(#gPaper)"/>
+          <circle cx="25" cy="32" r="5.5" fill="url(#gSkin)"/>
+          <path d="M19.5 29C19.5 26.5 22 25 25 25C28 25 30.5 26.5 30.5 29Z" fill="url(#gDark)"/>
+          <path d="M17.5 45C17.5 40.5 20.8 38.5 25 38.5C29.2 38.5 32.5 40.5 32.5 45Z" fill="url(#gOrg)"/>
+          <rect x="35" y="29" width="11" height="3" rx="1.5" fill="#0d9488"/>
+          <rect x="35" y="35" width="11" height="2.6" rx="1.3" fill="#94a3b8"/>
+          <rect x="35" y="40.5" width="8" height="2.6" rx="1.3" fill="#cbd5e1"/>
+        </svg>
+      </span>
+      <span>Identitas Guru</span>
+    </div>
+
+    <!-- 14. Cek Jurnal -->
+    <div class="menu-item" onclick="window.open('https://6b18e098578ef564cd8e547c--startling-cannoli-9a6180.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="31" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <path d="M9 17C9 14.8 10.8 13 13 13H28C30.2 13 32 14.8 32 17V47C30 45.2 27.5 44.5 24 44.5H13C10.8 44.5 9 42.7 9 40.5V17Z" fill="url(#gTeal)"/>
+          <path d="M53 17C53 14.8 51.2 13 49 13H34C31.8 13 30 14.8 30 17V47C32 45.2 34.5 44.5 38 44.5H49C51.2 44.5 53 42.7 53 40.5V17Z" fill="url(#gTealD)"/>
+          <path d="M12 16H27C29.2 16 31 17.5 31 19.8V43C29.2 41.5 27 41 24 41H12V16Z" fill="url(#gPaper)"/>
+          <path d="M50 16H35C32.8 16 31 17.5 31 19.8V43C32.8 41.5 35 41 38 41H50V16Z" fill="#f8fafc"/>
+          <path d="M16 23H26M16 28.5H26M16 34H24M36 23H45M36 28.5H45" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="46" cy="43" r="10.5" fill="url(#gGreen)"/>
+          <path d="M41.5 43L44.7 46.2L51 39.8" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Cek Jurnal</span>
+    </div>
+
+    <!-- 15. Buku Panduan -->
+    <div class="menu-item" onclick="window.open('https://6a8c1b25ceda1c8aed9baa0d--coruscating-entremet-2fcac7.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="13" y="9" width="38" height="46" rx="7" fill="url(#gTealD)"/>
+          <rect x="17" y="9" width="34" height="42" rx="6" fill="url(#gTeal)"/>
+          <rect x="17" y="46" width="33" height="6" rx="3" fill="url(#gPaper)"/>
+          <circle cx="34" cy="28" r="11" fill="url(#gGold)"/>
+          <circle cx="34" cy="23.2" r="2" fill="#fff"/>
+          <rect x="32.2" y="27" width="3.6" height="8" rx="1.8" fill="#fff"/>
+        </svg>
+      </span>
+      <span>Buku Panduan</span>
+    </div>
+
+    <!-- 16. Cek Bank Soal -->
+    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/181206257266aa87f523761b1.76195872', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
+          <path d="M10 18C10 14.7 12.7 12 16 12H27L31 17H48C51.3 17 54 19.7 54 23V47C54 50.3 51.3 53 48 53H16C12.7 53 10 50.3 10 47V18Z" fill="url(#gGold)"/>
+          <rect x="14" y="21" width="36" height="29" rx="5" fill="url(#gPaper)"/>
+          <path d="M10 28C10 25.8 11.8 24 14 24H50C52.2 24 54 25.8 54 28V47C54 50.3 51.3 53 48 53H16C12.7 53 10 50.3 10 47V28Z" fill="url(#gTeal)"/>
+          <circle cx="32" cy="38.5" r="9.5" fill="#fff" opacity="0.22"/>
+          <text x="32" y="43.5" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="Montserrat,sans-serif">?</text>
+        </svg>
+      </span>
+      <span>Cek Bank Soal</span>
+    </div>
+
+    <!-- 17. Data Alumni -->
+    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/68c6d69ee331c', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="21" ry="3.6" fill="#0f172a" opacity="0.14"/>
+          <path d="M18 30V41C18 44.5 24.3 47.5 32 47.5C39.7 47.5 46 44.5 46 41V30L32 36L18 30Z" fill="url(#gTealD)"/>
+          <path d="M6 25L32 13L58 25L32 37L6 25Z" fill="url(#gTeal)"/>
+          <path d="M32 25L51 32V44" stroke="url(#gGold)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="51" cy="45" r="3.5" fill="url(#gGold)"/>
+          <rect x="19" y="48" width="26" height="6" rx="3" fill="url(#gPaper)"/>
+          <rect x="29" y="47" width="6" height="8" rx="1.5" fill="url(#gOrg)"/>
+        </svg>
+      </span>
+      <span>Data Alumni</span>
+    </div>
+
+    <!-- 18. Identitas Santri -->
+    <div class="menu-item" onclick="window.open('https://6b1ab7674e4060c21337816a--chic-horse-15bf21.netlify.app/', '_blank')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="56" rx="23" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="6" y="14" width="52" height="36" rx="9" fill="url(#gTeal)"/>
+          <rect x="9" y="21" width="46" height="26" rx="6" fill="url(#gPaper)"/>
+          <circle cx="21" cy="31" r="5" fill="url(#gSkin)"/>
+          <path d="M16 28.5C16 26.2 18.2 25 21 25C23.8 25 26 26.2 26 28.5Z" fill="#ffffff"/>
+          <path d="M14 43C14 38.8 17 37 21 37C25 37 28 38.8 28 43Z" fill="url(#gTeal)"/>
+          <rect x="32" y="27" width="18" height="3.2" rx="1.6" fill="#0f766e"/>
+          <rect x="32" y="33.5" width="14" height="2.8" rx="1.4" fill="#94a3b8"/>
+          <rect x="32" y="39" width="10" height="2.8" rx="1.4" fill="url(#gGold)"/>
+          <rect x="46" y="37" width="5" height="5" rx="1.5" fill="url(#gOrg)"/>
+        </svg>
+      </span>
+      <span>Identitas Santri</span>
+    </div>
+
+  </div>
     </div>
 </div>
 
@@ -2343,6 +2818,7 @@
     let cuacaInitialized = false;
     let adzanInitialized = false;
     let audioInitialized = false;
+    let sekolahInitialized = false;
 
     function switchMainView(viewName, event) {
         if (event) event.preventDefault();
@@ -2407,6 +2883,11 @@
             if (!audioInitialized) {
                 audioInitialized = true;
                 initMurottalPlayer();
+            }
+        } else if (viewName === 'sekolah') {
+            if (!sekolahInitialized) {
+                sekolahInitialized = true;
+                initMenuSekolah();
             }
         }
 
@@ -3184,6 +3665,57 @@ Ustadz/ah, saya mau tanya tentang :
     // =========================================================================
     // MODUL 5: AUDIO / IZY MUROTTAL (114 SURAH)
     // =========================================================================
+    // =========================================================================
+    // MODUL 6: MENU SEKOLAH (LAPORAN SEKOLAH)
+    // =========================================================================
+    function tampilkanTanggalSekolah() {
+        const sekarang = new Date();
+        const opsiTampilan = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        const teksTanggal = sekarang.toLocaleDateString('id-ID', opsiTampilan);
+        const el = document.getElementById('sekolahTanggalHariIni');
+        if (el) el.textContent = teksTanggal;
+    }
+
+    async function updateCounterSekolah() {
+        const firebaseUrl = "https://laporan-musyrif-default-rtdb.asia-southeast1.firebasedatabase.app/akses%20laporan%20sekolah.json";
+        const now = new Date();
+        const todayStr = now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, '0') + "-" +
+            String(now.getDate()).padStart(2, '0');
+
+        try {
+            let response = await fetch(firebaseUrl);
+            let data = await response.json();
+            let currentCount = 0;
+
+            if (data && typeof data === 'object' && data.date === todayStr) {
+                currentCount = parseInt(data.count) || 0;
+            }
+            currentCount += 1;
+
+            await fetch(firebaseUrl, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    date: todayStr,
+                    count: currentCount
+                })
+            });
+
+            const element = document.getElementById('sekolahAksesVal');
+            if (element) element.textContent = currentCount.toLocaleString('id-ID');
+        } catch (error) {
+            console.error("Gagal terhubung ke Firebase:", error);
+            const element = document.getElementById('sekolahAksesVal');
+            if (element) element.textContent = "---";
+        }
+    }
+
+    function initMenuSekolah() {
+        tampilkanTanggalSekolah();
+        updateCounterSekolah();
+    }
+
     function initMurottalPlayer() {
         const surahData = [
             ["Al-Fatihah", 51], ["Al-Baqarah", 7539], ["Ali 'Imran", 4900], ["An-Nisa'", 5066], ["Al-Ma'idah", 3936],
