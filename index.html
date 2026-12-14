@@ -782,13 +782,13 @@
 
 
 /* === VIEW: MENU SEKOLAH === */
-.sekolah-wrapper, .tahfizh-wrapper, .pengasuh-wrapper, .daftar-wrapper, .eksplorer-wrapper, .game-wrapper, .bendahara-wrapper, .akun-wrapper {
+.sekolah-wrapper, .tahfizh-wrapper, .pengasuh-wrapper, .daftar-wrapper, .eksplorer-wrapper, .game-wrapper, .bendahara-wrapper, .akun-wrapper, .kbm-wrapper, .kst-wrapper, .png-wrapper {
     width: 100%;
     max-width: 540px;
     margin: 5px auto 15px;
     padding: 0 12px;
 }
-#view-sekolah .menu-grid, #view-tahfizh .menu-grid, #view-pengasuh .menu-grid, #view-daftar .menu-grid, #view-eksplorer .menu-grid, #view-game .menu-grid, #view-bendahara .menu-grid, #view-akun .menu-grid {
+#view-sekolah .menu-grid, #view-tahfizh .menu-grid, #view-pengasuh .menu-grid, #view-daftar .menu-grid, #view-eksplorer .menu-grid, #view-game .menu-grid, #view-bendahara .menu-grid, #view-akun .menu-grid, #view-kbm .menu-grid, #view-kst .menu-grid, #view-png .menu-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -797,7 +797,7 @@
     animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     transform-origin: center center;
 }
-#view-sekolah .menu-item, #view-tahfizh .menu-item, #view-pengasuh .menu-item, #view-daftar .menu-item, #view-eksplorer .menu-item, #view-game .menu-item, #view-bendahara .menu-item, #view-akun .menu-item {
+#view-sekolah .menu-item, #view-tahfizh .menu-item, #view-pengasuh .menu-item, #view-daftar .menu-item, #view-eksplorer .menu-item, #view-game .menu-item, #view-bendahara .menu-item, #view-akun .menu-item, #view-kbm .menu-item, #view-kst .menu-item, #view-png .menu-item {
     background-color: white;
     border-radius: 16px;
     text-align: center;
@@ -813,13 +813,13 @@
     -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
-    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover, #view-pengasuh .menu-item:hover, #view-daftar .menu-item:hover, #view-eksplorer .menu-item:hover, #view-game .menu-item:hover, #view-bendahara .menu-item:hover, #view-akun .menu-item:hover {
+    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover, #view-pengasuh .menu-item:hover, #view-daftar .menu-item:hover, #view-eksplorer .menu-item:hover, #view-game .menu-item:hover, #view-bendahara .menu-item:hover, #view-akun .menu-item:hover, #view-kbm .menu-item:hover, #view-kst .menu-item:hover, #view-png .menu-item:hover {
         transform: translateY(-3px);
         box-shadow: 0 7px 14px rgba(15, 23, 42, 0.12);
         background-color: #fcfcfc;
     }
 }
-#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active, #view-pengasuh .menu-item:active, #view-daftar .menu-item:active, #view-eksplorer .menu-item:active, #view-game .menu-item:active, #view-bendahara .menu-item:active, #view-akun .menu-item:active {
+#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active, #view-pengasuh .menu-item:active, #view-daftar .menu-item:active, #view-eksplorer .menu-item:active, #view-game .menu-item:active, #view-bendahara .menu-item:active, #view-akun .menu-item:active, #view-kbm .menu-item:active, #view-kst .menu-item:active, #view-png .menu-item:active {
     transform: scale(0.94) !important;
     box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
     background-color: #f4f9f7;
@@ -840,7 +840,7 @@
     display: block;
     overflow: visible;
 }
-#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d), #view-pengasuh .menu-item span:not(.icon-3d), #view-daftar .menu-item span:not(.icon-3d), #view-eksplorer .menu-item span:not(.icon-3d), #view-game .menu-item span:not(.icon-3d), #view-bendahara .menu-item span:not(.icon-3d), #view-akun .menu-item span:not(.icon-3d) {
+#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d), #view-pengasuh .menu-item span:not(.icon-3d), #view-daftar .menu-item span:not(.icon-3d), #view-eksplorer .menu-item span:not(.icon-3d), #view-game .menu-item span:not(.icon-3d), #view-bendahara .menu-item span:not(.icon-3d), #view-akun .menu-item span:not(.icon-3d), #view-kbm .menu-item span, #view-kst .menu-item span, #view-png .menu-item span {
     display: block;
     font-size: 11px;
     line-height: 1.3;
@@ -3186,6 +3186,50 @@
     }
 
 #view-akun a.menu-item { text-decoration: none; color: inherit; }
+
+#view-kbm .menu-item i, #view-kst .menu-item i, #view-png .menu-item i {
+    color: var(--dark-green);
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+.timeline-widget {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin: 8px 0 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    opacity: 0;
+    animation: windowsEntry 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+.timeline-title {
+    color: var(--primary-green);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 0.4px;
+    border-bottom: 2px dashed #e2e8f0;
+    padding-bottom: 10px;
+}
+.timeline-title i { margin-right: 6px; color: var(--accent-gold); }
+.timeline-item { margin-bottom: 16px; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 7px; }
+.timeline-info h4 { margin: 0; font-size: 12px; color: var(--text-dark); font-weight: 700; }
+.timeline-info p { margin: 3px 0 0; font-size: 10px; color: #64748b; font-weight: 600; }
+.timeline-status {
+    position: relative; z-index: 1; font-size: 10px; font-weight: 700; text-align: right;
+    padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1;
+}
+.timeline-bar-bg {
+    position: relative; width: 100%; height: 20px; background: #f1f5f9; border-radius: 10px;
+    overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: flex-end;
+}
+.timeline-bar-fill {
+    position: absolute; top: 0; left: 0; height: 100%; width: 0%; border-radius: 10px;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s;
+}
+
 </style>
 </head>
 <body>
@@ -5172,6 +5216,180 @@
     </div>
 </div>
 
+<!-- ==================== VIEW 14: FORM INPUT KBM ==================== -->
+<div id="view-kbm" class="spa-view">
+    <div class="kbm-wrapper">
+<div class="menu-grid">
+    <div class="menu-item" onclick="window.open('https://6b0ef397c7ed26cf2bb2b3ac--gregarious-kelpie-33b3d7.netlify.app/', '_blank')">
+      <i class="fa-solid fa-user-check" style="color: #ff9800;"></i>
+      <span>Absen KBM</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b18deb59fac785ade1a05ea--jovial-phoenix-7cbbed.netlify.app/', '_blank')">
+      <i class="fa-solid fa-pen-to-square" style="color: #ff9800;"></i>
+      <span>Jurnal KBM</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b0ef4b7d2ace51bc82dd9bc--singular-sunflower-19b51e.netlify.app/', '_blank')">
+      <i class="fa-solid fa-file-pen" style="color: #ff9800;"></i>
+      <span>Input Nilai</span>
+    </div>
+
+      <div class="menu-item" onclick="window.open('https://6b0ef57429bf4f4a38401a4e--creative-paletas-306963.netlify.app/', '_blank')">
+      <i class="fa-solid fa-folder-open" style="color: #ff9800;"></i>
+      <span>Bank Soal</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b194c3b9bddb28353769c1b--stellular-florentine-ae49d9.netlify.app/', '_blank')">
+      <i class="fa-solid fa-circle-play" style="color: #ff9800;"></i>
+      <span>Mulai Ujian</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b192b7927eadfda508ca0c7--helpful-empanada-60b219.netlify.app/', '_blank')">
+      <i class="fa-solid fa-magnifying-glass-chart" style="color: #ff9800;"></i>
+      <span>Monitoring Ujian</span>
+    </div>
+
+  </div>
+
+  <!-- WIDGET AGENDA SEMESTER -->
+  <div class="timeline-widget">
+      <div class="timeline-title"><i class="fa-solid fa-clock-rotate-left"></i> AGENDA SEMESTER GANJIL - TP. 2026/2027</div>
+      
+      <div class="timeline-item">
+          <div class="timeline-header">
+              <div class="timeline-info">
+                  <h4>Akhir KBM Sem. Ganjil</h4>
+                  <p>5 Desember 2026</p>
+              </div>
+          </div>
+          <div class="timeline-bar-bg">
+              <div class="timeline-bar-fill" id="akhirkbm-bar"></div>
+              <div class="timeline-status" id="akhirkbm-status">Memuat...</div>
+          </div>
+      </div>
+
+      <div class="timeline-item">
+          <div class="timeline-header">
+              <div class="timeline-info">
+                  <h4>Penilaian Akhir Semester (PAS)</h4>
+                  <p>11 Desember 2026</p>
+              </div>
+          </div>
+          <div class="timeline-bar-bg">
+              <div class="timeline-bar-fill" id="pas-bar"></div>
+              <div class="timeline-status" id="pas-status">Memuat...</div>
+          </div>
+      </div>
+
+      <div class="timeline-item">
+          <div class="timeline-header">
+              <div class="timeline-info">
+                  <h4>Pembagian Rapor Santri</h4>
+                  <p>19 Desember 2026</p>
+              </div>
+          </div>
+          <div class="timeline-bar-bg">
+              <div class="timeline-bar-fill" id="rapor-bar"></div>
+              <div class="timeline-status" id="rapor-status">Memuat...</div>
+          </div>
+      </div>
+  </div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 15: FORM INPUT KST ==================== -->
+<div id="view-kst" class="spa-view">
+    <div class="kst-wrapper">
+<div class="menu-grid">
+    <div class="menu-item" onclick="window.open('https://6b0ef6ea898cdd2358aafdf7--dazzling-fairy-500432.netlify.app/', '_blank')">
+      <i class="fa-solid fa-user-check" style="color: #ff9800;"></i>
+      <span>Absen KST</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b0ef7982e2a4c01c9caca2e--cute-puffpuff-5d2e43.netlify.app/', '_blank')">
+      <i class="fa-solid fa-book-quran" style="color: #ff9800;"></i>
+      <span>Setoran Harian</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b0ef897c449df2e5250a49e--poetic-duckanoo-248430.netlify.app/', '_blank')">
+      <i class="fa-solid fa-microphone-lines"></i>
+      <span>Setoran Tasmi'</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b0ef8f6587e8baba31d08c4--glowing-gingersnap-914701.netlify.app/', '_blank')">
+      <i class="fa-solid fa-moon"></i>
+      <span>Tilawah Ramadhan</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b19f314b9cb5746bc9e9d26--polite-semifreddo-e6e7aa.netlify.app/', '_blank')">
+      <i class="fa-solid fa-file-pen"></i>
+      <span>Nilai Ujian Tahfizh</span>
+    </div>
+  </div>
+
+  <!-- WIDGET AGENDA KST TAHFIZH -->
+  <div class="timeline-widget">
+      <div class="timeline-title"><i class="fa-solid fa-clock-rotate-left"></i> AGENDA SEMESTER GANJIL - TP. 2026/2027</div>
+      
+      <!-- Event: Ujian Tahfizh -->
+      <div class="timeline-item">
+          <div class="timeline-header">
+              <div class="timeline-info">
+                  <h4>Ujian Tahfizh Semester Akhir</h4>
+                  <p>8 - 9 Desember 2026</p>
+              </div>
+          </div>
+          <div class="timeline-bar-bg">
+              <div class="timeline-bar-fill" id="tahfizh-bar"></div>
+              <div class="timeline-status" id="tahfizh-status">Memuat...</div>
+          </div>
+      </div>
+  </div>
+    </div>
+</div>
+
+<!-- ==================== VIEW 16: FORM INPUT PENGASUH ==================== -->
+<div id="view-png" class="spa-view">
+    <div class="png-wrapper">
+<div class="menu-grid">
+    <div class="menu-item" onclick="window.open('https://6b0ef9e2da9b3701cdc5538f--scintillating-entremet-e2fa76.netlify.app/', '_blank')">
+      <i class="fa-solid fa-hand-holding-heart" style="color: #ff9800;"></i>
+      <span>Input Adab</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b1ca4a732f0d75117fec250--magenta-quokka-19585c.netlify.app/', '_blank')">
+      <i class="fa-solid fa-list-check" style="color: #0a9898;"></i>
+      <span>Amal Yaumi Santri</span>
+    </div>
+
+    <div class="menu-item" onclick="window.open('https://6b0efaa3eb1c65810aa6a56e--glowing-kangaroo-fffdb7.netlify.app/', '_blank')">
+      <i class="fa-solid fa-file-invoice-dollar" style="color: #0a9898;"></i>
+      <span>Input RAB</span>
+    </div>
+
+  </div>
+
+  <!-- WIDGET AGENDA PENGASUHAN -->
+  <div class="timeline-widget">
+      <div class="timeline-title"><i class="fa-solid fa-clock-rotate-left"></i> AGENDA SEMESTER GANJIL - TP. 2026/2027</div>
+      
+      <div class="timeline-item">
+          <div class="timeline-header">
+              <div class="timeline-info">
+                  <h4>Libur Akhir Semester</h4>
+                  <p>20 Des 2026 - 2 Jan 2027</p>
+              </div>
+          </div>
+          <div class="timeline-bar-bg">
+              <div class="timeline-bar-fill" id="libur-bar"></div>
+              <div class="timeline-status" id="libur-status">Memuat...</div>
+          </div>
+      </div>
+  </div>
+    </div>
+</div>
+
 <!-- TEMPLATE GAME 8: IZY PESAWAT -->
   <template id="tpl-game-pesawat">
     <div class="gpsw-wrap">
@@ -6241,7 +6459,7 @@
 
 <nav class="footer-nav">
     <a href="#" id="navHomeBtn" class="active" onclick="switchMainView('home', event)"><i class="fa-solid fa-house"></i><span>HOME</span></a>
-    <a href="https://jgjk.mobi/m/16360835925694de690991229.75900843"><i class="fa-solid fa-file-signature"></i><span>KBM</span></a>
+    <a href="#" id="navKbmBtn" onclick="switchMainView('kbm', event)"><i class="fa-solid fa-file-signature"></i><span>KBM</span></a>
 
     <div class="nav-center-logo" onclick="toggleWaMenu(event)">
         <div class="center-logo-circle">
@@ -6249,8 +6467,8 @@
         </div>
     </div>
 
-    <a href="https://jgjk.mobi/m/03272135925694e9b37778716.39982622"><i class="fa-solid fa-book-open-reader"></i><span>KST</span></a>
-    <a href="https://jgjk.mobi/m/292921132266a048ac9f061b7.18501594"><i class="fa-solid fa-hands-holding-child"></i><span>PNG</span></a>
+    <a href="#" id="navKstBtn" onclick="switchMainView('kst', event)"><i class="fa-solid fa-book-open-reader"></i><span>KST</span></a>
+    <a href="#" id="navPngBtn" onclick="switchMainView('png', event)"><i class="fa-solid fa-hands-holding-child"></i><span>PNG</span></a>
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.1.0/firebase-app-compat.js" defer></script>
@@ -7057,11 +7275,17 @@
 
         // Highlight link kategori atas & footer HOME
         document.querySelectorAll('.link-kategori > a, #tabLinkAudio').forEach(a => a.classList.remove('active-tab'));
-        const navHome = document.getElementById('navHomeBtn');
+        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn' };
+        Object.values(footerMap).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+        });
+        if (footerMap[viewName]) {
+            const activeFoot = document.getElementById(footerMap[viewName]);
+            if (activeFoot) activeFoot.classList.add('active');
+        }
         if (viewName === 'home') {
-            if (navHome) navHome.classList.add('active');
         } else {
-            if (navHome) navHome.classList.remove('active');
             const tabMap = {
                 inbox: 'tabLinkInbox',
                 info: 'tabLinkInfo',
@@ -7101,6 +7325,8 @@
                 adzanInitialized = true;
                 loadAdzan();
             }
+        } else if (viewName === 'kbm' || viewName === 'kst' || viewName === 'png') {
+            initFormTimeline(viewName);
         } else if (viewName === 'audio') {
             if (!audioInitialized) {
                 audioInitialized = true;
@@ -13873,6 +14099,80 @@ Ustadz/ah, saya mau tanya tentang :
             }
             if (inp) inp.focus();
         }
+    }
+
+    const formTimelineRendered = {};
+    function initFormTimeline(viewName) {
+        if (formTimelineRendered[viewName]) return;
+        formTimelineRendered[viewName] = true;
+
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const semesterStart = new Date(2026, 6, 15);
+
+        const eventsByView = {
+            kbm: [
+                { id: 'akhirkbm', start: new Date(2026, 11, 5), end: new Date(2026, 11, 5), ongoingMsg: 'Hari ini terakhir', endedMsg: 'Selesai..' },
+                { id: 'pas', start: new Date(2026, 11, 11), end: new Date(2026, 11, 17), ongoingMsg: 'Santri Sedang Melaksanakan PAS', endedMsg: 'Selesai..' },
+                { id: 'rapor', start: new Date(2026, 11, 19), end: new Date(2026, 11, 19), ongoingMsg: 'Hari ini Bagi Rapor', endedMsg: 'Selesai..' }
+            ],
+            kst: [
+                { id: 'tahfizh', start: new Date(2026, 11, 8), end: new Date(2026, 11, 9), ongoingMsg: 'Santri Sedang Melaksanakan Ujian Tahfizh', endedMsg: 'Ujian Tahfizh Sudah Berakhir' }
+            ],
+            png: [
+                { id: 'libur', start: new Date(2026, 11, 20), end: new Date(2027, 0, 2), ongoingMsg: 'Santri Sedang Liburan', endedMsg: 'Liburan Santri Sudah Berakhir' }
+            ]
+        };
+
+        const events = eventsByView[viewName] || [];
+        events.forEach(ev => {
+            const statusEl = document.getElementById(ev.id + '-status');
+            const barEl = document.getElementById(ev.id + '-bar');
+            let statusText = '';
+            let textColor = '#ffffff';
+            let percent = 0;
+            let barColor = 'var(--primary-green)';
+
+            if (today > ev.end) {
+                statusText = ev.endedMsg;
+                percent = 100;
+                barColor = '#dc2626';
+            } else if (today >= ev.start && today <= ev.end) {
+                statusText = ev.ongoingMsg;
+                textColor = '#1e293b';
+                percent = 100;
+                barColor = 'var(--accent-gold)';
+            } else {
+                const diffDays = Math.ceil((ev.start - today) / (1000 * 60 * 60 * 24));
+                statusText = diffDays + ' Hari Lagi';
+                const totalDuration = ev.start - semesterStart;
+                const elapsed = today - semesterStart;
+                percent = Math.max(2, Math.min(100, (elapsed / totalDuration) * 100));
+                textColor = 'var(--primary-green)';
+            }
+
+            if (statusEl) {
+                statusEl.textContent = statusText;
+                statusEl.style.color = textColor;
+                if (percent < 100) {
+                    statusEl.style.backgroundColor = 'rgba(255, 255, 255, 0.92)';
+                    statusEl.style.borderRadius = '8px';
+                    statusEl.style.padding = '2px 7px';
+                    statusEl.style.marginRight = '3px';
+                } else {
+                    statusEl.style.backgroundColor = 'transparent';
+                    statusEl.style.borderRadius = '0';
+                    statusEl.style.padding = '0 10px';
+                    statusEl.style.marginRight = '0';
+                }
+            }
+            if (barEl) {
+                setTimeout(() => {
+                    barEl.style.width = percent + '%';
+                    barEl.style.backgroundColor = barColor;
+                }, 150);
+            }
+        });
     }
 </script>
 </body>
