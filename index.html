@@ -5619,21 +5619,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 #view-input-jurnal * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-#view-input-jurnal, #view-input-jurnal {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      background: var(--dark);
-      overflow-x: hidden;
-      overflow-y: auto; 
-    }
-
-#view-input-jurnal {
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      align-items: center; 
-      justify-content: center;
-    }
+#view-input-jurnal { margin: 0; font-family: 'Inter', sans-serif; }
 
 #view-input-jurnal .form-card {
       width: 90%;
@@ -5888,7 +5874,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     }
 
 @media (max-width: 768px) {
-#view-input-jurnal { display: block; padding: 20px 0; }
+#view-input-jurnal { padding: 14px 10px 80px; }
 
 #view-input-jurnal .form-card { width: 95%; }
 
@@ -6078,8 +6064,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
       background-color: var(--light-bg);
       color: var(--dark-text);
       line-height: 1.5;
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
     }
 
@@ -6681,8 +6665,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
   
 #view-bank-soal { background-color: #eef2f5; min-height: 100vh; padding-bottom: 85px; font-family: 'Poppins', sans-serif; }
 #view-bank-soal .mobile-frame { margin: 0 auto; }
-#view-bank-soal .header-top { position: relative; }
-#view-bank-soal .bs-back-btn { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+#view-bank-soal .header-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#view-bank-soal .header-top h1 { flex: 1; font-size: 0.95rem; text-align: center; margin: 0; }
+#view-bank-soal .bs-back-btn { position: static; transform: none; flex-shrink: 0; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
 #view-bank-soal .bs-back-btn:hover { background: rgba(255,255,255,0.32); }
 
 </style>
