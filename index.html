@@ -30604,7 +30604,7 @@ async function initAkunGuruView() {
     }
 
     function switchTab(tabName) {
-        ['tabDashboard', 'tabPassword', 'tabIzin', 'tabSlipGaji'].forEach(id => {
+        ['ag_tabDashboard', 'ag_tabPassword', 'ag_tabIzin', 'ag_tabSlipGaji'].forEach(id => {
             const el = document.getElementById(id);
             if (el) { el.classList.add('hidden'); el.classList.remove('block'); }
         });
@@ -30614,7 +30614,7 @@ async function initAkunGuruView() {
             document.getElementById("ag_tabDashboard").classList.add('block');
             
             document.getElementById("ag_formUbahPassword").reset();
-            ['passOld', 'passNew', 'passConf'].forEach(id => {
+            ['ag_passOld', 'ag_passNew', 'ag_passConf'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
                     el.type = "password";
