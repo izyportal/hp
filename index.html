@@ -15207,8 +15207,26 @@ body.full-page-view #view-monitoring-ujian .wrap {
     let adzanInitialized = false;
     let audioInitialized = false;
 
-    function switchMainView(viewName, event) {
+    try {
+        if (!history.state || (!history.state.spaView && !history.state.izyGame)) {
+            history.replaceState({ spaView: 'home' }, '');
+        }
+    } catch (e) {}
+
+    window.addEventListener('popstate', function(e) {
+        if (e.state && e.state.izyGame) return;
+        const target = (e.state && e.state.spaView) ? e.state.spaView : 'home';
+        if (window.currentMainView !== target) {
+            switchMainView(target, null, true);
+        }
+    });
+
+    function switchMainView(viewName, event, skipHistory) {
         if (event) event.preventDefault();
+        const prevView = window.currentMainView || 'home';
+        if (!skipHistory && viewName && viewName !== prevView) {
+            try { history.pushState({ spaView: viewName }, ''); } catch (e) {}
+        }
         window.currentMainView = viewName;
         const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
