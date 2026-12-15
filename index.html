@@ -9052,6 +9052,377 @@ body.full-page-view #view-monitoring-ujian .wrap {
   #view-tilawah-ramadhan th:nth-child(4), #view-tilawah-ramadhan td:nth-child(4) { display: none; }
 }
 
+
+/* === VIEW: ABSENSI KBM HARI INI === */
+#view-absensi-kbm-hari-ini {
+  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 13px;
+}
+#view-absensi-kbm-hari-ini * { box-sizing: border-box; }
+#view-absensi-kbm-hari-ini .akbm-wrap { max-width: 520px; margin: 0 auto; background: #fff; min-height: calc(100vh - 46px); box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+#view-absensi-kbm-hari-ini .akbm-header {
+  background: linear-gradient(135deg, #008080, #006666); color: #fff;
+  padding: 16px 15px; border-radius: 0 0 22px 22px; margin-bottom: 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+#view-absensi-kbm-hari-ini .akbm-title { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
+#view-absensi-kbm-hari-ini .akbm-logo { height: 42px; width: auto; object-fit: contain; flex-shrink: 0; }
+#view-absensi-kbm-hari-ini .akbm-date {
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+  color: #fff; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 8px; outline: none; cursor: pointer;
+}
+#view-absensi-kbm-hari-ini .akbm-date::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+#view-absensi-kbm-hari-ini .akbm-body { padding: 0 14px 16px; }
+#view-absensi-kbm-hari-ini .akbm-summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
+#view-absensi-kbm-hari-ini .akbm-summary-label { font-weight: 700; color: #64748b; font-size: 12.5px; }
+#view-absensi-kbm-hari-ini .akbm-count-badge { background: #f1f5f9; color: #0f172a; font-weight: 700; font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid #e2e8f0; }
+#view-absensi-kbm-hari-ini .akbm-card { background: #fff; border-radius: 14px; border: 1px solid #f1f5f9; box-shadow: 0 4px 8px rgba(0,0,0,0.04); overflow: hidden; }
+#view-absensi-kbm-hari-ini .akbm-item { padding: 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#view-absensi-kbm-hari-ini .akbm-item:last-child { border-bottom: none; }
+#view-absensi-kbm-hari-ini .akbm-nama { font-weight: 700; color: #1e293b; font-size: 13.5px; display: block; }
+#view-absensi-kbm-hari-ini .akbm-mapel { font-weight: 600; color: #008080; font-size: 12px; display: block; margin-top: 3px; }
+#view-absensi-kbm-hari-ini .akbm-waktu { color: #8e9aa8; font-weight: 400; }
+#view-absensi-kbm-hari-ini .akbm-guru { font-size: 11px; color: #64748b; margin-top: 2px; display: block; }
+#view-absensi-kbm-hari-ini .akbm-badges { display: flex; gap: 4px; flex-shrink: 0; }
+#view-absensi-kbm-hari-ini .akbm-bp { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10px; }
+#view-absensi-kbm-hari-ini .akbm-hadir { background: #dcfce7; color: #166534; }
+#view-absensi-kbm-hari-ini .akbm-izin { background: #e0f2fe; color: #075985; }
+#view-absensi-kbm-hari-ini .akbm-alfa { background: #fee2e2; color: #991b1b; }
+#view-absensi-kbm-hari-ini .akbm-ts { background: #fef3c7; color: #92400e; }
+#view-absensi-kbm-hari-ini .akbm-empty { text-align: center; padding: 36px 14px; color: #94a3b8; font-size: 12.5px; }
+
+/* === VIEW: RAPOR ABSENSI KBM === */
+#view-rapor-absensi-kbm {
+  background: #f1f5f9; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+#view-rapor-absensi-kbm * { box-sizing: border-box; }
+#view-rapor-absensi-kbm .rak-wrap { max-width: 520px; margin: 0 auto; min-height: calc(100vh - 46px); background: #fff; padding-bottom: 24px; }
+#view-rapor-absensi-kbm .rak-header {
+  background: linear-gradient(135deg, #008080, #004d4d); color: #fff;
+  padding: 24px 16px 34px; border-radius: 0 0 26px 26px; text-align: center;
+}
+#view-rapor-absensi-kbm .rak-header h4 { margin: 0; font-weight: 700; font-size: 17px; }
+#view-rapor-absensi-kbm .rak-header p { margin: 4px 0 0; font-size: 12px; opacity: 0.85; }
+#view-rapor-absensi-kbm .rak-search-card {
+  margin: -22px 16px 18px; background: #fff; border-radius: 14px; padding: 14px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
+}
+#view-rapor-absensi-kbm .rak-label { display: block; font-weight: 700; font-size: 11px; color: #64748b; margin-bottom: 6px; }
+#view-rapor-absensi-kbm .rak-select {
+  width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #f8fafc; font-size: 13px; color: #1e293b; outline: none;
+}
+#view-rapor-absensi-kbm .rak-body { padding: 0 16px; }
+#view-rapor-absensi-kbm .rak-student-head { text-align: center; margin-bottom: 14px; }
+#view-rapor-absensi-kbm .rak-student-name { margin: 0; font-size: 16px; font-weight: 700; text-transform: uppercase; color: #0f172a; }
+#view-rapor-absensi-kbm .rak-student-sub { font-size: 12px; color: #64748b; display: block; margin-top: 2px; }
+#view-rapor-absensi-kbm .rak-sec-title { font-size: 12px; font-weight: 700; color: #1e293b; margin: 14px 0 6px; }
+#view-rapor-absensi-kbm .rak-tbl-wrap { overflow-x: auto; }
+#view-rapor-absensi-kbm .rak-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+#view-rapor-absensi-kbm .rak-table th { font-size: 10px; text-transform: uppercase; color: #64748b; padding: 8px; text-align: center; }
+#view-rapor-absensi-kbm .rak-table th:first-child { text-align: left; }
+#view-rapor-absensi-kbm .rak-table td { background: #f8fafc; padding: 10px 8px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; text-align: center; }
+#view-rapor-absensi-kbm .rak-table td:first-child { border-left: 1px solid #e2e8f0; border-radius: 10px 0 0 10px; font-weight: 600; text-align: left; }
+#view-rapor-absensi-kbm .rak-table td:last-child { border-right: 1px solid #e2e8f0; border-radius: 0 10px 10px 0; }
+#view-rapor-absensi-kbm .rak-cb { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 700; font-size: 11px; }
+#view-rapor-absensi-kbm .rak-s { background: #dcfce7; color: #166534; }
+#view-rapor-absensi-kbm .rak-i { background: #e0f2fe; color: #075985; }
+#view-rapor-absensi-kbm .rak-a { background: #fee2e2; color: #991b1b; }
+#view-rapor-absensi-kbm .rak-conv-card {
+  background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 14px;
+  margin-top: 16px; border-top: 4px solid #008080;
+}
+#view-rapor-absensi-kbm .rak-conv-item { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
+#view-rapor-absensi-kbm .rak-conv-item:last-of-type { border-bottom: none; }
+#view-rapor-absensi-kbm .rak-conv-label { font-weight: 600; color: #475569; }
+#view-rapor-absensi-kbm .rak-conv-val { font-weight: 700; color: #008080; }
+#view-rapor-absensi-kbm .rak-perc-box { background: #008080; color: #fff; border-radius: 12px; padding: 14px; text-align: center; margin-top: 12px; }
+#view-rapor-absensi-kbm .rak-perc-val { font-size: 26px; font-weight: 800; margin-top: 2px; }
+#view-rapor-absensi-kbm .rak-formula { font-size: 10px; color: #94a3b8; margin: 8px 0 0; text-align: center; font-style: italic; }
+
+/* === VIEW: DATA LEMBAGA === */
+#view-data-lembaga {
+  background: #f4f7f7; min-height: 100vh; padding: 0 0 90px; color: #333;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; line-height: 1.5;
+}
+#view-data-lembaga * { box-sizing: border-box; }
+#view-data-lembaga .dl-header {
+  background: #008b8b; color: #fff; padding: 10px 16px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+}
+#view-data-lembaga .dl-header h1 { margin: 0; font-size: 15px; letter-spacing: 0.4px; }
+#view-data-lembaga .dl-container { max-width: 1100px; margin: 14px auto; padding: 0 12px; }
+#view-data-lembaga .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+#view-data-lembaga .dl-card { background: #fff; border: 1px solid #d1dada; border-radius: 6px; padding: 14px; }
+#view-data-lembaga .dl-full { grid-column: 1 / -1; }
+#view-data-lembaga .dl-card-title {
+  color: #008b8b; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #008b8b;
+  margin-bottom: 10px; padding-bottom: 5px; display: flex; align-items: center; gap: 8px; font-size: 13px;
+}
+#view-data-lembaga .dl-row { display: flex; border-bottom: 1px solid #f0f0f0; padding: 6px 0; gap: 8px; }
+#view-data-lembaga .dl-row:last-child { border-bottom: none; }
+#view-data-lembaga .dl-label { width: 145px; font-weight: 600; color: #555; flex-shrink: 0; }
+#view-data-lembaga .dl-val { flex: 1; word-break: break-word; }
+#view-data-lembaga table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+#view-data-lembaga th { background: #e0f2f2; color: #008b8b; text-align: left; padding: 8px; border: 1px solid #d1dada; }
+#view-data-lembaga td { padding: 8px; border: 1px solid #d1dada; }
+#view-data-lembaga .dl-center { text-align: center; }
+#view-data-lembaga .dl-gray { background: #fafafa; }
+@media (max-width: 600px) {
+  #view-data-lembaga .dl-header { flex-direction: column; text-align: center; }
+  #view-data-lembaga .dl-row { flex-direction: column; gap: 2px; }
+  #view-data-lembaga .dl-label { width: 100%; }
+}
+
+/* === VIEW: DATA ALUMNI === */
+#view-data-alumni {
+  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #0f172a;
+  font-family: Inter, system-ui, Segoe UI, Helvetica, Arial, sans-serif;
+}
+#view-data-alumni * { box-sizing: border-box; }
+#view-data-alumni .da-card {
+  max-width: 900px; margin: 12px auto 0; background: #fff; border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.08); padding: 12px; width: calc(100% - 16px);
+}
+#view-data-alumni .da-header {
+  background: linear-gradient(135deg, #008080, #005a5a); color: #fff; padding: 12px;
+  border-radius: 8px; margin-bottom: 12px; text-align: center;
+}
+#view-data-alumni .da-header h1 { font-size: 16px; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+#view-data-alumni .da-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; }
+#view-data-alumni select { padding: 7px 8px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 12px; outline: none; background: #fff; }
+#view-data-alumni select:focus { border-color: #008080; }
+#view-data-alumni .da-tbl-wrap { overflow-x: auto; }
+#view-data-alumni table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+#view-data-alumni th, #view-data-alumni td { border: 1px solid #e5e7eb; padding: 6px; text-align: center; }
+#view-data-alumni th { background: #f0f8f8; color: #005a5a; font-weight: 600; }
+#view-data-alumni td:nth-child(2) { text-align: left; }
+#view-data-alumni tr:nth-child(even) { background: #f9fafb; }
+#view-data-alumni .da-hapus-btn { background: #ef4444; color: #fff; border: none; border-radius: 4px; padding: 3px 7px; cursor: pointer; font-size: 11px; }
+#view-data-alumni .da-bottom { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+#view-data-alumni .da-btn { padding: 6px 11px; border: 0; border-radius: 6px; background: #008080; color: #fff; cursor: pointer; font-size: 12px; font-weight: 600; }
+#view-data-alumni .da-btn:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+#view-data-alumni #da_modeHapus { background: #475569; }
+#view-data-alumni #da_modeHapus.active { background: #ef4444; }
+
+/* === VIEW: BUKU PANDUAN === */
+#view-buku-panduan {
+  background: #f4f7f6; min-height: 100vh; padding: 0 0 90px; color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+#view-buku-panduan * { box-sizing: border-box; }
+#view-buku-panduan .bp-header { background: #0a9898; color: #fff; text-align: center; padding: 20px 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.08); }
+#view-buku-panduan .bp-header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.8px; text-transform: uppercase; }
+#view-buku-panduan .bp-subtitle { margin-top: 4px; font-size: 0.9rem; opacity: 0.85; font-weight: 300; }
+#view-buku-panduan .bp-container { max-width: 1100px; margin: 14px auto 0; padding: 0 8px; }
+#view-buku-panduan .bp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#view-buku-panduan .bp-card {
+  background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+  display: flex; flex-direction: column; border: 1px solid #eaeaea;
+}
+#view-buku-panduan .bp-cover { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-bottom: 3px solid #3498db; display: block; }
+#view-buku-panduan .bp-info { padding: 8px; flex-grow: 1; display: flex; flex-direction: column; }
+#view-buku-panduan .bp-title { font-size: 0.82rem; font-weight: 700; margin: 0 0 4px; color: #0a9898; line-height: 1.25; text-align: center; }
+#view-buku-panduan .bp-desc { font-size: 0.7rem; color: #666; margin: 0 0 8px; line-height: 1.35; flex-grow: 1; }
+#view-buku-panduan .bp-btn {
+  display: block; text-align: center; background: #3498db; color: #fff; text-decoration: none;
+  padding: 6px; border-radius: 5px; font-weight: 700; font-size: 0.72rem;
+}
+#view-buku-panduan .bp-btn:hover { background: #2980b9; }
+@media (min-width: 768px) {
+  #view-buku-panduan .bp-grid { gap: 18px; }
+  #view-buku-panduan .bp-info { padding: 14px; }
+  #view-buku-panduan .bp-title { font-size: 1rem; }
+  #view-buku-panduan .bp-desc { font-size: 0.85rem; }
+  #view-buku-panduan .bp-btn { font-size: 0.82rem; padding: 8px; }
+}
+
+
+/* === VIEW: CEK BANK SOAL === */
+#view-cek-bank-soal {
+  background: #fff; min-height: 100vh; padding: 0 0 90px; color: #2d3748;
+  font-family: 'Poppins', 'Segoe UI', sans-serif; line-height: 1.4;
+}
+#view-cek-bank-soal * { box-sizing: border-box; }
+#view-cek-bank-soal .cbs-header { background: #0a9898; color: #fff; padding: 14px 12px; text-align: center; }
+#view-cek-bank-soal .cbs-header h1 { font-size: 1.15rem; font-weight: 700; margin: 0 0 2px; }
+#view-cek-bank-soal .cbs-header p { font-size: 0.8rem; opacity: 0.9; margin: 0; }
+#view-cek-bank-soal .cbs-content { padding: 12px 10px; max-width: 820px; margin: 0 auto; }
+#view-cek-bank-soal .cbs-filter { background: #e6f5f5; padding: 12px; border-radius: 8px; margin-bottom: 14px; }
+#view-cek-bank-soal .cbs-filter label { font-weight: 600; font-size: 0.85rem; color: #0a9898; display: block; margin-bottom: 6px; }
+#view-cek-bank-soal .cbs-filter select {
+  width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px;
+  font-size: 0.9rem; outline: none; background: #fff; color: #2d3748;
+}
+#view-cek-bank-soal .cbs-tbl-wrap { width: 100%; overflow-x: auto; }
+#view-cek-bank-soal table { width: 100%; border-collapse: collapse; }
+#view-cek-bank-soal th { background: #0a9898; color: #fff; font-weight: 600; padding: 9px 4px; font-size: 0.75rem; text-align: center; }
+#view-cek-bank-soal td { padding: 9px 4px; border-bottom: 1px solid #e2e8f0; font-size: 0.76rem; color: #4a5568; text-align: center; vertical-align: middle; }
+#view-cek-bank-soal th.cbs-left, #view-cek-bank-soal td.cbs-left { text-align: left; padding-left: 8px; }
+#view-cek-bank-soal .cbs-pg, #view-cek-bank-soal .cbs-essay { display: block; width: 100%; padding: 4px 0; border-radius: 4px; font-weight: 600; font-size: 0.75rem; }
+#view-cek-bank-soal .cbs-pg { background: #ebf8ff; color: #3182ce; }
+#view-cek-bank-soal .cbs-essay { background: #faf5ff; color: #805ad5; }
+#view-cek-bank-soal .cbs-empty { text-align: center; padding: 28px 10px; color: #718096; font-size: 0.85rem; }
+#view-cek-bank-soal .cbs-summary { background: #e6f5f5; padding: 14px; border-radius: 8px; margin-top: 14px; text-align: center; }
+#view-cek-bank-soal .cbs-sum-title { font-size: 0.85rem; font-weight: 700; color: #0a9898; margin-bottom: 10px; }
+#view-cek-bank-soal .cbs-totals { display: flex; justify-content: space-between; gap: 10px; }
+#view-cek-bank-soal .cbs-totals span { background: #fff; padding: 10px; border-radius: 6px; flex: 1; font-size: 0.88rem; font-weight: 600; color: #2d3748; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+#view-cek-bank-soal .cbs-loading { text-align: center; padding: 36px 10px; font-size: 0.85rem; font-weight: 600; color: #0a9898; }
+
+/* === VIEW: KALENDER PENDIDIKAN === */
+#view-kalender-pendidikan {
+  background: #f4fcfc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+#view-kalender-pendidikan * { box-sizing: border-box; }
+#view-kalender-pendidikan .kp-wrap { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 10px; }
+#view-kalender-pendidikan .kp-topbar {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  background: #006666; color: #fff; padding: 8px 14px; border-radius: 0 0 12px 12px;
+}
+#view-kalender-pendidikan .kp-topbar h3 { font-size: 13px; margin: 0; }
+#view-kalender-pendidikan .kp-login-btn { font-size: 10px; padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; background: #fff; color: #006666; font-weight: 700; }
+#view-kalender-pendidikan .kp-logout-btn { background: #d32f2f; color: #fff; font-size: 10px; padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; display: none; font-weight: 700; }
+#view-kalender-pendidikan .kp-cal-card {
+  width: 100%; background: #fff; margin-top: 10px; border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden;
+}
+#view-kalender-pendidikan .kp-cal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #008080; color: #fff; padding: 10px 12px;
+}
+#view-kalender-pendidikan .kp-cal-head h2 { margin: 0; font-size: 15px; }
+#view-kalender-pendidikan .kp-cal-head button {
+  background: rgba(255,255,255,0.2); color: #fff; border: 1px solid #fff;
+  padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+#view-kalender-pendidikan .kp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 8px; background: #eee; }
+#view-kalender-pendidikan .kp-day-name {
+  height: 26px; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 10px; background: #e0f2f2; color: #006666;
+}
+#view-kalender-pendidikan .kp-day {
+  height: 40px; display: flex; align-items: center; justify-content: center;
+  background: #fff; cursor: pointer; font-size: 12px; position: relative;
+}
+#view-kalender-pendidikan .kp-day.today { font-weight: 700; outline: 2px solid #008080; z-index: 1; }
+#view-kalender-pendidikan .kp-tbl-card {
+  width: 100%; background: #fff; margin: 14px 0; border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden;
+}
+#view-kalender-pendidikan table { width: 100%; border-collapse: collapse; }
+#view-kalender-pendidikan th { background: #008080; color: #fff; padding: 8px; text-align: left; font-size: 11px; }
+#view-kalender-pendidikan td { padding: 8px; border-bottom: 1px solid #eee; vertical-align: top; font-size: 10.5px; color: #333; line-height: 1.3; }
+#view-kalender-pendidikan .kp-date-col { width: 68px; font-weight: 700; color: #006666; }
+#view-kalender-pendidikan .kp-actions { margin-top: 4px; font-size: 10px; }
+#view-kalender-pendidikan .kp-actions span { cursor: pointer; margin-right: 10px; color: #64748b; text-decoration: underline; }
+#view-kalender-pendidikan .kp-modal {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 9999;
+}
+#view-kalender-pendidikan .kp-modal-box { background: #fff; padding: 18px; border-radius: 12px; width: 86%; max-width: 320px; }
+#view-kalender-pendidikan .kp-modal-box h3 { margin: 0 0 10px; font-size: 14px; color: #006666; }
+#view-kalender-pendidikan .kp-modal-box input, #view-kalender-pendidikan .kp-modal-box select {
+  width: 100%; padding: 9px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;
+}
+#view-kalender-pendidikan .kp-modal-box button {
+  width: 100%; padding: 10px; background: #008080; color: #fff; border: none;
+  border-radius: 6px; margin-top: 8px; cursor: pointer; font-weight: 700;
+}
+
+/* === VIEW: JUMLAH INPUT NILAI === */
+#view-jumlah-input-nilai {
+  background: #f1f5f9; min-height: 100vh; padding: 0 0 90px; color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+#view-jumlah-input-nilai * { box-sizing: border-box; }
+#view-jumlah-input-nilai .jin-wrap { max-width: 520px; margin: 0 auto; background: #fff; min-height: calc(100vh - 46px); box-shadow: 0 0 18px rgba(0,0,0,0.08); }
+#view-jumlah-input-nilai .jin-nav {
+  background: #008080; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+  color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+#view-jumlah-input-nilai .jin-nav-title { font-size: 14px; font-weight: 700; }
+#view-jumlah-input-nilai .jin-refresh {
+  width: 32px; height: 32px; border-radius: 50%; border: none; background: #fff;
+  color: #008080; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px;
+}
+#view-jumlah-input-nilai .jin-summary {
+  background: linear-gradient(135deg, #008080, #006666); color: #fff; border-radius: 12px;
+  padding: 14px; margin: 14px; box-shadow: 0 5px 14px rgba(0,128,128,0.22);
+  display: grid; grid-template-columns: 1fr 1fr; text-align: center;
+}
+#view-jumlah-input-nilai .jin-sum-col:first-child { border-right: 1px solid rgba(255,255,255,0.3); }
+#view-jumlah-input-nilai .jin-sum-lbl { font-size: 11px; opacity: 0.9; margin-bottom: 2px; }
+#view-jumlah-input-nilai .jin-sum-val { font-size: 21px; font-weight: 700; }
+#view-jumlah-input-nilai .jin-search-wrap { margin: 0 14px 14px; position: relative; }
+#view-jumlah-input-nilai .jin-search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 13px; }
+#view-jumlah-input-nilai .jin-search-wrap input {
+  width: 100%; border-radius: 20px; border: 1px solid #ddd; padding: 10px 16px 10px 36px;
+  font-size: 13px; background: #f8f9fa; outline: none;
+}
+#view-jumlah-input-nilai .jin-search-wrap input:focus { border-color: #008080; background: #fff; }
+#view-jumlah-input-nilai .jin-list { padding: 0 14px 16px; }
+#view-jumlah-input-nilai .jin-card {
+  border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 10px; border-left: 4px solid #008080; overflow: hidden; border-top: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9;
+}
+#view-jumlah-input-nilai .jin-card-head {
+  padding: 12px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+#view-jumlah-input-nilai .jin-card-head:hover { background: #f4f9f9; }
+#view-jumlah-input-nilai .jin-guru-name { font-weight: 700; font-size: 12.5px; color: #2c3e50; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+#view-jumlah-input-nilai .jin-head-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#view-jumlah-input-nilai .jin-badge-total {
+  font-size: 10.5px; font-weight: 700; background: #f4f9f9; color: #006666;
+  border: 1px solid #008080; padding: 3px 8px; border-radius: 6px;
+}
+#view-jumlah-input-nilai .jin-rincian { display: none; padding: 0 12px 12px; border-top: 1px dashed #ddd; background: #fff; }
+#view-jumlah-input-nilai .jin-tbl-title { margin: 10px 0 4px; font-weight: 700; font-size: 11px; color: #006666; }
+#view-jumlah-input-nilai .jin-tbl-wrap { overflow-x: auto; }
+#view-jumlah-input-nilai table { width: 100%; border-collapse: collapse; font-size: 11px; }
+#view-jumlah-input-nilai th { background: #e0f2f1; color: #006666; font-weight: 700; padding: 6px 4px; border: 1px solid #dee2e6; }
+#view-jumlah-input-nilai td { padding: 6px 4px; border: 1px solid #dee2e6; }
+#view-jumlah-input-nilai .jin-center { text-align: center; }
+#view-jumlah-input-nilai .jin-badge-jlh { color: #fff; padding: 2px 8px; border-radius: 12px; font-weight: 700; font-size: 10px; display: inline-block; }
+#view-jumlah-input-nilai .jin-tosca { background: #008080; }
+#view-jumlah-input-nilai .jin-orange { background: #fd7e14; }
+#view-jumlah-input-nilai .jin-loading { text-align: center; padding: 44px 16px; color: #008080; font-weight: 600; font-size: 13px; }
+
+/* === VIEW: CEK UMUR (DIPERLUAS) === */
+#view-cek-umur {
+  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #064e3b;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+#view-cek-umur * { box-sizing: border-box; }
+#view-cek-umur .cu-card {
+  background: #fff; width: 100%; max-width: 100%; min-height: calc(100vh - 46px);
+  padding: 24px 16px 32px;
+}
+#view-cek-umur .cu-inner { max-width: 680px; margin: 0 auto; }
+#view-cek-umur .cu-header { text-align: center; margin-bottom: 24px; }
+#view-cek-umur .cu-header i { font-size: 44px; color: #059669; margin-bottom: 10px; display: block; }
+#view-cek-umur .cu-header h2 { font-family: 'Montserrat', sans-serif; color: #064e3b; margin: 0; font-size: 22px; text-transform: uppercase; }
+#view-cek-umur .cu-input-group { margin-bottom: 20px; }
+#view-cek-umur .cu-input-group label { display: block; font-size: 13.5px; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+#view-cek-umur .cu-input-group input[type="date"] {
+  width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 14px;
+  font-size: 16px; color: #064e3b; outline: none; background: #fcfcfc;
+}
+#view-cek-umur .cu-input-group input[type="date"]:focus { border-color: #059669; background: #fff; }
+#view-cek-umur .cu-btn {
+  width: 100%; background: #059669; color: #fff; border: none; padding: 15px; border-radius: 14px;
+  font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(5,150,105,0.28);
+}
+#view-cek-umur .cu-btn:active { transform: scale(0.98); }
+#view-cek-umur #cu_resultContainer { margin-top: 24px; display: none; }
+#view-cek-umur .cu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#view-cek-umur .cu-item { background: #ecfdf5; padding: 18px 10px; border-radius: 14px; text-align: center; border: 1px solid #d1fae5; }
+#view-cek-umur .cu-val { display: block; font-size: 24px; font-weight: 800; color: #059669; font-family: 'Montserrat', sans-serif; }
+#view-cek-umur .cu-lbl { font-size: 11.5px; color: #064e3b; font-weight: 600; text-transform: uppercase; }
+#view-cek-umur .cu-bday { background: #064e3b; color: #fff; margin-top: 16px; padding: 14px; border-radius: 14px; text-align: center; font-size: 13px; }
+#view-cek-umur .cu-bday span { color: #fbbf24; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -9723,7 +10094,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <div class="menu-grid">
 
     <!-- 1. Absensi KBM Santri Hari Ini -->
-    <div class="menu-item" onclick="window.open('https://6b1aba0b4f942df6ba7219b0--lively-muffin-74f141.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('absensi-kbm-hari-ini', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9763,7 +10134,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 4. Data Lembaga -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/295723612669a712f904ce79.53000889', '_blank')">
+    <div class="menu-item" onclick="switchMainView('data-lembaga', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="23" ry="3.8" fill="#0f172a" opacity="0.14"/>
@@ -9817,7 +10188,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 7. Rapor Absensi KBM -->
-    <div class="menu-item" onclick="window.open('https://6b06bc968c60b8778df47eb3--tubular-klepon-45496a.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('rapor-absensi-kbm', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9850,7 +10221,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 9. Kalender Pendidikan -->
-    <div class="menu-item" onclick="window.open('https://6b0f095308c027d6996e1249--playful-blancmange-b1e2f7.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('kalender-pendidikan', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9904,7 +10275,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 12. Jumlah Input Nilai -->
-    <div class="menu-item" onclick="window.open('https://6b06d32657def573a7b96356--reliable-baklava-884a61.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('jumlah-input-nilai', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9943,7 +10314,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 15. Buku Panduan -->
-    <div class="menu-item" onclick="window.open('https://6a8c1b25ceda1c8aed9baa0d--coruscating-entremet-2fcac7.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('buku-panduan', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9959,7 +10330,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 16. Cek Bank Soal -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/181206257266aa87f523761b1.76195872', '_blank')">
+    <div class="menu-item" onclick="switchMainView('cek-bank-soal', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
@@ -9974,7 +10345,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 17. Data Alumni -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/68c6d69ee331c', '_blank')">
+    <div class="menu-item" onclick="switchMainView('data-alumni', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="21" ry="3.6" fill="#0f172a" opacity="0.14"/>
@@ -10540,7 +10911,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 5. Cek Umur -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/42541436025694f90c2254393.69805536', '_blank')">
+    <div class="menu-item" onclick="switchMainView('cek-umur', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
@@ -14032,6 +14403,572 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: ABSENSI KBM HARI INI ==================== -->
+<div id="view-absensi-kbm-hari-ini" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ABSENSI KBM HARI INI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="akbm-wrap">
+    <div class="akbm-header">
+      <div>
+        <h5 class="akbm-title"><i class="fas fa-book-open" style="margin-right:6px;"></i>Absensi KBM Santri Saat ini</h5>
+        <input type="date" id="akbm_currentDateInput" class="akbm-date" onchange="akbm_fetchData()">
+      </div>
+      <img src="https://i.ibb.co.com/Vchj5f62/Logo-IZY.png" alt="Logo IZY" class="akbm-logo">
+    </div>
+    <div class="akbm-body">
+      <div class="akbm-summary">
+        <span class="akbm-summary-label">Ringkasan Data Absensi</span>
+        <span class="akbm-count-badge" id="akbm_totalCount">0 Data</span>
+      </div>
+      <div class="akbm-card" id="akbm_containerHasil">
+        <div class="akbm-empty">Memuat data absensi...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: RAPOR ABSENSI KBM ==================== -->
+<div id="view-rapor-absensi-kbm" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">RAPOR ABSENSI KBM</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="rak-wrap">
+    <div class="rak-header">
+      <h4>RAPOR ABSENSI KBM SANTRI</h4>
+      <p>Pondok Pesantren Ibnul Jauzy - Kab. Langkat</p>
+    </div>
+    <div class="rak-search-card">
+      <label class="rak-label" for="rak_fSantri">PILIH NAMA SANTRI</label>
+      <select id="rak_fSantri" class="rak-select" onchange="rak_generateRapor()">
+        <option value="">-- Memuat data santri... --</option>
+      </select>
+    </div>
+    <div id="rak_raporContent" class="rak-body" style="display:none;">
+      <div class="rak-student-head">
+        <h5 id="rak_displayName" class="rak-student-name"></h5>
+        <span class="rak-student-sub" id="rak_displayKelas">Kelas: -</span>
+        <span class="rak-student-sub">Laporan Periode Juli - Desember 2026</span>
+      </div>
+      <div class="rak-sec-title"><i class="fas fa-calendar-alt" style="margin-right:6px;"></i>REKAP PER BULAN</div>
+      <div class="rak-tbl-wrap">
+        <table class="rak-table">
+          <thead>
+            <tr>
+              <th>Bulan</th>
+              <th>H. Efektif</th>
+              <th>S</th>
+              <th>I</th>
+              <th>A</th>
+            </tr>
+          </thead>
+          <tbody id="rak_listBulanan"></tbody>
+        </table>
+      </div>
+      <div class="rak-conv-card">
+        <div class="rak-sec-title" style="margin-top:0;"><i class="fas fa-calculator" style="margin-right:6px;"></i>TOTAL AKUMULASI (6 BULAN)</div>
+        <div class="rak-conv-item"><span class="rak-conv-label">Total Hari Efektif</span><span class="rak-conv-val" style="color:#0f172a;" id="rak_totalEfektif">0 Hari</span></div>
+        <div class="rak-conv-item"><span class="rak-conv-label">Total Sakit (S)</span><span class="rak-conv-val" id="rak_hariS">0 Hari</span></div>
+        <div class="rak-conv-item"><span class="rak-conv-label">Total Izin (I)</span><span class="rak-conv-val" id="rak_hariI">0 Hari</span></div>
+        <div class="rak-conv-item"><span class="rak-conv-label">Total Alfa (A)</span><span class="rak-conv-val" style="color:#dc2626;" id="rak_hariA">0 Hari</span></div>
+        <div class="rak-perc-box">
+          <div style="font-size:11px;opacity:0.85;">PERSENTASE KEHADIRAN</div>
+          <div class="rak-perc-val" id="rak_persentaseHadir">0%</div>
+        </div>
+        <p class="rak-formula">*Persentase = ((Efektif - (S+I+A)) / Efektif) x 100%</p>
+      </div>
+      <div class="rak-sec-title" style="margin-top:18px;"><i class="fas fa-book" style="margin-right:6px;"></i>REKAP PER MATA PELAJARAN</div>
+      <div class="rak-tbl-wrap">
+        <table class="rak-table">
+          <thead>
+            <tr>
+              <th>Mata Pelajaran</th>
+              <th>S</th>
+              <th>I</th>
+              <th>A</th>
+            </tr>
+          </thead>
+          <tbody id="rak_listRapor"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: DATA LEMBAGA ==================== -->
+<div id="view-data-lembaga" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA LEMBAGA</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="dl-header">
+    <h1>PONDOK PESANTREN IBNUL JAUZY</h1>
+    <div><i class="fas fa-envelope"></i> pps.ibnuljauzy@gmail.com</div>
+  </div>
+  <div class="dl-container">
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div class="dl-card-title"><i class="fas fa-university"></i> Profil Lembaga</div>
+        <div class="dl-row"><div class="dl-label">Tahun Berdiri</div><div class="dl-val">1441 H / 2020 M</div></div>
+        <div class="dl-row"><div class="dl-label">Luas Tanah</div><div class="dl-val">22.400 m2</div></div>
+        <div class="dl-row"><div class="dl-label">Koordinat</div><div class="dl-val">3.7044450, 98.4479821</div></div>
+        <div class="dl-row"><div class="dl-label">NSPP</div><div class="dl-val">510012050049</div></div>
+        <div class="dl-row"><div class="dl-label">NPSN</div><div class="dl-val">70025797</div></div>
+        <div class="dl-row"><div class="dl-label">ID Masjid (Resmi)</div><div class="dl-val">01.5.12.05.05.000041</div></div>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-card-title"><i class="fas fa-file-alt"></i> Legalitas</div>
+        <div class="dl-row"><div class="dl-label">SK. Kemenkumham</div><div class="dl-val">AHU-0006147.AH.01.04.Tahun 2020</div></div>
+        <div class="dl-row"><div class="dl-label">Akta Notaris</div><div class="dl-val">Nama Notaris : Halimah, S.H.<br>No. 52 - 31 Maret 2020 - Binjai</div></div>
+        <div class="dl-row"><div class="dl-label">SK. Izin Operasional Pesantren</div><div class="dl-val">No. 749 - 09 Nov 2021 (Akta Pendirian)</div></div>
+        <div class="dl-row"><div class="dl-label">SK. Izin Penyelenggaraan Wustha</div><div class="dl-val">No. 788 - 15 Des 2021</div></div>
+        <div class="dl-row"><div class="dl-label">SK. Izin Penyelenggaraan Ulya</div><div class="dl-val">No. 435 - 11 Mei 2022</div></div>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-card-title"><i class="fas fa-list-ol"></i> Format Nomor Surat</div>
+        <div class="dl-row"><div class="dl-label">Yayasan</div><div class="dl-val">001/A/IZY/III/2026</div></div>
+        <div class="dl-row"><div class="dl-label">Mudir/Pimpinan</div><div class="dl-val">001/B/IZY/III/2026</div></div>
+        <div class="dl-row"><div class="dl-label">Unit Ulya</div><div class="dl-val">001/C/IZY/III/2026</div></div>
+        <div class="dl-row"><div class="dl-label">Unit Wustha</div><div class="dl-val">001/D/IZY/III/2026</div></div>
+        <div class="dl-row"><div class="dl-label">Kepengasuhan</div><div class="dl-val">001/E/IZY/III/2026</div></div>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-card-title"><i class="fas fa-wallet"></i> No. Pajak</div>
+        <div class="dl-row"><div class="dl-label">NPWP Yayasan</div><div class="dl-val">41.742.514.7-119.000</div></div>
+        <div class="dl-row"><div class="dl-label">NPWP Wustha</div><div class="dl-val">03.744.843.8-119.000</div></div>
+        <div class="dl-row"><div class="dl-label">NPWP Ulya</div><div class="dl-val">03.686.273.8-119.000</div></div>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-card-title"><i class="fas fa-wallet"></i> No. Rekening</div>
+        <div class="dl-row"><div class="dl-label">Rek. BOS Wustha</div><div class="dl-val">Mandiri-106-00-1540748-2</div></div>
+        <div class="dl-row"><div class="dl-label">Rek. BOS Ulya</div><div class="dl-val">Mandiri-106-00-1648914-1</div></div>
+        <div class="dl-row"><div class="dl-label">Rek. Pesantren</div><div class="dl-val">BSI-7182595408</div></div>
+      </div>
+
+      <div class="dl-card dl-full">
+        <div class="dl-card-title"><i class="fas fa-user-tie"></i> Data Tenaga Pendidik</div>
+        <div class="dl-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="dl-row"><div class="dl-label">Guru Dalam (Lk)</div><div class="dl-val">6 Orang</div></div>
+          <div class="dl-row"><div class="dl-label">Guru Dalam (Pr)</div><div class="dl-val">9 Orang</div></div>
+          <div class="dl-row"><div class="dl-label">Guru Luar (Lk)</div><div class="dl-val">5 Orang</div></div>
+          <div class="dl-row"><div class="dl-label">Guru Luar (Pr)</div><div class="dl-val">3 Orang</div></div>
+        </div>
+      </div>
+
+      <div class="dl-card dl-full">
+        <div class="dl-card-title"><i class="fas fa-award"></i> Akreditasi</div>
+        <div class="dl-row"><div class="dl-label">No. 627/BAN-PDM/SK/2025</div><div class="dl-val">Mendapat Nilai "C" - Pemula (Jakarta, 19 Desember 2025)</div></div>
+      </div>
+
+      <div class="dl-card dl-full">
+        <div class="dl-card-title"><i class="fas fa-users"></i> Data Santri Per Kelas</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas</th>
+                <th class="dl-center">Lk.</th>
+                <th class="dl-center">Pr.</th>
+                <th class="dl-center">Total</th>
+              </tr>
+            </thead>
+            <tbody id="dl_santriTableBody">
+              <tr><td>VII</td><td class="dl-center" id="dl_kelas-7-lk">21</td><td class="dl-center" id="dl_kelas-7-pr">20</td><td class="dl-center" id="dl_kelas-7-total">41</td></tr>
+              <tr class="dl-gray"><td>VIII</td><td class="dl-center" id="dl_kelas-8-lk">19</td><td class="dl-center" id="dl_kelas-8-pr">6</td><td class="dl-center" id="dl_kelas-8-total">25</td></tr>
+              <tr><td>IX</td><td class="dl-center" id="dl_kelas-9-lk">12</td><td class="dl-center" id="dl_kelas-9-pr">0</td><td class="dl-center" id="dl_kelas-9-total">12</td></tr>
+              <tr class="dl-gray"><td>X</td><td class="dl-center" id="dl_kelas-10-lk">10</td><td class="dl-center" id="dl_kelas-10-pr">7</td><td class="dl-center" id="dl_kelas-10-total">17</td></tr>
+              <tr><td>XI</td><td class="dl-center" id="dl_kelas-11-lk">15</td><td class="dl-center" id="dl_kelas-11-pr">1</td><td class="dl-center" id="dl_kelas-11-total">16</td></tr>
+              <tr class="dl-gray"><td>XII</td><td class="dl-center" id="dl_kelas-12-lk">2</td><td class="dl-center" id="dl_kelas-12-pr">0</td><td class="dl-center" id="dl_kelas-12-total">2</td></tr>
+              <tr class="dl-gray">
+                <td>Total</td>
+                <td class="dl-center"><strong id="dl_total-lk">79</strong></td>
+                <td class="dl-center"><strong id="dl_total-pr">33</strong></td>
+                <td class="dl-center"><strong id="dl_total-semua">113</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: DATA ALUMNI ==================== -->
+<div id="view-data-alumni" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA ALUMNI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="da-card">
+    <div class="da-header">
+      <h1>DATA ALUMNI IZY</h1>
+    </div>
+    <div class="da-filters">
+      <select id="da_filterNama">
+        <option value="">Nama Alumni</option>
+      </select>
+      <select id="da_filterTahun">
+        <option value="">Tahun Tamat</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+      </select>
+    </div>
+    <div class="da-tbl-wrap">
+      <table id="da_hasilTable">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Tanggal Lahir</th>
+            <th>Umur</th>
+            <th>Tahun Tamat</th>
+            <th id="da_hapusHeader" style="display:none">Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="da-bottom">
+      <button type="button" id="da_prevPage" class="da-btn">Sebelumnya</button>
+      <button type="button" id="da_nextPage" class="da-btn">Selanjutnya</button>
+      <button type="button" id="da_modeHapus" class="da-btn">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: BUKU PANDUAN ==================== -->
+<div id="view-buku-panduan" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">BUKU PANDUAN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="bp-header">
+    <h1>BUKU PANDUAN AJAR IZY</h1>
+    <div class="bp-subtitle">Perpustakaan Digital | Panduan Mengajar Guru</div>
+  </div>
+  <div class="bp-container">
+    <div class="bp-grid">
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/VWBqGtRD/IMG-20260811-WA0005.jpg" alt="Bahasa Arab" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">دروس اللغة العربية</h2>
+          <p class="bp-desc" dir="auto">محمد إنعام | الجزء الأول</p>
+          <a href="https://6a7ae4bac8fd760d6d86b4e7--bespoke-croquembouche-6344fd.netlify.app/" target="_blank" rel="noopener" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/PZbLwkbM/Whats-App-Image-2026-08-12-at-06-48-58.jpg" alt="Informatika" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Komputer/TIK</h2>
+          <p class="bp-desc" dir="auto">Mushthof, dkk.</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/VcZW4c7z/Whats-App-Image-2026-08-12-at-06-49-07.jpg" alt="Komputer/TIK" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Komputer/TIK</h2>
+          <p class="bp-desc" dir="auto">Dwi Maryono</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/9HYfj2G5/Whats-App-Image-2026-08-12-at-06-58-06.jpg" alt="Tahsin" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Tahsin</h2>
+          <p class="bp-desc" dir="auto">Ahmad M. Mu'abbad</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/99DcbwBh/Whats-App-Image-2026-08-24-at-10-03-04.jpg" alt="Khulashoh Nurul Yaqin" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Khulashoh Nurul Yaqin</h2>
+          <p class="bp-desc" dir="auto">Umar Abdul Jabbar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/C5dnrXcg/Whats-App-Image-2026-08-24-at-10-03-08.jpg" alt="Nahwu Wadhih 1" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Nahwu Wadhih 1</h2>
+          <p class="bp-desc" dir="auto">Ali Jazim &amp; Musthofa Amin</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/qFM1D4hr/Whats-App-Image-2026-08-24-at-10-03-12.jpg" alt="Matan Safinatun Naja" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Matan Safinatun Naja</h2>
+          <p class="bp-desc" dir="auto">Abdullah bin Umar bin Yahya Al Hadhromi</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/qLbv7857/Whats-App-Image-2026-08-24-at-10-03-19.jpg" alt="Qowa'idul I'lal" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Qowa'idul I'lal</h2>
+          <p class="bp-desc" dir="auto">Syaikh Mundzir Nadzir</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/d4VscDgD/Whats-App-Image-2026-08-24-at-10-03-26.jpg" alt="Mulakhos Qowa'id Al Lughoh Al 'Arobiyyah" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Mulakhos Qowa'id Al Lughoh Al 'Arobiyyah</h2>
+          <p class="bp-desc" dir="auto">Fu`ad Ni'mah</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/mV32gm8s/Whats-App-Image-2026-08-24-at-10-03-34.jpg" alt="Syarh Al Waroqot" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Syarh Al Waroqot</h2>
+          <p class="bp-desc" dir="auto">-</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/nqgP8cfM/Whats-App-Image-2026-08-24-at-10-03-47.jpg" alt="Kitab Tashrif" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Kitab Tashrif</h2>
+          <p class="bp-desc" dir="auto">Hasan bin Ahmad</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/XkYYjtnJ/Whats-App-Image-2026-08-24-at-10-03-51.jpg" alt="Tafsir Al Jalalain" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Tafsir Al Jalalain</h2>
+          <p class="bp-desc" dir="auto">Al Imam Al Jalalain</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/ZpfzgsyF/Whats-App-Image-2026-08-24-at-10-04-06.jpg" alt="Qiro`ah Rosyidah 1" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Qiro`ah Rosyidah 1</h2>
+          <p class="bp-desc" dir="auto">Abdul Fatah Shobri &amp; Ali Umar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/Gf4CsBjC/Whats-App-Image-2026-08-24-at-10-04-05.jpg" alt="Qiro`ah Rosyidah 2" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Qiro`ah Rosyidah 2</h2>
+          <p class="bp-desc" dir="auto">Abdul Fatah Shobri &amp; Ali Umar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/W7VyRV6/Whats-App-Image-2026-08-24-at-10-04-05-1.jpg" alt="Qiro`ah Rosyidah 3" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Qiro`ah Rosyidah 3</h2>
+          <p class="bp-desc" dir="auto">Abdul Fatah Shobri &amp; Ali Umar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/GQd78Z0B/Whats-App-Image-2026-08-24-at-10-04-22-1.jpg" alt="Nurul Yaqin 1 (Terjemah)" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Nurul Yaqin 1 (Terjemah)</h2>
+          <p class="bp-desc" dir="auto">Umar Abdul Jabbar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/B21tqQxn/Whats-App-Image-2026-08-24-at-10-04-22.jpg" alt="Nurul Yaqin 2 (Terjemah)" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Nurul Yaqin 2 (Terjemah)</h2>
+          <p class="bp-desc" dir="auto">Umar Abdul Jabbar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+      <div class="bp-card">
+        <img src="https://i.ibb.co.com/cK28BLXw/Whats-App-Image-2026-08-24-at-10-04-23.jpg" alt="Nurul Yaqin 3 (Terjemah)" class="bp-cover" loading="lazy">
+        <div class="bp-info">
+          <h2 class="bp-title" dir="auto">Nurul Yaqin 3 (Terjemah)</h2>
+          <p class="bp-desc" dir="auto">Umar Abdul Jabbar</p>
+          <a href="javascript:void(0)" class="bp-btn">Buka Buku</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: CEK BANK SOAL ==================== -->
+<div id="view-cek-bank-soal" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">REKAP BANK SOAL</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="cbs-header">
+    <h1>REKAP BANK SOAL</h1>
+    <p>Monitoring Jumlah Input Soal</p>
+  </div>
+  <div class="cbs-content">
+    <div id="cbs_loader" class="cbs-loading">Sedang memuat data...</div>
+    <div id="cbs_mainContent" style="display:none;">
+      <div class="cbs-filter">
+        <label for="cbs_pilihGuru">Nama Guru Pengampu:</label>
+        <select id="cbs_pilihGuru">
+          <option value="">-- Menunggu Data Guru --</option>
+        </select>
+      </div>
+      <div id="cbs_resultContainer">
+        <div class="cbs-empty">Silakan pilih nama guru di atas untuk melihat rekap.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: KALENDER PENDIDIKAN ==================== -->
+<div id="view-kalender-pendidikan" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">KALENDER PENDIDIKAN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="kp-wrap">
+    <div class="kp-topbar">
+      <h3>Agenda IZY</h3>
+      <div>
+        <button type="button" class="kp-login-btn" id="kp_loginBtn">Login Staf</button>
+        <button type="button" class="kp-logout-btn" id="kp_logoutBtn">Selesai</button>
+      </div>
+    </div>
+    <div class="kp-cal-card">
+      <div class="kp-cal-head">
+        <button type="button" id="kp_prevMonth">◀</button>
+        <h2 id="kp_monthYear"></h2>
+        <button type="button" id="kp_nextMonth">▶</button>
+      </div>
+      <div class="kp-grid" id="kp_calendarGrid"></div>
+    </div>
+    <div class="kp-tbl-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Catatan Agenda</th>
+          </tr>
+        </thead>
+        <tbody id="kp_agendaTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="kp-modal" id="kp_loginModal">
+    <div class="kp-modal-box">
+      <h3>Login Staf</h3>
+      <input type="password" id="kp_adminPassword" placeholder="Password Staf">
+      <div id="kp_loginError" style="color:#d32f2f;font-size:11px;margin-bottom:6px;display:none;"></div>
+      <button type="button" id="kp_loginSubmit">Masuk</button>
+    </div>
+  </div>
+  <div class="kp-modal" id="kp_noteModal">
+    <div class="kp-modal-box">
+      <h3>Agenda Baru</h3>
+      <input type="text" id="kp_noteText" placeholder="Tulis agenda...">
+      <select id="kp_noteColor">
+        <option value="#4ae8e8" style="background-color:#4ae8e8;">Tosca Muda</option>
+        <option value="#e6d95f" style="background-color:#e6d95f;">Kuning</option>
+        <option value="#e980a5" style="background-color:#e980a5;">Pink</option>
+        <option value="#6fdf73" style="background-color:#6fdf73;">Hijau</option>
+        <option value="#6bb8db" style="background-color:#6bb8db;">Biru</option>
+      </select>
+      <button type="button" id="kp_saveNote">Simpan Agenda</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: JUMLAH INPUT NILAI ==================== -->
+<div id="view-jumlah-input-nilai" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">JUMLAH INPUT NILAI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="jin-wrap">
+    <div class="jin-nav">
+      <div class="jin-nav-title"><i class="fas fa-table" style="margin-right:6px;"></i>CEK JUMLAH INPUT</div>
+      <button type="button" class="jin-refresh" onclick="jin_forceRefresh()" id="jin_btnRefresh" title="Refresh Data">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+    <div class="jin-summary">
+      <div class="jin-sum-col">
+        <div class="jin-sum-lbl">Jumlah Guru Aktif</div>
+        <div class="jin-sum-val" id="jin_totalGuru">0</div>
+      </div>
+      <div class="jin-sum-col">
+        <div class="jin-sum-lbl">Total Keseluruhan Input</div>
+        <div class="jin-sum-val" id="jin_totalInputAll">0</div>
+      </div>
+    </div>
+    <div class="jin-search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="jin_searchInput" placeholder="Cari nama guru..." oninput="jin_debounceSearch()">
+    </div>
+    <div class="jin-list" id="jin_guruListContainer">
+      <div class="jin-loading">Mengkalkulasi jumlah input...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: CEK UMUR ==================== -->
+<div id="view-cek-umur" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('eksplorer', event)">← Eksplorer</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">KALKULATOR UMUR</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="cu-card">
+    <div class="cu-inner">
+      <div class="cu-header">
+        <i class="fas fa-birthday-cake"></i>
+        <h2>Kalkulator Umur</h2>
+      </div>
+      <div class="cu-input-group">
+        <label for="cu_dob">Tanggal Lahir</label>
+        <input type="date" id="cu_dob">
+      </div>
+      <button type="button" class="cu-btn" onclick="cu_calculateAge()">Hitung Umur</button>
+      <div id="cu_resultContainer">
+        <div class="cu-grid">
+          <div class="cu-item">
+            <span class="cu-val" id="cu_years">-</span>
+            <span class="cu-lbl">Tahun</span>
+          </div>
+          <div class="cu-item">
+            <span class="cu-val" id="cu_months">-</span>
+            <span class="cu-lbl">Bulan</span>
+          </div>
+          <div class="cu-item">
+            <span class="cu-val" id="cu_days">-</span>
+            <span class="cu-lbl">Hari</span>
+          </div>
+        </div>
+        <div class="cu-bday" id="cu_birthdayInfo">
+          Ulang tahun berikutnya dalam <span>-</span> hari lagi.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: IDENTITAS SANTRI & GURU ==================== -->
 <div id="view-identitas" class="spa-view">
   <div class="id-topbar">
@@ -16214,7 +17151,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -16309,6 +17246,20 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initRekapHadirHalaqohView();
         } else if (viewName === 'tilawah-ramadhan') {
             initTilawahRamadhanView();
+        } else if (viewName === 'absensi-kbm-hari-ini') {
+            initAbsensiKbmHariIniView();
+        } else if (viewName === 'rapor-absensi-kbm') {
+            initRaporAbsensiKbmView();
+        } else if (viewName === 'data-lembaga') {
+            initDataLembagaView();
+        } else if (viewName === 'data-alumni') {
+            initDataAlumniView();
+        } else if (viewName === 'cek-bank-soal') {
+            initCekBankSoalView();
+        } else if (viewName === 'kalender-pendidikan') {
+            initKalenderPendidikanView();
+        } else if (viewName === 'jumlah-input-nilai') {
+            initJumlahInputNilaiView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -27119,6 +28070,1087 @@ async function initRekapHadirHalaqohView() {
     console.error(err);
     tbody.innerHTML = '<tr><td colspan="2" style="color:red;padding:16px;">Gagal menyinkronkan data. Periksa koneksi internet Anda.</td></tr>';
   }
+}
+
+
+let absensiKbmHariIniInitialized = false;
+async function initAbsensiKbmHariIniView() {
+  if (absensiKbmHariIniInitialized) return;
+  absensiKbmHariIniInitialized = true;
+
+  const pickerTanggal = document.getElementById('akbm_currentDateInput');
+  if (pickerTanggal && !pickerTanggal.value) {
+    pickerTanggal.valueAsDate = new Date();
+  }
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw",
+    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilai-absensi-kbm-01",
+    appId: "1:180568073226:web:5be378e01d94c2ca07abf3"
+  }, "absensiKbmHariIniApp");
+  const db = getDatabase(app);
+
+  let akbmUnsub = null;
+  window.akbm_fetchData = function() {
+    const tanggalTerpilih = pickerTanggal ? pickerTanggal.value : '';
+    if (!tanggalTerpilih) return;
+    if (typeof akbmUnsub === 'function') { akbmUnsub(); akbmUnsub = null; }
+
+    const container = document.getElementById('akbm_containerHasil');
+    const countEl = document.getElementById('akbm_totalCount');
+    if (container) container.innerHTML = '<div class="akbm-empty">Memuat data absensi...</div>';
+
+    akbmUnsub = onValue(ref(db, `absensi_kbm/${tanggalTerpilih}`), (snap) => {
+      if (!container) return;
+      container.innerHTML = '';
+      let dataFound = 0;
+
+      if (!snap.exists()) {
+        container.innerHTML = `<div class="akbm-empty">Tidak ada data absensi untuk tanggal (${tanggalTerpilih})</div>`;
+        if (countEl) countEl.innerText = '0 Data';
+        return;
+      }
+
+      let rowsHtml = '';
+      snap.forEach(mapelNode => {
+        mapelNode.forEach(santriNode => {
+          const d = santriNode.val() || {};
+          dataFound++;
+          const waktuLengkap = d.timestamp || '-';
+          rowsHtml += `
+            <div class="akbm-item">
+              <div>
+                <span class="akbm-nama">${d.nama || '-'}</span>
+                <span class="akbm-mapel">${d.mapel || '-'} <span class="akbm-waktu">— ${waktuLengkap}</span></span>
+                <span class="akbm-guru"><i class="fas fa-user" style="margin-right:4px;"></i>${d.guru || '-'}</span>
+              </div>
+              <div class="akbm-badges">
+                ${d.s1 ? '<div class="akbm-bp akbm-hadir">S1</div>' : ''}
+                ${d.s2 ? '<div class="akbm-bp akbm-hadir">S2</div>' : ''}
+                ${d.i1 ? '<div class="akbm-bp akbm-izin">I1</div>' : ''}
+                ${d.i2 ? '<div class="akbm-bp akbm-izin">I2</div>' : ''}
+                ${d.ts ? '<div class="akbm-bp akbm-ts">TS</div>' : ''}
+                ${d.a ? '<div class="akbm-bp akbm-alfa">A</div>' : ''}
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      if (countEl) countEl.innerText = `${dataFound} Data`;
+      container.innerHTML = dataFound > 0 ? rowsHtml : '<div class="akbm-empty">Tidak ada data absensi</div>';
+    });
+  };
+
+  window.akbm_fetchData();
+}
+
+let raporAbsensiKbmInitialized = false;
+async function initRaporAbsensiKbmView() {
+  if (raporAbsensiKbmInitialized) return;
+  raporAbsensiKbmInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const appBiodata = initializeApp({
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri"
+  }, "raporAbsenBiodataApp");
+  const dbBiodata = getDatabase(appBiodata);
+
+  const appNilai = initializeApp({
+    apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw",
+    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilai-absensi-kbm-01"
+  }, "raporAbsenNilaiApp");
+  const dbNilai = getDatabase(appNilai);
+
+  const dataEfektif = { "2026-07": 16, "2026-08": 25, "2026-09": 26, "2026-10": 26, "2026-11": 25, "2026-12": 5 };
+  const namaBulan = ["Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  let dataKelasSantri = {};
+  let dataMapelPerKelas = {};
+
+  onValue(ref(dbBiodata, "jam_mapel"), (snapshot) => {
+    dataMapelPerKelas = {};
+    if (snapshot.exists()) {
+      snapshot.forEach(child => {
+        const data = child.val();
+        if (data && data.kelas && data.namaMapel) {
+          if (!dataMapelPerKelas[data.kelas]) dataMapelPerKelas[data.kelas] = new Set();
+          dataMapelPerKelas[data.kelas].add(data.namaMapel);
+        }
+      });
+      for (const kelas in dataMapelPerKelas) {
+        dataMapelPerKelas[kelas] = Array.from(dataMapelPerKelas[kelas]);
+      }
+    }
+  });
+
+  onValue(ref(dbBiodata, "identitas_santri"), (snapshot) => {
+    const el = document.getElementById('rak_fSantri');
+    if (!el) return;
+    const daftarSantri = [];
+    dataKelasSantri = {};
+
+    if (snapshot.exists()) {
+      snapshot.forEach(childNode => {
+        const data = childNode.val();
+        if (data && data.namaSantri) {
+          daftarSantri.push(data.namaSantri);
+          dataKelasSantri[data.namaSantri.trim().toLowerCase()] = data.sekarangKelas || "-";
+        }
+      });
+    }
+
+    if (daftarSantri.length > 0) {
+      daftarSantri.sort();
+      el.innerHTML = '<option value="">-- Pilih Santri --</option>' +
+        daftarSantri.map(nama => `<option value="${nama}">${nama}</option>`).join('');
+    } else {
+      el.innerHTML = '<option value="">Data Kosong!</option>';
+    }
+  });
+
+  function hitungHari(total) {
+    if (total < 1) return 0;
+    if (total <= 3) return 1;
+    return Math.floor(total / 2.5);
+  }
+
+  window.rak_generateRapor = async function() {
+    const namaSantri = document.getElementById('rak_fSantri').value;
+    const raporContent = document.getElementById('rak_raporContent');
+    if (!namaSantri) {
+      raporContent.style.display = 'none';
+      return;
+    }
+
+    const namaKecil = namaSantri.trim().toLowerCase();
+    const kelasSantri = dataKelasSantri[namaKecil] || "-";
+
+    document.getElementById('rak_displayName').innerText = namaSantri;
+    document.getElementById('rak_displayKelas').innerText = `Kelas: ${kelasSantri}`;
+    raporContent.style.display = 'block';
+
+    const snapshot = await get(ref(dbNilai, 'absensi_kbm'));
+    const rekapMapel = {};
+    const rekapBulanan = {
+      "2026-07": {s:0, i:0, a:0}, "2026-08": {s:0, i:0, a:0}, "2026-09": {s:0, i:0, a:0},
+      "2026-10": {s:0, i:0, a:0}, "2026-11": {s:0, i:0, a:0}, "2026-12": {s:0, i:0, a:0}
+    };
+    const grandTotal = { s:0, i:0, a:0 };
+
+    const mapelSesuaiKelas = dataMapelPerKelas[kelasSantri] || [];
+    mapelSesuaiKelas.forEach(m => { rekapMapel[m] = { s: 0, i: 0, a: 0 }; });
+
+    if (snapshot.exists()) {
+      snapshot.forEach(tglNode => {
+        const tgl = tglNode.key || "";
+        const bulanKey = tgl.substring(0, 7);
+        tglNode.forEach(mapelNode => {
+          const namaMapel = mapelNode.key;
+          mapelNode.forEach(santriNode => {
+            const d = santriNode.val();
+            if (d && d.nama && d.nama.trim().toLowerCase() === namaKecil) {
+              if (!rekapMapel[namaMapel]) rekapMapel[namaMapel] = { s:0, i:0, a:0 };
+              const isS = d.s1 === true || d.s2 === true;
+              const isI = d.i1 === true || d.i2 === true;
+              const isA = d.a === true;
+              if (isS) { rekapMapel[namaMapel].s++; grandTotal.s++; if (rekapBulanan[bulanKey]) rekapBulanan[bulanKey].s++; }
+              if (isI) { rekapMapel[namaMapel].i++; grandTotal.i++; if (rekapBulanan[bulanKey]) rekapBulanan[bulanKey].i++; }
+              if (isA) { rekapMapel[namaMapel].a++; grandTotal.a++; if (rekapBulanan[bulanKey]) rekapBulanan[bulanKey].a++; }
+            }
+          });
+        });
+      });
+    }
+
+    const listBulanan = document.getElementById('rak_listBulanan');
+    let totalHadirEfektif = 0;
+    const targetBulan = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
+    listBulanan.innerHTML = targetBulan.map((key, index) => {
+      const b = rekapBulanan[key];
+      const efektif = dataEfektif[key] || 0;
+      totalHadirEfektif += efektif;
+      return `
+        <tr>
+          <td>${namaBulan[index]}</td>
+          <td>${efektif}</td>
+          <td><span class="rak-cb rak-s">${hitungHari(b.s)}</span></td>
+          <td><span class="rak-cb rak-i">${hitungHari(b.i)}</span></td>
+          <td><span class="rak-cb rak-a">${hitungHari(b.a)}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    const sHari = hitungHari(grandTotal.s);
+    const iHari = hitungHari(grandTotal.i);
+    const aHari = hitungHari(grandTotal.a);
+    const totalTidakHadir = sHari + iHari + aHari;
+    const persen = totalHadirEfektif > 0 ? (((totalHadirEfektif - totalTidakHadir) / totalHadirEfektif) * 100).toFixed(1) : 0;
+
+    document.getElementById('rak_totalEfektif').innerText = totalHadirEfektif + " Hari";
+    document.getElementById('rak_hariS').innerText = sHari + " Hari";
+    document.getElementById('rak_hariI').innerText = iHari + " Hari";
+    document.getElementById('rak_hariA').innerText = aHari + " Hari";
+    document.getElementById('rak_persentaseHadir').innerText = persen + "%";
+
+    const listRapor = document.getElementById('rak_listRapor');
+    const mapels = Object.keys(rekapMapel).sort();
+    if (mapels.length === 0) {
+      listRapor.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:18px;color:#64748b;">Belum ada data mata pelajaran untuk kelas ini</td></tr>';
+    } else {
+      listRapor.innerHTML = mapels.map(m => {
+        const r = rekapMapel[m];
+        return `
+          <tr>
+            <td>${m}</td>
+            <td><span class="rak-cb rak-s">${r.s}</span></td>
+            <td><span class="rak-cb rak-i">${r.i}</span></td>
+            <td><span class="rak-cb rak-a">${r.a}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+  };
+}
+
+let dataLembagaInitialized = false;
+async function initDataLembagaView() {
+  if (dataLembagaInitialized) return;
+  dataLembagaInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+  }, "dataLembagaApp");
+  const db = getDatabase(app);
+
+  onValue(ref(db, 'identitas_santri'), (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+
+    const stats = {
+      '7': { lk: 0, pr: 0 }, '8': { lk: 0, pr: 0 }, '9': { lk: 0, pr: 0 },
+      '10': { lk: 0, pr: 0 }, '11': { lk: 0, pr: 0 }, '12': { lk: 0, pr: 0 }
+    };
+    let grandTotalLk = 0;
+    let grandTotalPr = 0;
+
+    for (const id in data) {
+      const santri = data[id];
+      const kelas = santri.sekarangKelas;
+      const kelamin = santri.kelamin;
+      if (stats[kelas] !== undefined) {
+        if (kelamin && kelamin.toLowerCase().includes('perempuan')) {
+          stats[kelas].pr++;
+          grandTotalPr++;
+        } else {
+          stats[kelas].lk++;
+          grandTotalLk++;
+        }
+      }
+    }
+
+    for (const k in stats) {
+      const domLk = document.getElementById(`dl_kelas-${k}-lk`);
+      const domPr = document.getElementById(`dl_kelas-${k}-pr`);
+      const domTotal = document.getElementById(`dl_kelas-${k}-total`);
+      if (domLk && domPr && domTotal) {
+        domLk.innerText = stats[k].lk;
+        domPr.innerText = stats[k].pr;
+        domTotal.innerText = stats[k].lk + stats[k].pr;
+      }
+    }
+
+    document.getElementById('dl_total-lk').innerText = grandTotalLk;
+    document.getElementById('dl_total-pr').innerText = grandTotalPr;
+    document.getElementById('dl_total-semua').innerText = grandTotalLk + grandTotalPr;
+  });
+}
+
+let dataAlumniInitialized = false;
+function initDataAlumniView() {
+  if (dataAlumniInitialized) return;
+  dataAlumniInitialized = true;
+
+  function titleCase(str) {
+    return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  const tbody = document.querySelector('#da_hasilTable tbody');
+  const modeHapusBtn = document.getElementById('da_modeHapus');
+  const hapusHeader = document.getElementById('da_hapusHeader');
+  const prevPageBtn = document.getElementById('da_prevPage');
+  const nextPageBtn = document.getElementById('da_nextPage');
+  const filterNama = document.getElementById('da_filterNama');
+  const filterTahun = document.getElementById('da_filterTahun');
+
+  let hapusMode = false;
+  let currentPage = 1;
+  const rowsPerPage = 25;
+
+  let allData = [
+    {nama:"ABDUL KHAIR", tgl_lahir:"2005-12-25", tahun_tamat:"2024"},
+    {nama:"ALFI FAUZAN", tgl_lahir:"2006-09-13", tahun_tamat:"2024"},
+    {nama:"FARISS RAISSA TARIGAN", tgl_lahir:"2007-02-19", tahun_tamat:"2024"},
+    {nama:"FAUZAN ALHIDAYAT GINTING", tgl_lahir:"2006-04-26", tahun_tamat:"2024"},
+    {nama:"FIKRI FIRDAUS", tgl_lahir:"2005-05-03", tahun_tamat:"2024"},
+    {nama:"HAFIZH AL KHOIR", tgl_lahir:"2006-08-11", tahun_tamat:"2024"},
+    {nama:"KAKA AULIA DIKA", tgl_lahir:"2005-12-28", tahun_tamat:"2024"},
+    {nama:"M. FAQIH ASSYAHID", tgl_lahir:"2005-03-17", tahun_tamat:"2024"},
+    {nama:"M. IHSAN", tgl_lahir:"2006-05-26", tahun_tamat:"2024"},
+    {nama:"MITFAHUL FALAH AL MALAY", tgl_lahir:"2006-03-07", tahun_tamat:"2024"},
+    {nama:"MUHAMMAD NAZMI", tgl_lahir:"2005-12-13", tahun_tamat:"2024"},
+    {nama:"MUHAMMAD RIDHO", tgl_lahir:"2006-07-22", tahun_tamat:"2024"},
+    {nama:"MUHAMMAD RIDHO SANTOSO", tgl_lahir:"2006-06-30", tahun_tamat:"2024"},
+    {nama:"RIDWANSYAH", tgl_lahir:"2006-04-03", tahun_tamat:"2024"},
+    {nama:"RIFKI ILHAM WICAKSONO", tgl_lahir:"2006-12-08", tahun_tamat:"2024"},
+    {nama:"YUSUF NURYAZID NASUTION", tgl_lahir:"2006-11-18", tahun_tamat:"2024"},
+    {nama:"RIVA RADITYA PRATAMA", tgl_lahir:"2008-01-22", tahun_tamat:"2025"},
+    {nama:"MUHAMMAD DIO AL FAHRI", tgl_lahir:"2007-08-27", tahun_tamat:"2025"},
+    {nama:"FAARIS ABDUL MALIK", tgl_lahir:"2007-05-10", tahun_tamat:"2025"},
+    {nama:"MHD. ZIDANE GUNAWAN HRP", tgl_lahir:"2008-05-31", tahun_tamat:"2026"},
+    {nama:"MUHAMMAD DWISANI ALFARIS", tgl_lahir:"2008-10-30", tahun_tamat:"2026"},
+  ].map(d => ({ ...d, namaFormatted: titleCase(d.nama) }));
+
+  function loadFilterNama() {
+    filterNama.innerHTML = '<option value="">Nama Alumni</option>';
+    const unikNama = [...new Set(allData.map(d => d.namaFormatted))];
+    unikNama.forEach(n => {
+      const opt = document.createElement('option');
+      opt.value = n;
+      opt.textContent = n;
+      filterNama.appendChild(opt);
+    });
+  }
+
+  function hitungUmur(tglLahir) {
+    if (!tglLahir) return '';
+    const today = new Date();
+    const birth = new Date(tglLahir);
+    let umur = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) umur--;
+    return umur + " th";
+  }
+
+  function applyFilters() {
+    return allData.filter(d =>
+      (!filterNama.value || d.namaFormatted === filterNama.value) &&
+      (!filterTahun.value || d.tahun_tamat === filterTahun.value)
+    );
+  }
+
+  function renderTable() {
+    tbody.innerHTML = '';
+    const filtered = applyFilters();
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    const pageData = filtered.slice(start, end);
+
+    pageData.forEach((d, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${start + i + 1}</td>
+        <td>${d.namaFormatted}</td>
+        <td>${d.tgl_lahir || ''}</td>
+        <td>${hitungUmur(d.tgl_lahir)}</td>
+        <td>${d.tahun_tamat || ''}</td>
+        ${hapusMode ? `<td><button type="button" class="da-hapus-btn" data-index="${allData.indexOf(d)}">Hapus</button></td>` : ''}
+      `;
+      tbody.appendChild(tr);
+    });
+
+    prevPageBtn.disabled = currentPage === 1;
+    nextPageBtn.disabled = end >= filtered.length;
+  }
+
+  [filterNama, filterTahun].forEach(el =>
+    el.addEventListener('change', () => {
+      currentPage = 1;
+      renderTable();
+    })
+  );
+
+  prevPageBtn.addEventListener('click', () => {
+    if (currentPage > 1) { currentPage--; renderTable(); }
+  });
+
+  nextPageBtn.addEventListener('click', () => {
+    const filtered = applyFilters();
+    if (currentPage * rowsPerPage < filtered.length) { currentPage++; renderTable(); }
+  });
+
+  modeHapusBtn.addEventListener('click', () => {
+    if (!hapusMode) {
+      const pwd = prompt("Masukkan password untuk hapus data:");
+      if (pwd === "izy88") {
+        hapusMode = true;
+        modeHapusBtn.classList.add('active');
+        modeHapusBtn.innerText = "Selesai";
+        hapusHeader.style.display = '';
+      } else {
+        alert("Password salah!");
+      }
+    } else {
+      hapusMode = false;
+      modeHapusBtn.classList.remove('active');
+      modeHapusBtn.innerText = "Hapus";
+      hapusHeader.style.display = 'none';
+    }
+    renderTable();
+  });
+
+  tbody.addEventListener('click', (e) => {
+    if (e.target.classList.contains('da-hapus-btn')) {
+      const idx = Number(e.target.getAttribute('data-index'));
+      if (!Number.isNaN(idx)) {
+        allData.splice(idx, 1);
+        loadFilterNama();
+        renderTable();
+      }
+    }
+  });
+
+  loadFilterNama();
+  renderTable();
+}
+
+
+let cekBankSoalInitialized = false;
+async function initCekBankSoalView() {
+  if (cekBankSoalInitialized) return;
+  cekBankSoalInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyChmL34vnVGBIOLAmrWqBEnVmo59dNxPOk",
+    authDomain: "qurban-59d3d.firebaseapp.com",
+    databaseURL: "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "qurban-59d3d",
+    storageBucket: "qurban-59d3d.firebasestorage.app",
+    messagingSenderId: "232162742112",
+    appId: "1:232162742112:web:90d98c22d3dfc6a1d15805"
+  }, "cekBankSoalApp");
+  const db = getDatabase(app);
+
+  let allSoalData = [];
+  const selectGuru = document.getElementById('cbs_pilihGuru');
+  const resultContainer = document.getElementById('cbs_resultContainer');
+  const loader = document.getElementById('cbs_loader');
+  const mainContent = document.getElementById('cbs_mainContent');
+
+  function escapeHtml(text) {
+    if (!text) return '';
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function renderLeaderboard() {
+    if (allSoalData.length === 0) {
+      resultContainer.innerHTML = '<div class="cbs-empty">Belum ada data soal yang tersimpan.</div>';
+      return;
+    }
+    const guruTotals = {};
+    allSoalData.forEach(item => {
+      if (item.guru) {
+        const nama = item.guru.trim();
+        guruTotals[nama] = (guruTotals[nama] || 0) + 1;
+      }
+    });
+    const sorted = Object.keys(guruTotals)
+      .map(nama => ({ nama, total: guruTotals[nama] }))
+      .sort((a, b) => b.total - a.total);
+
+    let tableHTML = `
+      <div class="cbs-sum-title" style="text-align:center;margin-bottom:12px;font-size:0.92rem;">🏆 PERINGKAT INPUT SOAL (LEADERBOARD)</div>
+      <div class="cbs-tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px;">Rank</th>
+              <th class="cbs-left">Nama Guru</th>
+              <th style="width:65px;">Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+    sorted.forEach((guru, index) => {
+      let rankBadge = index + 1;
+      if (index === 0) rankBadge = '🥇 1';
+      else if (index === 1) rankBadge = '🥈 2';
+      else if (index === 2) rankBadge = '🥉 3';
+      tableHTML += `
+        <tr>
+          <td><strong>${rankBadge}</strong></td>
+          <td class="cbs-left" style="font-weight:600;">${escapeHtml(guru.nama)}</td>
+          <td><span class="cbs-pg" style="background:#e6f5f5;color:#0a9898;font-size:0.82rem;">${guru.total}</span></td>
+        </tr>
+      `;
+    });
+    tableHTML += '</tbody></table></div>';
+    resultContainer.innerHTML = tableHTML;
+  }
+
+  function renderTable(guruName) {
+    const dataGuru = allSoalData.filter(item => item.guru && item.guru.trim() === guruName);
+    if (dataGuru.length === 0) {
+      resultContainer.innerHTML = '<div class="cbs-empty">Belum ada soal yang diinput oleh guru ini.</div>';
+      return;
+    }
+    const rekapMap = {};
+    let totalAllPG = 0;
+    let totalAllEssay = 0;
+
+    dataGuru.forEach(item => {
+      const mapel = item.mapel || 'Tanpa Mapel';
+      const kelas = item.kelas || 'Tanpa Kelas';
+      const type = item.type || 'pg';
+      const key = `${mapel}|${kelas}`;
+      if (!rekapMap[key]) rekapMap[key] = { mapel, kelas, pg: 0, essay: 0 };
+      if (type === 'pg') { rekapMap[key].pg++; totalAllPG++; }
+      else if (type === 'essay') { rekapMap[key].essay++; totalAllEssay++; }
+    });
+
+    const rekapArray = Object.values(rekapMap).sort((a, b) => {
+      if (a.mapel === b.mapel) return a.kelas.localeCompare(b.kelas, undefined, { numeric: true });
+      return a.mapel.localeCompare(b.mapel);
+    });
+
+    let tableHTML = `
+      <div class="cbs-tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28px;">No</th>
+              <th class="cbs-left">Mapel</th>
+              <th>Kelas</th>
+              <th style="width:45px;">PG</th>
+              <th style="width:45px;">Essay</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+    rekapArray.forEach((row, index) => {
+      tableHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td class="cbs-left" style="font-weight:600;">${escapeHtml(row.mapel)}</td>
+          <td>${escapeHtml(row.kelas)}</td>
+          <td><span class="cbs-pg">${row.pg}</span></td>
+          <td><span class="cbs-essay">${row.essay}</span></td>
+        </tr>
+      `;
+    });
+    tableHTML += `
+          </tbody>
+        </table>
+      </div>
+      <div class="cbs-summary">
+        <div class="cbs-sum-title">TOTAL KESELURUHAN SOAL :</div>
+        <div class="cbs-totals">
+          <span>Choice: ${totalAllPG}</span>
+          <span>Essay: ${totalAllEssay}</span>
+        </div>
+      </div>
+    `;
+    resultContainer.innerHTML = tableHTML;
+  }
+
+  selectGuru.addEventListener('change', (e) => {
+    const guruName = e.target.value;
+    if (!guruName) renderLeaderboard();
+    else renderTable(guruName);
+  });
+
+  onValue(ref(db, 'bank_soal'), (snapshot) => {
+    allSoalData = [];
+    const daftarGuru = new Set();
+    const data = snapshot.val();
+    if (data) {
+      Object.keys(data).forEach(key => {
+        const item = data[key];
+        allSoalData.push(item);
+        if (item.guru) daftarGuru.add(item.guru.trim());
+      });
+    }
+    const currentSelected = selectGuru.value;
+    selectGuru.innerHTML = '<option value="">-- Pilih Guru --</option>' +
+      Array.from(daftarGuru).sort().map(g => `<option value="${escapeHtml(g)}" ${g === currentSelected ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('');
+
+    loader.style.display = 'none';
+    mainContent.style.display = 'block';
+    if (selectGuru.value) renderTable(selectGuru.value);
+    else renderLeaderboard();
+  });
+}
+
+let kalenderPendidikanInitialized = false;
+async function initKalenderPendidikanView() {
+  if (kalenderPendidikanInitialized) return;
+  kalenderPendidikanInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, set, get, remove } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyAPNqswXfeeW_DMZ6awdlsAEXd_tKIgEb4",
+    authDomain: "kalender-31f6c.firebaseapp.com",
+    databaseURL: "https://kalender-31f6c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "kalender-31f6c"
+  }, "kalenderPendidikanApp");
+  const db = getDatabase(app);
+
+  const monthNames = ["JANUARI","FEBRUARI","MARET","APRIL","MEI","JUNI","JULI","AGUSTUS","SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"];
+  const today = new Date();
+  let currentMonth = today.getMonth();
+  let currentYear = today.getFullYear();
+  let isAdmin = false;
+  let selectedDateKey = null;
+  const notes = {};
+
+  function renderCalendar() {
+    const grid = document.getElementById("kp_calendarGrid");
+    const monthYear = document.getElementById("kp_monthYear");
+    const tableBody = document.getElementById("kp_agendaTableBody");
+    if (!grid || !monthYear || !tableBody) return;
+
+    grid.innerHTML = "";
+    tableBody.innerHTML = "";
+    monthYear.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+    ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].forEach(h => {
+      grid.innerHTML += `<div class="kp-day-name">${h}</div>`;
+    });
+
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
+
+    const monthlyAgendas = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${currentYear}-${currentMonth + 1}-${d}`;
+      const isToday = d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
+      const div = document.createElement("div");
+      div.className = `kp-day ${isToday ? 'today' : ''}`;
+      div.textContent = d;
+      if (notes[key]) {
+        div.style.background = notes[key].color || '#e0f2f2';
+        monthlyAgendas.push({ key, text: notes[key].text });
+      }
+      div.onclick = () => window.kp_dayClick(key);
+      grid.appendChild(div);
+    }
+
+    if (monthlyAgendas.length === 0) {
+      tableBody.innerHTML = `<tr><td colspan="2" style="text-align:center;color:#999;">Belum ada agenda.</td></tr>`;
+    } else {
+      monthlyAgendas.sort((a, b) => parseInt(a.key.split('-')[2]) - parseInt(b.key.split('-')[2])).forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="kp-date-col">${item.key.split('-')[2]} ${monthNames[currentMonth].substring(0,3)}</td>
+          <td>
+            ${item.text}
+            ${isAdmin ? `
+              <div class="kp-actions">
+                <span onclick="window.kp_triggerEdit('${item.key}')">Edit</span>
+                <span onclick="window.kp_triggerDelete('${item.key}')" style="color:red;">Hapus</span>
+              </div>` : ''}
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+  }
+
+  const loginModal = document.getElementById("kp_loginModal");
+  const noteModal = document.getElementById("kp_noteModal");
+  loginModal.addEventListener("click", (e) => { if (e.target === loginModal) loginModal.style.display = "none"; });
+  noteModal.addEventListener("click", (e) => { if (e.target === noteModal) noteModal.style.display = "none"; });
+
+  window.kp_dayClick = (key) => {
+    selectedDateKey = key;
+    if (isAdmin) {
+      document.getElementById("kp_noteText").value = notes[key] ? notes[key].text : "";
+      document.getElementById("kp_noteColor").value = notes[key] ? notes[key].color : "#4ae8e8";
+      noteModal.style.display = "flex";
+    }
+  };
+
+  window.kp_triggerEdit = (key) => {
+    selectedDateKey = key;
+    document.getElementById("kp_noteText").value = notes[key].text;
+    document.getElementById("kp_noteColor").value = notes[key].color || "#4ae8e8";
+    noteModal.style.display = "flex";
+  };
+
+  window.kp_triggerDelete = async (key) => {
+    if (confirm("Hapus agenda ini?")) {
+      delete notes[key];
+      await remove(ref(db, "notes/" + key));
+      renderCalendar();
+    }
+  };
+
+  document.getElementById("kp_saveNote").onclick = async () => {
+    const text = document.getElementById("kp_noteText").value;
+    const color = document.getElementById("kp_noteColor").value;
+    if (text) {
+      notes[selectedDateKey] = { text, color };
+      await set(ref(db, "notes/" + selectedDateKey), notes[selectedDateKey]);
+      noteModal.style.display = "none";
+      renderCalendar();
+    }
+  };
+
+  const STAFF_PASSWORD_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json";
+  function showLoginError(msg) {
+    const errEl = document.getElementById("kp_loginError");
+    errEl.textContent = msg;
+    errEl.style.display = msg ? "block" : "none";
+  }
+
+  document.getElementById("kp_loginBtn").onclick = () => {
+    showLoginError("");
+    document.getElementById("kp_adminPassword").value = "";
+    loginModal.style.display = "flex";
+    document.getElementById("kp_adminPassword").focus();
+  };
+
+  async function handleStaffLogin() {
+    const inputEl = document.getElementById("kp_adminPassword");
+    const btnEl = document.getElementById("kp_loginSubmit");
+    const password = inputEl.value.trim();
+    if (!password) {
+      showLoginError("Harap masukkan password staf.");
+      inputEl.focus();
+      return;
+    }
+    showLoginError("");
+    btnEl.textContent = "Mengecek...";
+    btnEl.disabled = true;
+    try {
+      const response = await fetch(STAFF_PASSWORD_URL);
+      if (!response.ok) throw new Error("Gagal mengambil data staf");
+      const data = await response.json();
+      let isAuthenticated = false;
+      if (data && typeof data === "object") {
+        for (const key in data) {
+          if (data[key] && String(data[key].password) === password) {
+            isAuthenticated = true;
+            break;
+          }
+        }
+      }
+      if (isAuthenticated) {
+        isAdmin = true;
+        loginModal.style.display = "none";
+        document.getElementById("kp_loginBtn").style.display = "none";
+        document.getElementById("kp_logoutBtn").style.display = "inline-block";
+        inputEl.value = "";
+        renderCalendar();
+      } else {
+        showLoginError("Password staf salah atau tidak ditemukan.");
+        inputEl.value = "";
+        inputEl.focus();
+      }
+    } catch (error) {
+      console.error("Error validasi password staf:", error);
+      showLoginError("Gagal terhubung ke database. Coba lagi.");
+    } finally {
+      btnEl.textContent = "Masuk";
+      btnEl.disabled = false;
+    }
+  }
+
+  document.getElementById("kp_loginSubmit").onclick = handleStaffLogin;
+  document.getElementById("kp_adminPassword").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") handleStaffLogin();
+  });
+
+  document.getElementById("kp_logoutBtn").onclick = () => {
+    isAdmin = false;
+    document.getElementById("kp_logoutBtn").style.display = "none";
+    document.getElementById("kp_loginBtn").style.display = "inline-block";
+    renderCalendar();
+  };
+
+  document.getElementById("kp_prevMonth").onclick = () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); };
+  document.getElementById("kp_nextMonth").onclick = () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); };
+
+  const snap = await get(ref(db, "notes"));
+  if (snap.exists()) Object.assign(notes, snap.val());
+  renderCalendar();
+}
+
+let jumlahInputNilaiInitialized = false;
+async function initJumlahInputNilaiView() {
+  if (jumlahInputNilaiInitialized) return;
+  jumlahInputNilaiInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilai-absensi-kbm-01"
+  }, "jumlahInputNilaiApp");
+  const db = getDatabase(app);
+
+  const CACHE_KEY = 'rekapKinerjaGuru_v2';
+  let dataGlobal = [];
+  let currentRenderedData = [];
+
+  function bacaRecordsAka(node, out = []) {
+    if (!node || typeof node !== 'object') return out;
+    if (node.nama !== undefined && node.skor !== undefined) {
+      out.push(node);
+      return out;
+    }
+    Object.values(node).forEach(child => bacaRecordsAka(child, out));
+    return out;
+  }
+
+  function updateSummary(data) {
+    document.getElementById('jin_totalGuru').innerText = data.length;
+    const grandTotal = data.reduce((sum, item) => sum + item.totalKeseluruhanInput, 0);
+    document.getElementById('jin_totalInputAll').innerText = grandTotal;
+  }
+
+  function generateTableHTML(title, dataArray) {
+    if (dataArray.length === 0) return '';
+    const isPH = title.includes('PH');
+    const rows = dataArray.map(d => {
+      const badgeClass = (isPH && d.jlhInput < 10) ? 'jin-orange' : 'jin-tosca';
+      return `
+        <tr>
+          <td class="jin-center">${d.no}</td>
+          <td>${d.mapel}</td>
+          <td class="jin-center">${d.kelas}</td>
+          <td class="jin-center"><span class="jin-badge-jlh ${badgeClass}">${d.jlhInput}x</span></td>
+        </tr>`;
+    }).join('');
+    return `
+      <div class="jin-tbl-title"><i class="fas fa-table" style="margin-right:4px;"></i>DATA ${title}</div>
+      <div class="jin-tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:10%;" class="jin-center">NO</th><th style="width:45%;">NAMA MAPEL</th><th style="width:20%;" class="jin-center">KLS</th><th style="width:25%;" class="jin-center">JLH. INPUT</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderList() {
+    const searchKeyword = document.getElementById('jin_searchInput').value.toUpperCase();
+    const container = document.getElementById('jin_guruListContainer');
+    const filteredData = dataGlobal.filter(item => item.nama.includes(searchKeyword));
+    currentRenderedData = filteredData;
+
+    if (filteredData.length === 0) {
+      container.innerHTML = `<div style="text-align:center;color:#64748b;padding:36px 14px;">Data guru tidak ditemukan.</div>`;
+      return;
+    }
+
+    container.innerHTML = filteredData.map((guru, idx) => {
+      const isSemuaHijau = guru.totalKeseluruhanInput > 0 && guru.tabelPH.every(d => d.jlhInput >= 10);
+      const profileIcon = isSemuaHijau
+        ? `<i class="fas fa-star" style="color:#fd7e14;margin-right:6px;"></i>`
+        : `<i class="fas fa-user-circle" style="color:#008080;margin-right:6px;"></i>`;
+      return `
+        <div class="jin-card">
+          <div class="jin-card-head" onclick="jin_toggleRincian(${idx})">
+            <div class="jin-guru-name">${profileIcon}${guru.nama}</div>
+            <div class="jin-head-right">
+              <span class="jin-badge-total">${guru.totalKeseluruhanInput} Input</span>
+              <i class="fas fa-chevron-down" style="font-size:12px;color:#64748b;" id="jin_icon-${idx}"></i>
+            </div>
+          </div>
+          <div class="jin-rincian" id="jin_rincian-${idx}"></div>
+        </div>`;
+    }).join('');
+  }
+
+  window.jin_toggleRincian = function(idx) {
+    const el = document.getElementById(`jin_rincian-${idx}`);
+    const icon = document.getElementById(`jin_icon-${idx}`);
+    const guru = currentRenderedData[idx];
+    if (el.style.display === 'block') {
+      el.style.display = 'none';
+      icon.className = "fas fa-chevron-down";
+      icon.style.color = "#64748b";
+    } else {
+      if (el.innerHTML.trim() === '') {
+        el.innerHTML = `
+          ${generateTableHTML('PH (PENILAIAN HARIAN)', guru.tabelPH)}
+          ${generateTableHTML('PTS (PENILAIAN TENGAH SEMESTER)', guru.tabelPTS)}
+          ${generateTableHTML('PAS (PENILAIAN AKHIR SEMESTER)', guru.tabelPAS)}
+          ${(guru.totalKeseluruhanInput === 0) ? '<div style="color:#64748b;text-align:center;padding:14px;font-size:11px;">Belum ada input nilai</div>' : ''}
+        `;
+      }
+      el.style.display = 'block';
+      icon.className = "fas fa-chevron-up";
+      icon.style.color = "#008080";
+    }
+  };
+
+  let searchTimeout;
+  window.jin_debounceSearch = function() {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => renderList(), 250);
+  };
+
+  async function loadData(isForceRefresh = false) {
+    const container = document.getElementById('jin_guruListContainer');
+    if (!isForceRefresh) {
+      const cachedData = sessionStorage.getItem(CACHE_KEY);
+      if (cachedData) {
+        dataGlobal = JSON.parse(cachedData);
+        updateSummary(dataGlobal);
+        renderList();
+        return;
+      }
+    }
+    container.innerHTML = `<div class="jin-loading">Memuat data dari server...</div>`;
+    try {
+      const [snapPH, snapPTS, snapPAS] = await Promise.all([
+        get(ref(db, 'akademik/PH')),
+        get(ref(db, 'akademik/PTS')),
+        get(ref(db, 'akademik/PAS'))
+      ]);
+      const rekap = {};
+      const parseNode = (snap, tipe) => {
+        if (!snap.exists()) return;
+        const records = bacaRecordsAka(snap.val());
+        records.forEach(val => {
+          if (!val) return;
+          const namaGuru = (val.nama_guru || val.guru || "TANPA NAMA GURU").trim().toUpperCase();
+          const mapel = (val.mapel || "-").trim();
+          const kelasRaw = String(val.kelas || "-").trim();
+          const genderRaw = String(val.gender || val.jk || "").trim().toUpperCase();
+          const namaSantri = (val.nama || "Fulan").trim();
+
+          const numMatch = kelasRaw.match(/\d+/);
+          const kelasNum = numMatch ? parseInt(numMatch[0]) : 0;
+          let g = "";
+          if (genderRaw.startsWith("L")) g = "L";
+          else if (genderRaw.startsWith("P")) g = "P";
+          const isKomputer = mapel.toUpperCase().includes("KOMPUTER");
+          let formattedKelas = kelasRaw;
+          if (kelasNum > 0) {
+            if (isKomputer || (kelasNum >= 7 && kelasNum <= 9)) formattedKelas = g ? `${kelasNum} ${g}` : `${kelasNum}`;
+            else formattedKelas = `${kelasNum}`;
+          }
+
+          if (!rekap[namaGuru]) rekap[namaGuru] = { nama: namaGuru, PH: {}, PTS: {}, PAS: {} };
+          const keyMapelKelas = `${mapel}___${formattedKelas}`;
+          if (!rekap[namaGuru][tipe][keyMapelKelas]) {
+            rekap[namaGuru][tipe][keyMapelKelas] = { mapel, kelas: formattedKelas, siswa: {} };
+          }
+          if (!rekap[namaGuru][tipe][keyMapelKelas].siswa[namaSantri]) {
+            rekap[namaGuru][tipe][keyMapelKelas].siswa[namaSantri] = 0;
+          }
+          rekap[namaGuru][tipe][keyMapelKelas].siswa[namaSantri]++;
+        });
+      };
+
+      parseNode(snapPH, 'PH');
+      parseNode(snapPTS, 'PTS');
+      parseNode(snapPAS, 'PAS');
+
+      const finalData = [];
+      for (const guru in rekap) {
+        const guruObj = { nama: guru, tabelPH: [], tabelPTS: [], tabelPAS: [], totalKeseluruhanInput: 0 };
+        ['PH', 'PTS', 'PAS'].forEach(tipe => {
+          let no = 1;
+          for (const key in rekap[guru][tipe]) {
+            const item = rekap[guru][tipe][key];
+            let maxInput = 0;
+            for (const s in item.siswa) {
+              if (item.siswa[s] > maxInput) maxInput = item.siswa[s];
+            }
+            guruObj[`tabel${tipe}`].push({ no: no++, mapel: item.mapel, kelas: item.kelas, jlhInput: maxInput });
+            guruObj.totalKeseluruhanInput += maxInput;
+          }
+        });
+        finalData.push(guruObj);
+      }
+
+      finalData.sort((a, b) => b.totalKeseluruhanInput - a.totalKeseluruhanInput);
+      dataGlobal = finalData;
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify(dataGlobal));
+      updateSummary(dataGlobal);
+      renderList();
+    } catch (e) {
+      console.error(e);
+      container.innerHTML = `<div style="text-align:center;color:#dc2626;padding:30px 14px;">Gagal memuat data. Periksa koneksi internet Anda.</div>`;
+    }
+  }
+
+  window.jin_forceRefresh = function() {
+    const btn = document.getElementById('jin_btnRefresh');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    sessionStorage.removeItem(CACHE_KEY);
+    loadData(true).then(() => {
+      btn.innerHTML = '<i class="fas fa-sync-alt"></i>';
+    });
+  };
+
+  loadData();
+}
+
+function cu_calculateAge() {
+  const dobInput = document.getElementById("cu_dob").value;
+  if (!dobInput) {
+    alert("Silakan masukkan tanggal lahir!");
+    return;
+  }
+  const dob = new Date(dobInput);
+  const now = new Date();
+  let years = now.getFullYear() - dob.getFullYear();
+  let months = now.getMonth() - dob.getMonth();
+  let days = now.getDate() - dob.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  document.getElementById("cu_years").innerText = years;
+  document.getElementById("cu_months").innerText = months;
+  document.getElementById("cu_days").innerText = days;
+
+  let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+  if (now > nextBday) nextBday.setFullYear(now.getFullYear() + 1);
+  const diffTime = Math.abs(nextBday - now);
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  document.getElementById("cu_birthdayInfo").innerHTML = `Ulang tahun berikutnya dalam <span>${diffDays}</span> hari lagi.`;
+  document.getElementById("cu_resultContainer").style.display = "block";
 }
 
 let tilawahRamadhanInitialized = false;
