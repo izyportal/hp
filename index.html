@@ -8445,6 +8445,111 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-akun-wali .aws-back-btn { position: fixed; top: 12px; left: 12px; z-index: 1500; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 #view-akun-wali .aws-back-btn:hover { background: rgba(255,255,255,0.32); }
 
+
+/* === SHARED JURNAL KBM TOPBAR (Input, Cek, Rekap) === */
+.jurnal-nav-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; background: linear-gradient(135deg, #008080, #00695c);
+  color: #fff; position: sticky; top: 0; z-index: 60;
+  box-shadow: 0 2px 8px rgba(0, 105, 92, 0.18);
+}
+.jurnal-nav-back {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.42);
+  color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 11.5px;
+  font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.jurnal-nav-back:hover { background: rgba(255,255,255,0.28); }
+.jurnal-nav-pills {
+  display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+}
+.jurnal-nav-pill {
+  background: rgba(255,255,255,0.94); color: #00695c; border: none;
+  padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: transform 0.15s ease, background 0.15s ease;
+}
+.jurnal-nav-pill:active { transform: scale(0.96); }
+.jurnal-nav-pill:hover { background: #ffffff; }
+
+/* === VIEW: REKAP JURNAL KBM === */
+#view-rekap-jurnal {
+  background-color: #f1f5f9; color: #1e293b; min-height: 100vh; padding: 0 0 90px;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+#view-rekap-jurnal * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+#view-rekap-jurnal .rj-body { padding: 10px; }
+#view-rekap-jurnal h1 {
+  font-size: 15px; text-align: center; color: #0f172a; margin: 10px 0 12px;
+  letter-spacing: 0.8px; font-weight: 800;
+}
+#view-rekap-jurnal .top-bar { display: flex; gap: 5px; max-width: 600px; margin: 0 auto 8px; width: 100%; }
+#view-rekap-jurnal .top-bar select { flex: 1; width: 0; min-width: 0; font-size: 11px; font-weight: 700; padding: 8px 6px; text-overflow: ellipsis; }
+#view-rekap-jurnal .btn-refresh {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid #008080; background: white;
+  color: #008080; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#view-rekap-jurnal .btn-refresh:hover { background: #008080; color: white; }
+#view-rekap-jurnal .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
+#view-rekap-jurnal .filter-row { display: flex; gap: 5px; max-width: 600px; margin: 0 auto 15px; width: 100%; }
+#view-rekap-jurnal select, #view-rekap-jurnal input, #view-rekap-jurnal textarea {
+  padding: 10px 5px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-size: 13px; background: white; outline: none; color: #334155;
+}
+#view-rekap-jurnal .filter-row select { flex: 1; width: 0; min-width: 0; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+#view-rekap-jurnal .status-info { text-align: center; padding: 25px 15px; font-size: 13px; color: #64748b; background: white; border-radius: 12px; border: 1px solid #e2e8f0; }
+#view-rekap-jurnal .status-info.error { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+#view-rekap-jurnal .rpp-list { max-width: 600px; margin: 0 auto; width: 100%; }
+#view-rekap-jurnal .rpp-row { background: white; margin-bottom: 8px; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+#view-rekap-jurnal .row-header { padding: 12px 15px; cursor: pointer; display: flex; flex-direction: column; background-color: #008080; color: white; }
+#view-rekap-jurnal .row-header.header-pengganti { background-color: #d84315; }
+#view-rekap-jurnal .row-header.header-terlambat { background-color: #171717; border: 1px solid #dc2626; }
+#view-rekap-jurnal .row-header.header-terlambat .info-sub { color: #fca5a5; }
+#view-rekap-jurnal .row-header.header-terlambat .badge { background: #ef4444; color: white; border: none; }
+#view-rekap-jurnal .info-main { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+#view-rekap-jurnal .badge { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; border: 1px solid rgba(255,255,255,0.3); }
+#view-rekap-jurnal .main-text { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-rekap-jurnal .info-sub { font-size: 11px; color: #ccf2f2; font-weight: 400; }
+#view-rekap-jurnal .row-header.header-pengganti .info-sub { color: #ffe0b2; }
+#view-rekap-jurnal .row-detail { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #fafafa; }
+#view-rekap-jurnal .rpp-row.active .row-detail { max-height: 1200px; border-top: 1px dashed #e2e8f0; }
+#view-rekap-jurnal .detail-content { padding: 15px; font-size: 13px; word-wrap: break-word; }
+#view-rekap-jurnal .meta-item { margin-bottom: 12px; }
+#view-rekap-jurnal .meta-item strong { color: #008080; font-size: 10px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+#view-rekap-jurnal .action-group { display: flex; gap: 10px; margin-top: 15px; padding-top: 12px; border-top: 1px solid #edf2f7; }
+#view-rekap-jurnal .btn-edit, #view-rekap-jurnal .btn-hapus { flex: 1; padding: 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; border: 1px solid #e2e8f0; background: white; }
+#view-rekap-jurnal .btn-edit { color: #0284c7; }
+#view-rekap-jurnal .btn-hapus { color: #dc2626; }
+#view-rekap-jurnal .modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
+  z-index: 9999; visibility: hidden; opacity: 0; transition: opacity 0.2s ease; padding: 15px;
+}
+#view-rekap-jurnal .modal-overlay.show { visibility: visible; opacity: 1; }
+#view-rekap-jurnal .modal-content {
+  background: white; width: 100%; max-width: 450px; border-radius: 16px; padding: 20px;
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transform: scale(0.95); transition: transform 0.2s ease;
+}
+#view-rekap-jurnal .modal-overlay.show .modal-content { transform: scale(1); }
+#view-rekap-jurnal .modal-header { font-size: 16px; font-weight: 800; margin-bottom: 15px; color: #0f172a; text-align: center; }
+#view-rekap-jurnal .form-group { margin-bottom: 12px; }
+#view-rekap-jurnal .form-group label { display: block; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+#view-rekap-jurnal .form-group input, #view-rekap-jurnal .form-group select, #view-rekap-jurnal .form-group textarea {
+  width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;
+  font-size: 14px; outline: none; background: #f8fafc;
+}
+#view-rekap-jurnal .form-group input:disabled, #view-rekap-jurnal .form-group select:disabled { background-color: #e2e8f0; color: #64748b; cursor: not-allowed; border-color: #cbd5e1; }
+#view-rekap-jurnal .modal-actions { display: flex; gap: 8px; margin-top: 20px; }
+#view-rekap-jurnal .btn-save { flex: 2; background: #008080; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+#view-rekap-jurnal .btn-cancel { flex: 1; background: #f1f5f9; color: #64748b; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+#view-rekap-jurnal .btn-next {
+  display: none; width: 100%; max-width: 600px; margin: 20px auto; padding: 12px;
+  background: white; color: #475569; border: 1px solid #e2e8f0; border-radius: 10px; font-weight: 600; cursor: pointer;
+}
+#view-rekap-jurnal .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
 </style>
 </head>
 <body>
@@ -9137,7 +9242,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 2. Rekap Jurnal KBM -->
-    <div class="menu-item" onclick="window.open('https://6b18e00f0b80620f52dde290--classy-naiad-90e05c.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('rekap-jurnal', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -10508,13 +10613,16 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: INPUT JURNAL KBM ==================== -->
 <div id="view-input-jurnal" class="spa-view">
-<div class="ij-topbar"><button type="button" class="ij-back-btn" onclick="switchMainView('kbm', event)">← KBM</button><span style="font-weight:700;font-size:14px;">Jurnal KBM</span><span style="width:52px;"></span></div>
+<div class="jurnal-nav-topbar">
+  <button type="button" class="jurnal-nav-back" onclick="switchMainView('kbm', event)">← KBM</button>
+  <div class="jurnal-nav-pills">
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('cek-jurnal', event)">Cek Jurnal</button>
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('rekap-jurnal', event)">Rekap Jurnal</button>
+  </div>
+</div>
 <div class="form-card">
-    <div class="header">
-      <h1><i class="fas fa-pen-nib"></i> JURNAL KBM</h1>
-      <a href="#" onclick="switchMainView('cek-jurnal', event)" class="btn-cek-jurnal">
-        <i class="fas fa-list-alt"></i> Cek Jurnal
-      </a>
+    <div class="header" style="justify-content:center;">
+      <h1><i class="fas fa-pen-nib"></i> INPUT JURNAL KBM</h1>
     </div>
 
     <form id="kbmForm">
@@ -13047,9 +13155,16 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW 21: CEK JURNAL KBM ==================== -->
 <div id="view-cek-jurnal" class="spa-view">
+<div class="jurnal-nav-topbar">
+  <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+  <div class="jurnal-nav-pills">
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('input-jurnal', event)">Input Jurnal</button>
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('rekap-jurnal', event)">Rekap Jurnal</button>
+  </div>
+</div>
 <div class="container">
     <div class="dashboard-sticky">
-      <div class="cj-top-row"><button type="button" class="cj-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button><h1 id="mainTitle">Cek Kepatuhan Jurnal KBM</h1></div>
+      <div class="cj-top-row"><h1 id="mainTitle" style="padding:0;">Cek Kepatuhan Jurnal KBM</h1></div>
       <div id="timeWarningBox" class="time-warning-box">
         <span id="timeWarningText">Menghitung sisa waktu...</span>
       </div>
@@ -13083,6 +13198,79 @@ body.full-page-view #view-monitoring-ujian .wrap {
 </div>
 
 <!-- ==================== VIEW 22: RANKING KELAS ==================== -->
+<!-- ==================== VIEW: REKAP JURNAL KBM ==================== -->
+<div id="view-rekap-jurnal" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <div class="jurnal-nav-pills">
+      <button type="button" class="jurnal-nav-pill" onclick="switchMainView('input-jurnal', event)">Input Jurnal</button>
+      <button type="button" class="jurnal-nav-pill" onclick="switchMainView('cek-jurnal', event)">Cek Jurnal</button>
+    </div>
+  </div>
+  <div class="rj-body">
+    <h1>REKAP JURNAL GURU KBM</h1>
+
+    <div class="top-bar">
+      <select id="rj_filterTp" title="Tahun Pelajaran"></select>
+      <select id="rj_filterSemester" title="Semester">
+        <option value="Ganjil">Ganjil</option>
+        <option value="Genap">Genap</option>
+      </select>
+      <select id="rj_filterBulan" title="Bulan"></select>
+      <button type="button" id="rj_btnRefresh" class="btn-refresh">🔄</button>
+    </div>
+
+    <div class="filter-row">
+      <select id="rj_filterMapel"><option value="">Mapel</option></select>
+      <select id="rj_filterKelas"><option value="">Kelas</option></select>
+      <select id="rj_filterGuru"><option value="">Guru</option></select>
+    </div>
+
+    <div class="rpp-list" id="rj_rppList"></div>
+    <button id="rj_btnNext" class="btn-next">Buka Catatan Selanjutnya...</button>
+  </div>
+
+  <div class="modal-overlay" id="rj_editModal">
+    <div class="modal-content">
+      <div class="modal-header">✏️ Edit Materi</div>
+      <form id="rj_editForm">
+        <input type="hidden" id="rj_editKey">
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="rj_editTanggal" required disabled>
+          </div>
+          <div class="form-group">
+            <label>Pertemuan</label>
+            <select id="rj_editPertemuan" required disabled></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Guru</label>
+          <select id="rj_editGuru" required></select>
+        </div>
+
+        <div class="form-group">
+          <label>Judul Materi</label>
+          <input type="text" id="rj_editJudul" autocomplete="off" required>
+        </div>
+
+        <div class="form-group">
+          <label>Ringkasan</label>
+          <textarea id="rj_editRingkasan" rows="6" required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="rj_closeModal">Batal</button>
+          <button type="submit" class="btn-save">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 <div id="view-ranking-kelas" class="spa-view">
 <div class="header">
     <button type="button" class="rk-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
@@ -15009,7 +15197,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     function switchMainView(viewName, event) {
         if (event) event.preventDefault();
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'ranking-kelas', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -15076,6 +15264,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         } else if (viewName === 'input-jurnal') {
             initInputJurnalView();
+        } else if (viewName === 'rekap-jurnal') {
+            initRekapJurnalView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -25009,6 +25199,504 @@ Ustadz/ah, saya mau tanya tentang :
 </script>
 
 <script>
+
+
+let rekapJurnalInitialized = false;
+function initRekapJurnalView() {
+  if (rekapJurnalInitialized) return;
+  rekapJurnalInitialized = true;
+  (function() {
+    const JURNAL_DB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const BIODATA_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    let stafPasswords = {};
+    let daftarNamaStaf = [];
+    let isPasswordLoaded = false;
+
+    async function muatPasswordStaf(force = false) {
+      if (isPasswordLoaded && !force) return;
+      try {
+        const res = await fetch(`${BIODATA_DB_URL}/password_staf.json`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+        stafPasswords = {};
+        daftarNamaStaf = [];
+        for (const key in data) {
+          const val = data[key];
+          if (val && val.password) {
+            if (val.namaAsli) {
+              const namaTrim = val.namaAsli.trim();
+              stafPasswords[namaTrim] = String(val.password).trim();
+              daftarNamaStaf.push(namaTrim);
+            }
+            stafPasswords[key] = String(val.password).trim();
+          }
+        }
+        isPasswordLoaded = true;
+      } catch (err) {
+        console.error("Gagal memuat password staf:", err);
+      }
+    }
+
+    function getGuruPassword(guruName) {
+      if (!guruName) return null;
+      if (stafPasswords[guruName]) return stafPasswords[guruName];
+      const keyFormat = guruName.replace(/\./g, "_");
+      if (stafPasswords[keyFormat]) return stafPasswords[keyFormat];
+      const lowerName = guruName.toLowerCase().trim();
+      for (let key in stafPasswords) {
+        if (key.toLowerCase().trim() === lowerName || key.replace(/_/g, ".").toLowerCase().trim() === lowerName) {
+          return stafPasswords[key];
+        }
+      }
+      return null;
+    }
+
+    function slugKey(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "none";
+    }
+
+    function konversiKeJamBlok(jamStr) {
+      if (!jamStr) return "";
+      let str = jamStr.trim();
+      if (str.includes("08.00") || str.includes("08.40") || str.includes("09.20") || str === "08.00-09.20") return "08.00-09.20";
+      if (str.includes("09.35") || str.includes("10.15") || str.includes("10.55") || str === "09.35-10.55") return "09.35-10.55";
+      if (str.includes("11.10") || str.includes("11.50") || str.includes("12.30") || str === "11.10-12.30") return "11.10-12.30";
+      return str;
+    }
+
+    function buildSlotKey(tanggal, mapel, kelas, jamMasuk) {
+      const t = String(tanggal || "").trim().split("T")[0];
+      const j = konversiKeJamBlok(jamMasuk);
+      return `${t}_${slugKey(mapel)}_${slugKey(kelas)}_${slugKey(j)}`;
+    }
+
+    function parseTimestampToDate(ts) {
+      if (!ts) return null;
+      if (typeof ts === 'number') return new Date(ts);
+      const str = String(ts).trim();
+      if (/^\d+$/.test(str)) return new Date(Number(str));
+      const cleaned = str.replace(/\s*WIB$/i, '').replace(' ', 'T');
+      const d = new Date(cleaned);
+      return isNaN(d) ? null : d;
+    }
+
+    const days = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+    function getDayName(ts) {
+      if (!ts) return "-";
+      const d = typeof ts === 'string' && ts.includes('-')
+        ? new Date(Number(ts.split('-')[0]), Number(ts.split('-')[1]) - 1, Number(ts.split('-')[2]))
+        : new Date(ts);
+      if (isNaN(d)) return "-";
+      return `${days[d.getDay()]}, ${d.toLocaleDateString("id-ID", { day:"numeric", month:"short" })}`;
+    }
+
+    function getWaktuSimpan(ts) {
+      const d = parseTimestampToDate(ts);
+      if (!d) return "";
+      return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getDefaultTpSemester(dateObj) {
+      const d = dateObj || new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      if (m >= 7) return { tp: `TP.${y}/${y + 1}`, semester: "Ganjil" };
+      return { tp: `TP.${y - 1}/${y}`, semester: "Genap" };
+    }
+
+    function getDaftarTahunPelajaran() {
+      return ["TP.2026/2027"];
+    }
+
+    function getBulanByTpSemester(tpStr, semesterStr) {
+      const match = String(tpStr || "").match(/TP\.(\d{4})\/(\d{4})/);
+      const startY = match ? parseInt(match[1], 10) : 2026;
+      const endY = match ? parseInt(match[2], 10) : 2027;
+      const namaBulan = ["JAN", "FEB", "MAR", "APR", "MEI", "JUN", "JUL", "AGU", "SEP", "OKT", "NOV", "DES"];
+      const result = [];
+      if (semesterStr === "Ganjil") {
+        for (let m = 7; m <= 12; m++) {
+          result.push({ value: `${startY}-${String(m).padStart(2, '0')}`, label: `${namaBulan[m - 1]}-${startY}` });
+        }
+      } else {
+        for (let m = 1; m <= 6; m++) {
+          result.push({ value: `${endY}-${String(m).padStart(2, '0')}`, label: `${namaBulan[m - 1]}-${endY}` });
+        }
+      }
+      return result;
+    }
+
+    function getBulanBerjalan() {
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    const rppList = document.getElementById("rj_rppList");
+    const filterTp = document.getElementById("rj_filterTp");
+    const filterSemester = document.getElementById("rj_filterSemester");
+    const filterBulan = document.getElementById("rj_filterBulan");
+    const filterMapel = document.getElementById("rj_filterMapel");
+    const filterKelas = document.getElementById("rj_filterKelas");
+    const filterGuru = document.getElementById("rj_filterGuru");
+    const btnRefresh = document.getElementById("rj_btnRefresh");
+    const btnNext = document.getElementById("rj_btnNext");
+
+    const editModal = document.getElementById("rj_editModal");
+    const editForm = document.getElementById("rj_editForm");
+    const editKey = document.getElementById("rj_editKey");
+    const editTanggal = document.getElementById("rj_editTanggal");
+    const editPertemuan = document.getElementById("rj_editPertemuan");
+    const editGuru = document.getElementById("rj_editGuru");
+    const editJudul = document.getElementById("rj_editJudul");
+    const editRingkasan = document.getElementById("rj_editRingkasan");
+    const closeModal = document.getElementById("rj_closeModal");
+
+    let cachePerBulan = {};
+    let allData = [];
+    let filteredData = [];
+    let itemsShown = 9;
+
+    function syncBulanOptionsRekap(preferCurrentBulan = false) {
+      const bulanList = getBulanByTpSemester(filterTp.value, filterSemester.value);
+      const currentBulan = getBulanBerjalan();
+      const prevVal = filterBulan.value;
+      filterBulan.innerHTML = "";
+      bulanList.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.value;
+        opt.textContent = b.label;
+        filterBulan.appendChild(opt);
+      });
+      if (preferCurrentBulan && bulanList.some(b => b.value === currentBulan)) {
+        filterBulan.value = currentBulan;
+      } else if (prevVal && bulanList.some(b => b.value === prevVal)) {
+        filterBulan.value = prevVal;
+      } else if (bulanList.length > 0) {
+        filterBulan.value = bulanList[0].value;
+      }
+    }
+
+    (function initTpSemesterBulanRekap() {
+      const def = getDefaultTpSemester();
+      const daftarTp = getDaftarTahunPelajaran();
+      filterTp.innerHTML = "";
+      daftarTp.forEach(tp => {
+        const opt = document.createElement("option");
+        opt.value = tp;
+        opt.textContent = tp;
+        filterTp.appendChild(opt);
+      });
+      filterTp.value = def.tp;
+      filterSemester.value = def.semester;
+      syncBulanOptionsRekap(true);
+    })();
+
+    editPertemuan.innerHTML = '<option value="">Pertemuan</option>';
+    editPertemuan.innerHTML += '<option value="-">Menggantikan (Guru Pengganti)</option>';
+    for (let i = 1; i <= 200; i++) {
+      let opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = "Ke-" + i;
+      editPertemuan.appendChild(opt);
+    }
+
+    async function muatDataJurnal(forceReload = false) {
+      const bulanVal = filterBulan.value || getBulanBerjalan();
+
+      if (!forceReload && cachePerBulan[bulanVal]) {
+        allData = cachePerBulan[bulanVal];
+        updateDropdowns(allData);
+        filterAndRender(true);
+        return;
+      }
+
+      rppList.innerHTML = '<div class="status-info">Memuat data jurnal...</div>';
+      btnNext.style.display = "none";
+      btnRefresh.disabled = true;
+      btnRefresh.textContent = "⏳ Memuat...";
+
+      try {
+        const [res] = await Promise.all([
+          fetch(`${JURNAL_DB_URL}/jurnal_kbm/${encodeURIComponent(bulanVal)}.json`, { cache: 'no-store' }),
+          muatPasswordStaf(false)
+        ]);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rawObj = await res.json();
+
+        allData = rawObj && typeof rawObj === 'object'
+          ? Object.entries(rawObj)
+              .filter(([, v]) => v && typeof v === 'object')
+              .map(([key, item]) => ({
+                ...item,
+                id: item.id || key,
+                key: key,
+                bulan: item.bulan || bulanVal
+              }))
+          : [];
+
+        allData.sort((a, b) => {
+          const ta = parseTimestampToDate(a.timestamp)?.getTime() || 0;
+          const tb = parseTimestampToDate(b.timestamp)?.getTime() || 0;
+          return tb - ta;
+        });
+        cachePerBulan[bulanVal] = allData;
+
+        updateDropdowns(allData);
+        filterAndRender(true);
+      } catch (err) {
+        console.error("Gagal memuat jurnal:", err);
+        rppList.innerHTML = `<div class="status-info error">Gagal memuat data dari Firebase: ${err.message}</div>`;
+      } finally {
+        btnRefresh.disabled = false;
+        btnRefresh.textContent = "🔄 Refresh";
+      }
+    }
+
+    function updateDropdowns(data) {
+      const mapels = [...new Set(data.map(item => item.mapel).filter(Boolean))].sort();
+      const kelasList = [...new Set(data.map(item => item.kelas).filter(Boolean))].sort();
+      const gurus = [...new Set(data.map(item => item.guru).filter(Boolean))].sort();
+      const allEditGurus = [...new Set([...gurus, ...daftarNamaStaf])].sort();
+
+      fillOptions(filterMapel, mapels, "Mapel");
+      fillOptions(filterKelas, kelasList, "Kelas");
+      fillOptions(filterGuru, gurus, "Guru");
+      fillOptions(editGuru, allEditGurus, "-- Pilih Guru --");
+    }
+
+    function fillOptions(selectElement, items, defaultText) {
+      const currentVal = selectElement.value;
+      selectElement.innerHTML = `<option value="">${defaultText}</option>`;
+      items.forEach(item => {
+        if (item) {
+          const opt = document.createElement("option");
+          opt.value = item;
+          opt.textContent = item;
+          selectElement.appendChild(opt);
+        }
+      });
+      selectElement.value = currentVal;
+    }
+
+    function filterAndRender(resetPagination = true) {
+      if (resetPagination) itemsShown = 10;
+      const fMapel = filterMapel.value;
+      const fKelas = filterKelas.value;
+      const fGuru = filterGuru.value;
+      const fTp = filterTp.value;
+      const fSem = filterSemester.value;
+      filteredData = allData.filter(i => {
+        const matchTp = !i.tahunPelajaran || i.tahunPelajaran === fTp;
+        const matchSem = !i.semester || i.semester === fSem;
+        return matchTp && matchSem && (!fMapel || i.mapel === fMapel) && (!fKelas || i.kelas === fKelas) && (!fGuru || i.guru === fGuru);
+      });
+      renderList();
+    }
+
+    function renderList() {
+      rppList.innerHTML = "";
+
+      if (filteredData.length === 0) {
+        rppList.innerHTML = '<div class="status-info">Belum ada catatan jurnal pada bulan ini.</div>';
+        btnNext.style.display = "none";
+        return;
+      }
+
+      const sliceData = filteredData.slice(0, itemsShown);
+      sliceData.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "rpp-row";
+
+        const isPengganti = (item.pertemuan === "-" || item.pertemuan === "Pengganti" || !item.pertemuan);
+        const badgeText = isPengganti ? "Menggantikan" : `Ke-${item.pertemuan}`;
+
+        let isTerlambat = false;
+        if (item.timestamp) {
+          const dTs = parseTimestampToDate(item.timestamp);
+          if (dTs) {
+            const jamInput = dTs.getHours();
+            if (jamInput >= 23 || jamInput < 8) isTerlambat = true;
+          }
+        }
+
+        let headerClass = "row-header";
+        if (isTerlambat) headerClass += " header-terlambat";
+        else if (isPengganti) headerClass += " header-pengganti";
+
+        row.innerHTML = `
+          <div class="${headerClass}" onclick="this.parentElement.classList.toggle('active')">
+            <div class="info-main">
+              <span class="badge">${badgeText}</span>
+              <span class="main-text">${item.mapel || '-'} (${item.kelas || '-'})</span>
+            </div>
+            <div class="info-sub">${item.tanggal ? getDayName(item.tanggal) : getDayName(item.timestamp)} - ${getWaktuSimpan(item.timestamp)} - ${item.guru || '-'}</div>
+          </div>
+          <div class="row-detail">
+              <div class="detail-content">
+                <div class="meta-item"><strong>Judul Materi:</strong> ${item.judul || '-'}</div>
+                <div class="meta-item"><strong>Ringkasan:</strong> ${item.ringkasan || '-'}</div>
+                <div class="action-group">
+                  <button class="btn-edit" data-key="${item.key}">✏️ Edit</button>
+                  <button class="btn-hapus" data-key="${item.key}">🗑 Hapus</button>
+                </div>
+              </div>
+          </div>
+        `;
+        rppList.appendChild(row);
+      });
+      btnNext.style.display = (itemsShown < filteredData.length) ? "block" : "none";
+    }
+
+    btnNext.addEventListener("click", () => {
+      itemsShown += 9;
+      renderList();
+    });
+
+    btnRefresh.addEventListener("click", () => muatDataJurnal(true));
+    filterTp.addEventListener("change", () => {
+      syncBulanOptionsRekap(false);
+      muatDataJurnal(false);
+    });
+    filterSemester.addEventListener("change", () => {
+      syncBulanOptionsRekap(false);
+      muatDataJurnal(false);
+    });
+    filterBulan.addEventListener("change", () => muatDataJurnal(false));
+
+    [filterMapel, filterKelas, filterGuru].forEach(el => {
+      el.addEventListener("change", () => filterAndRender(true));
+    });
+
+    rppList.addEventListener("click", async (e) => {
+      const key = e.target.getAttribute("data-key");
+      const item = allData.find(d => d.key === key);
+
+      if (e.target.classList.contains("btn-hapus")) {
+        if (!item) return;
+        await muatPasswordStaf(false);
+        const expectedPassword = getGuruPassword(item.guru);
+        if (!expectedPassword) {
+          alert(`Password untuk guru "${item.guru}" belum terdaftar di database password_staf!`);
+          return;
+        }
+
+        if (confirm(`Hapus catatan materi milik ${item.guru}?`)) {
+          const inputPass = prompt(`Masukkan password untuk ${item.guru}:`);
+          if (inputPass === expectedPassword) {
+            try {
+              const bulanItem = item.bulan || (item.tanggal ? item.tanggal.substring(0, 7) : getBulanBerjalan());
+              const slotKey = buildSlotKey(item.tanggal, item.mapel, item.kelas, item.jamMasuk);
+
+              const res = await fetch(`${JURNAL_DB_URL}/.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  [`jurnal_kbm/${bulanItem}/${key}`]: null,
+                  [`slot_jurnal/${bulanItem}/${slotKey}`]: null
+                })
+              });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+              allData = allData.filter(d => d.key !== key);
+              cachePerBulan[bulanItem] = allData;
+              updateDropdowns(allData);
+              filterAndRender(false);
+              alert("Catatan berhasil dihapus!");
+            } catch (err) {
+              alert("Gagal menghapus data: " + err.message);
+            }
+          } else if (inputPass !== null) {
+            alert("Password salah!");
+          }
+        }
+      }
+
+      if (e.target.classList.contains("btn-edit")) {
+        if (!item) return;
+        await muatPasswordStaf(false);
+        updateDropdowns(allData);
+        editKey.value = key;
+        editTanggal.value = item.tanggal || "";
+        editPertemuan.value = item.pertemuan || "";
+        editGuru.value = item.guru || "";
+        editJudul.value = item.judul || "";
+        editRingkasan.value = item.ringkasan || "";
+        editModal.classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+    });
+
+    const closeEdit = () => {
+      editModal.classList.remove("show");
+      document.body.style.overflow = "auto";
+    };
+
+    closeModal.addEventListener("click", closeEdit);
+    editModal.addEventListener("click", (e) => { if (e.target === editModal) closeEdit(); });
+
+    editForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = editKey.value;
+      const item = allData.find(d => d.key === key);
+      if (!item) return;
+
+      const guruName = item.guru || editGuru.value;
+      const expectedPassword = getGuruPassword(guruName);
+      if (!expectedPassword) {
+        alert(`Password untuk guru "${guruName}" belum terdaftar di database password_staf!`);
+        return;
+      }
+
+      const inputPass = prompt(`Konfirmasi Password Edit untuk (${guruName}):`);
+      if (inputPass === expectedPassword) {
+        try {
+          const bulanItem = item.bulan || (item.tanggal ? item.tanggal.substring(0, 7) : getBulanBerjalan());
+          const updatedPayload = {
+            ...item,
+            pertemuan: editPertemuan.value,
+            guru: editGuru.value,
+            judul: editJudul.value.trim(),
+            ringkasan: editRingkasan.value.trim()
+          };
+          delete updatedPayload.key;
+
+          const slotKey = buildSlotKey(item.tanggal, item.mapel, item.kelas, item.jamMasuk);
+          const res = await fetch(`${JURNAL_DB_URL}/.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              [`jurnal_kbm/${bulanItem}/${key}`]: updatedPayload,
+              [`slot_jurnal/${bulanItem}/${slotKey}/guru`]: updatedPayload.guru
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const idx = allData.findIndex(d => d.key === key);
+          if (idx !== -1) {
+            allData[idx] = { ...updatedPayload, key: key, bulan: bulanItem };
+            cachePerBulan[bulanItem] = allData;
+          }
+          updateDropdowns(allData);
+          filterAndRender(false);
+          closeEdit();
+          alert("Berhasil diperbarui!");
+        } catch (err) {
+          alert("Gagal memperbarui data: " + err.message);
+        }
+      } else if (inputPass !== null) {
+        alert("Gagal: Password salah.");
+      }
+    });
+
+    muatDataJurnal(false);
+  })();
+}
 
 let inputJurnalInitialized = false;
 function initInputJurnalView() {
