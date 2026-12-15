@@ -9249,27 +9249,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <span>Absensi KBM Santri Hari Ini</span>
     </div>
 
-    <!-- 2. Rekap Jurnal KBM -->
-    <div class="menu-item" onclick="switchMainView('rekap-jurnal', event)">
-      <span class="icon-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
-          <rect x="12" y="10" width="36" height="44" rx="6" fill="url(#gTeal)"/>
-          <rect x="17" y="14" width="27" height="36" rx="3" fill="url(#gPaper)"/>
-          <rect x="9" y="16" width="6" height="4" rx="2" fill="url(#gDark)"/>
-          <rect x="9" y="25" width="6" height="4" rx="2" fill="url(#gDark)"/>
-          <rect x="9" y="34" width="6" height="4" rx="2" fill="url(#gDark)"/>
-          <rect x="9" y="43" width="6" height="4" rx="2" fill="url(#gDark)"/>
-          <rect x="21" y="21" width="16" height="3" rx="1.5" fill="#0d9488"/>
-          <rect x="21" y="28" width="19" height="2.8" rx="1.4" fill="#cbd5e1"/>
-          <rect x="21" y="34" width="15" height="2.8" rx="1.4" fill="#cbd5e1"/>
-          <path d="M53 20L57 24L40 41L34 43L36 37L53 20Z" fill="url(#gOrg)"/>
-          <path d="M51 22L55 26" stroke="#ffedd5" stroke-width="2"/>
-        </svg>
-      </span>
-      <span>Rekap Jurnal KBM</span>
-    </div>
-
     <!-- 3. Cek Input Nilai Guru Mapel -->
     <div class="menu-item" onclick="window.open('https://6b06d5f8cb092c64271e6dbb--gilded-longma-b72764.netlify.app/', '_blank')">
       <span class="icon-3d" aria-hidden="true">
@@ -9467,23 +9446,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
         </svg>
       </span>
       <span>Identitas Guru</span>
-    </div>
-
-    <!-- 14. Cek Jurnal -->
-    <div class="menu-item" onclick="switchMainView('cek-jurnal', event)">
-      <span class="icon-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <ellipse cx="31" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
-          <path d="M9 17C9 14.8 10.8 13 13 13H28C30.2 13 32 14.8 32 17V47C30 45.2 27.5 44.5 24 44.5H13C10.8 44.5 9 42.7 9 40.5V17Z" fill="url(#gTeal)"/>
-          <path d="M53 17C53 14.8 51.2 13 49 13H34C31.8 13 30 14.8 30 17V47C32 45.2 34.5 44.5 38 44.5H49C51.2 44.5 53 42.7 53 40.5V17Z" fill="url(#gTealD)"/>
-          <path d="M12 16H27C29.2 16 31 17.5 31 19.8V43C29.2 41.5 27 41 24 41H12V16Z" fill="url(#gPaper)"/>
-          <path d="M50 16H35C32.8 16 31 17.5 31 19.8V43C32.8 41.5 35 41 38 41H50V16Z" fill="#f8fafc"/>
-          <path d="M16 23H26M16 28.5H26M16 34H24M36 23H45M36 28.5H45" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="46" cy="43" r="10.5" fill="url(#gGreen)"/>
-          <path d="M41.5 43L44.7 46.2L51 39.8" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span>Cek Jurnal</span>
     </div>
 
     <!-- 15. Buku Panduan -->
@@ -13169,7 +13131,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW 21: CEK JURNAL KBM ==================== -->
 <div id="view-cek-jurnal" class="spa-view">
 <div class="jurnal-nav-topbar">
-  <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+  <button type="button" class="jurnal-nav-back" onclick="switchMainView('kbm', event)">← KBM</button>
   <div class="jurnal-nav-pills">
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('input-jurnal', event)">Input Jurnal</button>
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('rekap-jurnal', event)">Rekap Jurnal</button>
@@ -13214,7 +13176,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: REKAP JURNAL KBM ==================== -->
 <div id="view-rekap-jurnal" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kbm', event)">← KBM</button>
     <div class="jurnal-nav-pills">
       <button type="button" class="jurnal-nav-pill" onclick="switchMainView('input-jurnal', event)">Input Jurnal</button>
       <button type="button" class="jurnal-nav-pill" onclick="switchMainView('cek-jurnal', event)">Cek Jurnal</button>
@@ -15207,25 +15169,29 @@ body.full-page-view #view-monitoring-ujian .wrap {
     let adzanInitialized = false;
     let audioInitialized = false;
 
-    try {
-        if (!history.state || (!history.state.spaView && !history.state.izyGame)) {
-            history.replaceState({ spaView: 'home' }, '');
-        }
-    } catch (e) {}
-
-    window.addEventListener('popstate', function(e) {
-        if (e.state && e.state.izyGame) return;
-        const target = (e.state && e.state.spaView) ? e.state.spaView : 'home';
-        if (window.currentMainView !== target) {
+    function syncViewFromHash() {
+        const h = window.location.hash || '';
+        if (h.startsWith('#game-')) return;
+        const target = h.startsWith('#menu-') ? h.slice(6) : 'home';
+        if (target && document.getElementById('view-' + target) && window.currentMainView !== target) {
             switchMainView(target, null, true);
         }
+    }
+
+    window.addEventListener('hashchange', syncViewFromHash);
+    window.addEventListener('popstate', function(e) {
+        if (e.state && e.state.izyGame) return;
+        syncViewFromHash();
     });
 
     function switchMainView(viewName, event, skipHistory) {
         if (event) event.preventDefault();
         const prevView = window.currentMainView || 'home';
         if (!skipHistory && viewName && viewName !== prevView) {
-            try { history.pushState({ spaView: viewName }, ''); } catch (e) {}
+            const targetHash = viewName === 'home' ? '#menu-home' : '#menu-' + viewName;
+            if (window.location.hash !== targetHash) {
+                window.location.hash = targetHash;
+            }
         }
         window.currentMainView = viewName;
         const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
