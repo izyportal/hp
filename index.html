@@ -25196,7 +25196,7 @@ function initInputJurnalView() {
       document.getElementById("ijInputPass").addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
               e.preventDefault();
-              verifikasiLaluSimpan();
+              window.ij_verifikasiLaluSimpan();
           }
       });
 
@@ -25538,7 +25538,7 @@ function initInputJurnalView() {
         if (judulDropdownOpen && judulWrapper && !judulWrapper.contains(e.target)) tutupJudulDropdown();
     }, { passive: true });
 
-    window.ij_klikLuarModal = function(e) { if (e.target.id === 'modalPassword') tutupModal(); };
+    window.ij_klikLuarModal = function(e) { if (e.target.id === 'modalPassword') window.ij_tutupModal(); };
     window.ij_toggleLihatPass = function() {
         const inp = document.getElementById("ijInputPass");
         const ico = document.getElementById('iconEyePass');
@@ -25557,7 +25557,7 @@ function initInputJurnalView() {
         if (ico) ico.className = 'fas fa-eye';
     };
 
-    window.ij_klikLuarError = function(e) { if (e.target.id === 'toastErrorOverlay') tutupError(); };
+    window.ij_klikLuarError = function(e) { if (e.target.id === 'toastErrorOverlay') window.ij_tutupError(); };
     window.ij_tutupError = function() {
         const overlay = document.getElementById('toastErrorOverlay');
         overlay.classList.remove('active');
@@ -25761,10 +25761,10 @@ function initInputJurnalView() {
         }
 
         if (dbPass && inputPass === dbPass) {
-            tutupModal();
+            window.ij_tutupModal();
             eksekusiSimpanFirebase();
         } else {
-            tutupModal();
+            window.ij_tutupModal();
             tampilkanError('Password yang Anda masukkan <b>SALAH</b>!<br>Pastikan huruf besar/kecil sesuai dan tidak ada spasi tambahan.');
         }
     };
