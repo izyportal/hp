@@ -5601,9 +5601,11 @@ body.full-page-view #view-monitoring-ujian .wrap {
  
  
 #view-ranking-kelas { min-height: calc(100vh - 80px); }
-#view-ranking-kelas .header { position: relative; padding-left: 74px; padding-right: 74px; }
+#view-ranking-kelas .header { position: relative; padding: 42px 10px 16px; }
+#view-ranking-kelas .header h1 { font-size: clamp(14px, 4.2vw, 17px); white-space: nowrap; }
+#view-ranking-kelas .header p { font-size: clamp(9.5px, 2.7vw, 11.5px); white-space: nowrap; letter-spacing: 0.2px; }
 #view-ranking-kelas .rk-back-btn {
-    position: absolute; left: 10px; top: 14px; background: rgba(255,255,255,0.18);
+    position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.18);
     border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 8px;
     padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
 }
@@ -7385,46 +7387,44 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 #view-khotib {
       font-family: 'Poppins', "Segoe UI", Tahoma, sans-serif;
-      background: var(--tosca-bg);
+      background: #ffffff;
       margin: 0;
-      padding: 30px 15px;
+      padding: 0 0 85px;
       color: var(--text-color);
     }
 
 #view-khotib .container {
-      max-width: 900px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
       background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 150, 136, 0.1);
-      /* Padding atas diubah menjadi 0 agar menyatu dengan background H1 */
-      padding: 0 30px 30px 30px; 
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0 12px 24px 12px;
+      box-sizing: border-box;
     }
 
 #view-khotib h1 {
       text-align: center;
       color: var(--tosca-dark);
-      /* Menarik background putih hingga ke ujung padding container */
-      margin: 0 -30px; 
-      /* Mengganti margin-top/bottom sebelumnya menjadi padding */
-      padding: 30px 30px 25px 30px; 
-      font-size: 20px;
+      margin: 0 -12px;
+      padding: 14px 12px 12px 12px;
+      font-size: clamp(13.5px, 3.8vw, 18px);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      line-height: 1.4;
-      
-      /* --- PERINTAH KUNCI JUDUL (STICKY) --- */
+      letter-spacing: 0.4px;
+      line-height: 1.3;
+      white-space: nowrap;
       position: sticky;
       top: 0;
       background-color: #ffffff;
       z-index: 20;
-      border-radius: 12px 12px 0 0;
+      border-radius: 0;
     }
 
 #view-khotib h1 i {
       color: var(--tosca-main);
-      margin-right: 8px;
+      margin-right: 6px;
     }
 
 #view-khotib table {
@@ -7438,7 +7438,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-khotib th, #view-khotib td {
       border: none;
       border-bottom: 1px solid var(--tosca-light);
-      padding: 12px 15px;
+      padding: 9px 8px;
     }
 
 #view-khotib tr:last-child td {
@@ -7450,17 +7450,15 @@ body.full-page-view #view-monitoring-ujian .wrap {
       color: white;
       text-align: center;
       font-weight: 600;
-      font-size: 16px;
-      
-      /* --- PERINTAH KUNCI HEADER TABEL (STICKY) --- */
+      font-size: 13px;
+      white-space: nowrap;
       position: sticky;
-      /* Top diset 82px menyesuaikan tinggi keseluruhan H1 di desktop */
-      top: 82px; 
+      top: 44px;
       z-index: 10;
     }
 
 #view-khotib td {
-      font-size: 15px;
+      font-size: 12.5px;
       vertical-align: middle;
       color: var(--tosca-dark);
     }
@@ -7477,36 +7475,39 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-khotib td:nth-child(1) {
       text-align: center;
       font-weight: 600;
-      width: 40px;
+      width: 28px;
+      white-space: nowrap;
     }
 
 #view-khotib td:nth-child(2) {
       text-align: center;
       font-weight: 600;
-      width: 120px;
+      width: 1%;
+      white-space: nowrap;
     }
 
 #view-khotib td:nth-child(3) {
       text-align: left;
       font-weight: 500;
+      white-space: nowrap;
     }
 
 #view-khotib .button-container {
       text-align: center;
-      margin-top: 30px;
+      margin-top: 24px;
     }
 
 #view-khotib .btn-materi {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 11px 22px;
       background-color: var(--tosca-main);
       color: #ffffff;
       text-decoration: none;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
       transition: all 0.3s ease;
       border: none;
     }
@@ -7517,39 +7518,38 @@ body.full-page-view #view-monitoring-ujian .wrap {
       box-shadow: 0 4px 12px rgba(0, 150, 136, 0.3);
     }
 
-#view-khotib /* --- PENGATURAN KHUSUS LAYAR HP (MOBILE) --- */
-    @media (max-width: 768px) {
-      #view-khotib { 
-        padding: 0; 
-        background: #ffffff; 
+/* --- PENGATURAN KHUSUS LAYAR HP (MOBILE) --- */
+@media (max-width: 768px) {
+      #view-khotib {
+        padding: 0 0 85px;
+        background: #ffffff;
       }
-      .container { 
-        padding: 0 4px 15px 4px; 
-        box-shadow: none; 
+      #view-khotib .container {
+        padding: 0 4px 16px 4px;
+        box-shadow: none;
         border-radius: 0;
       }
-      h1 { 
-        font-size: 15px; 
-        margin: 0 -4px; 
-        padding: 15px 4px 20px 4px; /* Penyesuaian jarak H1 untuk HP */
+      #view-khotib h1 {
+        font-size: 13.5px;
+        margin: 0 -4px;
+        padding: 12px 4px;
         border-radius: 0;
       }
-      th, td { 
-        padding: 10px 4px; 
-        font-size: 13.5px; 
+      #view-khotib th, #view-khotib td {
+        padding: 8px 4px;
+        font-size: 11px;
       }
-      th {
-        /* Top diset 55px menyesuaikan tinggi H1 baru di layar HP */
-        top: 55px; 
+      #view-khotib th {
+        font-size: 11.5px;
+        top: 41px;
       }
-      td:nth-child(1) { 
-        width: 25px; 
+      #view-khotib td:nth-child(1) {
+        width: 22px;
       }
-      td:nth-child(2) { 
-        width: 80px; 
-        white-space: nowrap; 
+      #view-khotib td:nth-child(2), #view-khotib td:nth-child(3) {
+        white-space: nowrap;
       }
-    }
+}
 
 @media print {
 #view-khotib { background: #fff; padding: 0; }
@@ -13094,7 +13094,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <div id="view-ranking-kelas" class="spa-view">
 <div class="header">
     <button type="button" class="rk-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <h1>PERINGKAT KELAS SANTRI IZY</h1>
+    <h1>PERINGKAT KELAS SANTRI</h1>
     <p>PONDOK PESANTREN IBNUL JAUZY - LANGKAT</p>
     <div class="badge-tp">SEMESTER GANJIL - TP. 2026/2027</div>
 </div>
