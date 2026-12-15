@@ -8558,6 +8558,162 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-rekap-jurnal .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+
+/* === VIEW: IDENTITAS SANTRI & GURU === */
+#view-identitas {
+  --tosca: #0f9d9a; --tosca-light: #e6f6f6; --bg: #f8fafc; --text: #334155;
+  background-color: var(--bg); color: var(--text); min-height: 100vh; padding: 0 0 90px;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+#view-identitas * { box-sizing: border-box; }
+#view-identitas .id-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; background: linear-gradient(135deg, #008080, #00695c);
+  color: #fff; position: sticky; top: 0; z-index: 60;
+  box-shadow: 0 2px 8px rgba(0, 105, 92, 0.18);
+}
+#view-identitas .id-back-btn {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.42);
+  color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 11.5px;
+  font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#view-identitas .id-tab-group { display: flex; gap: 6px; }
+#view-identitas .id-tab-btn {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+  color: #fff; padding: 5px 14px; border-radius: 8px; font-size: 12px;
+  font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+#view-identitas .id-tab-btn.active { background: #fff; color: #00695c; border-color: #fff; }
+#view-identitas .id-panel { display: none; }
+#view-identitas .id-panel.active { display: block; }
+#view-identitas .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 16px; }
+#view-identitas .results-header { margin-bottom: 14px; text-align: center; }
+#view-identitas .results-header h1 { font-size: 18px; font-weight: 800; color: var(--tosca); margin: 0; }
+#view-identitas .results-header p { color: #94a3b8; font-size: 11px; font-weight: 600; margin: 4px 0 0; }
+#view-identitas .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+#view-identitas .stat-box { background: white; padding: 12px; border-radius: 14px; display: flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0; cursor: pointer; transition: transform 0.15s; }
+#view-identitas .stat-box:active { transform: scale(0.98); }
+#view-identitas .stat-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+#view-identitas .stat-box.total .stat-icon { background: var(--tosca-light); color: var(--tosca); }
+#view-identitas .stat-box.yatim .stat-icon { background: #fee2e2; color: #ef4444; }
+#view-identitas .stat-box.menikah .stat-icon { background: #e0e7ff; color: #4f46e5; }
+#view-identitas .stat-info h3 { font-size: 15px; font-weight: 800; margin: 0; }
+#view-identitas .stat-info p { font-size: 10px; color: #64748b; font-weight: 600; margin: 0; }
+#view-identitas .search-container { position: relative; margin-bottom: 14px; }
+#view-identitas .search-container i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 12px; }
+#view-identitas .search-container input { padding: 10px 14px 10px 36px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13px; width: 100%; outline: none; background: white; }
+#view-identitas .search-container input:focus { border-color: var(--tosca); }
+#view-identitas .accordion-list { display: flex; flex-direction: column; gap: 8px; }
+#view-identitas .accordion-item { background: white; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; }
+#view-identitas .accordion-header { padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+#view-identitas .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--tosca-light); color: var(--tosca); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+#view-identitas .header-info { flex: 1; min-width: 0; }
+#view-identitas .header-info h3 { font-size: 13px; font-weight: 700; color: #1e293b; margin: 0; }
+#view-identitas .umur-normal { font-size: 10.5px; color: #64748b; font-weight: 500; margin: 2px 0 0; }
+#view-identitas .umur-ultah { font-size: 11px; color: #ef4444; font-weight: 700; display: flex; align-items: center; gap: 4px; margin: 2px 0 0; }
+#view-identitas .text-danger { color: #ef4444; }
+#view-identitas .arrow-icon { color: #94a3b8; font-size: 10px; transition: 0.2s; }
+#view-identitas .accordion-item.active .arrow-icon { transform: rotate(180deg); color: var(--tosca); }
+#view-identitas .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; background: #fafafa; }
+#view-identitas .accordion-item.active .accordion-content { max-height: 1200px; border-top: 1px solid #f1f5f9; }
+#view-identitas .content-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+#view-identitas .detail-block { display: flex; font-size: 12px; color: #334155; align-items: flex-start; line-height: 1.4; }
+#view-identitas .detail-block.vertical { flex-direction: column; gap: 4px; }
+#view-identitas .detail-block .label-status { width: 125px; padding-left: 4px; color: #475569; font-weight: 500; font-size: 12px; flex-shrink: 0; }
+#view-identitas .semicolon-status { width: 15px; color: #475569; flex-shrink: 0; text-align: center; font-weight: 500; font-size: 12px; }
+#view-identitas .value-status { color: #334155; flex: 1; font-weight: 500; font-size: 12px; }
+#view-identitas .section-title { font-size: 10px; color: var(--tosca); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; width: 100%; }
+#view-identitas .nested-list { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+#view-identitas .nested-row { display: flex; align-items: flex-start; font-size: 12px; line-height: 1.4; }
+#view-identitas .nested-row .sub-label { width: 120px; color: #475569; padding-left: 4px; flex-shrink: 0; font-weight: 500; }
+#view-identitas .nested-row .semicolon { width: 15px; color: #475569; flex-shrink: 0; text-align: center; font-weight: 500; }
+#view-identitas .nested-row .sub-value { color: #334155; flex: 1; font-weight: 500; }
+#view-identitas .id-loading { text-align: center; padding: 20px; color: #64748b; font-size: 12px; font-weight: 600; }
+
+/* === VIEW: NILAI RATA-RATA AKADEMIK === */
+#view-nilai-rata-akademik {
+  --tosca: #008080; --tosca-dark: #005a5a; --bg: #f4f7f6; --gold-bg: #fffbeb; --gold-text: #d4af37;
+  font-family: 'Inter', sans-serif; background: var(--bg); min-height: 100vh; padding-bottom: 90px; color: #333;
+}
+#view-nilai-rata-akademik * { box-sizing: border-box; }
+#view-nilai-rata-akademik .header {
+  position: relative; background: linear-gradient(135deg, var(--tosca), var(--tosca-dark));
+  color: white; padding: 42px 10px 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+#view-nilai-rata-akademik .nra-back-btn {
+  position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 8px;
+  padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+#view-nilai-rata-akademik .header h1 { margin: 0; font-size: clamp(13px, 3.9vw, 17px); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 800; white-space: nowrap; }
+#view-nilai-rata-akademik .header p { margin: 4px 0 0; font-size: clamp(9.5px, 2.7vw, 11.5px); opacity: 0.85; white-space: nowrap; }
+#view-nilai-rata-akademik .header .badge-tp { background: white; color: var(--tosca-dark); display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; margin-top: 6px; }
+#view-nilai-rata-akademik .container { width: 100%; max-width: 100%; padding: 12px 8px; margin: auto; }
+#view-nilai-rata-akademik .card-kelas { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.04); width: 100%; }
+#view-nilai-rata-akademik .card-header-kelas { padding: 12px; font-weight: 700; font-size: 13px; color: white; background: var(--tosca-dark); text-align: center; text-transform: uppercase; letter-spacing: 0.5px; }
+#view-nilai-rata-akademik table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+#view-nilai-rata-akademik th { background: #f8faf9; color: #666; padding: 9px 4px; text-align: center; font-size: 10px; text-transform: uppercase; border-bottom: 1px solid #eee; }
+#view-nilai-rata-akademik td { padding: 10px 4px; border-bottom: 1px solid #eee; text-align: center; vertical-align: middle; }
+#view-nilai-rata-akademik .col-rank { width: 14%; font-weight: 800; color: #666; }
+#view-nilai-rata-akademik .col-nama { width: 50%; text-align: left; font-weight: 600; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-nilai-rata-akademik .col-jumlah { width: 18%; color: #444; font-size: 11px; }
+#view-nilai-rata-akademik .col-rata { width: 18%; font-weight: bold; background: #f0f8f8; color: var(--tosca-dark); font-size: 11px; }
+#view-nilai-rata-akademik .sub-kelas { display: block; font-size: 9.5px; color: #888; font-weight: normal; margin-top: 2px; text-transform: capitalize; }
+#view-nilai-rata-akademik tr:nth-child(1) { background-color: var(--gold-bg); }
+#view-nilai-rata-akademik tr:nth-child(1) .col-rank { color: var(--gold-text); font-size: 13px; }
+#view-nilai-rata-akademik tr:nth-child(2) .col-rank { color: #aaa9ad; }
+#view-nilai-rata-akademik tr:nth-child(3) .col-rank { color: #b08d57; }
+#view-nilai-rata-akademik tr:last-child td { border-bottom: none; }
+#view-nilai-rata-akademik .loading { padding: 50px 10px; text-align: center; color: #666; font-size: 13px; font-weight: 600; }
+#view-nilai-rata-akademik .empty-row { padding: 25px 10px; text-align: center; color: #999; font-style: italic; font-size: 12px; }
+
+/* === VIEW: JADWAL MAPEL === */
+#view-mapel {
+  --tosca-dark: #00695c; --tosca-mid: #00897b; --tosca-light: #e0f2f1; --tosca-accent: #b2dfdb; --white: #ffffff; --text-main: #334155;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4fbfb; min-height: 100vh; padding-bottom: 90px; color: var(--text-main); font-size: 12px;
+}
+#view-mapel * { box-sizing: border-box; }
+#view-mapel .nav-container {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  background-color: var(--tosca-dark); padding: 10px 10px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+#view-mapel .mp-back-btn {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4);
+  color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#view-mapel .mp-btn-group { display: flex; gap: 5px; flex: 1; justify-content: flex-end; }
+#view-mapel .nav-btn {
+  background: none; border: 1.5px solid var(--tosca-accent); color: var(--tosca-accent);
+  padding: 6px 12px; cursor: pointer; font-weight: bold; border-radius: 0; transition: all 0.25s; font-size: 11.5px; white-space: nowrap;
+}
+#view-mapel .nav-btn.active { background-color: var(--tosca-accent); color: var(--tosca-dark); }
+#view-mapel .container { padding: 16px 10px; max-width: 900px; margin: 0 auto; }
+#view-mapel .schedule-section { display: none; }
+#view-mapel .schedule-section.active { display: block; }
+#view-mapel h2 {
+  color: var(--tosca-dark); text-align: center; margin: 0 0 16px; font-size: 16px;
+  text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--tosca-accent); padding-bottom: 8px;
+}
+#view-mapel details { margin-bottom: 10px; background: var(--white); border: 1px solid var(--tosca-accent); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+#view-mapel summary {
+  font-weight: bold; font-size: 13.5px; cursor: pointer; padding: 11px 14px;
+  background-color: var(--tosca-light); color: var(--tosca-dark); list-style: none;
+  display: flex; justify-content: space-between; align-items: center; outline: none;
+}
+#view-mapel summary::after { content: '▼'; font-size: 10px; transition: 0.3s; }
+#view-mapel details[open] summary::after { transform: rotate(180deg); }
+#view-mapel table { width: 100%; border-collapse: collapse; background: white; }
+#view-mapel th, #view-mapel td { padding: 10px 8px; text-align: left; font-size: 11.5px; border-bottom: 1px solid #f1f5f9; }
+#view-mapel th { background-color: var(--tosca-mid); color: var(--white); text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.4px; }
+#view-mapel tr:nth-child(even) { background-color: #fafcfc; }
+#view-mapel .class-separator td { border-top: 2px solid var(--tosca-mid) !important; }
+#view-mapel .col-kelas { font-weight: 800; color: var(--tosca-dark); text-align: center; }
+#view-mapel .col-mapel { font-weight: 700; color: var(--tosca-dark); }
+#view-mapel .footer { text-align: center; padding: 16px; font-size: 11px; color: #999; }
+#view-mapel .loading-text { text-align: center; padding: 28px; color: var(--tosca-mid); font-weight: bold; }
+
 </style>
 </head>
 <body>
@@ -9287,7 +9443,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 5. Mapel -->
-    <div class="menu-item" onclick="window.open('https://6b1aba98b04f522319896b5f--chipper-crostata-0f6142.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('mapel', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.8" fill="#0f172a" opacity="0.14"/>
@@ -9393,7 +9549,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 11. Nilai Rata" Akademik -->
-    <div class="menu-item" onclick="window.open('https://6b06d05a725a2093b7be1acd--vocal-mooncake-73fa4c.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('nilai-rata-akademik', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
@@ -9430,7 +9586,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 13. Identitas Guru -->
-    <div class="menu-item" onclick="window.open('https://6b1ab818ec6b8992a8b599b6--stunning-pastelito-1bb4cb.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('identitas', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9445,7 +9601,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <rect x="35" y="40.5" width="8" height="2.6" rx="1.3" fill="#cbd5e1"/>
         </svg>
       </span>
-      <span>Identitas Guru</span>
+      <span>Identitas</span>
     </div>
 
     <!-- 15. Buku Panduan -->
@@ -9493,25 +9649,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
         </svg>
       </span>
       <span>Data Alumni</span>
-    </div>
-
-    <!-- 18. Identitas Santri -->
-    <div class="menu-item" onclick="window.open('https://6b1ab7674e4060c21337816a--chic-horse-15bf21.netlify.app/', '_blank')">
-      <span class="icon-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <ellipse cx="32" cy="56" rx="23" ry="3.5" fill="#0f172a" opacity="0.14"/>
-          <rect x="6" y="14" width="52" height="36" rx="9" fill="url(#gTeal)"/>
-          <rect x="9" y="21" width="46" height="26" rx="6" fill="url(#gPaper)"/>
-          <circle cx="21" cy="31" r="5" fill="url(#gSkin)"/>
-          <path d="M16 28.5C16 26.2 18.2 25 21 25C23.8 25 26 26.2 26 28.5Z" fill="#ffffff"/>
-          <path d="M14 43C14 38.8 17 37 21 37C25 37 28 38.8 28 43Z" fill="url(#gTeal)"/>
-          <rect x="32" y="27" width="18" height="3.2" rx="1.6" fill="#0f766e"/>
-          <rect x="32" y="33.5" width="14" height="2.8" rx="1.4" fill="#94a3b8"/>
-          <rect x="32" y="39" width="10" height="2.8" rx="1.4" fill="url(#gGold)"/>
-          <rect x="46" y="37" width="5" height="5" rx="1.5" fill="url(#gOrg)"/>
-        </svg>
-      </span>
-      <span>Identitas Santri</span>
     </div>
 
   </div>
@@ -13246,6 +13383,121 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: IDENTITAS SANTRI & GURU ==================== -->
+<div id="view-identitas" class="spa-view">
+  <div class="id-topbar">
+    <button type="button" class="id-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <div class="id-tab-group">
+      <button type="button" id="id_btnSantri" class="id-tab-btn active" onclick="id_switchTab('santri')">Santri</button>
+      <button type="button" id="id_btnGuru" class="id-tab-btn" onclick="id_switchTab('guru')">Guru</button>
+    </div>
+  </div>
+
+  <!-- TAB SANTRI -->
+  <div id="id_panelSantri" class="id-panel active">
+    <div class="container">
+      <div class="results-header">
+        <h1>Biodata & Identitas Santri</h1>
+        <p>Pondok Pesantren Ibnul Jauzy - Kab. Langkat</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box total" onclick="id_showAllSantri()">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><h3 id="id_totalSantri">-</h3><p>Total Santri</p></div>
+        </div>
+        <div class="stat-box yatim" onclick="id_filterYatim()">
+          <div class="stat-icon"><i class="fas fa-heart"></i></div>
+          <div class="stat-info"><h3 id="id_totalYatim">-</h3><p>Anak Yatim</p></div>
+        </div>
+      </div>
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="id_searchSantri" placeholder="Cari nama atau alamat...">
+      </div>
+      <div id="id_santriListContainer" class="accordion-list"></div>
+      <div id="id_loadingSantri" class="id-loading"><i class="fas fa-spinner fa-spin"></i> Tunggu Sebentar..</div>
+    </div>
+  </div>
+
+  <!-- TAB GURU -->
+  <div id="id_panelGuru" class="id-panel">
+    <div class="container">
+      <div class="results-header">
+        <h1>Identitas Pendidik & Pengasuh</h1>
+        <p>PONDOK PESANTREN IBNUL JAUZY</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box total" onclick="id_showAllGuru()">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><h3 id="id_totalStaf">-</h3><p>Total Ustadz</p></div>
+        </div>
+        <div class="stat-box menikah" onclick="id_filterMenikah()">
+          <div class="stat-icon"><i class="fas fa-ring"></i></div>
+          <div class="stat-info"><h3 id="id_totalMenikah">-</h3><p>Sudah Menikah</p></div>
+        </div>
+      </div>
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="id_searchGuru" placeholder="Cari nama ustadz atau alamat...">
+      </div>
+      <div id="id_stafListContainer" class="accordion-list"></div>
+      <div id="id_loadingGuru" class="id-loading"><i class="fas fa-spinner fa-spin"></i> Memuat Data...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: NILAI RATA-RATA AKADEMIK ==================== -->
+<div id="view-nilai-rata-akademik" class="spa-view">
+  <div class="header">
+    <button type="button" class="nra-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <h1>NILAI RATA" AKADEMIK SANTRI IZY</h1>
+    <p>PONDOK PESANTREN IBNUL JAUZY - LANGKAT</p>
+    <div class="badge-tp">SEMESTER GANJIL - TP. 2026/2027</div>
+  </div>
+  <div class="container">
+    <div id="nra_loadingState" class="loading">Mengkalkulasi Juara Umum Seluruh Kelas...</div>
+    <div id="nra_mainContent" style="display: none;">
+      <div class="card-kelas">
+        <div class="card-header-kelas">DAFTAR GABUNGAN NILAI RATA-RATA</div>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-rank">Rank</th>
+              <th class="col-nama">Nama Santri</th>
+              <th class="col-jumlah">Jumlah</th>
+              <th class="col-rata">Rata"</th>
+            </tr>
+          </thead>
+          <tbody id="nra_tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: JADWAL MAPEL ==================== -->
+<div id="view-mapel" class="spa-view">
+  <div class="nav-container">
+    <button type="button" class="mp-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <div class="mp-btn-group">
+      <button type="button" class="nav-btn active" onclick="mp_switchTab('mp_putra', this)">PUTRA</button>
+      <button type="button" class="nav-btn" onclick="mp_switchTab('mp_putri', this)">PUTRI</button>
+      <button type="button" class="nav-btn" onclick="mp_kirimWA()">DOWNLOAD</button>
+    </div>
+  </div>
+  <div class="container">
+    <div id="mp_putra" class="schedule-section active">
+      <h2>JADWAL PELAJARAN PUTRA</h2>
+      <div id="mp_kontenPutra"><div class="loading-text">Memuat jadwal dari database...</div></div>
+    </div>
+    <div id="mp_putri" class="schedule-section">
+      <h2>JADWAL PELAJARAN PUTRI</h2>
+      <div id="mp_kontenPutri"><div class="loading-text">Memuat jadwal dari database...</div></div>
+    </div>
+    <div class="footer">&copy; 2026 Sistem Jadwal Terpadu</div>
+  </div>
+</div>
+
 <div id="view-ranking-kelas" class="spa-view">
 <div class="header">
     <button type="button" class="rk-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
@@ -15194,7 +15446,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -15263,6 +15515,12 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initInputJurnalView();
         } else if (viewName === 'rekap-jurnal') {
             initRekapJurnalView();
+        } else if (viewName === 'identitas') {
+            initIdentitasView();
+        } else if (viewName === 'nilai-rata-akademik') {
+            initNilaiRataAkademikView();
+        } else if (viewName === 'mapel') {
+            initMapelView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -25197,6 +25455,554 @@ Ustadz/ah, saya mau tanya tentang :
 
 <script>
 
+
+
+let identitasInitialized = false;
+async function initIdentitasView() {
+  if (identitasInitialized) return;
+  identitasInitialized = true;
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri",
+    storageBucket: "data-guru-santri.firebasestorage.app",
+    messagingSenderId: "35617025202",
+    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
+  };
+  const app = initializeApp(firebaseConfig, "identitasGabunganApp");
+  const db = getDatabase(app);
+
+  let masterSantri = [];
+  let masterGuru = [];
+
+  function formatTanggal(tgl) {
+    if (!tgl) return "-";
+    const d = new Date(tgl);
+    if (isNaN(d.getTime())) return "-";
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function hitungUmurDanStatusUltah(tglLahir) {
+    if (!tglLahir) return { teks: "-", isUltah: false };
+    const lahir = new Date(tglLahir);
+    const sekarang = new Date();
+    if (isNaN(lahir.getTime())) return { teks: "-", isUltah: false };
+    let umur = sekarang.getFullYear() - lahir.getFullYear();
+    const bulanDiff = sekarang.getMonth() - lahir.getMonth();
+    const tanggalDiff = sekarang.getDate() - lahir.getDate();
+    if (bulanDiff < 0 || (bulanDiff === 0 && tanggalDiff < 0)) umur--;
+    const isUltah = (lahir.getMonth() === sekarang.getMonth()) && (lahir.getDate() === sekarang.getDate());
+    return { teks: `${umur} Tahun`, isUltah };
+  }
+
+  window.id_toggleAccordion = function(element) {
+    const item = element.parentElement;
+    const list = item.parentElement;
+    const isOpen = item.classList.contains("active");
+    if (list) list.querySelectorAll(".accordion-item").forEach(el => el.classList.remove("active"));
+    if (!isOpen) item.classList.add("active");
+  };
+
+  window.id_switchTab = function(tab) {
+    const isSantri = tab === 'santri';
+    document.getElementById('id_panelSantri').classList.toggle('active', isSantri);
+    document.getElementById('id_panelGuru').classList.toggle('active', !isSantri);
+    document.getElementById('id_btnSantri').classList.toggle('active', isSantri);
+    document.getElementById('id_btnGuru').classList.toggle('active', !isSantri);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  function renderSantri(dataArray) {
+    const listContainer = document.getElementById("id_santriListContainer");
+    listContainer.innerHTML = "";
+    dataArray.forEach((santri, index) => {
+      const infoUmur = hitungUmurDanStatusUltah(santri.tglLahir);
+      const kelasWarnaUmur = infoUmur.isUltah ? "umur-ultah" : "umur-normal";
+      const ikonUltah = infoUmur.isUltah ? ' <i class="fas fa-birthday-cake text-danger animate-bounce"></i>' : '';
+      const card = document.createElement("div");
+      card.className = "accordion-item";
+      card.innerHTML = `
+        <div class="accordion-header" onclick="id_toggleAccordion(this)">
+          <div class="avatar">${index + 1}</div>
+          <div class="header-info">
+            <h3>${santri.namaSantri || '-'}</h3>
+            <p class="${kelasWarnaUmur}">Umur Sekarang : ${infoUmur.teks}${ikonUltah}</p>
+          </div>
+          <i class="fas fa-chevron-down arrow-icon"></i>
+        </div>
+        <div class="accordion-content">
+          <div class="content-body">
+            <div class="detail-block vertical">
+              <span class="label section-title">Identitas</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- No. KK</span><span class="semicolon">:</span><span class="sub-value">${santri.kk || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- NIK Santri</span><span class="semicolon">:</span><span class="sub-value">${santri.nik || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- NIS</span><span class="semicolon">:</span><span class="sub-value">${santri.nis || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- NISN</span><span class="semicolon">:</span><span class="sub-value">${santri.nisn || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- No. KIP</span><span class="semicolon">:</span><span class="sub-value">${santri.kip || '-'}</span></div>
+              </div>
+            </div>
+            <div class="detail-block vertical">
+              <span class="label section-title">Tempat & T. Lahir</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- Tempat Lahir</span><span class="semicolon">:</span><span class="sub-value">${santri.tempatLahir || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Tanggal Lahir</span><span class="semicolon">:</span><span class="sub-value">${formatTanggal(santri.tglLahir)}</span></div>
+                <div class="nested-row"><span class="sub-label">- Jenis Kelamin</span><span class="semicolon">:</span><span class="sub-value">${santri.kelamin || '-'}</span></div>
+              </div>
+            </div>
+            <div class="detail-block vertical">
+              <span class="label section-title">Pendidikan & Pondok</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- Sekolah Asal</span><span class="semicolon">:</span><span class="sub-value">${santri.sekolahAsal || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- NPSN. Sekolah Asal</span><span class="semicolon">:</span><span class="sub-value">${santri.npsnAsal || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- No. Ijazah</span><span class="semicolon">:</span><span class="sub-value">${santri.ijazah || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Masuk Di Kelas</span><span class="semicolon">:</span><span class="sub-value">${santri.kelasDiterima ? 'Kelas ' + santri.kelasDiterima : '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Sekarang Kelas</span><span class="semicolon">:</span><span class="sub-value">${santri.sekarangKelas ? 'Kelas ' + santri.sekarangKelas : '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Status Santri</span><span class="semicolon">:</span><span class="sub-value">${santri.statusSantri || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Pada Tanggal</span><span class="semicolon">:</span><span class="sub-value">${formatTanggal(santri.tglDiterima)}</span></div>
+              </div>
+            </div>
+            <div class="detail-block vertical">
+              <span class="label section-title">Alamat</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- Jalan</span><span class="semicolon">:</span><span class="sub-value">${santri.jalan || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Desa</span><span class="semicolon">:</span><span class="sub-value">${santri.desa || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Kode Pos</span><span class="semicolon">:</span><span class="sub-value">${santri.pos || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Kecamatan</span><span class="semicolon">:</span><span class="sub-value">${santri.kecamatan || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Kabupaten</span><span class="semicolon">:</span><span class="sub-value">${santri.kabupaten || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Provinsi</span><span class="semicolon">:</span><span class="sub-value">${santri.provinsi || '-'}</span></div>
+              </div>
+            </div>
+            <div class="detail-block vertical">
+              <span class="label section-title">Orang Tua / Wali</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- Nama Ayah</span><span class="semicolon">:</span><span class="sub-value">${santri.namaAyah || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Pekerjaan Ayah</span><span class="semicolon">:</span><span class="sub-value">${santri.kerjaAyah || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- No. HP Ayah</span><span class="semicolon">:</span><span class="sub-value">${santri.hpAyah || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Nama Ibu</span><span class="semicolon">:</span><span class="sub-value">${santri.namaIbu || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Pekerjaan Ibu</span><span class="semicolon">:</span><span class="sub-value">${santri.kerjaIbu || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- No. HP Ibu</span><span class="semicolon">:</span><span class="sub-value">${santri.hpIbu || '-'}</span></div>
+              </div>
+            </div>
+            <div class="detail-block" style="margin-top: 2px;">
+              <span class="label-status">- Status Yatim</span>
+              <span class="semicolon-status">:</span>
+              <span class="value-status">${santri.statusYatim || 'Tidak Yatim'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      listContainer.appendChild(card);
+    });
+  }
+
+  function renderGuru(dataArray) {
+    const listContainer = document.getElementById("id_stafListContainer");
+    listContainer.innerHTML = "";
+    dataArray.forEach((staf, index) => {
+      const infoUmur = hitungUmurDanStatusUltah(staf.tglLahir);
+      const kelasWarnaUmur = infoUmur.isUltah ? "umur-ultah" : "umur-normal";
+      const ikonUltah = infoUmur.isUltah ? ' <i class="fas fa-birthday-cake text-danger animate-bounce"></i>' : '';
+      let statusKawinTeks = "-";
+      if (staf.statusKawin === "Sudah") statusKawinTeks = "Sudah Menikah";
+      if (staf.statusKawin === "Belum") statusKawinTeks = "Belum Menikah";
+      const card = document.createElement("div");
+      card.className = "accordion-item";
+      card.innerHTML = `
+        <div class="accordion-header" onclick="id_toggleAccordion(this)">
+          <div class="avatar">${index + 1}</div>
+          <div class="header-info">
+            <h3>${staf.namaUstadz || '-'}</h3>
+            <p class="${kelasWarnaUmur}">Umur Sekarang : ${infoUmur.teks}${ikonUltah}</p>
+          </div>
+          <i class="fas fa-chevron-down arrow-icon"></i>
+        </div>
+        <div class="accordion-content">
+          <div class="content-body">
+            <div class="detail-block vertical">
+              <span class="label section-title">Identitas Utama</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- Tempat Lahir</span><span class="semicolon">:</span><span class="sub-value">${staf.tempatLahir || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Tanggal Lahir</span><span class="semicolon">:</span><span class="sub-value">${formatTanggal(staf.tglLahir)}</span></div>
+                <div class="nested-row"><span class="sub-label">- Jenis Kelamin</span><span class="semicolon">:</span><span class="sub-value">${staf.kelamin || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Gol. Darah</span><span class="semicolon">:</span><span class="sub-value">${staf.golonganDarah || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Status Kawin</span><span class="semicolon">:</span><span class="sub-value">${statusKawinTeks}</span></div>
+              </div>
+            </div>
+            <div class="detail-block vertical" style="margin-top: 4px;">
+              <span class="label section-title">Alamat Domisili</span>
+              <div class="nested-list">
+                <div class="nested-row"><span class="sub-label">- Desa/Kelurahan</span><span class="semicolon">:</span><span class="sub-value">${staf.desa || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Kecamatan</span><span class="semicolon">:</span><span class="sub-value">${staf.kecamatan || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Kabupaten</span><span class="semicolon">:</span><span class="sub-value">${staf.kabupaten || '-'}</span></div>
+                <div class="nested-row"><span class="sub-label">- Provinsi</span><span class="semicolon">:</span><span class="sub-value">${staf.provinsi || '-'}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      listContainer.appendChild(card);
+    });
+  }
+
+  onValue(ref(db, "identitas_santri"), (snapshot) => {
+    const totalSantriEl = document.getElementById("id_totalSantri");
+    const totalYatimEl = document.getElementById("id_totalYatim");
+    const loadingEl = document.getElementById("id_loadingSantri");
+    masterSantri = [];
+    if (snapshot.exists()) {
+      loadingEl.style.display = "none";
+      const data = snapshot.val();
+      Object.keys(data).forEach(key => masterSantri.push({ id: key, ...data[key] }));
+      masterSantri.sort((a, b) => (a.namaSantri || "").localeCompare(b.namaSantri || ""));
+      renderSantri(masterSantri);
+      totalSantriEl.innerText = masterSantri.length;
+      totalYatimEl.innerText = masterSantri.filter(s => s.statusYatim === "Yatim").length;
+    } else {
+      loadingEl.innerHTML = "<i class='fas fa-folder-open'></i> Belum ada data.";
+      totalSantriEl.innerText = "0";
+      totalYatimEl.innerText = "0";
+    }
+  });
+
+  onValue(ref(db, "identitas_staf"), (snapshot) => {
+    const totalStafEl = document.getElementById("id_totalStaf");
+    const totalMenikahEl = document.getElementById("id_totalMenikah");
+    const loadingEl = document.getElementById("id_loadingGuru");
+    masterGuru = [];
+    if (snapshot.exists()) {
+      loadingEl.style.display = "none";
+      const data = snapshot.val();
+      Object.keys(data).forEach(key => masterGuru.push({ id: key, ...data[key] }));
+      masterGuru.sort((a, b) => {
+        const dateA = new Date(a.tglLahir).getTime();
+        const dateB = new Date(b.tglLahir).getTime();
+        if (isNaN(dateA) && isNaN(dateB)) return 0;
+        if (isNaN(dateA)) return 1;
+        if (isNaN(dateB)) return -1;
+        return dateA - dateB;
+      });
+      renderGuru(masterGuru);
+      totalStafEl.innerText = masterGuru.length;
+      totalMenikahEl.innerText = masterGuru.filter(s => s.statusKawin === "Sudah").length;
+    } else {
+      loadingEl.innerHTML = "<i class='fas fa-folder-open'></i> Belum ada data.";
+      totalStafEl.innerText = "0";
+      totalMenikahEl.innerText = "0";
+    }
+  });
+
+  window.id_filterYatim = () => renderSantri(masterSantri.filter(s => s.statusYatim === "Yatim"));
+  window.id_showAllSantri = () => renderSantri(masterSantri);
+  window.id_filterMenikah = () => renderGuru(masterGuru.filter(s => s.statusKawin === "Sudah"));
+  window.id_showAllGuru = () => renderGuru(masterGuru);
+
+  document.getElementById("id_searchSantri").addEventListener("input", (e) => {
+    const kw = e.target.value.toLowerCase();
+    renderSantri(masterSantri.filter(s =>
+      (s.namaSantri && s.namaSantri.toLowerCase().includes(kw)) ||
+      (s.kabupaten && s.kabupaten.toLowerCase().includes(kw)) ||
+      (s.desa && s.desa.toLowerCase().includes(kw))
+    ));
+  });
+
+  document.getElementById("id_searchGuru").addEventListener("input", (e) => {
+    const kw = e.target.value.toLowerCase();
+    renderGuru(masterGuru.filter(s =>
+      (s.namaUstadz && s.namaUstadz.toLowerCase().includes(kw)) ||
+      (s.kabupaten && s.kabupaten.toLowerCase().includes(kw)) ||
+      (s.desa && s.desa.toLowerCase().includes(kw))
+    ));
+  });
+}
+
+let nilaiRataAkademikInitialized = false;
+async function initNilaiRataAkademikView() {
+  if (nilaiRataAkademikInitialized) return;
+  nilaiRataAkademikInitialized = true;
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js");
+  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js");
+
+  const firebaseConfig = {
+    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilai-absensi-kbm-01"
+  };
+  const app = initializeApp(firebaseConfig, "nilaiRataAkademikApp");
+  const db = getDatabase(app);
+
+  function bacaRecordsAka(node, out = []) {
+    if (!node || typeof node !== "object") return out;
+    if (node.nama !== undefined && node.skor !== undefined) { out.push(node); return out; }
+    Object.values(node).forEach(child => bacaRecordsAka(child, out));
+    return out;
+  }
+
+  try {
+    const [snapshotMapel, snapshotAka] = await Promise.all([
+      get(ref(db, "master_mapel")),
+      get(ref(db, "akademik"))
+    ]);
+    let masterData = {};
+    if (snapshotMapel.exists()) {
+      Object.values(snapshotMapel.val()).forEach(m => {
+        const kls = String(m.kelas || "").replace(/\D/g, '');
+        const jk = String(m.gender || "L").toUpperCase();
+        const namaMpl = String(m.mapel || "Lainnya").trim();
+        if (!kls) return;
+        if (jk === "SEMUA") {
+          ["L", "P"].forEach(g => {
+            const gKey = `${kls}${g}`;
+            if (!masterData[gKey]) masterData[gKey] = new Set();
+            masterData[gKey].add(namaMpl);
+          });
+        } else {
+          const gKey = `${kls}${jk.startsWith("P") ? "P" : "L"}`;
+          if (!masterData[gKey]) masterData[gKey] = new Set();
+          masterData[gKey].add(namaMpl);
+        }
+      });
+    }
+
+    const raw = snapshotAka.exists() ? snapshotAka.val() : {};
+    let data = {};
+    Object.keys(masterData).forEach(gKey => {
+      data[gKey] = { santri: {}, mapels: Array.from(masterData[gKey]).sort() };
+    });
+
+    ["PH", "PTS", "PAS"].forEach(type => {
+      if (!raw[type]) return;
+      bacaRecordsAka(raw[type]).forEach(v => {
+        const klsNum = String(v.kelas || "").replace(/\D/g, '');
+        const jk = String(v.gender || "L").toUpperCase().startsWith("P") ? "P" : "L";
+        if (!klsNum) return;
+        const gKey = `${klsNum}${jk}`;
+        if (!data[gKey]) data[gKey] = { santri: {}, mapels: [] };
+        const nama = String(v.nama || "NONAME").toUpperCase().trim();
+        const mapel = String(v.mapel || "").trim();
+        const skor = parseInt(v.skor) || 0;
+        if (!mapel) return;
+        if (!data[gKey].mapels.includes(mapel)) {
+          data[gKey].mapels.push(mapel);
+          data[gKey].mapels.sort();
+        }
+        if (!data[gKey].santri[nama]) data[gKey].santri[nama] = { ph: {}, pts: {}, pas: {} };
+        if (type === "PH") {
+          if (!data[gKey].santri[nama].ph[mapel]) data[gKey].santri[nama].ph[mapel] = [];
+          data[gKey].santri[nama].ph[mapel].push(skor);
+        } else {
+          data[gKey].santri[nama][type.toLowerCase()][mapel] = skor;
+        }
+      });
+    });
+
+    let semuaSantriGabungan = [];
+    Object.keys(data).forEach(gKey => {
+      const mapelList = data[gKey].mapels;
+      const santriMap = data[gKey].santri;
+      const santriNames = Object.keys(santriMap);
+      const klsSiswa = gKey.replace(/\D/g, '');
+      const jkSiswa = gKey.includes("P") ? "Putri" : "Putra";
+      const maxPhPerMapel = {};
+      mapelList.forEach(m => {
+        let currentMapelMax = 0;
+        santriNames.forEach(nm => {
+          const c = (santriMap[nm].ph[m] || []).length;
+          if (c > currentMapelMax) currentMapelMax = c;
+        });
+        maxPhPerMapel[m] = currentMapelMax || 1;
+      });
+      santriNames.forEach(nama => {
+        const s = santriMap[nama];
+        let scoresRapor = mapelList.map(m => {
+          const divPH = maxPhPerMapel[m];
+          const avgPH = (s.ph[m] || []).reduce((a, b) => a + b, 0) / divPH;
+          const valPTS = s.pts[m] || 0;
+          const valPAS = s.pas[m] || 0;
+          return parseFloat(((avgPH + valPTS + valPAS) / 3).toFixed(1));
+        });
+        let sumTotalRapor = scoresRapor.reduce((a, b) => a + b, 0);
+        let avgTotalRapor = sumTotalRapor / (mapelList.length || 1);
+        let sumPHAvg = 0;
+        mapelList.forEach(m => {
+          const div = maxPhPerMapel[m];
+          sumPHAvg += ((s.ph[m] || []).reduce((a, b) => a + b, 0) / div);
+        });
+        const sheetRank_avgPH = sumPHAvg / (mapelList.length || 1);
+        const sheetRank_avgPTS = mapelList.reduce((a, m) => a + (s.pts[m] || 0), 0) / (mapelList.length || 1);
+        const sheetRank_avgPAS = mapelList.reduce((a, m) => a + (s.pas[m] || 0), 0) / (mapelList.length || 1);
+        semuaSantriGabungan.push({
+          nama, kelasInfo: `Kelas ${klsSiswa} ${jkSiswa}`,
+          sortKey: sheetRank_avgPH + sheetRank_avgPTS + sheetRank_avgPAS,
+          jumlah: sumTotalRapor, mean: avgTotalRapor
+        });
+      });
+    });
+
+    semuaSantriGabungan.sort((a, b) => b.sortKey - a.sortKey);
+    const tbody = document.getElementById('nra_tableBody');
+    if (semuaSantriGabungan.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Tidak ada data nilai santri ditemukan</td></tr>';
+    } else {
+      tbody.innerHTML = semuaSantriGabungan.map((santri, index) => {
+        let rankDisplay = index + 1;
+        if (rankDisplay === 1) rankDisplay = "Ⅰ";
+        if (rankDisplay === 2) rankDisplay = "Ⅱ";
+        if (rankDisplay === 3) rankDisplay = "Ⅲ";
+        return `<tr>
+          <td class="col-rank">${rankDisplay}</td>
+          <td class="col-nama">${santri.nama}<span class="sub-kelas">${santri.kelasInfo}</span></td>
+          <td class="col-jumlah">${santri.jumlah.toFixed(1)}</td>
+          <td class="col-rata">${santri.mean.toFixed(1)}</td>
+        </tr>`;
+      }).join("");
+    }
+    document.getElementById('nra_loadingState').style.display = 'none';
+    document.getElementById('nra_mainContent').style.display = 'block';
+  } catch (e) {
+    console.error(e);
+    document.getElementById('nra_loadingState').innerHTML = 'Gagal mengolah peringkat umum.';
+  }
+}
+
+window.mp_switchTab = function(targetId, btn) {
+  document.querySelectorAll('#view-mapel .schedule-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+  document.querySelectorAll('#view-mapel .nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.mp_kirimWA = function() {
+  const now = new Date();
+  const hariArray = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const bulanArray = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const formatWaktu = `${hariArray[now.getDay()]}, ${now.getDate()} ${bulanArray[now.getMonth()]} ${now.getFullYear()} | ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const link = "https://6ab8572b6482efa64806aa50--unrivaled-jelly-d3640b.netlify.app/";
+  const pesan = `*LINK DOWNLOAD MAPEL*
+
+${link}
+
+Link ini ditarik dari Apk. IZY pada ${formatWaktu}.`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(pesan)}`, '_blank');
+};
+
+let mapelInitialized = false;
+async function initMapelView() {
+  if (mapelInitialized) return;
+  mapelInitialized = true;
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri",
+    storageBucket: "data-guru-santri.firebasestorage.app",
+    messagingSenderId: "35617025202",
+    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
+  };
+  const app = initializeApp(firebaseConfig, "mapelJadwalApp");
+  const db = getDatabase(app);
+  const urutanHari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Ahad"];
+
+  onValue(ref(db, 'jam_mapel'), (snapshot) => {
+    const data = snapshot.val();
+    const kontenPutra = document.getElementById('mp_kontenPutra');
+    const kontenPutri = document.getElementById('mp_kontenPutri');
+    if (!data) {
+      kontenPutra.innerHTML = '<div class="loading-text">Belum ada jadwal yang dimasukkan.</div>';
+      kontenPutri.innerHTML = '<div class="loading-text">Belum ada jadwal yang dimasukkan.</div>';
+      return;
+    }
+    const groupedPutra = {};
+    const groupedPutri = {};
+    Object.keys(data).forEach(key => {
+      const item = data[key];
+      const hari = item.hari;
+      if (item.jenisKelamin === 'Putra') {
+        if (!groupedPutra[hari]) groupedPutra[hari] = [];
+        groupedPutra[hari].push(item);
+      } else if (item.jenisKelamin === 'Putri') {
+        if (!groupedPutri[hari]) groupedPutri[hari] = [];
+        groupedPutri[hari].push(item);
+      }
+    });
+
+    const generateHTML = (groupedData) => {
+      if (Object.keys(groupedData).length === 0) return '<div class="loading-text">Belum ada data jadwal untuk kategori ini.</div>';
+      let htmlOutput = '';
+      urutanHari.forEach(hari => {
+        if (groupedData[hari] && groupedData[hari].length > 0) {
+          const byKelas = {};
+          groupedData[hari].forEach(item => {
+            const k = String(item.kelas || '-').trim();
+            if (!byKelas[k]) byKelas[k] = [];
+            byKelas[k].push(item);
+          });
+          let finalMergedJadwal = [];
+          Object.keys(byKelas).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(kelas => {
+            let jadwalKelas = byKelas[kelas];
+            let bySubject = {};
+            jadwalKelas.forEach(item => {
+              let subjectKey = `${item.namaMapel}_${item.namaGuru}`;
+              if (!bySubject[subjectKey]) bySubject[subjectKey] = [];
+              bySubject[subjectKey].push(item);
+            });
+            let mergedBlocksForClass = [];
+            Object.keys(bySubject).forEach(subjectKey => {
+              let items = bySubject[subjectKey].sort((a, b) => String(a.jamMasuk).localeCompare(String(b.jamMasuk)));
+              let currentBlock = null;
+              items.forEach(item => {
+                if (!currentBlock) {
+                  currentBlock = { ...item };
+                } else {
+                  try {
+                    let prevEnd = currentBlock.jamMasuk.split('-')[1].trim();
+                    let currStart = item.jamMasuk.split('-')[0].trim();
+                    let currEnd = item.jamMasuk.split('-')[1].trim();
+                    if (prevEnd === currStart) {
+                      currentBlock.jamMasuk = `${currentBlock.jamMasuk.split('-')[0].trim()}-${currEnd}`;
+                    } else {
+                      mergedBlocksForClass.push(currentBlock);
+                      currentBlock = { ...item };
+                    }
+                  } catch (e) {
+                    mergedBlocksForClass.push(currentBlock);
+                    currentBlock = { ...item };
+                  }
+                }
+              });
+              if (currentBlock) mergedBlocksForClass.push(currentBlock);
+            });
+            mergedBlocksForClass.sort((a, b) => String(a.jamMasuk).localeCompare(String(b.jamMasuk)));
+            finalMergedJadwal.push(...mergedBlocksForClass);
+          });
+
+          htmlOutput += `<details><summary>${hari.toUpperCase()}</summary><table><tr><th width="12%" style="text-align:center;">Kelas</th><th width="22%">Waktu</th><th width="28%">Mapel</th><th width="38%">Pengajar</th></tr>`;
+          let currentKelas = null;
+          finalMergedJadwal.forEach(jadwal => {
+            const kelasSekarang = String(jadwal.kelas || '-').trim();
+            let trClass = (currentKelas !== null && kelasSekarang !== currentKelas) ? 'class="class-separator"' : '';
+            currentKelas = kelasSekarang;
+            htmlOutput += `<tr ${trClass}><td class="col-kelas">${kelasSekarang}</td><td>${jadwal.jamMasuk || '-'}</td><td class="col-mapel">${jadwal.namaMapel || '-'}</td><td>${jadwal.namaGuru || '-'}</td></tr>`;
+          });
+          htmlOutput += `</table></details>`;
+        }
+      });
+      return htmlOutput;
+    };
+
+    kontenPutra.innerHTML = generateHTML(groupedPutra);
+    kontenPutri.innerHTML = generateHTML(groupedPutri);
+  });
+}
 
 let rekapJurnalInitialized = false;
 function initRekapJurnalView() {
