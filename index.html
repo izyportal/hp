@@ -10519,7 +10519,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
     <form id="kbmForm">
         <div class="grid-container">
-            <div class="form-group span-2">
+            <div class="form-group">
                 <label>Tahun Pelajaran</label>
                 <select id="tahunPelajaran" required>
                     <option value="">-- Pilih TP --</option>
@@ -10542,7 +10542,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
                 </select>
             </div>
 
-            <div class="form-group full-width">
+            <div class="form-group">
                 <label>Sebagai Guru</label>
                 <select id="sebagaiGuru" required>
                     <option value="">-- Pilih --</option>
@@ -10551,7 +10551,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
                 </select>
             </div>
             
-            <div class="form-group span-2">
+            <div class="form-group">
                 <label>Tanggal</label>
                 <input type="date" id="ijTanggal" class="input-readonly" readonly required>
             </div>
@@ -10634,8 +10634,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
   <div id="toastSuccessOverlay" class="toast-overlay">
       <div class="toast-card">
           <div class="icon-success-circle"><i class="fas fa-check"></i></div>
-          <h3>Berhasil Disimpan</h3>
-          <p id="toastMsgContent"></p>
+          <h3>Alhamdulillah</h3>
       </div>
   </div>
 
@@ -25852,7 +25851,6 @@ function initInputJurnalView() {
                 juduls: judulsBaru.sort((a, b) => a.localeCompare(b, 'id'))
             };
 
-            toastMsg.innerHTML = `Ustadz <b>${pendingPayload.guru}</b>, materi <u>${pendingPayload.judul}</u> berhasil disimpan.`;
             toast.style.display = 'flex';
             setTimeout(() => { toast.classList.add('active'); }, 10);
 
@@ -25867,8 +25865,8 @@ function initInputJurnalView() {
 
             setTimeout(() => {
                 toast.classList.remove('active');
-                setTimeout(() => { toast.style.display = 'none'; }, 300);
-            }, 4000);
+                setTimeout(() => { toast.style.display = 'none'; }, 250);
+            }, 1000);
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (error) {
