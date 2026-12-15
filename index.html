@@ -6015,7 +6015,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-input-nilai .sticky-top { position: sticky; top: 0; z-index: 1020; }
 #view-input-nilai .navbar { display: flex; align-items: center; }
 #view-input-nilai .navbar-brand { color: #fff; text-decoration: none; display: inline-block; }
-#view-input-nilai .in-back-btn { position: absolute; left: 12px; top: 14px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; z-index: 5; }
+#view-input-nilai .in-back-btn { position: absolute; left: 10px; top: 12px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; z-index: 5; }
+#view-input-nilai .navbar-brand { padding-left: 62px; padding-right: 12px; font-size: 0.92rem !important; }
 #view-input-nilai .in-back-btn:hover { background: rgba(255,255,255,0.32); }
 #view-input-nilai .btn { display: inline-block; font-weight: 400; text-align: center; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.375rem 0.75rem; font-size: 0.9rem; line-height: 1.5; border-radius: 0.375rem; cursor: pointer; }
 #view-input-nilai .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.8rem; border-radius: 0.25rem; }
@@ -25935,7 +25936,7 @@ async function initInputNilaiView() {
         document.querySelectorAll('.btn-tipe').forEach(b => b.classList.remove('active-tipe'));
         btn.classList.add('active-tipe');
         currentType = type;
-        window.loadDaftarSantri();
+        window.in_loadDaftarSantri();
     }
 
     const toTitleCase = (str) => {
@@ -26001,7 +26002,7 @@ async function initInputNilaiView() {
         if (prevGuru) mainGuruSelect.value = prevGuru;
 
         window.loadMapelHeader();
-        window.loadDaftarSantri();
+        window.in_loadDaftarSantri();
     }
 
     function prosesRawBiodata(santriRaw, mapelRaw, jamMapelRaw, passStafRaw) {
@@ -26472,12 +26473,7 @@ async function initInputNilaiView() {
 
     initDataMaster();
 
-window.in_changeTipe = window.in_changeTipe || in_changeTipe;
-window.in_togglePass = window.in_togglePass || in_togglePass;
-window.in_updateJKOptions = window.in_updateJKOptions || in_updateJKOptions;
-window.in_loadDaftarSantri = in_loadDaftarSantri;
-window.in_mintaPasswordGuru = in_mintaPasswordGuru;
-window.in_checkAuth = in_checkAuth;
+
 
   })();
 }
