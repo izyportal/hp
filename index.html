@@ -8,8 +8,9 @@
     <!-- Preconnect untuk mempercepat loading font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Poppins:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Poppins:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
 
 <style>
     :root {
@@ -8472,13 +8473,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <a href="#" id="tabLinkInfo" onclick="switchMainView('info', event)">Info</a><span>|</span>
         <a href="#" id="tabLinkCuaca" onclick="switchMainView('cuaca', event)">Cuaca</a><span>|</span>
         <a href="#" id="tabLinkAdzan" onclick="switchMainView('adzan', event)">Adzan</a><span>|</span>
-        <div class="dropdown-audio" id="dropdownAudio">
-            <a id="tabLinkAudio" onclick="toggleDropdown()">Audio <i class="fas fa-caret-down"></i></a>
-            <div class="dropdown-content">
-                <a href="#" onclick="switchMainView('audio', event)">Murottal</a>
-                <a href="https://jgjk.mobi/m/015000132266a03684965d432.62985773">Nasyid</a>
-            </div>
-        </div>
+        <a href="#" id="tabLinkAudio" onclick="switchMainView('audio', event)">Audio</a>
     </div>
 </div>
 
@@ -9093,9 +9088,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW 5: AUDIO / MUROTTAL ==================== -->
 <div id="view-audio" class="spa-view">
     <div class="murottal-container">
-        <div class="murottal-header">
-            <h3><i class="fa-solid fa-book-quran"></i> IZY MUROTTAL (114 SURAH)</h3>
-        </div>
+
         <div id="playlistMurottal"></div>
     </div>
 </div>
@@ -14231,7 +14224,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0" defer></script>
 
 <script>
-    window.addEventListener('load', function() {
+    document.addEventListener('DOMContentLoaded', function() {
         const biodataConfig = {
             apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
             authDomain: "data-guru-santri.firebaseapp.com",
@@ -14939,7 +14932,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     }
 
     function toggleWaMenu(event) { if (event) event.stopPropagation(); document.getElementById('waContactList').classList.toggle('active'); }
-    function toggleDropdown() { document.getElementById('dropdownAudio').classList.toggle('active'); }
+    function toggleDropdown() { const el = document.getElementById('dropdownAudio'); if (el) el.classList.toggle('active'); }
 
     // --- Logika Start Auto Slider ---
     // Diperbaiki agar saat mencapai akhir, slider kembali ke awal
