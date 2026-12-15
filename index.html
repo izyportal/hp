@@ -7229,18 +7229,12 @@ body.full-page-view #view-monitoring-ujian .wrap {
             color: var(--text-main);
         }
 
-#view-catatan-adab .main-wrapper { width: 100%; max-width: 800px; margin: 0 auto; padding: 15px; }
-
-#view-catatan-adab header h2 {
-            text-align: center; font-weight: 700; color: var(--primary);
-            margin: 15px 0; font-size: 20px !important; 
-            text-transform: uppercase; letter-spacing: 1px;
-        }
+#view-catatan-adab .main-wrapper { width: 100%; max-width: 100%; margin: 0; padding: 8px 6px; }
 
 #view-catatan-adab .container {
             background: var(--card-bg);
-            padding: 15px; border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 10px 8px; border-radius: 0;
+            box-shadow: none;
         }
 
 #view-catatan-adab .search-box { margin-bottom: 15px; }
@@ -12158,8 +12152,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <div id="view-catatan-adab" class="spa-view">
 <div class="ca-topbar"><button type="button" class="ca-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button><span style="font-weight:700;font-size:14px;">Rekap Nilai Adab</span><span style="width:74px;"></span></div>
 <div class="main-wrapper">
-    <header><h2>Rekap Nilai Adab</h2></header>
-
     <div class="container">
         <div class="search-box">
             <input type="text" id="filterNama" placeholder="Cari nama santri..." onkeyup="ca_resetAndRender()">
@@ -12168,12 +12160,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <table>
             <thead>
                 <tr>
-                    <th style="width: 80px;">Tgl</th>
+                    <th style="width: 72px;">Tgl</th>
                     <th>Nama Santri</th>
+                    <th style="width: 68px; text-align: right;">Poin Akhir</th>
                 </tr>
             </thead>
             <tbody id="dataArea">
-                <tr><td colspan="2" style="text-align:center; padding: 20px;">Memuat data...</td></tr>
+                <tr><td colspan="3" style="text-align:center; padding: 20px;">Memuat data...</td></tr>
             </tbody>
         </table>
 
@@ -12188,30 +12181,15 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: TABUNGAN SANTRI ==================== -->
 <div id="view-tabungan" class="spa-view">
-<div class="tab-topbar"><button type="button" class="tab-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button><span style="font-weight:700;font-size:14px;">Tabungan Santri</span><span style="width:74px;"></span></div>
-<div class="w-full max-w-4xl mx-auto p-3">
-    
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-4 flex flex-col gap-4">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-teal-50 text-teal-600 rounded-xl shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-base font-bold text-slate-800 tracking-tight leading-tight">Laporan Saldo Tabungan</h1>
-          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Pesantren Ibnul Jauzy</p>
-        </div>
-      </div>
-
-      <button onclick="tab_kirimWA()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-teal-600/10 transition-all duration-200 text-xs">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-        </svg>
-        Kirim Data Minus ke WA
-      </button>
-    </div>
-
+<div class="tab-topbar" style="gap:8px;">
+  <button type="button" class="tab-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
+  <span style="font-weight:700;font-size:13.5px;white-space:nowrap;">Tabungan Santri</span>
+  <button type="button" onclick="tab_kirimWA()" style="background:#ffffff;color:#00695c;border:none;padding:5px 9px;border-radius:8px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.12);">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/></svg>
+    Kirim Data Minus ke WA
+  </button>
+</div>
+<div class="w-full max-w-full mx-auto p-2">
     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
       <table class="w-full border-collapse text-left table-fixed">
         <thead>
@@ -30533,7 +30511,7 @@ function initCatatanAdabView() {
             
             ca_resetAndRender();
         } else {
-            document.getElementById('dataArea').innerHTML = '<tr><td colspan="2" style="text-align:center">Data Kosong</td></tr>';
+            document.getElementById('dataArea').innerHTML = '<tr><td colspan="3" style="text-align:center">Data Kosong</td></tr>';
         }
     });
 
@@ -30553,7 +30531,7 @@ function initCatatanAdabView() {
         const paginatedItems = filteredData.slice(start, end);
 
         if (paginatedItems.length === 0) {
-            area.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:20px;">Data tidak ditemukan</td></tr>';
+            area.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:20px;">Data tidak ditemukan</td></tr>';
             return;
         }
 
@@ -30563,9 +30541,10 @@ function initCatatanAdabView() {
                 <tr class="row-master" onclick="ca_toggleDetail('${idDetail}')">
                     <td><span class="tgl-badge">${formatTanggalRingkas(item.tanggal)}</span></td>
                     <td><strong>${item.nama}</strong></td>
+                    <td style="text-align:right; font-weight:800; color:var(--primary); white-space:nowrap;">${item.nilaiAkhir}</td>
                 </tr>
                 <tr class="row-detail" id="${idDetail}">
-                    <td colspan="2">
+                    <td colspan="3">
                         <div class="detail-grid">
                             <div class="detail-item"><span class="detail-label">ASPEK</span><div class="detail-val">${item.aspek}</div></div>
                             <div class="detail-item"><span class="detail-label">POIN</span><div class="detail-val" style="color:var(--danger); font-weight:bold;">-${item.skor}</div></div>
