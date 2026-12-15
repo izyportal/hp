@@ -8708,6 +8708,101 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-mapel .footer { text-align: center; padding: 16px; font-size: 11px; color: #999; }
 #view-mapel .loading-text { text-align: center; padding: 28px; color: var(--tosca-mid); font-weight: bold; }
 
+
+/* === VIEW: KLASEMEN ADAB === */
+#view-klasemen-adab {
+  --primary: #008080; --primary-light: #e6f2f2; --bg: #f0f4f4; --white: #ffffff;
+  background-color: var(--bg); min-height: 100vh; padding: 0 0 90px; color: #334155;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+#view-klasemen-adab * { box-sizing: border-box; }
+#view-klasemen-adab .wrapper { width: 100%; max-width: 100%; margin: 0; padding: 10px 8px; }
+#view-klasemen-adab header { text-align: center; margin-bottom: 16px; }
+#view-klasemen-adab header h1 { color: var(--primary); font-size: 20px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
+#view-klasemen-adab header p { color: #64748b; font-size: 11.5px; margin: 0; font-weight: 600; }
+#view-klasemen-adab .search-container { margin-bottom: 14px; position: sticky; top: 56px; z-index: 40; }
+#view-klasemen-adab .search-container input {
+  width: 100%; padding: 11px 16px; border-radius: 12px; border: 2px solid var(--primary-light);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08); outline: none; transition: 0.25s; font-size: 13.5px; background: #fff;
+}
+#view-klasemen-adab .search-container input:focus { border-color: var(--primary); }
+#view-klasemen-adab .ranking-list { display: flex; flex-direction: column; gap: 10px; }
+#view-klasemen-adab .rank-card {
+  background: var(--white); padding: 13px 14px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s;
+}
+#view-klasemen-adab .rank-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#view-klasemen-adab .rank-number {
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; border-radius: 50%; background: var(--primary-light); color: var(--primary);
+  font-size: 13px; flex-shrink: 0;
+}
+#view-klasemen-adab .student-details { display: flex; flex-direction: column; min-width: 0; }
+#view-klasemen-adab .student-name { font-weight: 600; font-size: 13.5px; color: #1e293b; }
+#view-klasemen-adab .score-container { text-align: right; flex-shrink: 0; margin-left: 8px; }
+#view-klasemen-adab .score-value { font-size: 17px; font-weight: 700; color: var(--primary); line-height: 1.1; }
+#view-klasemen-adab .score-label { font-size: 9.5px; color: #94a3b8; text-transform: uppercase; font-weight: 600; }
+#view-klasemen-adab .loading { text-align: center; padding: 36px 12px; color: var(--primary); font-weight: 600; font-size: 13px; }
+
+
+/* === VIEW: SETORAN HARIAN TAHFIZH === */
+#view-setoran-harian {
+  background: linear-gradient(135deg, #f0fdf4, #eff6ff);
+  min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+#view-setoran-harian * { box-sizing: border-box; }
+#view-setoran-harian .sh-card { width: 100%; max-width: 100%; background: #fff; padding: 12px 10px 18px; }
+#view-setoran-harian .sh-filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+@media (min-width: 768px) { #view-setoran-harian .sh-filters { grid-template-columns: repeat(4, 1fr); } }
+#view-setoran-harian .sh-filters select, #view-setoran-harian .sh-filters input {
+  padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; background: #fff; width: 100%; outline: none;
+}
+#view-setoran-harian .sh-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #e2e8f0; }
+#view-setoran-harian table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+#view-setoran-harian thead { background: #16a34a; color: #fff; }
+#view-setoran-harian th, #view-setoran-harian td { padding: 8px 5px; border-bottom: 1px solid #f1f5f9; }
+#view-setoran-harian td.sh-nama { text-align: left; font-weight: 600; color: #334155; }
+#view-setoran-harian td.sh-surat { font-weight: 600; color: #166534; }
+#view-setoran-harian td.sh-nilai { font-weight: 700; color: #15803d; }
+#view-setoran-harian tr:hover { background: #f0fdf4; }
+#view-setoran-harian .col-ustadz { display: none; }
+#view-setoran-harian .sh-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+#view-setoran-harian .sh-pager button {
+  padding: 7px 14px; background: #f1f5f9; color: #475569; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+#view-setoran-harian .sh-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+#view-setoran-harian .sh-page-info { font-size: 12px; font-weight: 700; color: #64748b; }
+
+/* === VIEW: TASMI' QUR'AN === */
+#view-tasmi {
+  --tosca-dark: #0f766e; --tosca-main: #14b8a6; --tosca-light: #ccfbf1; --tosca-border: #99f6e4;
+  background: #f0fdfa; min-height: 100vh; padding: 0 0 90px; color: #0f172a;
+  font-family: Inter, system-ui, Segoe UI, Helvetica, Arial, sans-serif;
+}
+#view-tasmi * { box-sizing: border-box; }
+#view-tasmi .card { max-width: 100%; margin: 0; background: #ffffff; padding: 12px 10px 18px; }
+#view-tasmi .filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+@media (min-width: 768px) { #view-tasmi .filters { grid-template-columns: repeat(4, 1fr); } }
+#view-tasmi select {
+  padding: 8px; border: 1px solid var(--tosca-border); border-radius: 6px; font-size: 12px;
+  outline: none; background: #fff; color: #334155; font-weight: 500; width: 100%;
+}
+#view-tasmi select:focus { border-color: var(--tosca-main); }
+#view-tasmi table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11.5px; }
+#view-tasmi th, #view-tasmi td { border: 1px solid var(--tosca-border); padding: 7px 6px; text-align: center; }
+#view-tasmi th { background: var(--tosca-light); color: var(--tosca-dark); font-weight: 700; font-size: 11.5px; }
+#view-tasmi td.namaSantri { font-size: 11.5px; text-align: left; font-weight: 600; color: #1e293b; }
+#view-tasmi td.smallCell { font-size: 11.5px; color: #475569; }
+#view-tasmi tr:nth-child(even) { background: #f8fafc; }
+#view-tasmi .bottomBar { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+#view-tasmi .btn {
+  padding: 8px 14px; border: 0; border-radius: 6px; background: var(--tosca-main); color: #fff;
+  cursor: pointer; font-size: 12px; font-weight: 600;
+}
+#view-tasmi .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
 </style>
 </head>
 <body>
@@ -9655,7 +9750,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <div class="menu-grid">
 
     <!-- 1. Setoran Harian -->
-    <div class="menu-item" onclick="window.open('https://6a7667b87038063458148ce5--verdant-sundae-956571.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('setoran-harian', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.8" fill="#0f172a" opacity="0.14"/>
@@ -9673,7 +9768,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 2. Tasmi' Juz`iyyah -->
-    <div class="menu-item" onclick="window.open('https://6a686ca7ab932400b76e7236--cute-sunshine-ed84fc.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('tasmi', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9926,23 +10021,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
         </svg>
       </span>
       <span>SOP Kunjungan Wali Santri</span>
-    </div>
-
-    <!-- 7. Klasemen Adab -->
-    <div class="menu-item" onclick="window.open('https://6a94f15dab3599debabb669f--courageous-pika-125d18.netlify.app/', '_blank')">
-      <span class="icon-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <ellipse cx="32" cy="57" rx="24" ry="3.8" fill="#0f172a" opacity="0.14"/>
-          <rect x="8" y="33" width="15" height="21" rx="4" fill="url(#gBlue)"/>
-          <rect x="41" y="38" width="15" height="16" rx="4" fill="url(#gOrg)"/>
-          <rect x="23" y="23" width="18" height="31" rx="4" fill="url(#gTeal)"/>
-          <path d="M32 9L34.3 13.7L39.5 14.4L35.7 18L36.6 23L32 20.6L27.4 23L28.3 18L24.5 14.4L29.7 13.7L32 9Z" fill="url(#gGold)"/>
-          <text x="32" y="41" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Montserrat,sans-serif">1</text>
-          <text x="15.5" y="47" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Montserrat,sans-serif">2</text>
-          <text x="48.5" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Montserrat,sans-serif">3</text>
-        </svg>
-      </span>
-      <span>Klasemen Adab</span>
     </div>
 
     <!-- 8. Laporan Amal Yaumi Santri -->
@@ -11763,7 +11841,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: ADAB ==================== -->
 <div id="view-adab" class="spa-view">
-<div class="adab-topbar"><button type="button" class="adab-back-btn" onclick="switchMainView('png', event)">← PNG</button><span style="font-weight:700;font-size:14px;">Form Catatan Adab Santri</span><span style="width:52px;"></span></div>
+<div class="jurnal-nav-topbar">
+  <button type="button" class="jurnal-nav-back" onclick="switchMainView('png', event)">← PNG</button>
+  <div class="jurnal-nav-pills">
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('catatan-adab', event)">Catatan Adab</button>
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('klasemen-adab', event)">Klasemen Adab</button>
+  </div>
+</div>
 <div id="notificationOverlay">
     <div class="modal-notif">
         <div class="icon-check">✓</div>
@@ -12150,7 +12234,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: CATATAN ADAB ==================== -->
 <div id="view-catatan-adab" class="spa-view">
-<div class="ca-topbar"><button type="button" class="ca-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button><span style="font-weight:700;font-size:14px;">Rekap Nilai Adab</span><span style="width:74px;"></span></div>
+<div class="jurnal-nav-topbar">
+  <button type="button" class="jurnal-nav-back" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
+  <div class="jurnal-nav-pills">
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('adab', event)">Input Adab</button>
+    <button type="button" class="jurnal-nav-pill" onclick="switchMainView('klasemen-adab', event)">Klasemen Adab</button>
+  </div>
+</div>
 <div class="main-wrapper">
     <div class="container">
         <div class="search-box">
@@ -12180,6 +12270,25 @@ body.full-page-view #view-monitoring-ujian .wrap {
 </div>
 
 <!-- ==================== VIEW: TABUNGAN SANTRI ==================== -->
+<!-- ==================== VIEW: KLASEMEN ADAB ==================== -->
+<div id="view-klasemen-adab" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;letter-spacing:0.3px;">KLASEMEN ADAB</span>
+    <div class="jurnal-nav-pills">
+      <button type="button" class="jurnal-nav-pill" style="padding:5px 8px;font-size:10.5px;" onclick="switchMainView('adab', event)">Input Adab</button>
+      <button type="button" class="jurnal-nav-pill" style="padding:5px 8px;font-size:10.5px;" onclick="switchMainView('catatan-adab', event)">Catatan Adab</button>
+    </div>
+  </div>
+  <div class="wrapper">
+    <div class="search-container">
+      <input type="text" id="ka_searchInput" placeholder="Cari nama santri...">
+    </div>
+    <div id="ka_loading" class="loading">Memuat Data Santri...</div>
+    <div id="ka_rankingList" class="ranking-list"></div>
+  </div>
+</div>
+
 <div id="view-tabungan" class="spa-view">
 <div class="tab-topbar" style="gap:8px;">
   <button type="button" class="tab-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
@@ -13473,6 +13582,125 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <div id="mp_kontenPutri"><div class="loading-text">Memuat jadwal dari database...</div></div>
     </div>
     <div class="footer">&copy; 2026 Sistem Jadwal Terpadu</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SETORAN HARIAN TAHFIZH ==================== -->
+<div id="view-setoran-harian" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN TAHFIZH</span>
+    <button type="button" id="sh_btnExport" class="jurnal-nav-pill" style="padding:5px 10px;font-size:11px;">Excel</button>
+  </div>
+  <div class="sh-card">
+    <div class="sh-filters">
+      <select id="sh_filterJenis">
+        <option value="">Semua Jenis</option>
+        <option>Ziyadah</option>
+        <option>Muroja'ah</option>
+        <option>Qiro`ah</option>
+        <option>Tahsin</option>
+        <option>Iqro`-1</option>
+        <option>Iqro`-2</option>
+        <option>Iqro`-3</option>
+        <option>Iqro`-4</option>
+        <option>Iqro`-5</option>
+        <option>Iqro`-6</option>
+      </select>
+      <select id="sh_filterBulan">
+        <option value="">Semua Bulan</option>
+        <option>Jul</option><option>Agu</option><option>Sep</option>
+        <option>Okt</option><option>Nov</option><option>Des</option>
+      </select>
+      <select id="sh_filterTahun">
+        <option value="">Tahun</option>
+        <option>2026</option><option>2027</option>
+      </select>
+      <input type="text" id="sh_searchSantri" placeholder="Cari Nama Santri...">
+    </div>
+    <div class="sh-table-wrap">
+      <table id="sh_laporanTable">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th style="text-align:left;">Santri</th>
+            <th>Tgl</th>
+            <th>Bln</th>
+            <th>Surat</th>
+            <th>Ayat</th>
+            <th>Nilai</th>
+            <th class="col-ustadz">Ustadz</th>
+          </tr>
+        </thead>
+        <tbody id="sh_dataTbody">
+          <tr><td colspan="8" style="padding:28px;color:#94a3b8;font-style:italic;">Menghubungkan ke server...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sh-pager">
+      <button type="button" id="sh_prevBtn">Prev</button>
+      <span id="sh_pageInfo" class="sh-page-info"></span>
+      <button type="button" id="sh_nextBtn">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: TASMI' QUR'AN ==================== -->
+<div id="view-tasmi" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA TASMI' QUR'AN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="card">
+    <div class="filters">
+      <select id="ts_filterNama">
+        <option value="">-- Semua Santri --</option>
+      </select>
+      <select id="ts_filterBulan">
+        <option value="">-- Semua Bulan --</option>
+        <option>Jul 2026</option><option>Agu 2026</option><option>Sep 2026</option>
+        <option>Okt 2026</option><option>Nov 2026</option><option>Des 2026</option>
+      </select>
+      <select id="ts_filterUstadz">
+        <option value="">-- Semua Halaqoh --</option>
+      </select>
+      <select id="ts_filterNilai">
+        <option value="">-- Semua Nilai --</option>
+        <option>100.A+</option><option>99.A+</option><option>98.A+</option><option>97.A+</option><option>96.A+</option>
+        <option>95.A</option><option>94.A</option><option>93.A</option><option>92.A</option><option>91.A</option><option>90.A</option>
+        <option>89.B+</option><option>88.B+</option><option>87.B+</option><option>86.B+</option><option>85.B+</option>
+        <option>84.B+</option><option>83.B+</option><option>82.B+</option><option>81.B+</option><option>80.B+</option>
+        <option>79.B</option><option>78.B</option><option>77.B</option><option>76.B</option><option>75.B</option>
+        <option>74.B</option><option>73.B</option><option>72.B</option><option>71.B</option><option>70.B</option>
+        <option>69.C</option><option>68.C</option><option>67.C</option><option>66.C</option><option>65.C</option>
+        <option>64.C</option><option>63.C</option><option>62.C</option><option>61.C</option><option>60.C</option>
+        <option>59.C</option><option>58.C</option><option>57.C</option><option>56.C</option><option>55.C</option>
+        <option>54.C</option><option>53.C</option><option>52.C</option><option>51.C</option><option>50.C</option>
+        <option>49.C</option><option>48.C</option><option>47.C</option><option>46.C</option><option>45.C</option>
+        <option>44.C</option><option>43.C</option><option>42.C</option><option>41.C</option><option>40.C</option>
+        <option>39.C</option><option>38.C</option><option>37.C</option><option>36.C</option><option>35.C</option>
+        <option>34.C</option><option>33.C</option><option>32.C</option><option>31.C</option><option>30.C</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="ts_hasilTable">
+        <thead>
+          <tr>
+            <th>Nama Santri</th>
+            <th>Tanggal</th>
+            <th>Juz yang Ditasmi'</th>
+            <th>Halaqoh</th>
+            <th>Nilai</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="bottomBar">
+      <button type="button" id="ts_prevPage" class="btn">Sebelumnya</button>
+      <button type="button" id="ts_nextPage" class="btn">Selanjutnya</button>
+    </div>
   </div>
 </div>
 
@@ -15424,7 +15652,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -15499,6 +15727,10 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initNilaiRataAkademikView();
         } else if (viewName === 'mapel') {
             initMapelView();
+        } else if (viewName === 'setoran-harian') {
+            initSetoranHarianView();
+        } else if (viewName === 'tasmi') {
+            initTasmiView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -15511,6 +15743,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initRabView();
         } else if (viewName === 'catatan-adab') {
             initCatatanAdabView();
+        } else if (viewName === 'klasemen-adab') {
+            initKlasemenAdabView();
         } else if (viewName === 'tabungan') {
             initTabunganView();
         } else if (viewName === 'khotib') {
@@ -25435,6 +25669,251 @@ Ustadz/ah, saya mau tanya tentang :
 
 
 
+
+let setoranHarianInitialized = false;
+async function initSetoranHarianView() {
+  if (setoranHarianInitialized) return;
+  setoranHarianInitialized = true;
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
+    authDomain: "data-setoran-hafalan-quran.firebaseapp.com",
+    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-setoran-hafalan-quran",
+    storageBucket: "data-setoran-hafalan-quran.firebasestorage.app",
+    messagingSenderId: "695576793081",
+    appId: "1:695576793081:web:9aaf6212fc1cdad3f2f728"
+  };
+  const app = initializeApp(firebaseConfig, "setoranHarianApp");
+  const db = getDatabase(app);
+
+  const tbody = document.getElementById("sh_dataTbody");
+  let dataSetoran = [];
+  let filteredData = [];
+  let currentPage = 1;
+  const rowsPerPage = 15;
+  const bulanKeAngka = { "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "Mei": 5, "Jun": 6, "Jul": 7, "Agu": 8, "Sep": 9, "Okt": 10, "Nov": 11, "Des": 12 };
+
+  function renderTable(data) {
+    tbody.innerHTML = "";
+    if (data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="padding:28px;color:#94a3b8;">Data tidak ditemukan.</td></tr>`;
+      return;
+    }
+    const start = (currentPage - 1) * rowsPerPage;
+    const paginatedData = data.slice(start, start + rowsPerPage);
+    tbody.innerHTML = paginatedData.map((d, i) => `
+      <tr>
+        <td style="color:#94a3b8;font-family:monospace;">${start + i + 1}</td>
+        <td class="sh-nama">${d.namaSantri || ""}</td>
+        <td>${d.tanggal || ""}</td>
+        <td>${d.bulan || ""}</td>
+        <td class="sh-surat">${d.namaSurat || ""}</td>
+        <td>${d.ayatMulai || "1"}-${d.ayatAkhir || ""}</td>
+        <td class="sh-nilai">${d.nilai || ""}</td>
+        <td class="col-ustadz">${d.ustadz || ""}</td>
+      </tr>
+    `).join("");
+    document.getElementById("sh_pageInfo").textContent = `${currentPage} / ${Math.ceil(data.length / rowsPerPage) || 1}`;
+    document.getElementById("sh_prevBtn").disabled = currentPage === 1;
+    document.getElementById("sh_nextBtn").disabled = currentPage >= Math.ceil(data.length / rowsPerPage);
+  }
+
+  function applyFilter() {
+    const fJenis = document.getElementById("sh_filterJenis").value;
+    const fBulan = document.getElementById("sh_filterBulan").value;
+    const fTahun = document.getElementById("sh_filterTahun").value;
+    const sNama = document.getElementById("sh_searchSantri").value.toLowerCase();
+    filteredData = dataSetoran.filter(d =>
+      (!fJenis || d.jenisSetoran === fJenis) &&
+      (!fBulan || d.bulan === fBulan) &&
+      (!fTahun || d.tahun == fTahun) &&
+      (!sNama || (d.namaSantri || "").toLowerCase().includes(sNama))
+    );
+    currentPage = 1;
+    renderTable(filteredData);
+  }
+
+  document.getElementById("sh_btnExport").onclick = async () => {
+    if (filteredData.length === 0) return;
+    await loadExternalScriptOnce("https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js");
+    if (typeof XLSX === 'undefined') return;
+    const ws = XLSX.utils.json_to_sheet(filteredData.map((d, index) => ({
+      No: index + 1,
+      Tanggal: `${d.tanggal} ${d.bulan} ${d.tahun}`,
+      Nama: d.namaSantri,
+      Jenis: d.jenisSetoran,
+      Surat: d.namaSurat,
+      Ayat: `${d.ayatMulai}-${d.ayatAkhir}`,
+      Nilai: d.nilai,
+      Ustadz: d.ustadz
+    })));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Laporan");
+    XLSX.writeFile(wb, "Laporan_Hafalan.xlsx");
+  };
+
+  ["sh_filterJenis", "sh_filterBulan", "sh_filterTahun", "sh_searchSantri"].forEach(id => {
+    document.getElementById(id).addEventListener("input", applyFilter);
+  });
+  document.getElementById("sh_prevBtn").onclick = () => { if (currentPage > 1) { currentPage--; renderTable(filteredData); } };
+  document.getElementById("sh_nextBtn").onclick = () => { if (currentPage < Math.ceil(filteredData.length / rowsPerPage)) { currentPage++; renderTable(filteredData); } };
+
+  try {
+    const snapshot = await get(ref(db, 'setoran_hafalan'));
+    if (snapshot.exists()) {
+      const rawData = snapshot.val();
+      dataSetoran = Object.keys(rawData).map(key => ({ id: key, ...rawData[key] }));
+      dataSetoran.sort((a, b) => {
+        const tahunA = parseInt(a.tahun) || 0, tahunB = parseInt(b.tahun) || 0;
+        if (tahunB !== tahunA) return tahunB - tahunA;
+        const blnA = bulanKeAngka[a.bulan] || 0, blnB = bulanKeAngka[b.bulan] || 0;
+        if (blnB !== blnA) return blnB - blnA;
+        return (parseInt(b.tanggal) || 0) - (parseInt(a.tanggal) || 0);
+      });
+      applyFilter();
+    } else {
+      tbody.innerHTML = `<tr><td colspan="8" style="padding:28px;color:#64748b;">Belum ada data setoran masuk.</td></tr>`;
+    }
+  } catch (error) {
+    console.error(error);
+    tbody.innerHTML = `<tr><td colspan="8" style="padding:28px;color:#dc2626;font-weight:700;">Error: ${error.message}</td></tr>`;
+  }
+}
+
+let tasmiInitialized = false;
+async function initTasmiView() {
+  if (tasmiInitialized) return;
+  tasmiInitialized = true;
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js");
+  const { getDatabase, ref, onValue, get } = await import("https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js");
+
+  const appTasmi = initializeApp({
+    apiKey: "AIzaSyDmUnpTU5FpgMRoHIpeD4zTMJ-xV7Aop74",
+    databaseURL: "https://tasmi-78b21-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "tasmi-78b21"
+  }, "tasmiDataApp");
+  const dbTasmi = getDatabase(appTasmi);
+
+  const appBiodata = initializeApp({
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    databaseURL: "https://biodata-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "biodata-santri"
+  }, "tasmiBiodataApp");
+  const dbBiodata = getDatabase(appBiodata);
+
+  function formatTanggal(tgl) {
+    if (!tgl) return "-";
+    const d = new Date(tgl);
+    const namaBulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    return `${d.getDate()} ${namaBulan[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+
+  const hasilTable = document.querySelector('#ts_hasilTable tbody');
+  const prevPageBtn = document.getElementById('ts_prevPage');
+  const nextPageBtn = document.getElementById('ts_nextPage');
+  const filterNama = document.getElementById('ts_filterNama');
+  const filterBulan = document.getElementById('ts_filterBulan');
+  const filterUstadz = document.getElementById('ts_filterUstadz');
+  const filterNilai = document.getElementById('ts_filterNilai');
+
+  let allData = [];
+  let currentPage = 1;
+  const rowsPerPage = 14;
+
+  get(ref(dbBiodata, "/")).then((snapshot) => {
+    let dataRoot = snapshot.val() || {};
+    let santriSet = new Set();
+    let ustadzSet = new Set();
+    if (dataRoot.identitas_santri) {
+      Object.values(dataRoot.identitas_santri).forEach(data => {
+        if (data.namaSantri) santriSet.add(toTitleCase(data.namaSantri.trim()));
+        if (data.halaqoh && data.halaqoh !== "-") ustadzSet.add(data.halaqoh.trim());
+      });
+    }
+    [...santriSet].sort().forEach(nama => filterNama.appendChild(new Option(nama, nama)));
+    [...ustadzSet].sort().forEach(ustadz => filterUstadz.appendChild(new Option(ustadz, ustadz)));
+  }).catch(err => console.error("Gagal sinkronisasi biodata:", err));
+
+  function applyFilters() {
+    return allData.filter(d => {
+      let matchBulan = true;
+      if (filterBulan.value) {
+        const dDate = new Date(d.tanggal);
+        const bulanNama = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+        matchBulan = (bulanNama[dDate.getMonth()] + " " + dDate.getFullYear()) === filterBulan.value;
+      }
+      return (!filterNama.value || d.namaSantri === filterNama.value) &&
+             matchBulan &&
+             (!filterUstadz.value || (d.ustadz && d.ustadz === filterUstadz.value)) &&
+             (!filterNilai.value || d.nilai === filterNilai.value);
+    });
+  }
+
+  function renderTable() {
+    hasilTable.innerHTML = "";
+    let filtered = applyFilters();
+    const start = (currentPage - 1) * rowsPerPage;
+    const paginated = filtered.slice(start, start + rowsPerPage);
+    if (paginated.length === 0) {
+      hasilTable.innerHTML = "<tr><td colspan='5' style='padding:15px; color:#64748b;'>Tidak ada data ditemukan</td></tr>";
+    }
+    paginated.forEach(d => {
+      const tr = document.createElement("tr");
+      const juzDisplay = Array.isArray(d.juz) ? d.juz.join(", ") : (d.juz || "");
+      tr.innerHTML = `<td class="namaSantri">${d.namaSantri || ''}</td><td class="smallCell">${formatTanggal(d.tanggal)}</td><td class="smallCell" style="font-weight:600;">${juzDisplay}</td><td class="smallCell">${d.ustadz || "-"}</td><td class="smallCell" style="font-weight:700;color:var(--tosca-dark)">${d.nilai || "-"}</td>`;
+      hasilTable.appendChild(tr);
+    });
+    prevPageBtn.disabled = currentPage === 1;
+    nextPageBtn.disabled = start + rowsPerPage >= filtered.length;
+  }
+
+  onValue(ref(dbTasmi, '/'), (snapshot) => {
+    allData = [];
+    const bulanNama = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    const rootVal = snapshot.val() || {};
+    const collectRecords = (obj) => {
+      if (!obj || typeof obj !== 'object') return;
+      Object.entries(obj).forEach(([k, v]) => {
+        if (!v || typeof v !== 'object') return;
+        if (v.namaSantri !== undefined || (v.tanggal !== undefined && (v.juz !== undefined || v.nilai !== undefined))) {
+          allData.push({ ...v, key: k });
+        } else {
+          collectRecords(v);
+        }
+      });
+    };
+    collectRecords(rootVal);
+    allData.sort((a, b) => {
+      const wa = a.waktuInput || (a.tanggal ? new Date(a.tanggal).getTime() : 0);
+      const wb = b.waktuInput || (b.tanggal ? new Date(b.tanggal).getTime() : 0);
+      return wb - wa;
+    });
+    const existingBulan = new Set(Array.from(filterBulan.options).map(o => o.value).filter(Boolean));
+    allData.forEach(d => {
+      if (d.tanggal) {
+        const dt = new Date(d.tanggal);
+        if (!isNaN(dt.getTime())) {
+          const bStr = bulanNama[dt.getMonth()] + " " + dt.getFullYear();
+          if (!existingBulan.has(bStr)) {
+            existingBulan.add(bStr);
+            filterBulan.appendChild(new Option(bStr, bStr));
+          }
+        }
+      }
+    });
+    currentPage = 1;
+    renderTable();
+  });
+
+  filterNama.onchange = filterBulan.onchange = filterUstadz.onchange = filterNilai.onchange = () => { currentPage = 1; renderTable(); };
+  nextPageBtn.onclick = () => { currentPage++; renderTable(); };
+  prevPageBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
+}
+
 let identitasInitialized = false;
 async function initIdentitasView() {
   if (identitasInitialized) return;
@@ -30448,6 +30927,111 @@ window.rab_closeModal = rab_closeModal;
 </script>
 
 <script>
+
+
+let klasemenAdabInitialized = false;
+async function initKlasemenAdabView() {
+  if (klasemenAdabInitialized) return;
+  klasemenAdabInitialized = true;
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js");
+  const { getDatabase, ref, onValue, get } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js");
+
+  const firebaseConfigAdab = {
+    apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM",
+    authDomain: "nilaiadabsantri.firebaseapp.com",
+    databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilaiadabsantri",
+    storageBucket: "nilaiadabsantri.firebasestorage.app",
+    messagingSenderId: "955510125946",
+    appId: "1:955510125946:web:50e5a8dca81e02245752c3"
+  };
+  const appAdab = initializeApp(firebaseConfigAdab, "klasemenAdabApp");
+  const dbAdab = getDatabase(appAdab);
+
+  const firebaseConfigBiodata = {
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri",
+    storageBucket: "data-guru-santri.firebasestorage.app",
+    messagingSenderId: "35617025202",
+    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
+  };
+  const appBiodata = initializeApp(firebaseConfigBiodata, "klasemenBiodataApp");
+  const dbBiodata = getDatabase(appBiodata);
+
+  const normalizeName = (name) => name ? name.trim().toLowerCase() : "";
+  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+
+  document.getElementById('ka_searchInput').addEventListener('keyup', function(e) {
+    const input = e.target.value.toLowerCase();
+    const cards = document.querySelectorAll('#ka_rankingList .rank-card');
+    cards.forEach(card => {
+      const name = card.querySelector('.student-name').innerText.toLowerCase();
+      card.style.display = name.includes(input) ? "flex" : "none";
+    });
+  });
+
+  try {
+    const biodataSnapshot = await get(ref(dbBiodata, '/'));
+    const dataBiodata = biodataSnapshot.val() || {};
+    let extractedNames = [];
+    function cariNamaSantri(obj) {
+      if (typeof obj === 'object' && obj !== null) {
+        if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri')) {
+          extractedNames.push(obj.namaSantri);
+        } else {
+          for (let key in obj) cariNamaSantri(obj[key]);
+        }
+      }
+    }
+    cariNamaSantri(dataBiodata);
+    const DAFTAR_SANTRI = extractedNames.filter(nama => nama !== undefined && nama !== null && nama !== "");
+    if (DAFTAR_SANTRI.length === 0) {
+      document.getElementById('ka_loading').innerText = "Data santri tidak ditemukan di database Biodata.";
+      return;
+    }
+    document.getElementById('ka_loading').innerText = "Menyusun Peringkat...";
+
+    onValue(ref(dbAdab, 'laporan_adab'), (adabSnapshot) => {
+      const rankingList = document.getElementById('ka_rankingList');
+      const loading = document.getElementById('ka_loading');
+      rankingList.innerHTML = '';
+      loading.style.display = 'none';
+
+      const dataAdab = adabSnapshot.val() || {};
+      const pengurangan = {};
+      Object.values(dataAdab).forEach(item => {
+        const namaNorm = normalizeName(item.nama);
+        pengurangan[namaNorm] = (pengurangan[namaNorm] || 0) + parseInt(item.skor || 0);
+      });
+
+      let rekapRanking = DAFTAR_SANTRI.map(namaAsli => {
+        const minus = pengurangan[normalizeName(namaAsli)] || 0;
+        return { namaTampil: toTitleCase(namaAsli), skorAkhir: 100 - minus };
+      });
+      rekapRanking.sort((a, b) => (b.skorAkhir !== a.skorAkhir) ? b.skorAkhir - a.skorAkhir : a.namaTampil.localeCompare(b.namaTampil));
+
+      const kw = (document.getElementById('ka_searchInput').value || '').toLowerCase();
+      rankingList.innerHTML = rekapRanking.map((santri, index) => {
+        const hiddenStyle = (kw && !santri.namaTampil.toLowerCase().includes(kw)) ? ' style="display:none;"' : '';
+        return `<div class="rank-card"${hiddenStyle}>
+          <div class="rank-info">
+            <div class="rank-number">${index + 1}</div>
+            <div class="student-details"><span class="student-name">${santri.namaTampil}</span></div>
+          </div>
+          <div class="score-container">
+            <div class="score-value">${santri.skorAkhir}</div>
+            <div class="score-label">Poin Adab</div>
+          </div>
+        </div>`;
+      }).join('');
+    });
+  } catch (error) {
+    console.error("Error memuat biodata: ", error);
+    document.getElementById('ka_loading').innerText = "Gagal memuat data dari database Biodata (Cek Rules Firebase).";
+  }
+}
 
 let catatanAdabInitialized = false;
 function initCatatanAdabView() {
