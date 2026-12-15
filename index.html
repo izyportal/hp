@@ -5964,9 +5964,17 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-input-nilai /* Style untuk Password Modal */
         .modal-content { border-radius: 15px; border: none; }
 
-#view-input-nilai .modal-header { background: var(--tosca-primary); color: white; border-radius: 15px 15px 0 0; }
+#view-input-nilai .modal { display: none; position: fixed; inset: 0; z-index: 1055; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 16px; }
+#view-input-nilai .modal.show { display: flex; }
+#view-input-nilai .modal-dialog { width: 100%; max-width: 380px; margin: auto; }
+#view-input-nilai .modal-content { background: #fff; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden; border: none; }
+#view-input-nilai .modal-header { background: var(--tosca-primary); color: white; border-radius: 15px 15px 0 0; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+#view-input-nilai .modal-title { margin: 0; font-size: 14px; font-weight: 700; }
+#view-input-nilai .btn-close { background: transparent; border: none; color: #fff; font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.9; padding: 4px 8px; }
+#view-input-nilai .btn-close::before { content: "×"; font-weight: 700; }
+#view-input-nilai .modal-body { padding: 16px; }
 
-#view-input-nilai /* Style Tambahan untuk Input Judul Tugas */
+/* Style Tambahan untuk Input Judul Tugas */
         .input-judul-tugas {
             font-size: 12px;
             height: 34px;
@@ -26993,8 +27001,8 @@ async function initInputNilaiView() {
 
         document.getElementById('displayNamaGuru').innerText = guruData ? guruData.namaAsli : "";
         document.getElementById("inInputPass").value = '';
-        const myModal = new bootstrap.Modal(document.getElementById('modalAuth'));
-        myModal.show();
+        const modalEl = document.getElementById('modalAuthGuru');
+        if (modalEl) modalEl.classList.add('show');
     }
 
     window.in_checkAuth = function() {
@@ -27018,9 +27026,8 @@ async function initInputNilaiView() {
     }
 
     function tutupModalAuth() {
-        const modalEl = document.getElementById('modalAuth');
-        const modalInst = bootstrap.Modal.getInstance(modalEl);
-        if(modalInst) modalInst.hide();
+        const modalEl = document.getElementById('modalAuthGuru');
+        if (modalEl) modalEl.classList.remove('show');
     }
 
     // Generate Push ID standar Firebase secara lokal agar semua data bisa dikirim dalam 1x PATCH
