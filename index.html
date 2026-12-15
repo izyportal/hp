@@ -8803,6 +8803,255 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-tasmi .btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
+/* === VIEW: BEBAN TAHFIZH === */
+#view-beban-tahfizh {
+  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+#view-beban-tahfizh * { box-sizing: border-box; }
+#view-beban-tahfizh .bt-wrap { max-width: 960px; margin: 0 auto; padding: 12px 10px 18px; }
+#view-beban-tahfizh .bt-sub { text-align: center; font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 12px; }
+#view-beban-tahfizh .bt-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+#view-beban-tahfizh .bt-tab-btn {
+  padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  border: 1px solid #e2e8f0; background: #fff; color: #475569; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+#view-beban-tahfizh .bt-tab-btn.active {
+  background: #059669; color: #fff; border-color: #059669; box-shadow: 0 4px 10px rgba(5,150,105,0.2);
+}
+#view-beban-tahfizh .bt-card {
+  background: #fff; border-radius: 14px; border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04); overflow: hidden;
+}
+#view-beban-tahfizh .bt-loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 56px 16px; color: #94a3b8; gap: 10px; font-size: 12px; font-weight: 600;
+}
+#view-beban-tahfizh .bt-loader {
+  border: 3px solid #f1f5f9; border-top: 3px solid #10b981; border-radius: 50%;
+  width: 28px; height: 28px; animation: btSpin 0.9s linear infinite;
+}
+@keyframes btSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+#view-beban-tahfizh table { width: 100%; border-collapse: collapse; text-align: left; }
+#view-beban-tahfizh thead th {
+  background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 10px 8px;
+  font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px;
+}
+#view-beban-tahfizh tbody td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+#view-beban-tahfizh .bt-row-click { cursor: pointer; transition: background 0.15s; }
+#view-beban-tahfizh .bt-row-click:hover { background: #f8fafc; }
+#view-beban-tahfizh .bt-badge-ok {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 3px 9px;
+  border-radius: 999px; background: #d1fae5; color: #047857; font-size: 11px; font-weight: 700;
+}
+#view-beban-tahfizh .bt-badge-no {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 3px 9px;
+  border-radius: 999px; background: #ffe4e6; color: #be123c; font-size: 11px; font-weight: 700;
+}
+#view-beban-tahfizh .bt-tag-ok { background: #d1fae5; color: #047857; padding: 2px 7px; border-radius: 5px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+#view-beban-tahfizh .bt-tag-no { background: #ffe4e6; color: #be123c; padding: 2px 7px; border-radius: 5px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+#view-beban-tahfizh .bt-search-box { position: relative; padding: 12px; margin-bottom: 12px; overflow: visible; z-index: 30; }
+#view-beban-tahfizh .bt-input {
+  width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px;
+  background: #f8fafc; font-size: 12.5px; font-weight: 600; color: #334155; outline: none;
+}
+#view-beban-tahfizh .bt-input:focus { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.2); background: #fff; }
+#view-beban-tahfizh .bt-suggest {
+  position: absolute; left: 12px; right: 12px; top: 56px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-height: 210px; overflow-y: auto;
+  list-style: none; margin: 0; padding: 0; z-index: 40;
+}
+#view-beban-tahfizh .bt-suggest li { padding: 9px 12px; font-size: 12px; font-weight: 500; color: #334155; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+#view-beban-tahfizh .bt-suggest li:hover { background: #ecfdf5; }
+#view-beban-tahfizh .bt-hero {
+  background: linear-gradient(135deg, #059669, #115e59); color: #fff; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@media (min-width: 640px) { #view-beban-tahfizh .bt-hero { flex-direction: row; justify-content: space-between; align-items: center; } }
+#view-beban-tahfizh .bt-hero-stat {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
+  padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+#view-beban-tahfizh .bt-countdown { margin-top: 14px; padding: 14px; }
+#view-beban-tahfizh .bt-cd-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+#view-beban-tahfizh .bt-cd-track { width: 100%; height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+#view-beban-tahfizh .bt-cd-bar { height: 100%; background: linear-gradient(90deg, #34d399, #14b8a6); border-radius: 999px; transition: width 0.8s ease; }
+#view-beban-tahfizh .hidden { display: none !important; }
+
+/* === VIEW: BELUM SETORAN TAHFIZH === */
+#view-belum-setoran {
+  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+#view-belum-setoran * { box-sizing: border-box; }
+#view-belum-setoran .blm-wrap { max-width: 760px; margin: 0 auto; padding: 12px 10px 18px; }
+#view-belum-setoran .blm-info-card {
+  background: #fff; border-radius: 12px; border: 1px solid #f1f5f9; border-left: 4px solid #0d9488;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 12px 14px; margin-bottom: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+#view-belum-setoran .blm-badge {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;
+}
+#view-belum-setoran .blm-badge-active { background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1; }
+#view-belum-setoran .blm-badge-libur { background: #f1f5f9; color: #64748b; }
+#view-belum-setoran .blm-group {
+  background: #fff; border-radius: 12px; border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04); overflow: hidden; margin-bottom: 10px;
+}
+#view-belum-setoran .blm-group-head {
+  background: #f8fafc; padding: 9px 12px; border-bottom: 1px solid #f1f5f9;
+  display: flex; justify-content: space-between; align-items: center;
+}
+#view-belum-setoran .blm-count {
+  background: #0d9488; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+}
+#view-belum-setoran .blm-grid {
+  padding: 8px 10px; display: grid; grid-template-columns: 1fr; gap: 4px 14px; font-size: 12px;
+}
+@media (min-width: 600px) { #view-belum-setoran .blm-grid { grid-template-columns: 1fr 1fr; } }
+#view-belum-setoran .blm-item { display: flex; align-items: center; padding: 4px; border-radius: 6px; }
+#view-belum-setoran .blm-dot { width: 6px; height: 6px; border-radius: 50%; background: #14b8a6; margin-right: 8px; flex-shrink: 0; }
+#view-belum-setoran .blm-empty {
+  background: #fff; border-radius: 12px; padding: 28px 16px; text-align: center;
+  border: 1px solid #f1f5f9; box-shadow: 0 1px 3px rgba(0,0,0,0.04); max-width: 420px; margin: 16px auto;
+}
+#view-belum-setoran .hidden { display: none !important; }
+
+/* === VIEW: CEK KEAKTIFAN TAHFIZH & TAHFIZH TERBAIK === */
+#view-cek-keaktifan-tahfizh, #view-tahfizh-terbaik {
+  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+#view-cek-keaktifan-tahfizh *, #view-tahfizh-terbaik * { box-sizing: border-box; }
+.thf-ringan-card {
+  max-width: 620px; margin: 10px auto 0; background: #fff; border-radius: 12px;
+  border: 1px solid #f1f5f9; box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 12px;
+}
+.thf-ringan-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9;
+}
+.thf-ringan-select {
+  font-size: 12px; background: #f8fafc; border: 1px solid #e2e8f0; color: #334155;
+  border-radius: 8px; padding: 6px 8px; font-weight: 600; outline: none; cursor: pointer;
+}
+.thf-ringan-select:focus { border-color: #14b8a6; }
+.thf-ringan-tbl-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #f1f5f9; }
+.thf-ringan-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.thf-ringan-tbl thead tr { background: #f0fdfa; border-bottom: 1px solid #f1f5f9; color: #134e4a; font-weight: 700; text-transform: uppercase; font-size: 10.5px; }
+.thf-ringan-tbl th, .thf-ringan-tbl td { padding: 7px 8px; border-bottom: 1px solid #f1f5f9; }
+.thf-ringan-tbl tbody tr:hover { background: #f8fafc; }
+.thf-badge-emerald { background: #ecfdf5; color: #047857; border: 1px solid #d1fae5; padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 600; }
+.thf-badge-rose { background: #ffe4e6; color: #be123c; padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 600; }
+.thf-badge-teal { background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1; padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+
+/* === VIEW: REKAP ABSEN HALAQOH === */
+#view-rekap-absen-halaqoh {
+  background: #f0fdfa; min-height: 100vh; padding: 0 0 90px; color: #2d3748;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+#view-rekap-absen-halaqoh * { box-sizing: border-box; }
+#view-rekap-absen-halaqoh .rah-wrap { padding: 10px 8px; max-width: 780px; margin: 0 auto; }
+#view-rekap-absen-halaqoh .rah-card {
+  background: #fff; border-radius: 12px; overflow-x: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+#view-rekap-absen-halaqoh table { width: 100%; border-collapse: collapse; min-width: 340px; }
+#view-rekap-absen-halaqoh th, #view-rekap-absen-halaqoh td {
+  padding: 10px 4px; border-bottom: 1px solid #f0f0f0; text-align: center; font-size: 12.5px;
+}
+#view-rekap-absen-halaqoh th { background: #0d9488; color: #fff; font-weight: 600; }
+#view-rekap-absen-halaqoh th:nth-child(8) { background: #14b8a6; width: 44px; }
+#view-rekap-absen-halaqoh td.nama-santri, #view-rekap-absen-halaqoh th:nth-child(2) {
+  text-align: left; padding-left: 8px; max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#view-rekap-absen-halaqoh td.nama-santri { font-weight: 500; color: #111827; }
+#view-rekap-absen-halaqoh tr:nth-child(even) { background: #f9fafb; }
+#view-rekap-absen-halaqoh .badge-total { color: #0d9488; font-weight: 700; font-size: 13.5px; }
+@media (max-width: 400px) {
+  #view-rekap-absen-halaqoh th, #view-rekap-absen-halaqoh td { font-size: 11px; padding: 8px 3px; }
+}
+
+/* === VIEW: ABSENSI HALAQOH HARI INI === */
+#view-absensi-halaqoh-hari-ini {
+  background: #f0fdfa; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+#view-absensi-halaqoh-hari-ini * { box-sizing: border-box; }
+#view-absensi-halaqoh-hari-ini .ahh-wrap { padding: 12px 10px; max-width: 820px; margin: 0 auto; }
+#view-absensi-halaqoh-hari-ini table {
+  width: 100%; border-collapse: collapse; background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;
+}
+#view-absensi-halaqoh-hari-ini th, #view-absensi-halaqoh-hari-ini td {
+  border: 1px solid #e2e8f0; padding: 9px 7px; text-align: center; font-size: 12.5px; vertical-align: middle;
+}
+#view-absensi-halaqoh-hari-ini th { background: #0d9488; color: #fff; font-weight: 600; font-size: 12px; }
+#view-absensi-halaqoh-hari-ini .tgl-text { display: block; font-weight: 600; color: #334155; font-size: 11.5px; }
+#view-absensi-halaqoh-hari-ini .jam-text { display: block; font-size: 11px; color: #64748b; }
+#view-absensi-halaqoh-hari-ini td.nama-santri { text-align: left; padding-left: 10px; line-height: 1.35; font-weight: 600; }
+#view-absensi-halaqoh-hari-ini .nama-pembimbing { display: block; font-size: 11px; font-style: italic; color: #64748b; font-weight: 400; margin-top: 2px; }
+#view-absensi-halaqoh-hari-ini tr:nth-child(even) { background: #f8fafc; }
+
+/* === VIEW: REKAP HADIR HALAQOH === */
+#view-rekap-hadir-halaqoh {
+  background: #f0fdfa; min-height: 100vh; padding: 0 0 90px; color: #222;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+#view-rekap-hadir-halaqoh * { box-sizing: border-box; }
+#view-rekap-hadir-halaqoh .rhh-wrap { padding: 12px 10px; max-width: 720px; margin: 0 auto; }
+#view-rekap-hadir-halaqoh table {
+  width: 100%; border-collapse: collapse; background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden;
+}
+#view-rekap-hadir-halaqoh th, #view-rekap-hadir-halaqoh td {
+  padding: 9px 8px; border: 1px solid #eee; text-align: center; font-size: 13px;
+}
+#view-rekap-hadir-halaqoh th { background: #0d9488; color: #fff; text-transform: uppercase; font-size: 12px; }
+#view-rekap-hadir-halaqoh th:nth-child(1), #view-rekap-hadir-halaqoh td:nth-child(1) { width: 42px; color: #0d9488; font-weight: 700; }
+#view-rekap-hadir-halaqoh th:nth-child(1) { color: #fff; }
+#view-rekap-hadir-halaqoh td.nama-santri { text-align: left; padding-left: 12px; color: #111827; font-weight: 500; }
+#view-rekap-hadir-halaqoh tr:nth-child(even) { background: #f9fafb; }
+
+/* === VIEW: TILAWAH RAMADHAN === */
+#view-tilawah-ramadhan {
+  background: #f0fdfa; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+#view-tilawah-ramadhan * { box-sizing: border-box; }
+#view-tilawah-ramadhan .trm-card {
+  width: calc(100% - 16px); max-width: 900px; margin: 10px auto 0; background: #fff;
+  border-radius: 10px; padding: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #d4af37;
+}
+#view-tilawah-ramadhan .trm-head { text-align: center; margin-bottom: 8px; }
+#view-tilawah-ramadhan .trm-search {
+  display: flex; align-items: center; gap: 6px; background: #f8fafc; padding: 6px 8px;
+  border-radius: 6px; margin-bottom: 8px; border: 1px solid #e2e8f0;
+}
+#view-tilawah-ramadhan .trm-search span { font-size: 11px; font-weight: 700; color: #0f766e; }
+#view-tilawah-ramadhan .trm-search input {
+  width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px; outline: none;
+}
+#view-tilawah-ramadhan .trm-tbl-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid #eee; }
+#view-tilawah-ramadhan table { width: 100%; border-collapse: collapse; font-size: 11px; }
+#view-tilawah-ramadhan thead { background: #0f766e; color: #fff; }
+#view-tilawah-ramadhan th { padding: 6px; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 10px; }
+#view-tilawah-ramadhan td { padding: 5px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+#view-tilawah-ramadhan .nama-santri { font-weight: 700; color: #1e293b; }
+#view-tilawah-ramadhan .badge-surah { color: #0f766e; font-weight: 700; }
+#view-tilawah-ramadhan .badge-ayat { background: #d4af37; color: #fff; padding: 1px 5px; border-radius: 3px; font-size: 9.5px; display: inline-block; }
+#view-tilawah-ramadhan .time-text, #view-tilawah-ramadhan .tgl-text, #view-tilawah-ramadhan .ustadz-text { color: #64748b; white-space: nowrap; }
+#view-tilawah-ramadhan .trm-pag { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; gap: 10px; }
+#view-tilawah-ramadhan .trm-btn {
+  background: #0f766e; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+#view-tilawah-ramadhan .trm-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+@media (max-width: 600px) {
+  #view-tilawah-ramadhan th:nth-child(4), #view-tilawah-ramadhan td:nth-child(4) { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -9785,7 +10034,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 3. Cek Keaktifan Tahfizh -->
-    <div class="menu-item" onclick="window.open('https://6aba30b84c421a2a033b4349--voluble-lebkuchen-410f51.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('cek-keaktifan-tahfizh', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
@@ -9802,7 +10051,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 4. Nilai Tahfizh Terbaik -->
-    <div class="menu-item" onclick="window.open('https://6a0a071add96f758cddbaf27--dulcet-dango-4e81be.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('tahfizh-terbaik', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#0f172a" opacity="0.16"/>
@@ -9818,7 +10067,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 5. Absen Halaqoh Hari Ini -->
-    <div class="menu-item" onclick="window.open('https://6a445d44d274b86aaa388197--tiny-hummingbird-7eeae1.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('absensi-halaqoh-hari-ini', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9834,7 +10083,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 6. Rekap Absen Halaqoh -->
-    <div class="menu-item" onclick="window.open('https://6969a5e86bf8014171fd0538--gilded-lollipop-5563c4.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('rekap-absen-halaqoh', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9851,7 +10100,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 7. Rekap Hadir Halaqoh -->
-    <div class="menu-item" onclick="window.open('https://6a4451a071ec7a5af52491d9--courageous-brioche-f91ba9.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('rekap-hadir-halaqoh', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9868,7 +10117,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 8. Beban Tahfizh Semester ini -->
-    <div class="menu-item" onclick="window.open('https://6a8cd7941943a984fc09d786--roaring-snickerdoodle-569259.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('beban-tahfizh', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9884,7 +10133,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 9. Tilawah Ramadhan -->
-    <div class="menu-item" onclick="window.open('https://69fce83cdc327c8166b58190--inquisitive-sundae-1cbd18.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('tilawah-ramadhan', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -9898,7 +10147,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 10. Yang Belum Setoran Hari Ini -->
-    <div class="menu-item" onclick="window.open('https://6a565f8817daf5180e9a1b35--gilded-naiad-9a665f.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('belum-setoran', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -13469,6 +13718,320 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: BEBAN TAHFIZH ==================== -->
+<div id="view-beban-tahfizh" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12px;white-space:nowrap;">CAPAIAN TAHFIZH SANTRI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="bt-wrap">
+    <div class="bt-sub">SEMESTER 1 - TAHUN AJARAN : 2026/2027</div>
+    <div class="bt-tabs">
+      <button type="button" id="bt_btnViewRekap" class="bt-tab-btn active" onclick="bt_switchView('rekap')">📊 Rekap Ustadz</button>
+      <button type="button" id="bt_btnViewSearch" class="bt-tab-btn" onclick="bt_switchView('search')">🔍 Pencarian Santri</button>
+    </div>
+
+    <div id="bt_loadingArea" class="bt-card bt-loading">
+      <div class="bt-loader"></div>
+      <span>Memuat Data...</span>
+    </div>
+
+    <div id="bt_viewRekap" class="bt-card hidden">
+      <div style="overflow-x:auto;">
+        <table style="min-width:280px;">
+          <thead>
+            <tr>
+              <th style="text-align:center;width:36px;">NO.</th>
+              <th>NAMA USTADZ</th>
+              <th style="text-align:center;color:#059669;width:68px;">TUNTAS</th>
+              <th style="text-align:center;color:#e11d48;width:72px;">BELUM</th>
+            </tr>
+          </thead>
+          <tbody id="bt_tableBodyUstadz"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="bt_viewSearch" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="bt-card bt-search-box">
+        <input type="text" id="bt_searchInput" class="bt-input" placeholder="Ketik nama santri..." autocomplete="off">
+        <ul id="bt_suggestionBox" class="bt-suggest hidden"></ul>
+      </div>
+      <div class="bt-card">
+        <div id="bt_santriInfo" class="bt-hero hidden">
+          <div>
+            <h2 id="bt_infoNama" style="margin:0;font-size:16px;font-weight:800;">Nama Santri</h2>
+            <p id="bt_infoUstadz" style="margin:5px 0 0;font-size:11px;background:rgba(255,255,255,0.2);display:inline-block;padding:3px 8px;border-radius:6px;">Ustadz: -</p>
+          </div>
+          <div class="bt-hero-stat">
+            <div>
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.6px;opacity:0.85;font-weight:700;">Capaian Saat Ini</div>
+              <div id="bt_infoCapaian" style="font-size:13px;font-weight:800;">Surah - : Ayat -</div>
+            </div>
+            <span id="bt_infoKelas" style="padding:3px 9px;background:rgba(255,255,255,0.22);border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap;">Kelas -</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:center;width:36px;">No.</th>
+                <th>Surah Target</th>
+                <th style="text-align:center;width:64px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="bt_tableBodySantri">
+              <tr><td colspan="3" style="text-align:center;padding:36px 12px;color:#94a3b8;">Silakan cari nama santri di atas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="bt-card bt-countdown">
+      <div class="bt-cd-top">
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#1e293b;">UJIAN TAHFIZH SEMESTER 1</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">Target: 8 Desember 2026</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:4px;">
+          <span id="bt_countdownDays" style="font-size:26px;font-weight:800;color:#059669;">0</span>
+          <span id="bt_countdownText" style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Hari Lagi</span>
+        </div>
+      </div>
+      <div class="bt-cd-track"><div id="bt_countdownBar" class="bt-cd-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: BELUM SETORAN TAHFIZH ==================== -->
+<div id="view-belum-setoran" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">BELUM SETORAN TAHFIZH</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="blm-wrap">
+    <div class="blm-info-card">
+      <div>
+        <div style="font-size:14px;font-weight:800;color:#1e293b;">BELUM SETORAN TAHFIZH</div>
+        <div id="blm_hariTanggal" style="font-size:11.5px;color:#64748b;font-weight:600;margin-top:2px;"></div>
+      </div>
+      <div id="blm_badgeJadwal" class="blm-badge"></div>
+    </div>
+    <div id="blm_listContainer">
+      <div style="text-align:center;padding:40px 16px;background:#fff;border-radius:12px;border:1px solid #f1f5f9;color:#94a3b8;font-size:12px;">
+        Memuat data...
+      </div>
+    </div>
+    <div id="blm_emptyState" class="blm-empty hidden">
+      <div id="blm_iconState" style="font-size:26px;margin-bottom:8px;"></div>
+      <div id="blm_titleState" style="font-size:15px;font-weight:800;color:#1e293b;"></div>
+      <div id="blm_descState" style="font-size:12px;color:#64748b;margin-top:4px;line-height:1.5;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: CEK KEAKTIFAN TAHFIZH ==================== -->
+<div id="view-cek-keaktifan-tahfizh" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA KEAKTIFAN TAHFIZH</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div style="padding:0 8px;">
+    <div class="thf-ringan-card">
+      <div class="thf-ringan-head">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:#115e59;">Data Keaktifan Tahfizh</div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:2px;">Monitoring Setoran Hafalan</div>
+        </div>
+        <select id="ckt_filterData" class="thf-ringan-select" onchange="ckt_tampilkan(this.value)">
+          <option value="Ziyadah">Rutin Ziyadah</option>
+          <option value="Murojaah">Rutin Muroja'ah</option>
+          <option value="TidakZiyadah">Belum Ziyadah</option>
+          <option value="TidakMurojaah">Belum Muroja'ah</option>
+        </select>
+      </div>
+      <div class="thf-ringan-tbl-wrap">
+        <table class="thf-ringan-tbl">
+          <thead>
+            <tr>
+              <th style="width:36px;text-align:center;">No</th>
+              <th style="text-align:left;">Nama Santri</th>
+              <th id="ckt_kolomStatus" style="width:105px;text-align:center;">Total Setoran</th>
+            </tr>
+          </thead>
+          <tbody id="ckt_tbody">
+            <tr><td colspan="3" style="padding:18px;text-align:center;color:#94a3b8;font-style:italic;">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: NILAI TAHFIZH TERBAIK ==================== -->
+<div id="view-tahfizh-terbaik" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">NILAI TAHFIZH TERBAIK</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div style="padding:0 8px;">
+    <div class="thf-ringan-card">
+      <div class="thf-ringan-head">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:#115e59;">Nilai Setoran Terbaik</div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:2px;">Sering Mendapat Nilai 100.A+</div>
+        </div>
+        <select id="ttb_filterData" class="thf-ringan-select" onchange="ttb_tampilkan(this.value)">
+          <option value="Ziyadah">Ziyadah Terbaik</option>
+          <option value="Murojaah">Muroja'ah Terbaik</option>
+        </select>
+      </div>
+      <div class="thf-ringan-tbl-wrap">
+        <table class="thf-ringan-tbl">
+          <thead>
+            <tr>
+              <th style="width:36px;text-align:center;">No</th>
+              <th style="text-align:left;">Nama Santri</th>
+              <th style="width:95px;text-align:center;">Nilai A+</th>
+            </tr>
+          </thead>
+          <tbody id="ttb_tbody">
+            <tr><td colspan="3" style="padding:18px;text-align:center;color:#94a3b8;font-style:italic;">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: REKAP ABSEN HALAQOH ==================== -->
+<div id="view-rekap-absen-halaqoh" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">REKAP ABSENSI HALAQOH</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="rah-wrap">
+    <div class="rah-card">
+      <table id="rah_tabelRekap">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>S1</th>
+            <th>S2</th>
+            <th>I1</th>
+            <th>I2</th>
+            <th>A</th>
+            <th>Tot</th>
+          </tr>
+        </thead>
+        <tbody id="rah_tbody">
+          <tr><td colspan="8" style="padding:18px;color:#64748b;">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: ABSENSI HALAQOH HARI INI ==================== -->
+<div id="view-absensi-halaqoh-hari-ini" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;">ABSENSI HALAQOH HARI INI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="ahh-wrap">
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px;">No</th>
+            <th style="width:118px;">Tanggal &amp; Waktu</th>
+            <th>Nama Santri</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="ahh_rekapBody">
+          <tr><td colspan="4" style="padding:18px;color:#64748b;">Memuat data dari Firebase...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#64748b;">
+      © 2026 Pondok Pesantren Ibnul Jauzy — Sem. Genap
+      <span id="ahh_debugInfo" style="color:#94a3b8;font-size:10px;"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: REKAP HADIR HALAQOH ==================== -->
+<div id="view-rekap-hadir-halaqoh" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;">SELALU HADIR HALAQOH</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="rhh-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama Santri</th>
+        </tr>
+      </thead>
+      <tbody id="rhh_dataBody">
+        <tr><td colspan="2" style="padding:18px;color:#64748b;">Menyelaraskan data santri dan absensi...</td></tr>
+      </tbody>
+    </table>
+    <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#64748b;">© 2026 Pondok Pesantren Ibnul Jauzy</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: TILAWAH RAMADHAN ==================== -->
+<div id="view-tilawah-ramadhan" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">MONITORING TILAWAH</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="trm-card">
+    <div class="trm-head">
+      <div style="font-size:14px;font-weight:800;color:#0f766e;">📊 Monitoring Tilawah</div>
+      <div style="font-size:10.5px;color:#d4af37;font-weight:600;">"Fastabiqul Khairat"</div>
+    </div>
+    <div class="trm-search">
+      <span>CARI:</span>
+      <input type="text" id="trm_searchInput" placeholder="Nama santri..." onkeyup="trm_filterTable()">
+    </div>
+    <div class="trm-tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%;">Tgl</th>
+            <th style="width:38%;">Nama Santri</th>
+            <th style="width:30%;">Bacaan</th>
+            <th style="width:10%;">Ustadz</th>
+            <th style="width:10%;">Jam</th>
+          </tr>
+        </thead>
+        <tbody id="trm_tableBody">
+          <tr><td colspan="5" style="text-align:center;padding:16px;color:#64748b;">Memuat...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="trm-pag" id="trm_paginationControl">
+      <button type="button" class="trm-btn" id="trm_prevBtn" onclick="trm_changePage(-1)" disabled>Sebelum</button>
+      <span id="trm_pageInfo" style="font-size:11px;color:#0f766e;font-weight:700;">Halaman 1</span>
+      <button type="button" class="trm-btn" id="trm_nextBtn" onclick="trm_changePage(1)">Sesudah</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: IDENTITAS SANTRI & GURU ==================== -->
 <div id="view-identitas" class="spa-view">
   <div class="id-topbar">
@@ -15651,7 +16214,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -15730,6 +16293,22 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initSetoranHarianView();
         } else if (viewName === 'tasmi') {
             initTasmiView();
+        } else if (viewName === 'beban-tahfizh') {
+            initBebanTahfizhView();
+        } else if (viewName === 'belum-setoran') {
+            initBelumSetoranView();
+        } else if (viewName === 'cek-keaktifan-tahfizh') {
+            initCekKeaktifanTahfizhView();
+        } else if (viewName === 'tahfizh-terbaik') {
+            initTahfizhTerbaikView();
+        } else if (viewName === 'rekap-absen-halaqoh') {
+            initRekapAbsenHalaqohView();
+        } else if (viewName === 'absensi-halaqoh-hari-ini') {
+            initAbsensiHalaqohHariIniView();
+        } else if (viewName === 'rekap-hadir-halaqoh') {
+            initRekapHadirHalaqohView();
+        } else if (viewName === 'tilawah-ramadhan') {
+            initTilawahRamadhanView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -25256,7 +25835,7 @@ Ustadz/ah, saya mau tanya tentang :
 
     // Gunakan REST API langsung (tanpa memuat SDK Firebase & tanpa tunggu handshake WebSocket)
     const DB_KBM_URL = "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const DB_BIO_URL = "https://biodata-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_BIO_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CACHE_KEY_PREFIX = "izy_rank_kelas_v3_";
 
     let masterData = {};
@@ -25782,6 +26361,843 @@ async function initSetoranHarianView() {
   }
 }
 
+let bebanTahfizhInitialized = false;
+async function initBebanTahfizhView() {
+  if (bebanTahfizhInitialized) return;
+  bebanTahfizhInitialized = true;
+
+  // Countdown Ujian Tahfizh
+  (function() {
+    const targetDate = new Date("2026-12-08T00:00:00");
+    const now = new Date();
+    const diffDays = Math.ceil((targetDate - now) / (1000 * 60 * 60 * 24));
+    const daysEl = document.getElementById("bt_countdownDays");
+    const textEl = document.getElementById("bt_countdownText");
+    const barEl = document.getElementById("bt_countdownBar");
+    if (diffDays > 0) {
+      daysEl.innerText = diffDays;
+      textEl.innerText = "Hari Lagi";
+      let pct = ((145 - diffDays) / 145) * 100;
+      if (pct < 5) pct = 5;
+      if (pct > 100) pct = 100;
+      setTimeout(() => { barEl.style.width = pct + "%"; }, 250);
+    } else if (diffDays === 0) {
+      daysEl.innerText = "HARI INI";
+      textEl.innerText = "UJIAN";
+      barEl.style.width = "100%";
+    } else {
+      daysEl.innerText = "SELESAI";
+      textEl.innerText = "";
+      barEl.style.width = "100%";
+    }
+  })();
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
+    authDomain: "data-setoran-hafalan-quran.firebaseapp.com",
+    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-setoran-hafalan-quran"
+  }, "bebanTahfizhApp");
+  const db = getDatabase(app);
+
+  function konversiWaktu(str) {
+    if (!str) return 0;
+    try {
+      const p = str.split(', ');
+      const d = p[0].split('/');
+      const t = p[1].replace(/\./g, ':').split(':');
+      return new Date(d[2], d[1] - 1, d[0], t[0], t[1], t[2]).getTime();
+    } catch (e) { return 0; }
+  }
+
+  function getSurahNum(surat) {
+    if (!surat) return 0;
+    let s = surat.toLowerCase().trim().replace(/['`’‘\-]/g, '').replace(/\s+/g, '');
+    const dict = {
+      "fatihah":1,"alfatihah":1,"baqarah":2,"albaqarah":2,"baqoroh":2,"albaqoroh":2,
+      "imran":3,"aliimran":3,"aaliimran":3,"imron":3,"aliimron":3,"nisa":4,"annisa":4,
+      "maidah":5,"almaidah":5,"anam":6,"alanam":6,"araf":7,"alaraf":7,"alarof":7,
+      "anfal":8,"alanfal":8,"taubah":9,"attaubah":9,"yunus":10,"hud":11,"yusuf":12,
+      "rad":13,"arrad":13,"arrod":13,"ibrahim":14,"ibrohim":14,"hijr":15,"alhijr":15,
+      "nahl":16,"annahl":16,"isra":17,"alisra":17,"kahf":18,"alkahf":18,"maryam":19,
+      "thaha":20,"toha":20,"anbiya":21,"alanbiya":21,"hajj":22,"alhajj":22,
+      "muminun":23,"almuminun":23,"nur":24,"annur":24,"furqan":25,"alfurqan":25,"furqon":25,"alfurqon":25,
+      "syuara":26,"asysyuara":26,"naml":27,"annaml":27,"qasas":28,"alqasas":28,"ankabut":29,"alankabut":29,
+      "ruum":30,"arruum":30,"rum":30,"arrum":30,"luqman":31,"sajdah":32,"assajdah":32,
+      "ahzab":33,"alahzab":33,"saba":34,"fathir":35,"alfathir":35,"yasin":36,"yaasiin":36,
+      "shaffat":37,"ashshaffat":37,"shad":38,"zumar":39,"alzumar":39,"azzumar":39,
+      "ghafir":40,"alghafir":40,"fussilat":41,"syura":42,"asysyura":42,"zukhruf":43,"alzukhruf":43,"azzukhruf":43,
+      "dukhan":44,"addukhan":44,"jatsiyah":45,"aljatsiyah":45,"ahqaf":46,"alahqaf":46,"alahqof":46,
+      "muhammad":47,"fath":48,"alfath":48,"hujurat":49,"alhujurat":49,"alhujurot":49,
+      "qaaf":50,"qaf":50,"qof":50,"dzariyat":51,"adzdzariyat":51,"thur":52,"aththur":52,
+      "najm":53,"annajm":53,"qamar":54,"alqamar":54,"qomar":54,"alqomar":54,
+      "rahman":55,"arrahman":55,"rohman":55,"arrohman":55,"waqiah":56,"alwaqiah":56,
+      "hadid":57,"alhadid":57,"mujadilah":58,"almujadilah":58,"hasyr":59,"alhasyr":59,
+      "mumtahanah":60,"almumtahanah":60,"shaff":61,"ashshaff":61,"shof":61,"asshof":61,
+      "jumuah":62,"aljumuah":62,"jumu":62,"munafiqun":63,"almunafiqun":63,"taghabun":64,"attaghabun":64,"attaghobun":64,
+      "thalaq":65,"atthalaq":65,"tholaq":65,"attholaq":65,"tahrim":66,"attahrim":66,
+      "mulk":67,"almulk":67,"qalam":68,"alqalam":68,"qolam":68,"alqolam":68,
+      "haqqah":69,"alhaqqah":69,"maarij":70,"almaarij":70,"nuh":71,"nuuh":71,"jin":72,"aljin":72,"aljinn":72,
+      "muzzammil":73,"almuzzammil":73,"muddatsir":74,"almuddatsir":74,"muddatstsir":74,"almuddatstsir":74,"mudatsir":74,"almudatsir":74,
+      "qiyamah":75,"alqiyamah":75,"insan":76,"alinsan":76,"mursalat":77,"almursalat":77,
+      "naba":78,"annaba":78,"naziat":79,"annaziat":79,"abasa":80,"takwir":81,"attakwir":81,
+      "infithar":82,"alinfithar":82,"infithor":82,"alinfithor":82,
+      "muthaffifin":83,"almuthaffifin":83,"muthoffifin":83,"almuthoffifin":83,"muthofifin":83,
+      "insyiqaq":84,"alinsyiqaq":84,"insyiqoq":84,"alinsyiqoq":84,"buruj":85,"alburuj":85,
+      "thariq":86,"atthariq":86,"thoriq":86,"atthoriq":86,"aththoriq":86,"ala":87,"alala":87,"alaa":87,
+      "ghasyiyah":88,"alghasyiyah":88,"ghosyiyah":88,"alghosyiyah":88,"fajr":89,"alfajr":89,
+      "balad":90,"albalad":90,"syams":91,"asysyams":91,"lail":92,"allail":92,
+      "duha":93,"adduha":93,"dhuha":93,"addhuha":93,"adhdhuha":93,"syarh":94,"asysyarh":94,"insyirah":94,"alinsyirah":94,
+      "tin":95,"attin":95,"alaq":96,"alalaq":96,"qadr":97,"alqadr":97,"qodr":97,"alqodr":97,
+      "bayyinah":98,"albayyinah":98,"zalzalah":99,"azzalzalah":99,"adiyat":100,"aladiyat":100,
+      "qariah":101,"alqariah":101,"qoriah":101,"alqoriah":101,"takatsur":102,"attakatsur":102,
+      "ashr":103,"alashr":103,"humazah":104,"alhumazah":104,"fil":105,"alfil":105,
+      "quraisy":106,"maun":107,"almaun":107,"kautsar":108,"alkautsar":108,"kausar":108,"alkausar":108,
+      "kafirun":109,"alkafirun":109,"nasr":110,"annasr":110,"annashr":110,"lahab":111,"allahab":111,
+      "ikhlas":112,"alikhlas":112,"falaq":113,"alfalaq":113,"naas":114,"annaas":114,"nas":114,"annas":114
+    };
+    if (dict[s]) return dict[s];
+    for (let key in dict) { if (s.includes(key) && key.length > 4) return dict[key]; }
+    return 0;
+  }
+
+  function getSkorCapaian(surahNum, ayatAkhir) {
+    if (surahNum === 0) return -1;
+    let rank = 0;
+    if (surahNum >= 78 && surahNum <= 114) rank = surahNum - 78;
+    else if (surahNum >= 67 && surahNum <= 77) rank = 37 + (surahNum - 67);
+    else if (surahNum >= 58 && surahNum <= 66) rank = 48 + (surahNum - 58);
+    else if (surahNum >= 1 && surahNum <= 57) rank = 57 + (surahNum - 1);
+    return (rank * 1000) + (parseInt(ayatAkhir) || 0);
+  }
+
+  const kurikulum = {
+    7: { 1: [ { nama: "An-Naba`", start: 1, end: 40 }, { nama: "An-Nazi’at", start: 1, end: 46 }, { nama: "‘Abasa", start: 1, end: 42 }, { nama: "At-Takwir", start: 1, end: 29 }, { nama: "Al-Infithor", start: 1, end: 19 }, { nama: "Al-Muthoffifin", start: 1, end: 36 }, { nama: "Al-Insyiqoq", start: 1, end: 25 }, { nama: "Al-Buruj", start: 1, end: 22 }, { nama: "Ath-Thoriq", start: 1, end: 17 }, { nama: "Al-A’la", start: 1, end: 19 } ] },
+    8: { 1: [ { nama: "Al-Mulk", start: 1, end: 30 }, { nama: "Al-Qolam", start: 1, end: 52 }, { nama: "Al-Haqqah", start: 1, end: 52 }, { nama: "Al-Ma’arij", start: 1, end: 44 }, { nama: "Nuh", start: 1, end: 28 } ] },
+    9: { 1: [ { nama: "Al-Mujadilah", start: 1, end: 22 }, { nama: "Al-Hasyr", start: 1, end: 24 }, { nama: "Al-Mumtahanah", start: 1, end: 13 }, { nama: "As-Shof", start: 1, end: 14 } ] },
+    10: { 1: [ { nama: "Al-Baqoroh", start: 1, end: 76 } ] },
+    11: { 1: [ { nama: "Al-Baqoroh", start: 142, end: 202 } ] },
+    12: { 1: [ { nama: "Al-Baqoroh", start: 253, end: 286 }, { nama: "Aali Imran", start: 1, end: 15 } ] }
+  };
+
+  let globalData = {};
+  let listNamaSantri = [];
+
+  window.bt_switchView = function(view) {
+    const btnRekap = document.getElementById("bt_btnViewRekap");
+    const btnSearch = document.getElementById("bt_btnViewSearch");
+    const divRekap = document.getElementById("bt_viewRekap");
+    const divSearch = document.getElementById("bt_viewSearch");
+    if (view === 'rekap') {
+      divRekap.classList.remove("hidden");
+      divSearch.classList.add("hidden");
+      btnRekap.classList.add("active");
+      btnSearch.classList.remove("active");
+    } else {
+      divRekap.classList.add("hidden");
+      divSearch.classList.remove("hidden");
+      btnSearch.classList.add("active");
+      btnRekap.classList.remove("active");
+    }
+  };
+  window.bt_toggleUstadzDetail = (id) => document.getElementById(id).classList.toggle("hidden");
+  window.bt_toggleSurahDetail = (id) => document.getElementById(id).classList.toggle("hidden");
+  window.bt_goToDetailSantri = function(namaSantri) {
+    window.bt_switchView('search');
+    document.getElementById('bt_searchInput').value = namaSantri;
+    renderDetailSantri(namaSantri);
+  };
+
+  function renderUstadzTable(ustadzData) {
+    const tBody = document.getElementById("bt_tableBodyUstadz");
+    const rows = [];
+    Object.keys(ustadzData).sort().forEach((nama, index) => {
+      const stat = ustadzData[nama];
+      stat.anggota.sort((a, b) => a.status === b.status ? a.nama.localeCompare(b.nama) : (a.status ? -1 : 1));
+      const anggotaRows = stat.anggota.map((m, i) => {
+        const badge = m.status ? `<span class="bt-tag-ok">TUNTAS</span>` : `<span class="bt-tag-no">BELUM TUNTAS</span>`;
+        const safeNama = m.nama.replace(/'/g, "\\'");
+        return `<tr class="bt-row-click" onclick="bt_goToDetailSantri('${safeNama}')">
+          <td style="text-align:center;color:#94a3b8;width:30px;">${i + 1}.</td>
+          <td style="font-weight:600;color:#334155;">${m.nama} <span style="color:#94a3b8;font-weight:400;font-size:10px;">(Kelas ${m.kelas || '-'})</span></td>
+          <td style="text-align:right;">${badge}</td>
+        </tr>`;
+      }).join('');
+      rows.push(`
+        <tr class="bt-row-click" onclick="bt_toggleUstadzDetail('bt_detail_ustadz_${index}')">
+          <td style="text-align:center;color:#94a3b8;font-weight:700;">${index + 1}.</td>
+          <td style="font-weight:700;color:#334155;">${nama} ▾</td>
+          <td style="text-align:center;"><span class="bt-badge-ok">${stat.tuntas}</span></td>
+          <td style="text-align:center;"><span class="bt-badge-no">${stat.belumTuntas}</span></td>
+        </tr>
+        <tr id="bt_detail_ustadz_${index}" class="hidden" style="background:#f8fafc;">
+          <td colspan="4" style="padding:8px;">
+            <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff;">
+              <div style="background:#f1f5f9;padding:6px 10px;font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;">Daftar Santri Binaan</div>
+              <table><tbody>${anggotaRows}</tbody></table>
+            </div>
+          </td>
+        </tr>`);
+    });
+    tBody.innerHTML = rows.length ? rows.join('') : `<tr><td colspan="4" style="text-align:center;padding:28px;color:#94a3b8;">Belum ada data ustadz.</td></tr>`;
+  }
+
+  function renderDetailSantri(inputName) {
+    const tBody = document.getElementById("bt_tableBodySantri");
+    const infoArea = document.getElementById("bt_santriInfo");
+    const exact = listNamaSantri.find(n => n.toLowerCase() === inputName.toLowerCase().trim());
+    if (!exact) {
+      infoArea.classList.add("hidden");
+      tBody.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:36px 12px;color:#94a3b8;">Silakan ketik dan pilih nama santri.</td></tr>`;
+      return;
+    }
+    const santri = globalData[exact];
+    const kelasNum = parseInt(santri.latest.kelas) || 7;
+    document.getElementById("bt_infoNama").innerText = santri.latest.namaSantri;
+    document.getElementById("bt_infoUstadz").innerText = `Ustadz: ${santri.latest.ustadz || 'Tanpa Pembimbing'}`;
+    document.getElementById("bt_infoKelas").innerText = "Kelas " + (santri.latest.kelas || '-');
+    document.getElementById("bt_infoCapaian").innerText = `Surah ${santri.highest.namaSurat} : ${santri.highest.ayatAkhir}`;
+    infoArea.classList.remove("hidden");
+
+    const targetList = kurikulum[kelasNum] && kurikulum[kelasNum][1] ? kurikulum[kelasNum][1] : kurikulum["7"][1];
+    const rows = targetList.map((item, index) => {
+      const tSurahNum = getSurahNum(item.nama);
+      let isTercapai = false;
+      const historySurah = santri.history.filter(rec => rec.surahNum === tSurahNum).sort((a, b) => a.ayatMulai - b.ayatMulai);
+      let detailHtml = "";
+      if (historySurah.length > 0) {
+        detailHtml = historySurah.map(h => `<tr><td>${h.tanggal}</td><td style="font-weight:600;">${h.namaSuratAsli}</td><td style="text-align:center;font-weight:700;">${h.ayatMulai} - ${h.ayatAkhir}</td></tr>`).join('');
+        const merged = [];
+        for (const rec of historySurah) {
+          if (!merged.length) merged.push({ mulai: rec.ayatMulai, akhir: rec.ayatAkhir });
+          else {
+            const last = merged[merged.length - 1];
+            if (rec.ayatMulai <= last.akhir + 1) last.akhir = Math.max(last.akhir, rec.ayatAkhir);
+            else merged.push({ mulai: rec.ayatMulai, akhir: rec.ayatAkhir });
+          }
+        }
+        for (const m of merged) { if (m.mulai <= item.start && m.akhir >= item.end) { isTercapai = true; break; } }
+      } else {
+        detailHtml = `<tr><td colspan="3" style="text-align:center;color:#94a3b8;font-style:italic;">Belum ada rincian setoran.</td></tr>`;
+      }
+      const icon = isTercapai ? `<span style="color:#10b981;font-weight:800;font-size:15px;">✓</span>` : `<span style="color:#ef4444;font-weight:800;font-size:15px;">✕</span>`;
+      return `
+        <tr class="bt-row-click" onclick="bt_toggleSurahDetail('bt_detail_surah_${index}')">
+          <td style="text-align:center;color:#64748b;font-weight:600;">${index + 1}.</td>
+          <td style="font-weight:700;color:#334155;">${item.nama} : ${item.start}-${item.end} ▾</td>
+          <td style="text-align:center;">${icon}</td>
+        </tr>
+        <tr id="bt_detail_surah_${index}" class="hidden" style="background:#f8fafc;">
+          <td colspan="3" style="padding:8px;">
+            <div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;background:#fff;">
+              <table><thead><tr><th>Tanggal</th><th>Surah</th><th style="text-align:center;">Ayat</th></tr></thead><tbody>${detailHtml}</tbody></table>
+            </div>
+          </td>
+        </tr>`;
+    });
+    tBody.innerHTML = rows.join('');
+  }
+
+  const searchInput = document.getElementById("bt_searchInput");
+  const suggestionBox = document.getElementById("bt_suggestionBox");
+  searchInput.addEventListener("input", function() {
+    const val = this.value.toLowerCase().trim();
+    suggestionBox.innerHTML = "";
+    if (!val) { suggestionBox.classList.add("hidden"); renderDetailSantri(""); return; }
+    const filtered = listNamaSantri.filter(n => n.toLowerCase().includes(val));
+    if (filtered.length > 0) {
+      filtered.forEach(nama => {
+        const li = document.createElement("li");
+        li.textContent = nama;
+        li.onclick = () => { searchInput.value = nama; suggestionBox.classList.add("hidden"); renderDetailSantri(nama); };
+        suggestionBox.appendChild(li);
+      });
+    } else {
+      suggestionBox.innerHTML = `<li style="color:#94a3b8;font-style:italic;">Nama tidak ditemukan...</li>`;
+    }
+    suggestionBox.classList.remove("hidden");
+    renderDetailSantri(this.value);
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target !== searchInput && e.target !== suggestionBox) suggestionBox.classList.add("hidden");
+  });
+
+  onValue(ref(db, 'setoran_hafalan'), (snapshot) => {
+    const loadingArea = document.getElementById("bt_loadingArea");
+    if (!snapshot.exists()) { loadingArea.innerHTML = "<span>Belum ada data di database.</span>"; return; }
+    globalData = {};
+    Object.values(snapshot.val()).forEach(d => {
+      if (d.jenisSetoran === "Ziyadah") {
+        const santriName = d.namaSantri;
+        if (!globalData[santriName]) globalData[santriName] = { latest: null, highest: null, history: [] };
+        const wNow = konversiWaktu(d.waktuInput);
+        const wPrev = globalData[santriName].latest ? konversiWaktu(globalData[santriName].latest.waktuInput) : 0;
+        if (!globalData[santriName].latest || wNow > wPrev) globalData[santriName].latest = d;
+        const sNum = getSurahNum(d.namaSurat);
+        const aMulai = parseInt(d.ayatMulai) || 1;
+        const aAkhir = parseInt(d.ayatAkhir) || 0;
+        const skorNow = getSkorCapaian(sNum, aAkhir);
+        const skorTop = globalData[santriName].highest ? getSkorCapaian(getSurahNum(globalData[santriName].highest.namaSurat), parseInt(globalData[santriName].highest.ayatAkhir)) : -1;
+        if (!globalData[santriName].highest || skorNow > skorTop) globalData[santriName].highest = d;
+        if (sNum > 0) globalData[santriName].history.push({ surahNum: sNum, namaSuratAsli: d.namaSurat, ayatMulai: aMulai, ayatAkhir: aAkhir, tanggal: d.waktuInput ? d.waktuInput.split(',')[0] : "-" });
+      }
+    });
+    listNamaSantri = Object.keys(globalData).sort();
+    const ustadzRekap = {};
+    for (const santriName in globalData) {
+      const santri = globalData[santriName];
+      const kelasNum = parseInt(santri.latest.kelas) || 7;
+      const namaUstadz = santri.latest.ustadz || "Tanpa Pembimbing";
+      const targetList = kurikulum[kelasNum] && kurikulum[kelasNum][1] ? kurikulum[kelasNum][1] : kurikulum["7"][1];
+      let statusTuntas = true;
+      for (const item of targetList) {
+        const tSurahNum = getSurahNum(item.nama);
+        const historySurah = santri.history.filter(rec => rec.surahNum === tSurahNum).sort((a, b) => a.ayatMulai - b.ayatMulai);
+        let isTercapai = false;
+        if (historySurah.length > 0) {
+          const merged = [];
+          for (const rec of historySurah) {
+            if (!merged.length) merged.push({ mulai: rec.ayatMulai, akhir: rec.ayatAkhir });
+            else {
+              const last = merged[merged.length - 1];
+              if (rec.ayatMulai <= last.akhir + 1) last.akhir = Math.max(last.akhir, rec.ayatAkhir);
+              else merged.push({ mulai: rec.ayatMulai, akhir: rec.ayatAkhir });
+            }
+          }
+          for (const m of merged) { if (m.mulai <= item.start && m.akhir >= item.end) { isTercapai = true; break; } }
+        }
+        if (!isTercapai) { statusTuntas = false; break; }
+      }
+      if (!ustadzRekap[namaUstadz]) ustadzRekap[namaUstadz] = { tuntas: 0, belumTuntas: 0, anggota: [] };
+      ustadzRekap[namaUstadz].anggota.push({ nama: santriName, status: statusTuntas, kelas: santri.latest.kelas });
+      if (statusTuntas) ustadzRekap[namaUstadz].tuntas++;
+      else ustadzRekap[namaUstadz].belumTuntas++;
+    }
+    loadingArea.classList.add("hidden");
+    window.bt_switchView('rekap');
+    renderUstadzTable(ustadzRekap);
+  });
+}
+
+let belumSetoranInitialized = false;
+async function initBelumSetoranView() {
+  if (belumSetoranInitialized) return;
+  belumSetoranInitialized = true;
+
+  const toTitleCase = (str) => !str ? "" : str.replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase());
+  const skrg = new Date();
+  const hariIndex = skrg.getDay();
+  const hariArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const bulanArr = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const tgl = skrg.getDate(), bln = bulanArr[skrg.getMonth()], thn = skrg.getFullYear();
+
+  document.getElementById('blm_hariTanggal').innerText = `${hariArr[hariIndex]}, ${tgl} ${bln} ${thn}`;
+  const badge = document.getElementById('blm_badgeJadwal');
+
+  function tampilkanState(iconTxt, title, desc) {
+    document.getElementById('blm_listContainer').innerHTML = "";
+    const sd = document.getElementById('blm_emptyState');
+    sd.classList.remove('hidden');
+    document.getElementById('blm_iconState').innerText = iconTxt;
+    document.getElementById('blm_titleState').innerText = title;
+    document.getElementById('blm_descState').innerText = desc;
+  }
+
+  if (hariIndex === 0) {
+    badge.innerText = "Libur";
+    badge.className = "blm-badge blm-badge-libur";
+    tampilkanState("☀️", "Hari Ahad Libur", "Silakan istirahat, tidak ada jadwal pemantauan setoran hari ini.");
+    return;
+  }
+
+  badge.innerText = "Jadwal Aktif: Semua Halaqoh";
+  badge.className = "blm-badge blm-badge-active";
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, get, query } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const appSetoran = initializeApp({
+    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
+    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-setoran-hafalan-quran"
+  }, "belumSetoranApp");
+  const appBiodata = initializeApp({
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri"
+  }, "belumSetoranBiodataApp");
+
+  try {
+    const [biodataSnap, setoranSnap] = await Promise.all([
+      get(query(ref(getDatabase(appBiodata), 'identitas_santri'))),
+      get(query(ref(getDatabase(appSetoran), 'setoran_hafalan')))
+    ]);
+
+    const container = document.getElementById('blm_listContainer');
+    const stateDiv = document.getElementById('blm_emptyState');
+    const dataKelompok = {};
+    const sudahSetorSet = new Set();
+    let totalBelum = 0;
+
+    if (biodataSnap.exists()) {
+      Object.values(biodataSnap.val()).forEach(s => {
+        if (s.halaqoh && s.halaqoh !== "-") {
+          if (!dataKelompok[s.halaqoh]) dataKelompok[s.halaqoh] = [];
+          dataKelompok[s.halaqoh].push(s.namaSantri);
+        }
+      });
+    }
+    if (setoranSnap.exists()) {
+      Object.values(setoranSnap.val()).forEach(item => {
+        if (item.tanggal == tgl && item.bulan == bln && item.tahun == thn && item.namaSantri) {
+          sudahSetorSet.add(item.namaSantri.trim().toLowerCase());
+        }
+      });
+    }
+
+    const cards = [];
+    Object.keys(dataKelompok).sort().forEach(ustadz => {
+      const belumSetor = dataKelompok[ustadz].filter(n => !sudahSetorSet.has(n.trim().toLowerCase())).sort();
+      if (belumSetor.length > 0) {
+        totalBelum += belumSetor.length;
+        cards.push(`
+          <div class="blm-group">
+            <div class="blm-group-head">
+              <span style="font-weight:700;font-size:12px;color:#334155;">👤 ${ustadz}</span>
+              <span class="blm-count">${belumSetor.length} Santri</span>
+            </div>
+            <div class="blm-grid">
+              ${belumSetor.map(s => `<div class="blm-item"><span class="blm-dot"></span><span style="font-weight:500;color:#334155;">${toTitleCase(s)}</span></div>`).join('')}
+            </div>
+          </div>`);
+      }
+    });
+
+    if (totalBelum === 0) {
+      tampilkanState("✅", "Selesai & Alhamdulillah!", "Semua santri dari seluruh halaqoh telah menyelesaikan setoran hafalan hari ini.");
+    } else {
+      container.innerHTML = cards.join('');
+      stateDiv.classList.add('hidden');
+    }
+  } catch (err) {
+    console.error("Gagal memuat belum setoran:", err);
+    tampilkanState("⚠️", "Terjadi Kesalahan", "Gagal mengambil data dari database. Silakan muat ulang halaman.");
+  }
+}
+
+let cekKeaktifanTahfizhInitialized = false;
+async function initCekKeaktifanTahfizhView() {
+  if (cekKeaktifanTahfizhInitialized) return;
+  cekKeaktifanTahfizhInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
+    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-setoran-hafalan-quran"
+  }, "cekKeaktifanTahfizhApp");
+  const db = getDatabase(app);
+
+  const tbody = document.getElementById("ckt_tbody");
+  const kolomStatus = document.getElementById("ckt_kolomStatus");
+  let dataSantri = {};
+
+  window.ckt_tampilkan = function(jenis) {
+    let hasil = [];
+    if (jenis === "TidakZiyadah") {
+      kolomStatus.innerText = "Status";
+      hasil = Object.entries(dataSantri).filter(([_, v]) => v.ziyadah === 0).map(([nama]) => ({ nama, jumlah: "Belum Setor", highlight: true }));
+    } else if (jenis === "TidakMurojaah") {
+      kolomStatus.innerText = "Status";
+      hasil = Object.entries(dataSantri).filter(([_, v]) => v.murojaah === 0).map(([nama]) => ({ nama, jumlah: "Belum Setor", highlight: true }));
+    } else {
+      kolomStatus.innerText = "Total Setoran";
+      hasil = Object.entries(dataSantri).map(([nama, v]) => ({
+        nama,
+        count: jenis === "Ziyadah" ? v.ziyadah : v.murojaah,
+        jumlah: jenis === "Ziyadah" ? `${v.ziyadah} Kali` : `${v.murojaah} Kali`
+      })).filter(s => s.count > 0).sort((a, b) => b.count - a.count);
+    }
+    if (hasil.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" style="padding:18px;text-align:center;color:#94a3b8;font-style:italic;">Tidak ada data</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = hasil.map((s, i) => `
+      <tr style="${s.highlight ? 'background:#fff1f2;color:#be123c;' : ''}">
+        <td style="text-align:center;color:#94a3b8;font-weight:600;">${i + 1}</td>
+        <td style="font-weight:600;color:#1e293b;">${s.nama}</td>
+        <td style="text-align:center;"><span class="${s.highlight ? 'thf-badge-rose' : 'thf-badge-emerald'}">${s.jumlah}</span></td>
+      </tr>`).join('');
+  };
+
+  onValue(ref(db, 'setoran_hafalan'), (snapshot) => {
+    dataSantri = {};
+    const data = snapshot.val();
+    if (data) {
+      const values = Object.values(data);
+      for (let i = 0; i < values.length; i++) {
+        const d = values[i];
+        if (!d.namaSantri) continue;
+        if (!dataSantri[d.namaSantri]) dataSantri[d.namaSantri] = { ziyadah: 0, murojaah: 0 };
+        if (d.jenisSetoran === "Ziyadah") dataSantri[d.namaSantri].ziyadah++;
+        if (d.jenisSetoran === "Muroja'ah") dataSantri[d.namaSantri].murojaah++;
+      }
+    }
+    window.ckt_tampilkan(document.getElementById("ckt_filterData").value);
+  });
+}
+
+let tahfizhTerbaikInitialized = false;
+async function initTahfizhTerbaikView() {
+  if (tahfizhTerbaikInitialized) return;
+  tahfizhTerbaikInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
+    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-setoran-hafalan-quran"
+  }, "tahfizhTerbaikApp");
+  const db = getDatabase(app);
+
+  const tbody = document.getElementById("ttb_tbody");
+  let dataSantri = {};
+
+  window.ttb_tampilkan = function(jenis) {
+    const hasil = Object.entries(dataSantri)
+      .map(([nama, v]) => ({ nama, jumlah: jenis === "Ziyadah" ? v.ziyadah : v.murojaah }))
+      .filter(s => s.jumlah > 0)
+      .sort((a, b) => b.jumlah - a.jumlah);
+    if (hasil.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" style="padding:18px;text-align:center;color:#94a3b8;font-style:italic;">Belum ada data nilai 100.A+</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = hasil.map((s, i) => `
+      <tr>
+        <td style="text-align:center;color:#94a3b8;font-weight:600;">${i + 1}</td>
+        <td style="font-weight:600;color:#1e293b;">${s.nama}</td>
+        <td style="text-align:center;"><span class="thf-badge-teal">${s.jumlah} Kali</span></td>
+      </tr>`).join('');
+  };
+
+  onValue(ref(db, 'setoran_hafalan'), (snapshot) => {
+    dataSantri = {};
+    const data = snapshot.val();
+    if (data) {
+      const values = Object.values(data);
+      for (let i = 0; i < values.length; i++) {
+        const d = values[i];
+        const nama = d.namaSantri || d.nama || d.santri;
+        const jenis = d.jenisSetoran || d.jenis || d.setoran;
+        const nilai = d.nilaiSetoran || d.nilai || d.grade;
+        if (!nama) continue;
+        if (!dataSantri[nama]) dataSantri[nama] = { ziyadah: 0, murojaah: 0 };
+        if (nilai === "100.A+" || nilai === "100.a+" || nilai === "Aplus") {
+          if (jenis === "Ziyadah") dataSantri[nama].ziyadah++;
+          if (jenis === "Muroja'ah" || jenis === "Murojaah") dataSantri[nama].murojaah++;
+        }
+      }
+    }
+    window.ttb_tampilkan(document.getElementById("ttb_filterData").value);
+  });
+}
+
+let rekapAbsenHalaqohInitialized = false;
+async function initRekapAbsenHalaqohView() {
+  if (rekapAbsenHalaqohInitialized) return;
+  rekapAbsenHalaqohInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
+    authDomain: "absensihalaqoh.firebaseapp.com",
+    projectId: "absensihalaqoh",
+    databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app"
+  }, "rekapAbsenHalaqohApp");
+  const db = getDatabase(app);
+
+  onValue(ref(db, "absensi_halaqoh"), (snapshot) => {
+    const data = snapshot.val();
+    const tbody = document.getElementById("rah_tbody");
+    if (!data) { tbody.innerHTML = '<tr><td colspan="8" style="padding:16px;color:#64748b;">Belum ada data absensi.</td></tr>'; return; }
+
+    const rekap = {};
+    Object.values(data).forEach(item => {
+      if (item.absensi) {
+        const list = Array.isArray(item.absensi) ? item.absensi : Object.values(item.absensi);
+        list.forEach(santri => {
+          const nama = santri.nama;
+          const ket = santri.ket;
+          if (!nama) return;
+          if (!rekap[nama]) rekap[nama] = { S1: 0, S2: 0, I1: 0, I2: 0, A: 0 };
+          if (rekap[nama][ket] !== undefined) rekap[nama][ket]++;
+        });
+      }
+    });
+
+    const hasil = Object.entries(rekap).map(([nama, v]) => ({
+      nama, ...v, total: v.S1 + v.S2 + v.I1 + v.I2 + v.A
+    })).filter(s => s.total > 0).sort((a, b) => b.total - a.total);
+
+    if (hasil.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="padding:16px;color:#64748b;">Tidak ada catatan absensi.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = hasil.map((s, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td class="nama-santri" title="${s.nama}">${s.nama}</td>
+        <td>${s.S1 || 0}</td>
+        <td>${s.S2 || 0}</td>
+        <td>${s.I1 || 0}</td>
+        <td>${s.I2 || 0}</td>
+        <td>${s.A || 0}</td>
+        <td><span class="badge-total">${s.total}</span></td>
+      </tr>`).join('');
+  });
+}
+
+let absensiHalaqohHariIniInitialized = false;
+async function initAbsensiHalaqohHariIniView() {
+  if (absensiHalaqohHariIniInitialized) return;
+  absensiHalaqohHariIniInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, get, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const appAbsensi = initializeApp({
+    apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
+    authDomain: "absensihalaqoh.firebaseapp.com",
+    projectId: "absensihalaqoh",
+    databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app"
+  }, "absensiHalaqohHariIniApp");
+  const appBiodata = initializeApp({
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    projectId: "data-guru-santri",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+  }, "absensiHalaqohBiodataApp");
+
+  const dbAbsensi = getDatabase(appAbsensi);
+  const dbBiodata = getDatabase(appBiodata);
+
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+  const todayStr = `${yyyy}-${mm}-${dd}`;
+  const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  const tglTampil = `${dd} ${bulanIndo[today.getMonth()]} ${yyyy}`;
+
+  const tbody = document.getElementById("ahh_rekapBody");
+  const debugInfo = document.getElementById("ahh_debugInfo");
+  const mapKet = { S1: "Sakit, berobat di pondok", S2: "Sakit, berobat di rumah", I1: "Izin, masih di pondok", I2: "Izin, pulang", A: "Tanpa Keterangan" };
+  const buatKunci = (nama) => !nama ? "" : nama.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const mapPembimbing = {};
+
+  function renderAbsensi() {
+    onValue(ref(dbAbsensi, "absensi_halaqoh"), (snapshot) => {
+      if (!snapshot.exists()) {
+        tbody.innerHTML = '<tr><td colspan="4" style="padding:16px;">Belum ada data di absensi_halaqoh</td></tr>';
+        return;
+      }
+      let no = 1;
+      const rows = [];
+      const kategoriAbsen = ["S1", "S2", "I1", "I2", "A"];
+      snapshot.forEach(child => {
+        const data = child.val();
+        if (data && data.tanggal === todayStr) {
+          const waktu = data.waktu_input ? new Date(data.waktu_input).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "--:--";
+          const daftarSantri = Array.isArray(data.absensi) ? data.absensi : Object.values(data.absensi || {});
+          daftarSantri.forEach(santri => {
+            if (kategoriAbsen.includes(santri.ket)) {
+              const pembimbing = mapPembimbing[buatKunci(santri.nama)] || "-";
+              const namaTampil = santri.nama ? santri.nama.toUpperCase().trim() : "";
+              rows.push(`
+                <tr>
+                  <td>${no++}</td>
+                  <td><span class="tgl-text">${tglTampil}</span><span class="jam-text">${waktu} WIB</span></td>
+                  <td class="nama-santri">${namaTampil}<span class="nama-pembimbing">${pembimbing}</span></td>
+                  <td>${mapKet[santri.ket] || santri.ket}</td>
+                </tr>`);
+            }
+          });
+        }
+      });
+      tbody.innerHTML = rows.length ? rows.join('') : `<tr><td colspan="4" style="padding:16px;color:#64748b;">Tidak ada santri sakit/izin/alfa hari ini (${tglTampil})</td></tr>`;
+    }, (error) => {
+      tbody.innerHTML = `<tr><td colspan="4" style="color:red;padding:16px;">Error Absensi: ${error.message}</td></tr>`;
+    });
+  }
+
+  try {
+    const snap = await get(ref(dbBiodata, "identitas_santri"));
+    if (snap.exists()) {
+      snap.forEach(child => {
+        const d = child.val();
+        if (d && d.namaSantri && d.halaqoh) mapPembimbing[buatKunci(d.namaSantri)] = d.halaqoh;
+      });
+    }
+    debugInfo.innerText = ` | ${Object.keys(mapPembimbing).length} biodata`;
+  } catch (err) {
+    console.error("Gagal memuat biodata absensi:", err);
+  }
+  renderAbsensi();
+}
+
+let rekapHadirHalaqohInitialized = false;
+async function initRekapHadirHalaqohView() {
+  if (rekapHadirHalaqohInitialized) return;
+  rekapHadirHalaqohInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const appAbsensi = initializeApp({
+    apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
+    authDomain: "absensihalaqoh.firebaseapp.com",
+    databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "absensihalaqoh"
+  }, "rekapHadirAbsensiApp");
+  const appBiodata = initializeApp({
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri"
+  }, "rekapHadirBiodataApp");
+
+  const tbody = document.getElementById("rhh_dataBody");
+  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+
+  try {
+    const [snapBio, snapAbsen] = await Promise.all([
+      get(ref(getDatabase(appBiodata), "/")),
+      get(ref(getDatabase(appAbsensi), "absensi_halaqoh"))
+    ]);
+
+    const extracted = [];
+    function scanSantriBio(obj) {
+      if (typeof obj === 'object' && obj !== null) {
+        if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri') && obj.namaSantri) {
+          extracted.push(toTitleCase(obj.namaSantri.trim()));
+        } else {
+          for (const k in obj) scanSantriBio(obj[k]);
+        }
+      }
+    }
+    scanSantriBio(snapBio.val() || {});
+    const daftarSantri = [...new Set(extracted)];
+    if (daftarSantri.length === 0) { tbody.innerHTML = '<tr><td colspan="2" style="padding:16px;">Data Santri di Biodata kosong.</td></tr>'; return; }
+
+    const tidakHadir = {};
+    Object.values(snapAbsen.val() || {}).forEach(item => {
+      if (!item || !item.absensi) return;
+      Object.values(item.absensi).forEach(a => {
+        const nama = toTitleCase(a.nama || "");
+        if (!nama) return;
+        if (!tidakHadir[nama]) tidakHadir[nama] = 0;
+        if (["S1", "S2", "I1", "I2", "A"].includes(a.ket || "")) tidakHadir[nama]++;
+      });
+    });
+
+    const tidakPernahAbsen = daftarSantri.filter(n => !tidakHadir[n]).sort((a, b) => a.localeCompare(b));
+    if (tidakPernahAbsen.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="2" style="padding:16px;">Semua santri memiliki catatan absensi.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = tidakPernahAbsen.map((nama, i) => `<tr><td>${i + 1}</td><td class="nama-santri">${nama}</td></tr>`).join('');
+  } catch (err) {
+    console.error(err);
+    tbody.innerHTML = '<tr><td colspan="2" style="color:red;padding:16px;">Gagal menyinkronkan data. Periksa koneksi internet Anda.</td></tr>';
+  }
+}
+
+let tilawahRamadhanInitialized = false;
+async function initTilawahRamadhanView() {
+  if (tilawahRamadhanInitialized) return;
+  tilawahRamadhanInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    apiKey: "AIzaSyBmUsSz8I2cJA_gGDLSNxc-QkkaxpS-n2c",
+    authDomain: "inputramadhan.firebaseapp.com",
+    databaseURL: "https://inputramadhan-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "inputramadhan"
+  }, "tilawahRamadhanApp");
+  const db = getDatabase(app);
+
+  const tableBody = document.getElementById('trm_tableBody');
+  const paginationControl = document.getElementById('trm_paginationControl');
+  let allData = [];
+  let currentPage = 1;
+  const rowsPerPage = 40;
+
+  function createRow(item) {
+    const tgl = item.tanggal ? item.tanggal.split('-').reverse().slice(0, 2).join('/') : '-';
+    const surah = item.bacaan ? (item.bacaan.surah || '-') : '-';
+    const ayat = item.bacaan ? (item.bacaan.ayat || '-') : '-';
+    const ust = item.pembimbing ? item.pembimbing.replace('Ust. ', '').replace('Usth. ', '').split(' ')[0] : '-';
+    const jam = item.waktu_input ? item.waktu_input.substring(0, 5) : '-';
+    return `<tr>
+      <td class="tgl-text">${tgl}</td>
+      <td class="nama-santri">${item.nama_santri || '-'}</td>
+      <td><span class="badge-surah">${surah}</span> <span class="badge-ayat">${ayat}</span></td>
+      <td class="ustadz-text">${ust}</td>
+      <td class="time-text">${jam}</td>
+    </tr>`;
+  }
+
+  function renderTable() {
+    paginationControl.style.display = "flex";
+    const startIndex = (currentPage - 1) * rowsPerPage;
+    const endIndex = startIndex + rowsPerPage;
+    const paginated = allData.slice(startIndex, endIndex);
+    tableBody.innerHTML = paginated.length ? paginated.map(createRow).join('') : "<tr><td colspan='5' style='text-align:center;padding:16px;'>Kosong</td></tr>";
+    document.getElementById('trm_pageInfo').innerText = `Halaman ${currentPage}`;
+    document.getElementById('trm_prevBtn').disabled = (currentPage === 1);
+    document.getElementById('trm_nextBtn').disabled = (endIndex >= allData.length);
+  }
+
+  window.trm_changePage = function(step) {
+    currentPage += step;
+    renderTable();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.trm_filterTable = function() {
+    const filter = document.getElementById("trm_searchInput").value.toUpperCase();
+    if (filter !== "") {
+      paginationControl.style.display = "none";
+      const filtered = allData.filter(item => (item.nama_santri || '').toUpperCase().indexOf(filter) > -1);
+      tableBody.innerHTML = filtered.length ? filtered.map(createRow).join('') : "<tr><td colspan='5' style='text-align:center;padding:16px;'>Nama tidak ditemukan</td></tr>";
+    } else {
+      currentPage = 1;
+      renderTable();
+    }
+  };
+
+  onValue(ref(db, 'laporan_qiroah'), (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+      allData = Object.values(data).reverse();
+      renderTable();
+    } else {
+      tableBody.innerHTML = "<tr><td colspan='5' style='text-align:center;padding:16px;'>Kosong</td></tr>";
+    }
+  });
+}
+
 let tasmiInitialized = false;
 async function initTasmiView() {
   if (tasmiInitialized) return;
@@ -25798,8 +27214,8 @@ async function initTasmiView() {
 
   const appBiodata = initializeApp({
     apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    databaseURL: "https://biodata-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "biodata-santri"
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri"
   }, "tasmiBiodataApp");
   const dbBiodata = getDatabase(appBiodata);
 
