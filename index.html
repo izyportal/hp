@@ -11017,7 +11017,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 </div>
 
-<div class="modal fade" id="modalAuth" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="modalAuthGuru" tabindex="-1" aria-hidden="true" onclick="if(event.target===this)this.classList.remove('show')">
     <div class="modal-dialog modal-sm modal-dialog-centered">
         <div class="modal-content shadow">
             <div class="modal-header py-2">
@@ -11029,7 +11029,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
                 <h6 id="displayNamaGuru" class="fw-bold text-dark mb-3">Nama Guru</h6>
 
                 <div class="position-relative mb-3">
-                    <input type="password" id="inInputPass" class="form-control form-control-sm text-center" placeholder="Password Anda" style="padding-right: 30px;">
+                    <input type="password" id="inInputPass" class="form-control form-control-sm text-center" placeholder="Password Anda" style="padding-right: 30px;" onkeydown="if(event.key==='Enter'){event.preventDefault();in_checkAuth();}">
                     <i class="bi bi-eye position-absolute" id="toggleEye" onclick="in_togglePass()" style="right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d;"></i>
                 </div>
 
