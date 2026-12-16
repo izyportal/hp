@@ -9600,6 +9600,566 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 @keyframes cinSpin { to { transform: rotate(360deg); } }
 
+/* === VIEW: SYARAT PENDAFTARAN === */
+#view-syarat-pendaftaran {
+  background: #f4f6f9;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+#view-syarat-pendaftaran * { box-sizing: border-box; }
+#view-syarat-pendaftaran .sp-wrap { padding: 12px 10px 20px; display: flex; justify-content: center; }
+#view-syarat-pendaftaran .sp-card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+}
+#view-syarat-pendaftaran .sp-header {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  padding: 16px 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#view-syarat-pendaftaran .sp-header i { font-size: 1.6rem; }
+#view-syarat-pendaftaran .sp-header h1 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0; }
+#view-syarat-pendaftaran .sp-content { padding: 12px 15px; }
+#view-syarat-pendaftaran .sp-list { display: flex; flex-direction: column; gap: 8px; }
+#view-syarat-pendaftaran .sp-item {
+  display: flex;
+  align-items: center;
+  background: #eff6ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 4px solid #3b82f6;
+  transition: all 0.2s ease;
+  color: inherit;
+  text-decoration: none;
+}
+#view-syarat-pendaftaran .sp-icon-box {
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  color: #2563eb;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.1);
+}
+#view-syarat-pendaftaran .sp-text-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+#view-syarat-pendaftaran .sp-title { font-size: 0.85rem; font-weight: 600; color: #1e293b; line-height: 1.25; }
+#view-syarat-pendaftaran .sp-desc { font-size: 0.75rem; color: #2563eb; font-weight: 700; }
+#view-syarat-pendaftaran .sp-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+#view-syarat-pendaftaran .sp-btn {
+  text-decoration: none;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#view-syarat-pendaftaran .sp-btn-rules { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+#view-syarat-pendaftaran .sp-btn-wa { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+#view-syarat-pendaftaran .sp-note {
+  margin: 12px 0;
+  font-size: 0.75rem;
+  color: #e67e22;
+  text-align: center;
+  font-style: italic;
+  font-weight: 500;
+  padding: 0 5px;
+  line-height: 1.4;
+}
+#view-syarat-pendaftaran .sp-contact-box {
+  display: flex;
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+#view-syarat-pendaftaran .sp-wa-icon { font-size: 1.8rem; color: #25d366; margin-right: 12px; }
+#view-syarat-pendaftaran .sp-contact-info { display: flex; flex-direction: column; }
+#view-syarat-pendaftaran .sp-contact-title { font-size: 0.65rem; color: #166534; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+#view-syarat-pendaftaran .sp-contact-name { font-size: 0.9rem; font-weight: 700; color: #15803d; margin-top: 2px; }
+#view-syarat-pendaftaran .sp-contact-number { font-size: 0.75rem; color: #166534; font-weight: 500; margin-top: 1px; }
+#view-syarat-pendaftaran .sp-footer { text-align: center; font-size: 0.7rem; color: #888; padding-top: 8px; border-top: 1px dashed #ddd; margin-top: 6px; }
+
+/* === VIEW: PERLENGKAPAN PUTRA (LIST SATU BARIS MELEBAR) === */
+#view-perlengkapan-putra {
+  background: #f0f4f4;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+#view-perlengkapan-putra * { box-sizing: border-box; }
+#view-perlengkapan-putra .ppu-wrap { padding: 12px 10px 20px; display: flex; justify-content: center; }
+#view-perlengkapan-putra .ppu-card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+#view-perlengkapan-putra .ppu-header {
+  background: linear-gradient(135deg, #20b2aa 0%, #178f88 100%);
+  color: #fff;
+  padding: 18px 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#view-perlengkapan-putra .ppu-header i { font-size: 1.8rem; }
+#view-perlengkapan-putra .ppu-header h1 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin: 0; }
+#view-perlengkapan-putra .ppu-content {
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#view-perlengkapan-putra .ppu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #f8fbfb;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 4px solid #20b2aa;
+  transition: all 0.2s ease;
+}
+#view-perlengkapan-putra .ppu-icon-box {
+  width: 32px;
+  height: 32px;
+  background: #e6f7f7;
+  border-radius: 8px;
+  color: #008b8b;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+#view-perlengkapan-putra .ppu-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+#view-perlengkapan-putra .ppu-label { font-size: 0.82rem; font-weight: 600; color: #333; line-height: 1.25; }
+#view-perlengkapan-putra .ppu-qty { font-size: 0.74rem; color: #20b2aa; font-weight: 700; }
+#view-perlengkapan-putra .ppu-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #e67e22;
+  font-style: italic;
+  margin: 8px 0 4px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#view-perlengkapan-putra .ppu-contact-box {
+  display: flex;
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+#view-perlengkapan-putra .ppu-wa-icon { font-size: 2rem; color: #25d366; margin-right: 12px; }
+#view-perlengkapan-putra .ppu-contact-info { display: flex; flex-direction: column; }
+#view-perlengkapan-putra .ppu-contact-title { font-size: 0.65rem; color: #166534; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+#view-perlengkapan-putra .ppu-contact-name { font-size: 0.9rem; font-weight: 700; color: #15803d; margin-top: 2px; }
+#view-perlengkapan-putra .ppu-contact-number { font-size: 0.75rem; color: #166534; font-weight: 500; margin-top: 1px; }
+#view-perlengkapan-putra .ppu-footer { text-align: center; font-size: 0.7rem; color: #888; padding-top: 10px; border-top: 1px dashed #ddd; margin-top: 4px; }
+
+/* === VIEW: PERLENGKAPAN PUTRI (LIST SATU BARIS MELEBAR) === */
+#view-perlengkapan-putri {
+  background: #fcf4f6;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+#view-perlengkapan-putri * { box-sizing: border-box; }
+#view-perlengkapan-putri .ppi-wrap { padding: 12px 10px 20px; display: flex; justify-content: center; }
+#view-perlengkapan-putri .ppi-card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(216, 27, 96, 0.08);
+}
+#view-perlengkapan-putri .ppi-header {
+  background: linear-gradient(135deg, #e03976 0%, #b92766 100%);
+  color: #fff;
+  padding: 20px 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#view-perlengkapan-putri .ppi-header i { font-size: 1.9rem; }
+#view-perlengkapan-putri .ppi-header h1 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin: 0; }
+#view-perlengkapan-putri .ppi-content {
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#view-perlengkapan-putri .ppi-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #fff8fa;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 4px solid #eb3a7b;
+  transition: all 0.2s ease;
+}
+#view-perlengkapan-putri .ppi-icon-box {
+  width: 32px;
+  height: 32px;
+  background: #fce4ec;
+  border-radius: 8px;
+  color: #cb3571;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+#view-perlengkapan-putri .ppi-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+#view-perlengkapan-putri .ppi-label { font-size: 0.82rem; font-weight: 600; color: #333; line-height: 1.25; }
+#view-perlengkapan-putri .ppi-qty { font-size: 0.74rem; color: #d13e74; font-weight: 700; }
+#view-perlengkapan-putri .ppi-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #e67e22;
+  font-style: italic;
+  margin: 8px 0 4px;
+  font-weight: 500;
+  line-height: 1.4;
+  background: #fffdf9;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed #fbd38d;
+}
+#view-perlengkapan-putri .ppi-contact-box {
+  display: flex;
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+#view-perlengkapan-putri .ppi-wa-icon { font-size: 2rem; color: #25d366; margin-right: 12px; }
+#view-perlengkapan-putri .ppi-contact-info { display: flex; flex-direction: column; }
+#view-perlengkapan-putri .ppi-contact-title { font-size: 0.65rem; color: #166534; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+#view-perlengkapan-putri .ppi-contact-name { font-size: 0.9rem; font-weight: 700; color: #15803d; margin-top: 2px; }
+#view-perlengkapan-putri .ppi-contact-number { font-size: 0.75rem; color: #166534; font-weight: 500; margin-top: 2px; }
+#view-perlengkapan-putri .ppi-footer { text-align: center; font-size: 0.7rem; color: #888; padding-top: 10px; border-top: 1px dashed #ddd; margin-top: 4px; }
+
+/* === VIEW: MENU ASESMEN === */
+#view-menu-asesmen {
+  background: #f3f6f4;
+  min-height: 100vh;
+  padding: 0 0 95px;
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+#view-menu-asesmen * { box-sizing: border-box; }
+#view-menu-asesmen .ma-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px 12px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+#view-menu-asesmen .ma-menu-item {
+  background-color: #fff;
+  border-radius: 14px;
+  text-align: center;
+  padding: 16px 6px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#view-menu-asesmen .ma-menu-item:active {
+  transform: scale(0.94);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+  background-color: #f4f9f7;
+}
+#view-menu-asesmen .ma-menu-item i {
+  color: #0a9898;
+  font-size: 28px;
+  margin-bottom: 6px;
+  display: block;
+}
+#view-menu-asesmen .ma-menu-item span {
+  display: block;
+  font-size: 12px;
+  color: #333;
+  font-weight: 600;
+  line-height: 1.25;
+}
+#view-menu-asesmen .ma-popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+#view-menu-asesmen .ma-popup-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  width: 280px;
+  text-align: center;
+}
+#view-menu-asesmen .ma-popup-content h3 {
+  margin: 0 0 12px;
+  color: #036c6c;
+  font-size: 14px;
+  font-weight: 700;
+}
+#view-menu-asesmen .ma-popup-content input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+#view-menu-asesmen .ma-popup-content button {
+  background-color: #036c6c;
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* === VIEW: ASESMEN SANTRI BARU === */
+#view-asesmen-santri-baru {
+  background: #f9fafb;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Montserrat', sans-serif;
+}
+#view-asesmen-santri-baru * { box-sizing: border-box; }
+#view-asesmen-santri-baru .asb-wrap { max-width: 720px; margin: 16px auto 0; padding: 0 12px; }
+#view-asesmen-santri-baru .asb-card {
+  background: #fff;
+  padding: 20px 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border-top: 8px solid #008080;
+}
+#view-asesmen-santri-baru .asb-head { text-align: center; margin-bottom: 20px; }
+#view-asesmen-santri-baru .asb-head h1 { font-size: 19px; font-weight: 800; color: #1f2937; text-transform: uppercase; margin: 0 0 4px; }
+#view-asesmen-santri-baru .asb-head .asb-sub { color: #008080; font-weight: 700; font-size: 12px; margin: 0; }
+#view-asesmen-santri-baru .asb-head .asb-tp { color: #6b7280; font-style: italic; font-size: 12px; margin: 2px 0 0; }
+#view-asesmen-santri-baru .asb-name-box { background: #f3f4f6; padding: 14px; border-radius: 8px; margin-bottom: 16px; }
+#view-asesmen-santri-baru .asb-name-box label { display: block; font-weight: 700; color: #374151; font-size: 13px; margin-bottom: 6px; }
+#view-asesmen-santri-baru .asb-name-box input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; outline: none; }
+#view-asesmen-santri-baru .asb-name-box input:focus { border-color: #008080; }
+#view-asesmen-santri-baru .asb-ket { font-size: 12.5px; color: #4b5563; background: #eff6ff; padding: 12px; border-radius: 8px; border-left: 4px solid #60a5fa; margin-bottom: 18px; line-height: 1.5; }
+#view-asesmen-santri-baru .asb-cat { font-size: 14px; font-weight: 700; color: #374151; background: #e5e7eb; padding: 8px 12px; border-radius: 6px; margin: 20px 0 10px; }
+#view-asesmen-santri-baru .asb-q { padding: 12px 6px; border-bottom: 1px solid #f3f4f6; }
+#view-asesmen-santri-baru .asb-q p { color: #1f2937; font-weight: 600; font-size: 13px; margin: 0 0 10px; line-height: 1.45; }
+#view-asesmen-santri-baru .asb-opts { display: flex; flex-wrap: wrap; gap: 18px; }
+#view-asesmen-santri-baru .asb-opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: #4b5563; font-weight: 600; }
+#view-asesmen-santri-baru .asb-opts input { width: 16px; height: 16px; accent-color: #008080; }
+#view-asesmen-santri-baru .asb-submit {
+  margin-top: 24px; width: 100%; background: #008080; color: #fff; border: none;
+  padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,128,128,0.25);
+}
+#view-asesmen-santri-baru .asb-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* === VIEW: ASESMEN WALI SANTRI === */
+#view-asesmen-wali-santri {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Montserrat', sans-serif;
+}
+#view-asesmen-wali-santri * { box-sizing: border-box; }
+#view-asesmen-wali-santri .aws-wrap { max-width: 640px; margin: 16px auto 0; padding: 0 12px; }
+#view-asesmen-wali-santri .aws-head-card {
+  background: #fff; padding: 20px 16px; border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 8px solid #008080;
+  text-align: center; margin-bottom: 16px;
+}
+#view-asesmen-wali-santri .aws-head-card h1 { font-size: 18px; font-weight: 800; color: #1f2937; text-transform: uppercase; margin: 0; }
+#view-asesmen-wali-santri .aws-head-card p { color: #008080; font-weight: 700; font-size: 10px; margin: 4px 0 0; letter-spacing: 0.1em; text-transform: uppercase; }
+#view-asesmen-wali-santri .aws-input-card {
+  background: #fff; padding: 16px; border-radius: 16px; border: 1px solid #f3f4f6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 14px;
+}
+#view-asesmen-wali-santri .aws-input-card label { display: block; font-weight: 700; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+#view-asesmen-wali-santri .aws-input-card input {
+  width: 100%; padding: 11px 12px; background: #f9fafb; border: 1px solid #e5e7eb;
+  border-radius: 12px; font-size: 13px; font-weight: 600; outline: none;
+}
+#view-asesmen-wali-santri .aws-input-card input:focus { border-color: #008080; background: #fff; }
+#view-asesmen-wali-santri .aws-sec-title {
+  font-size: 10px; font-weight: 800; color: #0f766e; margin: 18px 0 10px;
+  letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid #ccfbf1; padding-bottom: 4px;
+}
+#view-asesmen-wali-santri .aws-soal-card {
+  background: #fff; padding: 14px; border-radius: 12px; border: 1px solid #f3f4f6;
+  border-left: 4px solid transparent; box-shadow: 0 2px 6px rgba(0,0,0,0.04); margin-bottom: 10px;
+}
+#view-asesmen-wali-santri .aws-soal-card p { color: #374151; font-weight: 600; font-size: 12.5px; margin: 0 0 12px; line-height: 1.5; }
+#view-asesmen-wali-santri .aws-opts-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#view-asesmen-wali-santri .aws-radio { display: flex; align-items: center; cursor: pointer; user-select: none; }
+#view-asesmen-wali-santri .aws-radio input { display: none; }
+#view-asesmen-wali-santri .aws-tile {
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 8px; border: 2px solid #e5e7eb;
+  background: #fff; font-weight: 700; color: #9ca3af; font-size: 14px; transition: all 0.2s;
+}
+#view-asesmen-wali-santri .aws-radio input:checked + .aws-tile {
+  background: #008080; border-color: #008080; color: #fff; transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,128,128,0.2);
+}
+#view-asesmen-wali-santri .aws-ket-pilihan { font-size: 11px; font-weight: 700; color: #008080; margin-left: 6px; text-transform: uppercase; }
+#view-asesmen-wali-santri .aws-submit {
+  width: 100%; background: #008080; color: #fff; border: none; padding: 15px;
+  border-radius: 16px; font-weight: 700; font-size: 16px; letter-spacing: 0.1em;
+  cursor: pointer; box-shadow: 0 6px 14px rgba(0,128,128,0.25); margin-top: 14px;
+}
+#view-asesmen-wali-santri .aws-submit:disabled { opacity: 0.5; }
+#view-asesmen-wali-santri .aws-foot { text-align: center; font-size: 9px; color: #9ca3af; margin-top: 12px; font-weight: 700; font-style: italic; text-transform: uppercase; }
+
+/* === VIEW: HASIL SANTRI BARU & HASIL WALI SANTRI === */
+#view-hasil-santri-baru, #view-hasil-wali-santri {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Montserrat', sans-serif;
+  color: #1a202c;
+}
+#view-hasil-santri-baru *, #view-hasil-wali-santri * { box-sizing: border-box; }
+.hsa-container { max-width: 480px; margin: 0 auto; padding: 10px; }
+.hsa-header { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 12px 0 16px; position: relative; }
+.hsa-flex-row { display: flex; align-items: center; gap: 8px; }
+.hsa-header h1 { font-size: 16px; font-weight: 800; color: #006666; text-transform: uppercase; text-align: center; margin: 0; }
+.hsa-sub { color: #008080; font-weight: 700; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; margin: 3px 0 0; }
+.hsa-btn-info { background: #008080; color: #fff; width: 22px; height: 22px; border-radius: 50%; border: none; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hsa-info-box { display: none; position: absolute; top: 48px; z-index: 50; width: 96%; background: #fff; border: 2px solid #000; padding: 12px; border-radius: 12px; box-shadow: 0 16px 24px rgba(0,0,0,0.15); }
+.hsa-info-box.active { display: block; }
+.hsa-box-status { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); vertical-align: middle; flex-shrink: 0; }
+.hsa-info-item { font-size: 9.5px; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+.hsa-card { background: #fff; border-radius: 10px; overflow: hidden; border: 1.5px solid #000; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+.hsa-card table { width: 100%; border-collapse: collapse; text-align: left; }
+.hsa-card thead tr { background: #008080; color: #fff; }
+.hsa-card th { padding: 9px 8px; font-size: 9px; text-transform: uppercase; font-weight: 800; }
+.hsa-card td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; }
+.hsa-card tr:last-child td { border-bottom: none; }
+.hsa-nama { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #1a202c; line-height: 1.25; }
+.hsa-anak { font-size: 8.5px; font-weight: 600; color: #008080; font-style: italic; margin-top: 2px; }
+.hsa-waktu { font-size: 7.5px; color: #6b7280; font-weight: 500; margin-top: 2px; }
+.hsa-skor { font-size: 13px; font-weight: 900; color: #000; }
+.hsa-footer { text-align: center; font-size: 8.5px; color: #008080; margin-top: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* === VIEW: PASSWORD ASESMEN === */
+#view-password-asesmen {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Montserrat', sans-serif;
+}
+#view-password-asesmen * { box-sizing: border-box; }
+#view-password-asesmen .pa-wrap { max-width: 480px; margin: 16px auto 0; padding: 0 12px; }
+#view-password-asesmen .pa-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  box-shadow: 0 6px 18px rgba(0,128,128,0.08);
+  border-top: 6px solid #008080;
+}
+#view-password-asesmen .pa-head { text-align: center; margin-bottom: 16px; }
+#view-password-asesmen .pa-head h2 { font-size: 16px; font-weight: 800; color: #006666; margin: 0 0 4px; text-transform: uppercase; }
+#view-password-asesmen .pa-guru-badge {
+  display: inline-block;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+#view-password-asesmen .pa-field { margin-bottom: 14px; }
+#view-password-asesmen .pa-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+#view-password-asesmen .pa-field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+}
+#view-password-asesmen .pa-field input:focus { border-color: #008080; background: #fff; }
+#view-password-asesmen .pa-btn-save {
+  width: 100%;
+  background: #008080;
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 4px 12px rgba(0,128,128,0.22);
+}
+#view-password-asesmen .pa-btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+#view-password-asesmen .pa-status {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 18px;
+}
+
 /* === VIEW: CEK UMUR (DIPERLUAS) === */
 #view-cek-umur {
   background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #064e3b;
@@ -10906,7 +11466,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 2. Syarat Pendaftaran -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/1527201252669fb41b33389c9.09072209', '_blank')">
+    <div class="menu-item" onclick="switchMainView('syarat-pendaftaran', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="31" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -10926,7 +11486,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 3. Perlengkapan Putra -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/4129201252669fb4245bfe459.35827270', '_blank')">
+    <div class="menu-item" onclick="switchMainView('perlengkapan-putra', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -10941,7 +11501,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 4. Perlengkapan Putri -->
-    <div class="menu-item" onclick="window.open('https://jgjk.mobi/m/4932201252669fb4301623f15.90192510', '_blank')">
+    <div class="menu-item" onclick="switchMainView('perlengkapan-putri', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -10989,7 +11549,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 7. Asesmen -->
-    <div class="menu-item" onclick="window.open('https://6a98b10a0041c776d411eff2--lustrous-sable-c86151.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('menu-asesmen', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="22" ry="3.6" fill="#0f172a" opacity="0.14"/>
@@ -15198,6 +15758,392 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: SYARAT PENDAFTARAN ==================== -->
+<div id="view-syarat-pendaftaran" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SYARAT PENDAFTARAN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sp-wrap">
+    <div class="sp-card">
+      <div class="sp-header">
+        <i class="fa-solid fa-folder-open"></i>
+        <h1>Syarat Pendaftaran</h1>
+      </div>
+      <div class="sp-content">
+        <div class="sp-list">
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-laptop-file"></i></div>
+            <div class="sp-text-info"><span class="sp-title">Mengisi Form Daftar Online</span><span class="sp-desc">Wajib Diisi</span></div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-certificate"></i></div>
+            <div class="sp-text-info"><span class="sp-title">Fotocopy Akta Kelahiran</span><span class="sp-desc">5 Lembar</span></div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-users-viewfinder"></i></div>
+            <div class="sp-text-info"><span class="sp-title">Fotocopy Kartu Keluarga</span><span class="sp-desc">5 Lembar</span></div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="sp-text-info"><span class="sp-title">Surat Keterangan Lulus (Asli)</span><span class="sp-desc">2 Lembar</span></div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-id-card"></i></div>
+            <div class="sp-text-info"><span class="sp-title">Fotocopy KTP Kedua Orang Tua</span><span class="sp-desc">5 Lembar</span></div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-image-portrait"></i></div>
+            <div class="sp-text-info"><span class="sp-title">Pas Photo Hitam Putih</span><span class="sp-desc">5 Lembar</span></div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-icon-box"><i class="fa-solid fa-file-video"></i></div>
+            <div class="sp-text-info">
+              <span class="sp-title">Kirim Rekaman Video QS. Maryam: 1-4</span>
+              <div class="sp-actions">
+                <a href="https://6a3fb65282224c3a038fb44e--frolicking-fairy-cb14c3.netlify.app/" target="_blank" class="sp-btn sp-btn-rules">
+                  <i class="fa-solid fa-circle-info"></i> Ketentuan
+                </a>
+                <a href="https://wa.me/6285270455277" target="_blank" class="sp-btn sp-btn-wa">
+                  <i class="fa-brands fa-whatsapp"></i> Kirim WA
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="sp-note">* Pastikan semua dokumen bersih dan jelas saat dikumpulkan. Klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
+        <a href="https://wa.me/6281362342154" target="_blank" class="sp-contact-box">
+          <i class="fa-brands fa-whatsapp sp-wa-icon"></i>
+          <div class="sp-contact-info">
+            <span class="sp-contact-title">Kepala Sekolah SMP-IT</span>
+            <span class="sp-contact-name">Ust. Sabta Bukhari Muslim, S.Pd.I</span>
+            <span class="sp-contact-number"><i class="fa-solid fa-phone" style="font-size:0.6rem;margin-right:3px;"></i> 0813-6234-2154</span>
+          </div>
+        </a>
+        <div class="sp-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: PERLENGKAPAN PUTRA ==================== -->
+<div id="view-perlengkapan-putra" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">PERLENGKAPAN PUTRA</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="ppu-wrap">
+    <div class="ppu-card">
+      <div class="ppu-header">
+        <i class="fa-solid fa-user-tie"></i>
+        <h1>Perlengkapan Putra</h1>
+      </div>
+      <div class="ppu-content">
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-person-walking"></i></div><div class="ppu-info"><span class="ppu-label">Celana Panjang Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-person-running"></i></div><div class="ppu-info"><span class="ppu-label">Celana Training</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-graduation-cap"></i></div><div class="ppu-info"><span class="ppu-label">Peci Hitam Nasional Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppu-info"><span class="ppu-label">Baju Kaos Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-dumbbell"></i></div><div class="ppu-info"><span class="ppu-label">Kaos Olahraga</span><span class="ppu-qty">2 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-mosque"></i></div><div class="ppu-info"><span class="ppu-label">Baju Koko/Shalat</span><span class="ppu-qty">2 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-person-praying"></i></div><div class="ppu-info"><span class="ppu-label">Jubah Putih</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-shoe-prints"></i></div><div class="ppu-info"><span class="ppu-label">Sepatu Hitam</span><span class="ppu-qty">1 Pasang</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-socks"></i></div><div class="ppu-info"><span class="ppu-label">Kaos Kaki Putih</span><span class="ppu-qty">2 Pasang</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-scissors"></i></div><div class="ppu-info"><span class="ppu-label">Potong Kuku</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-rug"></i></div><div class="ppu-info"><span class="ppu-label">Sarung Hitam Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-shower"></i></div><div class="ppu-info"><span class="ppu-label">Handuk Mandi</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-user-tie"></i></div><div class="ppu-info"><span class="ppu-label">Celana Hitam Polos Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-school"></i></div><div class="ppu-info"><span class="ppu-label">Baju Putih SMP/SMA Lengan Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-book-open-reader"></i></div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Biru Dongker SMP</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-user-graduate"></i></div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Abu-Abu SMA</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-book-quran"></i></div><div class="ppu-info"><span class="ppu-label">Mushaf Al Qur`an Utsmani</span><span class="ppu-qty">1 Pcs</span></div></div>
+
+        <p class="ppu-note">* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok, contoh: bajunya diberi nama menggunakan spidol di bagian dalam atau luarnya. Silakan klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
+        <a href="https://wa.me/6281212622716" target="_blank" class="ppu-contact-box">
+          <i class="fa-brands fa-whatsapp ppu-wa-icon"></i>
+          <div class="ppu-contact-info">
+            <span class="ppu-contact-title">Kepala Pengasuh Putra</span>
+            <span class="ppu-contact-name">Ust. Abdurrahman</span>
+            <span class="ppu-contact-number"><i class="fa-solid fa-phone" style="font-size:0.6rem;margin-right:3px;"></i> 0812-1262-2716</span>
+          </div>
+        </a>
+        <div class="ppu-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: PERLENGKAPAN PUTRI ==================== -->
+<div id="view-perlengkapan-putri" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">PERLENGKAPAN PUTRI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="ppi-wrap">
+    <div class="ppi-card">
+      <div class="ppi-header">
+        <i class="fa-solid fa-person-dress"></i>
+        <h1>Perlengkapan Putri</h1>
+      </div>
+      <div class="ppi-content">
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-person-dress"></i></div><div class="ppi-info"><span class="ppi-label">Gamis &amp; Jilbab</span><span class="ppi-qty">2 Stel bebas</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-user-tie"></i></div><div class="ppi-info"><span class="ppi-label">Gamis Hitam</span><span class="ppi-qty">1 Stel (Seragam Jum'at &amp; Sabtu)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-moon"></i></div><div class="ppi-info"><span class="ppi-label">Baju Tidur</span><span class="ppi-qty">5 Stel</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppi-info"><span class="ppi-label">Blus Lengan Panjang</span><span class="ppi-qty">2 Pasang</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppi-info"><span class="ppi-label">Baju Putih Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-child-dress"></i></div><div class="ppi-info"><span class="ppi-label">Rok Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-child-dress"></i></div><div class="ppi-info"><span class="ppi-label">Rok Longgar</span><span class="ppi-qty">2 Pasang</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppi-info"><span class="ppi-label">Baju Putih Polos Kurung</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-user-graduate"></i></div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Abu-abu</span><span class="ppi-qty">1 Pcs (SMA)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-school"></i></div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Biru Dongker</span><span class="ppi-qty">1 Pcs (SMP)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-circle-user"></i></div><div class="ppi-info"><span class="ppi-label">Khimar</span><span class="ppi-qty">2 Pasang</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-user-check"></i></div><div class="ppi-info"><span class="ppi-label">Anak Jilbab</span><span class="ppi-qty">3 Pcs (Putih &amp; Hitam)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-hands"></i></div><div class="ppi-info"><span class="ppi-label">Ciput &amp; Handsok</span><span class="ppi-qty">1 Pasang</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-sun"></i></div><div class="ppi-info"><span class="ppi-label">Jilbab Sehari-hari</span><span class="ppi-qty">2 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-circle-user"></i></div><div class="ppi-info"><span class="ppi-label">Jilbab Bulat Putih</span><span class="ppi-qty">1 Pcs (Sepanjang pergelangan)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-person-praying"></i></div><div class="ppi-info"><span class="ppi-label">Telekung / Mukena</span><span class="ppi-qty">2 Pasang (Putih &amp; Bebas)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-rug"></i></div><div class="ppi-info"><span class="ppi-label">Sarung</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-book-quran"></i></div><div class="ppi-info"><span class="ppi-label">Mushaf Al-Qur'an</span><span class="ppi-qty">1 Pcs (Utsmani)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bath"></i></div><div class="ppi-info"><span class="ppi-label">Handuk</span><span class="ppi-qty">2 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bed"></i></div><div class="ppi-info"><span class="ppi-label">Seprei</span><span class="ppi-qty">1 Pasang</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-mattress-pillow"></i></div><div class="ppi-info"><span class="ppi-label">Sarung Bantal</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-scroll"></i></div><div class="ppi-info"><span class="ppi-label">Sarung Guling</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-snowflake"></i></div><div class="ppi-info"><span class="ppi-label">Selimut</span><span class="ppi-qty">1 Pcs (Ruang ber-AC)</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-socks"></i></div><div class="ppi-info"><span class="ppi-label">Kaus Kaki</span><span class="ppi-qty">2 Putih &amp; 2 Coklat</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shoe-prints"></i></div><div class="ppi-info"><span class="ppi-label">Sepatu Hitam</span><span class="ppi-qty">1 Pasang</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-scissors"></i></div><div class="ppi-info"><span class="ppi-label">Potong Kuku</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-brush"></i></div><div class="ppi-info"><span class="ppi-label">Sisir</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-hand-holding-heart"></i></div><div class="ppi-info"><span class="ppi-label">Pembalut Wanita</span><span class="ppi-qty">Yang Kain</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bottle-water"></i></div><div class="ppi-info"><span class="ppi-label">Botol Minum</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-mug-hot"></i></div><div class="ppi-info"><span class="ppi-label">Cangkir</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-utensils"></i></div><div class="ppi-info"><span class="ppi-label">Piring</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bowl-food"></i></div><div class="ppi-info"><span class="ppi-label">Mangkok</span><span class="ppi-qty">1 Pcs</span></div></div>
+
+        <p class="ppi-note">* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok, contoh: bajunya diberi nama menggunakan spidol/sticker nama di bagian dalam atau luarnya. Silakan klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
+        <a href="https://wa.me/6282275526566" target="_blank" class="ppi-contact-box">
+          <i class="fa-brands fa-whatsapp ppi-wa-icon"></i>
+          <div class="ppi-contact-info">
+            <span class="ppi-contact-title">Kepala Pengasuh Putri</span>
+            <span class="ppi-contact-name">Usth. Yusmiati</span>
+            <span class="ppi-contact-number"><i class="fa-solid fa-phone" style="font-size:0.65rem;margin-right:3px;"></i> 0822-7552-6566</span>
+          </div>
+        </a>
+        <div class="ppi-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: MENU ASESMEN (HEADER HOME) ==================== -->
+<div id="view-menu-asesmen" class="spa-view">
+  <div class="ma-menu-grid">
+    <div class="ma-menu-item" onclick="ma_openPopup('asesmensantri')">
+      <i class="fa-solid fa-clipboard-question" style="color:#009dff;"></i>
+      <span>Asesmen Santri Baru</span>
+    </div>
+    <div class="ma-menu-item" onclick="ma_openPopup('asesmenwali')">
+      <i class="fa-solid fa-clipboard-user" style="color:#009dff;"></i>
+      <span>Asesmen Wali Santri</span>
+    </div>
+    <div class="ma-menu-item" onclick="switchMainView('hasil-santri-baru', event)">
+      <i class="fa-solid fa-chart-simple"></i>
+      <span>Hasil Santri Baru</span>
+    </div>
+    <div class="ma-menu-item" onclick="switchMainView('hasil-wali-santri', event)">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Hasil Wali Santri</span>
+    </div>
+    <div class="ma-menu-item" onclick="ma_openPopup('passwordlogin')">
+      <i class="fa-solid fa-key" style="color:#f59e0b;"></i>
+      <span>Password Login</span>
+    </div>
+  </div>
+  <div class="ma-popup" id="ma_popup" onclick="if(event.target===this) ma_closePopup()">
+    <div class="ma-popup-content">
+      <h3 id="ma_popupTitle">Akses Terbatas</h3>
+      <input type="password" id="ma_passwordInput" placeholder="Password..." onkeydown="if(event.key==='Enter') ma_checkPassword()">
+      <div>
+        <button type="button" id="ma_btnMasuk" onclick="ma_checkPassword()">Masuk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: ASESMEN SANTRI BARU ==================== -->
+<div id="view-asesmen-santri-baru" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ASESMEN SANTRI BARU</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="asb-wrap">
+    <div class="asb-card">
+      <div class="asb-head">
+        <h1>Penilaian Calon Santri Baru</h1>
+        <p class="asb-sub">PONDOK PESANTREN IBNUL JAUZY LANGKAT</p>
+        <p class="asb-tp">Tahun Pelajaran 2026/2027</p>
+      </div>
+      <form id="asb_formPenilaian">
+        <div class="asb-name-box">
+          <label for="asb_nama">Nama Calon Santri:</label>
+          <input type="text" id="asb_nama" required placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="asb-ket">
+          <strong>Keterangan Jawaban:</strong><br>
+          (A) Sangat Setuju | (B) Setuju | (C) Tidak Setuju | (D) Sangat Tidak Setuju
+        </div>
+        <div id="asb_pertanyaanContainer"></div>
+        <button type="submit" id="asb_btnSubmit" class="asb-submit">Kirim Penilaian</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: ASESMEN WALI SANTRI ==================== -->
+<div id="view-asesmen-wali-santri" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ASESMEN WALI SANTRI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="aws-wrap">
+    <div class="aws-head-card">
+      <h1>Asesmen Wali Santri Baru</h1>
+      <p>Pondok Pesantren Ibnul Jauzy Langkat</p>
+    </div>
+    <form id="aws_formPenilaian">
+      <div class="aws-input-card">
+        <label for="aws_nama">Nama Lengkap Wali Santri :</label>
+        <input type="text" id="aws_nama" required placeholder="Ketik nama lengkap wali...">
+        <label for="aws_nama_anak" style="margin-top:14px;">Nama Lengkap Anaknya :</label>
+        <input type="text" id="aws_nama_anak" required placeholder="Ketik nama calon santri...">
+      </div>
+      <div id="aws_pertanyaanContainer"></div>
+      <button type="submit" id="aws_btnSubmit" class="aws-submit"><span id="aws_btnText">SIMPAN</span></button>
+      <p class="aws-foot">Ibnul Jauzy Langkat Digital © 2026</p>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== VIEW: HASIL SANTRI BARU ==================== -->
+<div id="view-hasil-santri-baru" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">HASIL SANTRI BARU</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="hsa-container">
+    <div class="hsa-header">
+      <div class="hsa-flex-row">
+        <h1>PAPAN SKOR SANTRI BARU | IZY</h1>
+        <button type="button" onclick="document.getElementById('hsb_infoBox').classList.toggle('active')" class="hsa-btn-info">i</button>
+      </div>
+      <p class="hsa-sub">PONDOK PESANTREN IBNUL JAUZY - LANGKAT</p>
+      <div id="hsb_infoBox" class="hsa-info-box">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px;">
+          <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:#008080;">Keterangan Warna</span>
+          <button type="button" onclick="document.getElementById('hsb_infoBox').classList.remove('active')" style="color:#dc2626;border:none;background:none;font-weight:700;cursor:pointer;font-size:12px;">Tutup</button>
+        </div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#22c55e;"></div> SANGAT SIAP MONDOK (171-200)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#3b82f6;"></div> SIAP MONDOK (141-170)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#f5f214;"></div> PERLU PEMBINAAN AWAL (111-140)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#f0761f;"></div> KURANG SIAP MONDOK (81-110)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#bd0505;"></div> BELUM SIAP MONDOK (≤ 80)</div>
+      </div>
+    </div>
+    <div class="hsa-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px;text-align:center;">No</th>
+            <th>Nama Santri</th>
+            <th style="width:48px;text-align:center;">Skor</th>
+            <th style="width:44px;text-align:center;">Status</th>
+          </tr>
+        </thead>
+        <tbody id="hsb_tabelSkor">
+          <tr><td colspan="4" style="padding:24px;text-align:center;font-size:10px;color:#9ca3af;">Memproses data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hsa-footer">ASESMEN CALON SANTRI BARU - TP. 2026/2027</p>
+  </div>
+</div>
+
+<!-- ==================== VIEW: HASIL WALI SANTRI ==================== -->
+<div id="view-hasil-wali-santri" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">HASIL WALI SANTRI</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="hsa-container">
+    <div class="hsa-header">
+      <div class="hsa-flex-row">
+        <h1>SKOR KOMITMEN WALI SANTRI</h1>
+        <button type="button" onclick="document.getElementById('hws_infoBox').classList.toggle('active')" class="hsa-btn-info">i</button>
+      </div>
+      <p class="hsa-sub">IBNUL JAUZY LANGKAT • TP 2026/2027</p>
+      <div id="hws_infoBox" class="hsa-info-box">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:6px;margin-bottom:8px;">
+          <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:#008080;">Indikator Komitmen</span>
+          <button type="button" onclick="document.getElementById('hws_infoBox').classList.remove('active')" style="color:#dc2626;border:none;background:none;font-weight:800;cursor:pointer;font-size:11px;">Tutup</button>
+        </div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#22c55e;"></div> WALI SANTRI SANGAT SIAP (35 - 40)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#3b82f6;"></div> WALI SANTRI SIAP (30 - 34)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#facc15;"></div> PERLU PENJELASAN ULANG (25 - 29)</div>
+        <div class="hsa-info-item"><div class="hsa-box-status" style="background:#dc2626;"></div> BERPOTENSI TIMBUL MASALAH (&lt; 25)</div>
+        <p style="font-size:7.5px;color:#64748b;font-style:italic;margin-top:8px;">* Skor didasarkan pada 10 parameter kesiapan wali santri.</p>
+      </div>
+    </div>
+    <div class="hsa-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34px;text-align:center;">No</th>
+            <th>Informasi Wali &amp; Anak</th>
+            <th style="width:52px;text-align:center;">Skor</th>
+            <th style="width:44px;text-align:center;">Stat</th>
+          </tr>
+        </thead>
+        <tbody id="hws_tabelSkor">
+          <tr><td colspan="4" style="padding:30px;text-align:center;font-size:10px;color:#94a3b8;font-weight:600;">Mengambil data komitmen...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hsa-footer">Ibnul Jauzy Digital System © 2026</p>
+  </div>
+</div>
+
+<!-- ==================== VIEW: PASSWORD ASESMEN ==================== -->
+<div id="view-password-asesmen" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">PASSWORD ASESMEN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="pa-wrap">
+    <div class="pa-card">
+      <div class="pa-head">
+        <h2>Pengaturan Password Asesmen</h2>
+        <span class="pa-guru-badge" id="pa_guruBadge">Verifikasi Guru</span>
+      </div>
+      <div class="pa-field">
+        <label for="pa_passSantri">Password Asesmen Santri Baru</label>
+        <input type="text" id="pa_passSantri" placeholder="Memuat dari Firebase...">
+      </div>
+      <div class="pa-field">
+        <label for="pa_passWali">Password Asesmen Wali Santri</label>
+        <input type="text" id="pa_passWali" placeholder="Memuat dari Firebase...">
+      </div>
+      <button type="button" id="pa_btnSave" class="pa-btn-save" onclick="pa_savePasswords()">Simpan Perubahan</button>
+      <div id="pa_statusMsg" class="pa-status"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: CEK UMUR ==================== -->
 <div id="view-cek-umur" class="spa-view">
   <div class="jurnal-nav-topbar">
@@ -17421,7 +18367,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -17532,6 +18478,16 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initJumlahInputNilaiView();
         } else if (viewName === 'cek-input-nilai') {
             initCekInputNilaiView();
+        } else if (viewName === 'asesmen-santri-baru') {
+            initAsesmenSantriBaruView();
+        } else if (viewName === 'asesmen-wali-santri') {
+            initAsesmenWaliSantriView();
+        } else if (viewName === 'hasil-santri-baru') {
+            initHasilSantriBaruView();
+        } else if (viewName === 'hasil-wali-santri') {
+            initHasilWaliSantriView();
+        } else if (viewName === 'password-asesmen') {
+            initPasswordAsesmenView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -29671,6 +30627,518 @@ async function initCekInputNilaiView() {
   }
 }
 
+let ma_currentMode = '';
+window.ma_guruVerifiedName = '';
+const ma_config = {
+  asesmensantri: {
+    view: 'asesmen-santri-baru',
+    fbKey: 'asesmensantri',
+    title: 'Khusus Calon Santri Baru'
+  },
+  asesmenwali: {
+    view: 'asesmen-wali-santri',
+    fbKey: 'asesmenwali',
+    title: 'Khusus Calon Wali Santri'
+  },
+  passwordlogin: {
+    view: 'password-asesmen',
+    isGuruAuth: true,
+    title: 'Masukkan Password Guru'
+  }
+};
+
+function ma_openPopup(mode) {
+  ma_currentMode = mode;
+  if (ma_config[mode]) {
+    document.getElementById('ma_popupTitle').innerText = ma_config[mode].title;
+    document.getElementById('ma_popup').style.display = 'flex';
+    const inp = document.getElementById('ma_passwordInput');
+    inp.value = '';
+    inp.focus();
+  }
+}
+
+function ma_closePopup() {
+  document.getElementById('ma_popup').style.display = 'none';
+  document.getElementById('ma_passwordInput').value = '';
+  ma_currentMode = '';
+}
+
+async function ma_checkPassword() {
+  const inp = document.getElementById('ma_passwordInput');
+  const btn = document.getElementById('ma_btnMasuk');
+  const input = inp.value;
+  const selected = ma_config[ma_currentMode];
+  if (!selected) return;
+
+  if (!input) {
+    alert('Masukkan password terlebih dahulu!');
+    inp.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = 'Mengecek...';
+
+  try {
+    if (selected.isGuruAuth) {
+      const resp = await fetch("https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json");
+      if (!resp.ok) throw new Error('Gagal cek password guru');
+      const staffData = await resp.json();
+      let guruNama = '';
+      if (staffData) {
+        for (const key in staffData) {
+          if (staffData[key] && staffData[key].password === input) {
+            guruNama = staffData[key].namaAsli || key;
+            break;
+          }
+        }
+      }
+      if (guruNama) {
+        window.ma_guruVerifiedName = guruNama;
+        const targetView = selected.view;
+        ma_closePopup();
+        switchMainView(targetView);
+      } else {
+        alert('Password Guru Salah!');
+        inp.value = '';
+        inp.focus();
+      }
+    } else {
+      const resp = await fetch(`https://asesmenpsb-default-rtdb.asia-southeast1.firebasedatabase.app/pengaturan_password/${selected.fbKey}.json`);
+      if (!resp.ok) throw new Error('Gagal membaca password dari Firebase');
+      const savedPass = await resp.json();
+      if (!savedPass) {
+        alert('Password belum diatur di Firebase. Silakan atur melalui menu Password Login.');
+        ma_closePopup();
+        return;
+      }
+      if (String(input) === String(savedPass)) {
+        const targetView = selected.view;
+        ma_closePopup();
+        switchMainView(targetView);
+      } else {
+        alert('Password Salah!');
+        inp.value = '';
+        inp.focus();
+      }
+    }
+  } catch (err) {
+    alert('Gagal memverifikasi password: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Masuk';
+  }
+}
+
+async function initPasswordAsesmenView() {
+  if (!window.ma_guruVerifiedName) {
+    switchMainView('menu-asesmen');
+    return;
+  }
+  document.getElementById('pa_guruBadge').innerText = 'Guru: ' + window.ma_guruVerifiedName;
+  const inpSantri = document.getElementById('pa_passSantri');
+  const inpWali = document.getElementById('pa_passWali');
+  const statusEl = document.getElementById('pa_statusMsg');
+
+  inpSantri.value = '';
+  inpWali.value = '';
+  inpSantri.placeholder = 'Memuat dari Firebase...';
+  inpWali.placeholder = 'Memuat dari Firebase...';
+  statusEl.innerText = '';
+
+  try {
+    const { ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    const snap = await get(ref(db, 'pengaturan_password'));
+    const data = snap.exists() ? snap.val() : {};
+    inpSantri.value = data.asesmensantri || '';
+    inpWali.value = data.asesmenwali || '';
+    inpSantri.placeholder = 'Belum diatur';
+    inpWali.placeholder = 'Belum diatur';
+  } catch (err) {
+    statusEl.style.color = '#dc2626';
+    statusEl.innerText = 'Gagal memuat password dari Firebase.';
+  }
+}
+
+async function pa_savePasswords() {
+  const passSantri = document.getElementById('pa_passSantri').value.trim();
+  const passWali = document.getElementById('pa_passWali').value.trim();
+  const btn = document.getElementById('pa_btnSave');
+  const statusEl = document.getElementById('pa_statusMsg');
+
+  if (!passSantri || !passWali) {
+    alert('Kedua password asesmen tidak boleh kosong!');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+  statusEl.innerText = '';
+
+  try {
+    const { ref, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    await set(ref(db, 'pengaturan_password'), {
+      asesmensantri: passSantri,
+      asesmenwali: passWali,
+      updatedBy: window.ma_guruVerifiedName || 'Guru',
+      updatedAt: new Date().toLocaleString('id-ID')
+    });
+    statusEl.style.color = '#15803d';
+    statusEl.innerText = 'Password berhasil disimpan ke Firebase!';
+  } catch (err) {
+    statusEl.style.color = '#dc2626';
+    statusEl.innerText = 'Gagal menyimpan: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Simpan Perubahan';
+  }
+}
+
+let asesmenPsbDbPromise = null;
+async function getAsesmenPsbDb() {
+  if (!asesmenPsbDbPromise) {
+    asesmenPsbDbPromise = (async () => {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+      const { getDatabase } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const app = initializeApp({
+        apiKey: "AIzaSyDKapmJoy50Ua7sJHMhlKqyVXjYGnj5xPk",
+        authDomain: "asesmenpsb.firebaseapp.com",
+        databaseURL: "https://asesmenpsb-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "asesmenpsb",
+        storageBucket: "asesmenpsb.firebasestorage.app",
+        messagingSenderId: "115038784346",
+        appId: "1:115038784346:web:9d41e94efd0f3b2a39c163"
+      }, "asesmenPsbApp");
+      return getDatabase(app);
+    })();
+  }
+  return asesmenPsbDbPromise;
+}
+
+let asbInitialized = false;
+async function initAsesmenSantriBaruView() {
+  if (asbInitialized) return;
+  asbInitialized = true;
+
+  const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const db = await getAsesmenPsbDb();
+
+  const soal = [
+    { id: 1, text: "Saya masuk pondok karena keinginan saya sendiri.", cat: "A" },
+    { id: 2, text: "Saya ingin berubah menjadi lebih baik dengan mondok.", cat: "A" },
+    { id: 3, text: "Saya bersedia jauh dari orang tua demi belajar agama.", cat: "A" },
+    { id: 4, text: "Saya merasa pondok adalah tempat terbaik untuk saya belajar.", cat: "A" },
+    { id: 5, text: "Saya masuk pondok karena ingin memperbaiki akhlak.", cat: "A" },
+    { id: 6, text: "Saya ingin hidup lebih disiplin dengan mondok.", cat: "A" },
+    { id: 7, text: "Saya ingin lebih dekat dengan Al-Qur'an.", cat: "A" },
+    { id: 8, text: "Saya ingin belajar hidup mandiri.", cat: "A" },
+    { id: 9, text: "Saya masuk pondok bukan karena paksaan siapa pun.", cat: "A" },
+    { id: 10, text: "Saya merasa siap meninggalkan kebiasaan lama saya.", cat: "A" },
+    { id: 11, text: "Saya ingin menjadi pribadi yang lebih taat kepada Allah.", cat: "A" },
+    { id: 12, text: "Saya masuk pondok hanya karena disuruh orang tua.", cat: "A", reverse: true },
+    { id: 13, text: "Saya ingin memperdalam ilmu agama.", cat: "B" },
+    { id: 14, text: "Saya ingin bisa membaca Al-Qur'an dengan baik.", cat: "B" },
+    { id: 15, text: "Saya ingin menghafal Al-Qur'an.", cat: "B" },
+    { id: 16, text: "Saya ingin memperbaiki akhlak dan adab.", cat: "B" },
+    { id: 17, text: "Saya ingin menjadi anak yang membanggakan orang tua.", cat: "B" },
+    { id: 18, text: "Saya ingin belajar hidup sederhana.", cat: "B" },
+    { id: 19, text: "Saya ingin memiliki lingkungan yang baik.", cat: "B" },
+    { id: 20, text: "Saya ingin menjadi lebih disiplin dalam ibadah.", cat: "B" },
+    { id: 21, text: "Saya ingin belajar bertanggung jawab.", cat: "B" },
+    { id: 22, text: "Saya ingin menjadi pribadi yang kuat dan sabar.", cat: "B" },
+    { id: 23, text: "Saya masuk pondok agar tidak dimarahi orang tua.", cat: "B", reverse: true },
+    { id: 24, text: "Saya masuk pondok karena ikut teman.", cat: "B", reverse: true },
+    { id: 25, text: "Saya belum tahu tujuan saya masuk pondok.", cat: "B", reverse: true },
+    { id: 26, text: "Saya siap mengikuti semua aturan pondok.", cat: "C" },
+    { id: 27, text: "Saya siap bangun pagi setiap hari.", cat: "C" },
+    { id: 28, text: "Saya siap mengikuti jadwal yang padat.", cat: "C" },
+    { id: 29, text: "Saya siap menerima hukuman jika melanggar aturan.", cat: "C" },
+    { id: 30, text: "Saya siap hidup tanpa HP (atau dibatasi).", cat: "C" },
+    { id: 31, text: "Saya siap antre dalam semua kegiatan.", cat: "C" },
+    { id: 32, text: "Saya siap makan apa yang disediakan pondok.", cat: "C" },
+    { id: 33, text: "Saya siap mengikuti kegiatan walau sedang tidak mood.", cat: "C" },
+    { id: 34, text: "Saya siap ditegur oleh ustadz/pengasuh.", cat: "C" },
+    { id: 35, text: "Saya siap hidup bersama banyak teman.", cat: "C" },
+    { id: 36, text: "Saya sulit mengikuti aturan yang ketat.", cat: "C", reverse: true },
+    { id: 37, text: "Saya tidak suka jika kegiatan diatur.", cat: "C", reverse: true },
+    { id: 38, text: "Saya mudah protes jika aturan terasa berat.", cat: "C", reverse: true },
+    { id: 39, text: "Saya siap tidur dengan fasilitas sederhana.", cat: "D" },
+    { id: 40, text: "Saya tidak masalah berbagi dengan teman.", cat: "D" },
+    { id: 41, text: "Saya bisa sabar ketika harus antre.", cat: "D" },
+    { id: 42, text: "Saya bisa menahan diri ketika keinginan tidak terpenuhi.", cat: "D" },
+    { id: 43, text: "Saya siap hidup tanpa banyak fasilitas.", cat: "D" },
+    { id: 44, text: "Saya sulit hidup sederhana.", cat: "D", reverse: true },
+    { id: 45, text: "Saya tetap semangat walau kegiatan banyak.", cat: "E" },
+    { id: 46, text: "Saya tidak mudah bosan dalam rutinitas.", cat: "E" },
+    { id: 47, text: "Saya siap belajar walau sedang lelah.", cat: "E" },
+    { id: 48, text: "Saya bisa memaksa diri untuk disiplin.", cat: "E" },
+    { id: 49, text: "Saya tidak mudah menyerah.", cat: "E" },
+    { id: 50, text: "Saya mudah malas jika tidak diawasi.", cat: "E", reverse: true }
+  ];
+
+  const categories = {
+    A: "A. NIAT MASUK PONDOK",
+    B: "B. MOTIVASI MASUK PONDOK",
+    C: "C. KESIAPAN MENGIKUTI ATURAN",
+    D: "D. KESABARAN & KESEDERHANAAN",
+    E: "E. MELAWAN MALAS & JENUH"
+  };
+
+  const container = document.getElementById('asb_pertanyaanContainer');
+  container.innerHTML = '';
+  let currentCat = '';
+  soal.forEach(s => {
+    if (currentCat !== s.cat) {
+      currentCat = s.cat;
+      const h = document.createElement('h3');
+      h.className = 'asb-cat';
+      h.innerText = categories[s.cat];
+      container.appendChild(h);
+    }
+    const div = document.createElement('div');
+    div.className = 'asb-q';
+    div.innerHTML = `
+      <p>${s.id}. ${s.text}</p>
+      <div class="asb-opts">
+        ${['A', 'B', 'C', 'D'].map(opt => `
+          <label><input type="radio" name="asb_soal_${s.id}" value="${opt}" required><span>${opt}</span></label>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById('asb_formPenilaian').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('asb_btnSubmit');
+    btn.disabled = true;
+    btn.innerText = 'Mengirim Data...';
+
+    const nama = document.getElementById('asb_nama').value.trim();
+    const formData = new FormData(e.target);
+    const listJawaban = {};
+    let totalSkor = 0;
+    const skorMap = { A: 4, B: 3, C: 2, D: 1 };
+    const skorMapReverse = { A: 1, B: 2, C: 3, D: 4 };
+
+    soal.forEach(s => {
+      const jawab = formData.get(`asb_soal_${s.id}`);
+      listJawaban[`soal_${s.id}`] = jawab;
+      totalSkor += s.reverse ? skorMapReverse[jawab] : skorMap[jawab];
+    });
+
+    const waktu = new Date().toLocaleString('id-ID');
+    try {
+      await push(ref(db, 'penilaian_santri'), {
+        nama: nama,
+        nama_santri: nama,
+        totalSkor: totalSkor,
+        skor_akhir: totalSkor,
+        timestamp: waktu,
+        waktu_simpan: waktu,
+        jawaban: listJawaban
+      });
+      alert(`Alhamdulillah, data ${nama} berhasil dikirim!\nTotal Skor: ${totalSkor}`);
+      e.target.reset();
+      window.scrollTo(0, 0);
+    } catch (err) {
+      alert('Terjadi kesalahan: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Kirim Penilaian';
+    }
+  });
+}
+
+let awsAsesmenInitialized = false;
+async function initAsesmenWaliSantriView() {
+  if (awsAsesmenInitialized) return;
+  awsAsesmenInitialized = true;
+
+  const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const db = await getAsesmenPsbDb();
+
+  const soal = [
+    { id: 1, text: "Saya siap menyerahkan pendidikan anak kepada Pondok Pesantren Ibnul Jauzy." },
+    { id: 2, text: "Saya percaya kepada sistem pendidikan Pondok Pesantren Ibnul Jauzy." },
+    { id: 3, text: "Saya siap jika anak saya hidup sederhana." },
+    { id: 4, text: "Saya tidak keberatan jika anak saya dibina dengan disiplin." },
+    { id: 5, text: "Saya siap jika anak saya diberi sanksi ketika melanggar aturan pondok." },
+    { id: 6, text: "Saya tidak akan membela anak jika melanggar aturan pondok." },
+    { id: 7, text: "Saya siap membayar SPP tepat waktu sesuai ketentuan paling lambat tanggal 10 setiap bulannya." },
+    { id: 8, text: "Saya siap mengikuti aturan yang berlaku di Pondok Pesantren Ibnul Jauzy." },
+    { id: 9, text: "Saya siap bekerjasama dengan pengasuh dan guru pengajar Pondok." },
+    { id: 10, text: "Saya tidak akan mengintervensi kebijakan Pondok." }
+  ];
+  const deskripsiOpsi = { A: "Sangat Setuju", B: "Setuju", C: "Tidak Setuju", D: "Sangat Tidak Setuju" };
+
+  const container = document.getElementById('aws_pertanyaanContainer');
+  container.innerHTML = `<h2 class="aws-sec-title">KOMITMEN WALI SANTRI</h2>`;
+  soal.forEach((s, index) => {
+    const card = document.createElement('div');
+    card.className = 'aws-soal-card';
+    card.innerHTML = `
+      <p>${index + 1}. ${s.text}</p>
+      <div class="aws-opts-row">
+        ${['A', 'B', 'C', 'D'].map(v => `
+          <label class="aws-radio">
+            <input type="radio" name="aws_soal_${s.id}" value="${v}" required onclick="document.getElementById('aws_desc_${s.id}').innerText='${deskripsiOpsi[v]}'">
+            <div class="aws-tile">${v}</div>
+          </label>
+        `).join('')}
+        <span id="aws_desc_${s.id}" class="aws-ket-pilihan"></span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  document.getElementById('aws_formPenilaian').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('aws_btnSubmit');
+    const btnText = document.getElementById('aws_btnText');
+    const namaWali = document.getElementById('aws_nama').value.trim();
+    const namaAnak = document.getElementById('aws_nama_anak').value.trim();
+
+    btn.disabled = true;
+    btnText.innerText = 'MENGIRIM...';
+
+    try {
+      const dataJawaban = {};
+      let totalSkor = 0;
+      const poin = { A: 4, B: 3, C: 2, D: 1 };
+      soal.forEach(s => {
+        const selected = document.querySelector(`input[name="aws_soal_${s.id}"]:checked`);
+        if (selected) {
+          dataJawaban[`soal_${s.id}`] = selected.value;
+          totalSkor += poin[selected.value];
+        }
+      });
+
+      const newRef = push(ref(db, 'penilaian_wali'));
+      await set(newRef, {
+        nama_wali: namaWali,
+        nama_anak: namaAnak,
+        skor_akhir: totalSkor,
+        rincian: dataJawaban,
+        waktu_simpan: new Date().toLocaleString('id-ID')
+      });
+
+      alert('BERHASIL! Data Wali dari ' + namaAnak + ' telah tersimpan.');
+      e.target.reset();
+      soal.forEach(s => {
+        const el = document.getElementById(`aws_desc_${s.id}`);
+        if (el) el.innerText = '';
+      });
+      window.scrollTo(0, 0);
+    } catch (error) {
+      alert('GAGAL!\nError: ' + error.message);
+    } finally {
+      btn.disabled = false;
+      btnText.innerText = 'SIMPAN';
+    }
+  });
+}
+
+let hsbInitialized = false;
+async function initHasilSantriBaruView() {
+  if (hsbInitialized) return;
+  hsbInitialized = true;
+
+  const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const db = await getAsesmenPsbDb();
+
+  function getColorStatus(skor) {
+    if (skor > 170) return '#22c55e';
+    if (skor > 140) return '#3b82f6';
+    if (skor > 110) return '#f5f214';
+    if (skor > 80) return '#f0761f';
+    return '#bd0505';
+  }
+
+  onValue(ref(db, 'penilaian_santri'), (snapshot) => {
+    const container = document.getElementById('hsb_tabelSkor');
+    container.innerHTML = '';
+    let nomor = 1;
+
+    if (snapshot.exists()) {
+      const dataRaw = snapshot.val();
+      const dataSorted = Object.keys(dataRaw).map(key => {
+        const d = dataRaw[key] || {};
+        return {
+          nama: d.nama_santri || d.nama || '-',
+          skor: Number(d.skor_akhir ?? d.totalSkor ?? 0),
+          waktu: d.waktu_simpan || d.timestamp || '-'
+        };
+      }).sort((a, b) => b.skor - a.skor);
+
+      dataSorted.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td style="text-align:center;font-size:10px;font-weight:700;color:#9ca3af;">${nomor++}</td>
+          <td>
+            <div class="hsa-nama">${item.nama}</div>
+            <div class="hsa-waktu">${item.waktu}</div>
+          </td>
+          <td style="text-align:center;"><span class="hsa-skor">${item.skor}</span></td>
+          <td style="text-align:center;"><div class="hsa-box-status" style="background-color:${getColorStatus(item.skor)};"></div></td>
+        `;
+        container.appendChild(row);
+      });
+    } else {
+      container.innerHTML = '<tr><td colspan="4" style="padding:36px;text-align:center;font-size:12px;color:#9ca3af;font-weight:700;">DATA KOSONG</td></tr>';
+    }
+  });
+}
+
+let hwsInitialized = false;
+async function initHasilWaliSantriView() {
+  if (hwsInitialized) return;
+  hwsInitialized = true;
+
+  const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const db = await getAsesmenPsbDb();
+
+  function getColorStatus(skor) {
+    if (skor >= 35) return '#22c55e';
+    if (skor >= 28) return '#3b82f6';
+    if (skor >= 20) return '#facc15';
+    return '#dc2626';
+  }
+
+  onValue(ref(db, 'penilaian_wali'), (snapshot) => {
+    const container = document.getElementById('hws_tabelSkor');
+    container.innerHTML = '';
+    let nomor = 1;
+
+    if (snapshot.exists()) {
+      const dataRaw = snapshot.val();
+      const dataSorted = Object.keys(dataRaw).map(key => ({ id: key, ...dataRaw[key] }))
+        .sort((a, b) => Number(b.skor_akhir || 0) - Number(a.skor_akhir || 0));
+
+      dataSorted.forEach(item => {
+        const skor = Number(item.skor_akhir || 0);
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td style="text-align:center;font-size:10px;font-weight:700;color:#94a3b8;">${nomor++}</td>
+          <td>
+            <div class="hsa-nama">${item.nama_wali || '-'}</div>
+            <div class="hsa-anak">Wali dari: ${item.nama_anak || '-'}</div>
+            <div class="hsa-waktu">${item.waktu_simpan || '-'}</div>
+          </td>
+          <td style="text-align:center;"><span class="hsa-skor">${skor}</span></td>
+          <td style="text-align:center;"><div class="hsa-box-status" style="background-color:${getColorStatus(skor)};"></div></td>
+        `;
+        container.appendChild(row);
+      });
+    } else {
+      container.innerHTML = '<tr><td colspan="4" style="padding:36px;text-align:center;font-size:11px;color:#94a3b8;font-weight:700;">BELUM ADA DATA MASUK</td></tr>';
+    }
+  });
+}
+
 function cu_calculateAge() {
   const dobInput = document.getElementById("cu_dob").value;
   if (!dobInput) {
@@ -35517,6 +36985,7 @@ async function initAkunGuruView() {
                 { nama: "Bahasa Inggris", guru: "Usth. Rakhmah Muta'aalii Syahni Harahap" },
                 { nama: "Dzikir & Doa", guru: "Usth. Nursakynah" },
                 { nama: "Siroh", guru: "Usth. Nursakynah" },
+                { nama: "PPKn", guru: "Usth. Rakhmah Muta'aalii Syahni Harahap" },
                 { nama: "Hadits", guru: "Usth. Nur Aisyah" },
                 { nama: "Matematika", guru: "Usth. Masitah, S.Pd." },
                 { nama: "IPA", guru: "Usth. Naisyakila Ridhani, S.Pd." },
