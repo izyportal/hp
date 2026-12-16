@@ -9389,6 +9389,217 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-jumlah-input-nilai .jin-orange { background: #fd7e14; }
 #view-jumlah-input-nilai .jin-loading { text-align: center; padding: 44px 16px; color: #008080; font-weight: 600; font-size: 13px; }
 
+/* === VIEW: CEK INPUT NILAI GURU MAPEL === */
+#view-cek-input-nilai {
+  --cin-tosca: #008080;
+  --cin-tosca-dark: #006666;
+  background: #f4f7f6;
+  min-height: 100vh;
+  padding: 0 0 90px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+}
+#view-cek-input-nilai * { box-sizing: border-box; }
+#view-cek-input-nilai .cin-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: calc(100vh - 46px);
+  background: #f4f7f6;
+}
+#view-cek-input-nilai .cin-navbar {
+  background-color: var(--cin-tosca);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#view-cek-input-nilai .cin-brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#view-cek-input-nilai .cin-refresh-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: transparent;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#view-cek-input-nilai .cin-refresh-btn:active { background: rgba(255,255,255,0.2); }
+#view-cek-input-nilai .cin-body { padding: 14px 12px 24px; }
+#view-cek-input-nilai .cin-tabs-wrap {
+  background: #fff;
+  padding: 5px;
+  border-radius: 50px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 14px;
+  display: flex;
+  gap: 4px;
+}
+#view-cek-input-nilai .cin-tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #555;
+  border-radius: 50px;
+  padding: 8px 4px;
+  font-weight: 600;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s;
+}
+#view-cek-input-nilai .cin-tab-btn.active {
+  background-color: var(--cin-tosca);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 128, 128, 0.3);
+}
+#view-cek-input-nilai .cin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+#view-cek-input-nilai .cin-status-title {
+  flex: 0 0 40%;
+  margin: 0;
+  font-weight: 700;
+  color: var(--cin-tosca-dark);
+  font-size: 14px;
+}
+#view-cek-input-nilai .cin-search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+#view-cek-input-nilai .cin-search-box i {
+  color: #6c757d;
+  font-size: 12px;
+  margin-right: 6px;
+}
+#view-cek-input-nilai .cin-search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 12px;
+  background: transparent;
+  color: #212529;
+}
+#view-cek-input-nilai .cin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+#view-cek-input-nilai .cin-stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 5px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+  border-bottom: 4px solid #eee;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+#view-cek-input-nilai .cin-stat-card:active { transform: scale(0.97); }
+#view-cek-input-nilai .cin-stat-card.total { border-bottom-color: #6c757d; }
+#view-cek-input-nilai .cin-stat-card.sudah { border-bottom-color: #198754; }
+#view-cek-input-nilai .cin-stat-card.belum { border-bottom-color: #dc3545; }
+#view-cek-input-nilai .cin-stat-title { font-size: 9px; text-transform: uppercase; color: #888; font-weight: 700; }
+#view-cek-input-nilai .cin-stat-val { font-size: 20px; font-weight: 800; color: #333; line-height: 1.2; margin-top: 2px; }
+#view-cek-input-nilai .cin-stat-val.sudah { color: #198754; }
+#view-cek-input-nilai .cin-stat-val.belum { color: #dc3545; }
+#view-cek-input-nilai .cin-list-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+#view-cek-input-nilai .cin-loader {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--cin-tosca);
+  font-size: 12px;
+  font-weight: 700;
+}
+#view-cek-input-nilai .cin-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 8px;
+}
+#view-cek-input-nilai .cin-item:last-child { border-bottom: none; }
+#view-cek-input-nilai .cin-mapel-info {
+  flex: 1 1 52%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#view-cek-input-nilai .cin-mapel-name {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 13px;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+#view-cek-input-nilai .cin-guru-name {
+  color: #696969;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+#view-cek-input-nilai .cin-kelas-col {
+  flex: 0 0 32%;
+  text-align: center;
+}
+#view-cek-input-nilai .cin-kelas-badge {
+  display: inline-block;
+  width: 100%;
+  background: #f8f9fa;
+  color: #212529;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 5px 4px;
+  line-height: 1.2;
+}
+#view-cek-input-nilai .cin-status-col {
+  flex: 0 0 32px;
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+#view-cek-input-nilai .cin-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid #cde7e7;
+  border-top-color: var(--cin-tosca);
+  border-radius: 50%;
+  animation: cinSpin 0.8s linear infinite;
+  margin: 0 auto 8px;
+}
+@keyframes cinSpin { to { transform: rotate(360deg); } }
+
 /* === VIEW: CEK UMUR (DIPERLUAS) === */
 #view-cek-umur {
   background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #064e3b;
@@ -10115,7 +10326,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 3. Cek Input Nilai Guru Mapel -->
-    <div class="menu-item" onclick="window.open('https://6b06d5f8cb092c64271e6dbb--gilded-longma-b72764.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('cek-input-nilai', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -14928,6 +15139,65 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: CEK INPUT NILAI GURU MAPEL ==================== -->
+<div id="view-cek-input-nilai" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">CEK INPUT NILAI GURU MAPEL</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="cin-wrap">
+    <div class="cin-navbar">
+      <div class="cin-brand">
+        <i class="fas fa-clipboard-list"></i>
+        <span>REKAP INPUT NILAI</span>
+      </div>
+      <button type="button" class="cin-refresh-btn" onclick="cin_loadDataTipe(window.cin_activeTab, true)" title="Refresh Data">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+
+    <div class="cin-body">
+      <div class="cin-tabs-wrap">
+        <button type="button" class="cin-tab-btn active" id="cin_tab_PH" onclick="cin_switchTab('PH')">NILAI PH</button>
+        <button type="button" class="cin-tab-btn" id="cin_tab_PTS" onclick="cin_switchTab('PTS')">NILAI PTS</button>
+        <button type="button" class="cin-tab-btn" id="cin_tab_PAS" onclick="cin_switchTab('PAS')">NILAI PAS</button>
+      </div>
+
+      <div class="cin-toolbar">
+        <h6 class="cin-status-title">Status: <span id="cin_judulTipe">PH</span></h6>
+        <div class="cin-search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="cin_searchInput" placeholder="Cari Guru/Mapel..." oninput="cin_filterList()">
+        </div>
+      </div>
+
+      <div class="cin-stats-grid">
+        <div class="cin-stat-card total" onclick="cin_filterByStatus('all')" title="Tampilkan Semua">
+          <div class="cin-stat-title">Total Mapel</div>
+          <div class="cin-stat-val" id="cin_valTotal">0</div>
+        </div>
+        <div class="cin-stat-card sudah" onclick="cin_filterByStatus('sudah')" title="Tampilkan Sudah Input">
+          <div class="cin-stat-title">Sudah Input</div>
+          <div class="cin-stat-val sudah" id="cin_valSudah">0</div>
+        </div>
+        <div class="cin-stat-card belum" onclick="cin_filterByStatus('belum')" title="Tampilkan Belum Input">
+          <div class="cin-stat-title">Belum Input</div>
+          <div class="cin-stat-val belum" id="cin_valBelum">0</div>
+        </div>
+      </div>
+
+      <div class="cin-list-container">
+        <div id="cin_loadingState" class="cin-loader">
+          <div class="cin-spinner"></div>
+          <div>Memuat data dari server...</div>
+        </div>
+        <div id="cin_dataList" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: CEK UMUR ==================== -->
 <div id="view-cek-umur" class="spa-view">
   <div class="jurnal-nav-topbar">
@@ -17151,7 +17421,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -17260,6 +17530,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initKalenderPendidikanView();
         } else if (viewName === 'jumlah-input-nilai') {
             initJumlahInputNilaiView();
+        } else if (viewName === 'cek-input-nilai') {
+            initCekInputNilaiView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -29176,6 +29448,227 @@ async function initJumlahInputNilaiView() {
   };
 
   loadData();
+}
+
+let cekInputNilaiInitialized = false;
+window.cin_activeTab = 'PH';
+window.cin_currentStatusFilter = 'all';
+
+async function initCekInputNilaiView() {
+  if (cekInputNilaiInitialized) return;
+  cekInputNilaiInitialized = true;
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+  const app = initializeApp({
+    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilai-absensi-kbm-01"
+  }, "cekInputNilaiApp");
+  const db = getDatabase(app);
+  const urlJamMapel = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/jam_mapel.json";
+
+  let masterDataGuruMapel = [];
+  const cachePerTipe = {};
+
+  function bacaRecordsAka(node, out = []) {
+    if (!node || typeof node !== 'object') return out;
+    if (node.nama !== undefined && node.skor !== undefined) {
+      out.push(node);
+      return out;
+    }
+    Object.values(node).forEach(child => bacaRecordsAka(child, out));
+    return out;
+  }
+
+  function renderUI(mapelSudahDiinputSet) {
+    const container = document.getElementById('cin_dataList');
+    const total = masterDataGuruMapel.length;
+    let sudah = 0;
+    let belum = 0;
+
+    const iconSudah = `<svg width="22" height="22" viewBox="0 0 16 16" fill="#198754" aria-label="Sudah Input"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>`;
+    const iconBelum = `<svg width="22" height="22" viewBox="0 0 16 16" fill="#fd7e14" aria-label="Belum Input"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/></svg>`;
+
+    const rowsHtml = masterDataGuruMapel.map(item => {
+      const isSudah = mapelSudahDiinputSet.has(item.matchKey);
+      const itemStatus = isSudah ? 'sudah' : 'belum';
+      if (isSudah) sudah++;
+      else belum++;
+
+      return `
+        <div class="cin-item cin-target-item" data-status="${itemStatus}">
+          <div class="cin-mapel-info">
+            <span class="cin-mapel-name cin-search-target">${item.mapel}</span>
+            <span class="cin-guru-name cin-search-target"><i class="fas fa-user" style="margin-right:4px;"></i>${item.guru}</span>
+          </div>
+          <div class="cin-kelas-col">
+            <span class="cin-kelas-badge cin-search-target">${item.kelasDisplay}</span>
+          </div>
+          <div class="cin-status-col">
+            ${isSudah ? iconSudah : iconBelum}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = rowsHtml;
+    document.getElementById('cin_valTotal').innerText = total;
+    document.getElementById('cin_valSudah').innerText = sudah;
+    document.getElementById('cin_valBelum').innerText = belum;
+    document.getElementById('cin_loadingState').style.display = 'none';
+    container.style.display = 'block';
+    window.cin_filterList();
+  }
+
+  window.cin_loadDataTipe = async function(tipe, forceRefresh = false) {
+    document.getElementById('cin_judulTipe').innerText = tipe;
+    if (!forceRefresh && cachePerTipe[tipe]) {
+      renderUI(cachePerTipe[tipe]);
+      return;
+    }
+
+    document.getElementById('cin_dataList').style.display = 'none';
+    document.getElementById('cin_loadingState').style.display = 'block';
+
+    try {
+      const mapelSudahDiinput = new Set();
+      const snapIdx = await get(ref(db, `akademik_index/${tipe}`));
+
+      if (snapIdx.exists()) {
+        const idxData = snapIdx.val() || {};
+        Object.entries(idxData).forEach(([klsRaw, mapelsObj]) => {
+          const kelasVal = String(klsRaw).trim().toLowerCase().replace(/kelas\s+/g, "");
+          const kelasAngka = parseInt(kelasVal) || 0;
+
+          Object.entries(mapelsObj || {}).forEach(([mplRaw, info]) => {
+            const mapelVal = String(mplRaw).trim().toLowerCase();
+            if (kelasAngka >= 7 && kelasAngka <= 9) {
+              const gObj = (info && info.g) ? info.g : {};
+              if (gObj.L) mapelSudahDiinput.add(`${mapelVal}_${kelasVal}_l`);
+              if (gObj.P) mapelSudahDiinput.add(`${mapelVal}_${kelasVal}_p`);
+              if (!gObj.L && !gObj.P) mapelSudahDiinput.add(`${mapelVal}_${kelasVal}`);
+            } else {
+              mapelSudahDiinput.add(`${mapelVal}_${kelasVal}`);
+            }
+          });
+        });
+      } else {
+        const snapshot = await get(ref(db, `akademik/${tipe}`));
+        if (snapshot.exists()) {
+          bacaRecordsAka(snapshot.val()).forEach(val => {
+            if (val.mapel && val.kelas && (val.skor !== undefined && val.skor !== null && String(val.skor).trim() !== '')) {
+              const mapelVal = String(val.mapel).trim().toLowerCase();
+              const kelasVal = String(val.kelas).trim().toLowerCase().replace(/kelas\s+/g, "");
+              const kelasAngka = parseInt(kelasVal) || 0;
+              let matchKey = `${mapelVal}_${kelasVal}`;
+
+              if (kelasAngka >= 7 && kelasAngka <= 9) {
+                const gender = val.gender ? String(val.gender).trim().toLowerCase() : "";
+                let genderCode = "";
+                if (gender === "putra" || gender === "l") genderCode = "l";
+                else if (gender === "putri" || gender === "p") genderCode = "p";
+                if (genderCode !== "") matchKey += `_${genderCode}`;
+              }
+              mapelSudahDiinput.add(matchKey);
+            }
+          });
+        }
+      }
+
+      cachePerTipe[tipe] = mapelSudahDiinput;
+      renderUI(mapelSudahDiinput);
+    } catch (error) {
+      console.error(`Gagal memuat data ${tipe}:`, error);
+      document.getElementById('cin_loadingState').innerHTML = `<div style="color:#dc3545;">Gagal memuat data nilai.</div>`;
+    }
+  };
+
+  window.cin_switchTab = function(tipe) {
+    window.cin_activeTab = tipe;
+    window.cin_currentStatusFilter = 'all';
+    document.querySelectorAll('#view-cek-input-nilai .cin-tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(`cin_tab_${tipe}`).classList.add('active');
+    window.cin_loadDataTipe(tipe);
+  };
+
+  window.cin_filterByStatus = function(status) {
+    window.cin_currentStatusFilter = status;
+    window.cin_filterList();
+  };
+
+  window.cin_filterList = function() {
+    const input = document.getElementById('cin_searchInput').value.toLowerCase();
+    const items = document.getElementsByClassName('cin-target-item');
+
+    for (let i = 0; i < items.length; i++) {
+      const itemStatus = items[i].getAttribute('data-status');
+      const matchStatus = (window.cin_currentStatusFilter === 'all' || itemStatus === window.cin_currentStatusFilter);
+
+      let matchText = false;
+      const texts = items[i].getElementsByClassName('cin-search-target');
+      for (let j = 0; j < texts.length; j++) {
+        if (texts[j].innerText.toLowerCase().indexOf(input) > -1) {
+          matchText = true;
+          break;
+        }
+      }
+      items[i].style.display = (matchStatus && matchText) ? "flex" : "none";
+    }
+  };
+
+  try {
+    const response = await fetch(urlJamMapel);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const tempMap = new Map();
+
+    for (const key in data) {
+      const item = data[key];
+      if (item && item.namaMapel && item.namaGuru) {
+        const mapel = item.namaMapel.trim();
+        const guru = item.namaGuru.trim();
+        const kelasRaw = item.kelas ? String(item.kelas).trim() : "-";
+        const kelasNorm = kelasRaw.toLowerCase().replace(/kelas\s+/g, "");
+        const kelasAngka = parseInt(kelasNorm) || 0;
+
+        const jenisKelamin = item.jenisKelamin ? String(item.jenisKelamin).trim().toLowerCase() : "";
+        let genderCode = "";
+        let genderTeks = "";
+        if (jenisKelamin === "putra" || jenisKelamin === "l") {
+          genderCode = "l";
+          genderTeks = "Putra";
+        } else if (jenisKelamin === "putri" || jenisKelamin === "p") {
+          genderCode = "p";
+          genderTeks = "Putri";
+        }
+
+        let matchKey = `${mapel.toLowerCase()}_${kelasNorm}`;
+        let displayKelas = kelasRaw.toLowerCase().includes("kelas") ? kelasRaw : `Kelas ${kelasRaw}`;
+
+        if (kelasAngka >= 7 && kelasAngka <= 9 && genderCode !== "") {
+          matchKey += `_${genderCode}`;
+          displayKelas += ` ${genderTeks}`;
+        }
+
+        const uniqueKey = `${mapel.toLowerCase()}_${guru.toLowerCase()}_${matchKey}`;
+        if (!tempMap.has(uniqueKey)) {
+          tempMap.set(uniqueKey, { mapel, guru, kelasDisplay: displayKelas, matchKey });
+        }
+      }
+    }
+
+    masterDataGuruMapel = Array.from(tempMap.values()).sort((a, b) => {
+      if (a.mapel !== b.mapel) return a.mapel.localeCompare(b.mapel);
+      return a.kelasDisplay.localeCompare(b.kelasDisplay);
+    });
+
+    window.cin_loadDataTipe(window.cin_activeTab);
+  } catch (error) {
+    console.error("Gagal memuat master data jam_mapel:", error);
+    document.getElementById('cin_loadingState').innerHTML = `<div style="color:#dc3545;">Gagal terhubung ke database.</div>`;
+  }
 }
 
 function cu_calculateAge() {
