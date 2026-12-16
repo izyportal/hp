@@ -789,7 +789,7 @@
     margin: 5px auto 15px;
     padding: 0 12px;
 }
-#view-sekolah .menu-grid, #view-tahfizh .menu-grid, #view-pengasuh .menu-grid, #view-daftar .menu-grid, #view-eksplorer .menu-grid, #view-game .menu-grid, #view-bendahara .menu-grid, #view-akun .menu-grid, #view-kbm .menu-grid, #view-kst .menu-grid, #view-png .menu-grid {
+#view-sekolah .menu-grid, #view-tahfizh .menu-grid, #view-pengasuh .menu-grid, #view-daftar .menu-grid, #view-menu-asesmen .menu-grid, #view-eksplorer .menu-grid, #view-game .menu-grid, #view-bendahara .menu-grid, #view-akun .menu-grid, #view-kbm .menu-grid, #view-kst .menu-grid, #view-png .menu-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -798,7 +798,7 @@
     animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     transform-origin: center center;
 }
-#view-sekolah .menu-item, #view-tahfizh .menu-item, #view-pengasuh .menu-item, #view-daftar .menu-item, #view-eksplorer .menu-item, #view-game .menu-item, #view-bendahara .menu-item, #view-akun .menu-item, #view-kbm .menu-item, #view-kst .menu-item, #view-png .menu-item {
+#view-sekolah .menu-item, #view-tahfizh .menu-item, #view-pengasuh .menu-item, #view-daftar .menu-item, #view-menu-asesmen .menu-item, #view-eksplorer .menu-item, #view-game .menu-item, #view-bendahara .menu-item, #view-akun .menu-item, #view-kbm .menu-item, #view-kst .menu-item, #view-png .menu-item {
     background-color: white;
     border-radius: 16px;
     text-align: center;
@@ -814,18 +814,18 @@
     -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
-    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover, #view-pengasuh .menu-item:hover, #view-daftar .menu-item:hover, #view-eksplorer .menu-item:hover, #view-game .menu-item:hover, #view-bendahara .menu-item:hover, #view-akun .menu-item:hover, #view-kbm .menu-item:hover, #view-kst .menu-item:hover, #view-png .menu-item:hover {
+    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover, #view-pengasuh .menu-item:hover, #view-daftar .menu-item:hover, #view-menu-asesmen .menu-item:hover, #view-eksplorer .menu-item:hover, #view-game .menu-item:hover, #view-bendahara .menu-item:hover, #view-akun .menu-item:hover, #view-kbm .menu-item:hover, #view-kst .menu-item:hover, #view-png .menu-item:hover {
         transform: translateY(-3px);
         box-shadow: 0 7px 14px rgba(15, 23, 42, 0.12);
         background-color: #fcfcfc;
     }
 }
-#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active, #view-pengasuh .menu-item:active, #view-daftar .menu-item:active, #view-eksplorer .menu-item:active, #view-game .menu-item:active, #view-bendahara .menu-item:active, #view-akun .menu-item:active, #view-kbm .menu-item:active, #view-kst .menu-item:active, #view-png .menu-item:active {
+#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active, #view-pengasuh .menu-item:active, #view-daftar .menu-item:active, #view-menu-asesmen .menu-item:active, #view-eksplorer .menu-item:active, #view-game .menu-item:active, #view-bendahara .menu-item:active, #view-akun .menu-item:active, #view-kbm .menu-item:active, #view-kst .menu-item:active, #view-png .menu-item:active {
     transform: scale(0.94) !important;
     box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
     background-color: #f4f9f7;
 }
-#view-sekolah .icon-3d, #view-tahfizh .icon-3d, #view-pengasuh .icon-3d, #view-daftar .icon-3d, #view-eksplorer .icon-3d, #view-game .icon-3d, #view-bendahara .icon-3d, #view-akun .icon-3d {
+#view-sekolah .icon-3d, #view-tahfizh .icon-3d, #view-pengasuh .icon-3d, #view-daftar .icon-3d, #view-menu-asesmen .icon-3d, #view-eksplorer .icon-3d, #view-game .icon-3d, #view-bendahara .icon-3d, #view-akun .icon-3d {
     width: 44px;
     height: 44px;
     margin-bottom: 8px;
@@ -835,13 +835,13 @@
     filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.16));
     flex-shrink: 0;
 }
-#view-sekolah .icon-3d svg, #view-tahfizh .icon-3d svg, #view-pengasuh .icon-3d svg, #view-daftar .icon-3d svg, #view-eksplorer .icon-3d svg, #view-game .icon-3d svg, #view-bendahara .icon-3d svg, #view-akun .icon-3d svg {
+#view-sekolah .icon-3d svg, #view-tahfizh .icon-3d svg, #view-pengasuh .icon-3d svg, #view-daftar .icon-3d svg, #view-menu-asesmen .icon-3d svg, #view-eksplorer .icon-3d svg, #view-game .icon-3d svg, #view-bendahara .icon-3d svg, #view-akun .icon-3d svg {
     width: 100%;
     height: 100%;
     display: block;
     overflow: visible;
 }
-#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d), #view-pengasuh .menu-item span:not(.icon-3d), #view-daftar .menu-item span:not(.icon-3d), #view-eksplorer .menu-item span:not(.icon-3d), #view-game .menu-item span:not(.icon-3d), #view-bendahara .menu-item span:not(.icon-3d), #view-akun .menu-item span:not(.icon-3d), #view-kbm .menu-item span, #view-kst .menu-item span, #view-png .menu-item span {
+#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d), #view-pengasuh .menu-item span:not(.icon-3d), #view-daftar .menu-item span:not(.icon-3d), #view-menu-asesmen .menu-item span:not(.icon-3d), #view-eksplorer .menu-item span:not(.icon-3d), #view-game .menu-item span:not(.icon-3d), #view-bendahara .menu-item span:not(.icon-3d), #view-akun .menu-item span:not(.icon-3d), #view-kbm .menu-item span, #view-kst .menu-item span, #view-png .menu-item span {
     display: block;
     font-size: 11px;
     line-height: 1.3;
@@ -9600,6 +9600,52 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 @keyframes cinSpin { to { transform: rotate(360deg); } }
 
+/* === SHARED: NAVIGASI CEPAT & TOMBOL WA PSB === */
+.psb-quick-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.psb-qbtn {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 9px;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.psb-qbtn:active { transform: scale(0.96); }
+.psb-qbtn.active-blue { background: #2563eb; border-color: #2563eb; color: #fff; box-shadow: 0 3px 8px rgba(37,99,235,0.22); }
+.psb-qbtn.active-teal { background: #0d9488; border-color: #0d9488; color: #fff; box-shadow: 0 3px 8px rgba(13,148,136,0.22); }
+.psb-qbtn.active-pink { background: #db2777; border-color: #db2777; color: #fff; box-shadow: 0 3px 8px rgba(219,39,119,0.22); }
+
+.psb-wa-share-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(22,163,74,0.22);
+  -webkit-tap-highlight-color: transparent;
+}
+.psb-wa-share-btn:active { transform: scale(0.98); }
+
 /* === VIEW: SYARAT PENDAFTARAN === */
 #view-syarat-pendaftaran {
   background: #f4f6f9;
@@ -9608,62 +9654,47 @@ body.full-page-view #view-monitoring-ujian .wrap {
   font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 #view-syarat-pendaftaran * { box-sizing: border-box; }
-#view-syarat-pendaftaran .sp-wrap { padding: 12px 10px 20px; display: flex; justify-content: center; }
+#view-syarat-pendaftaran .sp-wrap { padding: 10px 10px 20px; display: flex; justify-content: center; }
 #view-syarat-pendaftaran .sp-card {
   width: 100%;
   max-width: 520px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
 }
-#view-syarat-pendaftaran .sp-header {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  color: #fff;
-  padding: 16px 15px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-#view-syarat-pendaftaran .sp-header i { font-size: 1.6rem; }
-#view-syarat-pendaftaran .sp-header h1 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0; }
-#view-syarat-pendaftaran .sp-content { padding: 12px 15px; }
-#view-syarat-pendaftaran .sp-list { display: flex; flex-direction: column; gap: 8px; }
+#view-syarat-pendaftaran .sp-content { padding: 12px; }
+#view-syarat-pendaftaran .sp-list { display: flex; flex-direction: column; gap: 5px; }
 #view-syarat-pendaftaran .sp-item {
   display: flex;
   align-items: center;
   background: #eff6ff;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border-left: 4px solid #3b82f6;
-  transition: all 0.2s ease;
-  color: inherit;
-  text-decoration: none;
-}
-#view-syarat-pendaftaran .sp-icon-box {
-  width: 32px;
-  height: 32px;
-  background: #fff;
+  padding: 7px 10px;
   border-radius: 8px;
+  border-left: 3.5px solid #3b82f6;
+  gap: 9px;
+}
+#view-syarat-pendaftaran .sp-num-box {
+  width: 24px;
+  height: 24px;
+  background: #dbeafe;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
-  color: #2563eb;
-  font-size: 0.95rem;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.1);
 }
-#view-syarat-pendaftaran .sp-text-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
-#view-syarat-pendaftaran .sp-title { font-size: 0.85rem; font-weight: 600; color: #1e293b; line-height: 1.25; }
-#view-syarat-pendaftaran .sp-desc { font-size: 0.75rem; color: #2563eb; font-weight: 700; }
+#view-syarat-pendaftaran .sp-text-info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+#view-syarat-pendaftaran .sp-title { font-size: 12.5px; font-weight: 600; color: #1e293b; line-height: 1.25; }
+#view-syarat-pendaftaran .sp-desc { font-size: 11px; color: #2563eb; font-weight: 700; }
 #view-syarat-pendaftaran .sp-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
 #view-syarat-pendaftaran .sp-btn {
   text-decoration: none;
-  font-size: 0.7rem;
-  padding: 4px 10px;
+  font-size: 11px;
+  padding: 3px 9px;
   border-radius: 6px;
   font-weight: 700;
   display: inline-flex;
@@ -9673,33 +9704,32 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-syarat-pendaftaran .sp-btn-rules { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
 #view-syarat-pendaftaran .sp-btn-wa { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
 #view-syarat-pendaftaran .sp-note {
-  margin: 12px 0;
-  font-size: 0.75rem;
-  color: #e67e22;
+  margin: 10px 0 8px;
+  font-size: 11px;
+  color: #d97706;
   text-align: center;
   font-style: italic;
   font-weight: 500;
-  padding: 0 5px;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 #view-syarat-pendaftaran .sp-contact-box {
   display: flex;
   align-items: center;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
   text-decoration: none;
   margin-bottom: 6px;
 }
-#view-syarat-pendaftaran .sp-wa-icon { font-size: 1.8rem; color: #25d366; margin-right: 12px; }
+#view-syarat-pendaftaran .sp-wa-icon { font-size: 1.65rem; color: #25d366; margin-right: 10px; }
 #view-syarat-pendaftaran .sp-contact-info { display: flex; flex-direction: column; }
-#view-syarat-pendaftaran .sp-contact-title { font-size: 0.65rem; color: #166534; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-#view-syarat-pendaftaran .sp-contact-name { font-size: 0.9rem; font-weight: 700; color: #15803d; margin-top: 2px; }
-#view-syarat-pendaftaran .sp-contact-number { font-size: 0.75rem; color: #166534; font-weight: 500; margin-top: 1px; }
-#view-syarat-pendaftaran .sp-footer { text-align: center; font-size: 0.7rem; color: #888; padding-top: 8px; border-top: 1px dashed #ddd; margin-top: 6px; }
+#view-syarat-pendaftaran .sp-contact-title { font-size: 9.5px; color: #166534; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+#view-syarat-pendaftaran .sp-contact-name { font-size: 13px; font-weight: 700; color: #15803d; margin-top: 1px; }
+#view-syarat-pendaftaran .sp-contact-number { font-size: 11px; color: #166534; font-weight: 600; margin-top: 1px; }
+#view-syarat-pendaftaran .sp-footer { text-align: center; font-size: 10px; color: #64748b; padding-top: 7px; border-top: 1px dashed #cbd5e1; margin-top: 5px; }
 
-/* === VIEW: PERLENGKAPAN PUTRA (LIST SATU BARIS MELEBAR) === */
+/* === VIEW: PERLENGKAPAN PUTRA (LIST ANGKA COMPACT) === */
 #view-perlengkapan-putra {
   background: #f0f4f4;
   min-height: 100vh;
@@ -9707,86 +9737,70 @@ body.full-page-view #view-monitoring-ujian .wrap {
   font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 #view-perlengkapan-putra * { box-sizing: border-box; }
-#view-perlengkapan-putra .ppu-wrap { padding: 12px 10px 20px; display: flex; justify-content: center; }
+#view-perlengkapan-putra .ppu-wrap { padding: 10px 10px 20px; display: flex; justify-content: center; }
 #view-perlengkapan-putra .ppu-card {
   width: 100%;
   max-width: 520px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
 }
-#view-perlengkapan-putra .ppu-header {
-  background: linear-gradient(135deg, #20b2aa 0%, #178f88 100%);
-  color: #fff;
-  padding: 18px 15px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-#view-perlengkapan-putra .ppu-header i { font-size: 1.8rem; }
-#view-perlengkapan-putra .ppu-header h1 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin: 0; }
-#view-perlengkapan-putra .ppu-content {
-  padding: 14px 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+#view-perlengkapan-putra .ppu-content { padding: 12px; }
+#view-perlengkapan-putra .ppu-list { display: flex; flex-direction: column; gap: 5px; }
 #view-perlengkapan-putra .ppu-item {
   display: flex;
   align-items: center;
   width: 100%;
-  background: #f8fbfb;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border-left: 4px solid #20b2aa;
-  transition: all 0.2s ease;
-}
-#view-perlengkapan-putra .ppu-icon-box {
-  width: 32px;
-  height: 32px;
-  background: #e6f7f7;
+  background: #f4fbfb;
+  padding: 7px 10px;
   border-radius: 8px;
-  color: #008b8b;
-  font-size: 0.9rem;
+  border-left: 3.5px solid #20b2aa;
+  gap: 9px;
+}
+#view-perlengkapan-putra .ppu-num-box {
+  width: 24px;
+  height: 24px;
+  background: #ccfbf1;
+  border-radius: 6px;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
   flex-shrink: 0;
 }
-#view-perlengkapan-putra .ppu-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
-#view-perlengkapan-putra .ppu-label { font-size: 0.82rem; font-weight: 600; color: #333; line-height: 1.25; }
-#view-perlengkapan-putra .ppu-qty { font-size: 0.74rem; color: #20b2aa; font-weight: 700; }
+#view-perlengkapan-putra .ppu-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; }
+#view-perlengkapan-putra .ppu-label { font-size: 12.5px; font-weight: 600; color: #1e293b; line-height: 1.25; }
+#view-perlengkapan-putra .ppu-qty { font-size: 11px; color: #0f766e; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
 #view-perlengkapan-putra .ppu-note {
   text-align: center;
-  font-size: 0.75rem;
-  color: #e67e22;
+  font-size: 11px;
+  color: #d97706;
   font-style: italic;
-  margin: 8px 0 4px;
+  margin: 10px 0 8px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 #view-perlengkapan-putra .ppu-contact-box {
   display: flex;
   align-items: center;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  padding: 12px 15px;
-  border-radius: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
   text-decoration: none;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
-#view-perlengkapan-putra .ppu-wa-icon { font-size: 2rem; color: #25d366; margin-right: 12px; }
+#view-perlengkapan-putra .ppu-wa-icon { font-size: 1.65rem; color: #25d366; margin-right: 10px; }
 #view-perlengkapan-putra .ppu-contact-info { display: flex; flex-direction: column; }
-#view-perlengkapan-putra .ppu-contact-title { font-size: 0.65rem; color: #166534; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-#view-perlengkapan-putra .ppu-contact-name { font-size: 0.9rem; font-weight: 700; color: #15803d; margin-top: 2px; }
-#view-perlengkapan-putra .ppu-contact-number { font-size: 0.75rem; color: #166534; font-weight: 500; margin-top: 1px; }
-#view-perlengkapan-putra .ppu-footer { text-align: center; font-size: 0.7rem; color: #888; padding-top: 10px; border-top: 1px dashed #ddd; margin-top: 4px; }
+#view-perlengkapan-putra .ppu-contact-title { font-size: 9.5px; color: #166534; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+#view-perlengkapan-putra .ppu-contact-name { font-size: 13px; font-weight: 700; color: #15803d; margin-top: 1px; }
+#view-perlengkapan-putra .ppu-contact-number { font-size: 11px; color: #166534; font-weight: 600; margin-top: 1px; }
+#view-perlengkapan-putra .ppu-footer { text-align: center; font-size: 10px; color: #64748b; padding-top: 7px; border-top: 1px dashed #cbd5e1; margin-top: 5px; }
 
-/* === VIEW: PERLENGKAPAN PUTRI (LIST SATU BARIS MELEBAR) === */
+/* === VIEW: PERLENGKAPAN PUTRI (LIST ANGKA COMPACT) === */
 #view-perlengkapan-putri {
   background: #fcf4f6;
   min-height: 100vh;
@@ -9794,88 +9808,72 @@ body.full-page-view #view-monitoring-ujian .wrap {
   font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 #view-perlengkapan-putri * { box-sizing: border-box; }
-#view-perlengkapan-putri .ppi-wrap { padding: 12px 10px 20px; display: flex; justify-content: center; }
+#view-perlengkapan-putri .ppi-wrap { padding: 10px 10px 20px; display: flex; justify-content: center; }
 #view-perlengkapan-putri .ppi-card {
   width: 100%;
   max-width: 520px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(216, 27, 96, 0.08);
+  box-shadow: 0 6px 18px rgba(216, 27, 96, 0.08);
 }
-#view-perlengkapan-putri .ppi-header {
-  background: linear-gradient(135deg, #e03976 0%, #b92766 100%);
-  color: #fff;
-  padding: 20px 15px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-#view-perlengkapan-putri .ppi-header i { font-size: 1.9rem; }
-#view-perlengkapan-putri .ppi-header h1 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin: 0; }
-#view-perlengkapan-putri .ppi-content {
-  padding: 14px 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+#view-perlengkapan-putri .ppi-content { padding: 12px; }
+#view-perlengkapan-putri .ppi-list { display: flex; flex-direction: column; gap: 5px; }
 #view-perlengkapan-putri .ppi-item {
   display: flex;
   align-items: center;
   width: 100%;
-  background: #fff8fa;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border-left: 4px solid #eb3a7b;
-  transition: all 0.2s ease;
-}
-#view-perlengkapan-putri .ppi-icon-box {
-  width: 32px;
-  height: 32px;
-  background: #fce4ec;
+  background: #fff5f8;
+  padding: 7px 10px;
   border-radius: 8px;
-  color: #cb3571;
-  font-size: 0.9rem;
+  border-left: 3.5px solid #ec4899;
+  gap: 9px;
+}
+#view-perlengkapan-putri .ppi-num-box {
+  width: 24px;
+  height: 24px;
+  background: #fce7f3;
+  border-radius: 6px;
+  color: #be185d;
+  font-size: 11px;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
   flex-shrink: 0;
 }
-#view-perlengkapan-putri .ppi-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
-#view-perlengkapan-putri .ppi-label { font-size: 0.82rem; font-weight: 600; color: #333; line-height: 1.25; }
-#view-perlengkapan-putri .ppi-qty { font-size: 0.74rem; color: #d13e74; font-weight: 700; }
+#view-perlengkapan-putri .ppi-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; }
+#view-perlengkapan-putri .ppi-label { font-size: 12.5px; font-weight: 600; color: #1e293b; line-height: 1.25; }
+#view-perlengkapan-putri .ppi-qty { font-size: 11px; color: #be185d; font-weight: 700; text-align: right; flex-shrink: 0; max-width: 48%; line-height: 1.2; }
 #view-perlengkapan-putri .ppi-note {
   text-align: center;
-  font-size: 0.75rem;
-  color: #e67e22;
+  font-size: 11px;
+  color: #d97706;
   font-style: italic;
-  margin: 8px 0 4px;
+  margin: 10px 0 8px;
   font-weight: 500;
-  line-height: 1.4;
-  background: #fffdf9;
-  padding: 10px;
+  line-height: 1.35;
+  background: #fffdf5;
+  padding: 8px;
   border-radius: 8px;
-  border: 1px dashed #fbd38d;
+  border: 1px dashed #fcd34d;
 }
 #view-perlengkapan-putri .ppi-contact-box {
   display: flex;
   align-items: center;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  padding: 12px 15px;
-  border-radius: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
   text-decoration: none;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
-#view-perlengkapan-putri .ppi-wa-icon { font-size: 2rem; color: #25d366; margin-right: 12px; }
+#view-perlengkapan-putri .ppi-wa-icon { font-size: 1.65rem; color: #25d366; margin-right: 10px; }
 #view-perlengkapan-putri .ppi-contact-info { display: flex; flex-direction: column; }
-#view-perlengkapan-putri .ppi-contact-title { font-size: 0.65rem; color: #166534; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-#view-perlengkapan-putri .ppi-contact-name { font-size: 0.9rem; font-weight: 700; color: #15803d; margin-top: 2px; }
-#view-perlengkapan-putri .ppi-contact-number { font-size: 0.75rem; color: #166534; font-weight: 500; margin-top: 2px; }
-#view-perlengkapan-putri .ppi-footer { text-align: center; font-size: 0.7rem; color: #888; padding-top: 10px; border-top: 1px dashed #ddd; margin-top: 4px; }
+#view-perlengkapan-putri .ppi-contact-title { font-size: 9.5px; color: #166534; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+#view-perlengkapan-putri .ppi-contact-name { font-size: 13px; font-weight: 700; color: #15803d; margin-top: 1px; }
+#view-perlengkapan-putri .ppi-contact-number { font-size: 11px; color: #166534; font-weight: 600; margin-top: 1px; }
+#view-perlengkapan-putri .ppi-footer { text-align: center; font-size: 10px; color: #64748b; padding-top: 7px; border-top: 1px dashed #cbd5e1; margin-top: 5px; }
 
 /* === VIEW: MENU ASESMEN === */
 #view-menu-asesmen {
@@ -9885,42 +9883,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
   font-family: 'Montserrat', 'Segoe UI', sans-serif;
 }
 #view-menu-asesmen * { box-sizing: border-box; }
-#view-menu-asesmen .ma-menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 14px 12px;
-  max-width: 520px;
-  margin: 0 auto;
-}
-#view-menu-asesmen .ma-menu-item {
-  background-color: #fff;
-  border-radius: 14px;
-  text-align: center;
-  padding: 16px 6px;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-#view-menu-asesmen .ma-menu-item:active {
-  transform: scale(0.94);
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
-  background-color: #f4f9f7;
-}
-#view-menu-asesmen .ma-menu-item i {
-  color: #0a9898;
-  font-size: 28px;
-  margin-bottom: 6px;
-  display: block;
-}
-#view-menu-asesmen .ma-menu-item span {
-  display: block;
-  font-size: 12px;
-  color: #333;
-  font-weight: 600;
-  line-height: 1.25;
-}
 #view-menu-asesmen .ma-popup {
   display: none;
   position: fixed;
@@ -15767,38 +15729,25 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
   <div class="sp-wrap">
     <div class="sp-card">
-      <div class="sp-header">
-        <i class="fa-solid fa-folder-open"></i>
-        <h1>Syarat Pendaftaran</h1>
-      </div>
       <div class="sp-content">
+        <div class="psb-quick-nav">
+          <button type="button" class="psb-qbtn active-blue" onclick="switchMainView('syarat-pendaftaran', event)">Syarat</button>
+          <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putra', event)">Putra</button>
+          <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putri', event)">Putri</button>
+        </div>
+        <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('syarat')">
+          <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Syarat ke WhatsApp
+        </button>
+
         <div class="sp-list">
+          <div class="sp-item"><div class="sp-num-box">1</div><div class="sp-text-info"><span class="sp-title">Mengisi Form Daftar Online</span><span class="sp-desc">Wajib Diisi</span></div></div>
+          <div class="sp-item"><div class="sp-num-box">2</div><div class="sp-text-info"><span class="sp-title">Fotocopy Akta Kelahiran</span><span class="sp-desc">5 Lembar</span></div></div>
+          <div class="sp-item"><div class="sp-num-box">3</div><div class="sp-text-info"><span class="sp-title">Fotocopy Kartu Keluarga</span><span class="sp-desc">5 Lembar</span></div></div>
+          <div class="sp-item"><div class="sp-num-box">4</div><div class="sp-text-info"><span class="sp-title">Surat Keterangan Lulus (Asli)</span><span class="sp-desc">2 Lembar</span></div></div>
+          <div class="sp-item"><div class="sp-num-box">5</div><div class="sp-text-info"><span class="sp-title">Fotocopy KTP Kedua Orang Tua</span><span class="sp-desc">5 Lembar</span></div></div>
+          <div class="sp-item"><div class="sp-num-box">6</div><div class="sp-text-info"><span class="sp-title">Pas Photo Hitam Putih</span><span class="sp-desc">5 Lembar</span></div></div>
           <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-laptop-file"></i></div>
-            <div class="sp-text-info"><span class="sp-title">Mengisi Form Daftar Online</span><span class="sp-desc">Wajib Diisi</span></div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-certificate"></i></div>
-            <div class="sp-text-info"><span class="sp-title">Fotocopy Akta Kelahiran</span><span class="sp-desc">5 Lembar</span></div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-users-viewfinder"></i></div>
-            <div class="sp-text-info"><span class="sp-title">Fotocopy Kartu Keluarga</span><span class="sp-desc">5 Lembar</span></div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
-            <div class="sp-text-info"><span class="sp-title">Surat Keterangan Lulus (Asli)</span><span class="sp-desc">2 Lembar</span></div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-id-card"></i></div>
-            <div class="sp-text-info"><span class="sp-title">Fotocopy KTP Kedua Orang Tua</span><span class="sp-desc">5 Lembar</span></div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-image-portrait"></i></div>
-            <div class="sp-text-info"><span class="sp-title">Pas Photo Hitam Putih</span><span class="sp-desc">5 Lembar</span></div>
-          </div>
-          <div class="sp-item">
-            <div class="sp-icon-box"><i class="fa-solid fa-file-video"></i></div>
+            <div class="sp-num-box">7</div>
             <div class="sp-text-info">
               <span class="sp-title">Kirim Rekaman Video QS. Maryam: 1-4</span>
               <div class="sp-actions">
@@ -15812,13 +15761,14 @@ body.full-page-view #view-monitoring-ujian .wrap {
             </div>
           </div>
         </div>
+
         <p class="sp-note">* Pastikan semua dokumen bersih dan jelas saat dikumpulkan. Klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
         <a href="https://wa.me/6281362342154" target="_blank" class="sp-contact-box">
           <i class="fa-brands fa-whatsapp sp-wa-icon"></i>
           <div class="sp-contact-info">
             <span class="sp-contact-title">Kepala Sekolah SMP-IT</span>
             <span class="sp-contact-name">Ust. Sabta Bukhari Muslim, S.Pd.I</span>
-            <span class="sp-contact-number"><i class="fa-solid fa-phone" style="font-size:0.6rem;margin-right:3px;"></i> 0813-6234-2154</span>
+            <span class="sp-contact-number"><i class="fa-solid fa-phone" style="font-size:0.65rem;margin-right:3px;"></i> 0813-6234-2154</span>
           </div>
         </a>
         <div class="sp-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
@@ -15836,28 +15786,35 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
   <div class="ppu-wrap">
     <div class="ppu-card">
-      <div class="ppu-header">
-        <i class="fa-solid fa-user-tie"></i>
-        <h1>Perlengkapan Putra</h1>
-      </div>
       <div class="ppu-content">
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-person-walking"></i></div><div class="ppu-info"><span class="ppu-label">Celana Panjang Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-person-running"></i></div><div class="ppu-info"><span class="ppu-label">Celana Training</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-graduation-cap"></i></div><div class="ppu-info"><span class="ppu-label">Peci Hitam Nasional Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppu-info"><span class="ppu-label">Baju Kaos Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-dumbbell"></i></div><div class="ppu-info"><span class="ppu-label">Kaos Olahraga</span><span class="ppu-qty">2 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-mosque"></i></div><div class="ppu-info"><span class="ppu-label">Baju Koko/Shalat</span><span class="ppu-qty">2 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-person-praying"></i></div><div class="ppu-info"><span class="ppu-label">Jubah Putih</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-shoe-prints"></i></div><div class="ppu-info"><span class="ppu-label">Sepatu Hitam</span><span class="ppu-qty">1 Pasang</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-socks"></i></div><div class="ppu-info"><span class="ppu-label">Kaos Kaki Putih</span><span class="ppu-qty">2 Pasang</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-scissors"></i></div><div class="ppu-info"><span class="ppu-label">Potong Kuku</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-rug"></i></div><div class="ppu-info"><span class="ppu-label">Sarung Hitam Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-shower"></i></div><div class="ppu-info"><span class="ppu-label">Handuk Mandi</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-user-tie"></i></div><div class="ppu-info"><span class="ppu-label">Celana Hitam Polos Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-school"></i></div><div class="ppu-info"><span class="ppu-label">Baju Putih SMP/SMA Lengan Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-book-open-reader"></i></div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Biru Dongker SMP</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-user-graduate"></i></div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Abu-Abu SMA</span><span class="ppu-qty">1 Pcs</span></div></div>
-        <div class="ppu-item"><div class="ppu-icon-box"><i class="fa-solid fa-book-quran"></i></div><div class="ppu-info"><span class="ppu-label">Mushaf Al Qur`an Utsmani</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div class="psb-quick-nav">
+          <button type="button" class="psb-qbtn" onclick="switchMainView('syarat-pendaftaran', event)">Syarat</button>
+          <button type="button" class="psb-qbtn active-teal" onclick="switchMainView('perlengkapan-putra', event)">Putra</button>
+          <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putri', event)">Putri</button>
+        </div>
+        <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('putra')">
+          <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Daftar Putra ke WhatsApp
+        </button>
+
+        <div class="ppu-list">
+          <div class="ppu-item"><div class="ppu-num-box">1</div><div class="ppu-info"><span class="ppu-label">Celana Panjang Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">2</div><div class="ppu-info"><span class="ppu-label">Celana Training</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">3</div><div class="ppu-info"><span class="ppu-label">Peci Hitam Nasional Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">4</div><div class="ppu-info"><span class="ppu-label">Baju Kaos Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">5</div><div class="ppu-info"><span class="ppu-label">Kaos Olahraga</span><span class="ppu-qty">2 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">6</div><div class="ppu-info"><span class="ppu-label">Baju Koko/Shalat</span><span class="ppu-qty">2 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">7</div><div class="ppu-info"><span class="ppu-label">Jubah Putih</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">8</div><div class="ppu-info"><span class="ppu-label">Sepatu Hitam</span><span class="ppu-qty">1 Pasang</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">9</div><div class="ppu-info"><span class="ppu-label">Kaos Kaki Putih</span><span class="ppu-qty">2 Pasang</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">10</div><div class="ppu-info"><span class="ppu-label">Potong Kuku</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">11</div><div class="ppu-info"><span class="ppu-label">Sarung Hitam Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">12</div><div class="ppu-info"><span class="ppu-label">Handuk Mandi</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">13</div><div class="ppu-info"><span class="ppu-label">Celana Hitam Polos Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">14</div><div class="ppu-info"><span class="ppu-label">Baju Putih SMP/SMA Lengan Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">15</div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Biru Dongker SMP</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">16</div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Abu-Abu SMA</span><span class="ppu-qty">1 Pcs</span></div></div>
+          <div class="ppu-item"><div class="ppu-num-box">17</div><div class="ppu-info"><span class="ppu-label">Mushaf Al Qur`an Utsmani</span><span class="ppu-qty">1 Pcs</span></div></div>
+        </div>
 
         <p class="ppu-note">* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok, contoh: bajunya diberi nama menggunakan spidol di bagian dalam atau luarnya. Silakan klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
         <a href="https://wa.me/6281212622716" target="_blank" class="ppu-contact-box">
@@ -15865,7 +15822,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <div class="ppu-contact-info">
             <span class="ppu-contact-title">Kepala Pengasuh Putra</span>
             <span class="ppu-contact-name">Ust. Abdurrahman</span>
-            <span class="ppu-contact-number"><i class="fa-solid fa-phone" style="font-size:0.6rem;margin-right:3px;"></i> 0812-1262-2716</span>
+            <span class="ppu-contact-number"><i class="fa-solid fa-phone" style="font-size:0.65rem;margin-right:3px;"></i> 0812-1262-2716</span>
           </div>
         </a>
         <div class="ppu-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
@@ -15883,43 +15840,50 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
   <div class="ppi-wrap">
     <div class="ppi-card">
-      <div class="ppi-header">
-        <i class="fa-solid fa-person-dress"></i>
-        <h1>Perlengkapan Putri</h1>
-      </div>
       <div class="ppi-content">
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-person-dress"></i></div><div class="ppi-info"><span class="ppi-label">Gamis &amp; Jilbab</span><span class="ppi-qty">2 Stel bebas</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-user-tie"></i></div><div class="ppi-info"><span class="ppi-label">Gamis Hitam</span><span class="ppi-qty">1 Stel (Seragam Jum'at &amp; Sabtu)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-moon"></i></div><div class="ppi-info"><span class="ppi-label">Baju Tidur</span><span class="ppi-qty">5 Stel</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppi-info"><span class="ppi-label">Blus Lengan Panjang</span><span class="ppi-qty">2 Pasang</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppi-info"><span class="ppi-label">Baju Putih Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-child-dress"></i></div><div class="ppi-info"><span class="ppi-label">Rok Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-child-dress"></i></div><div class="ppi-info"><span class="ppi-label">Rok Longgar</span><span class="ppi-qty">2 Pasang</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shirt"></i></div><div class="ppi-info"><span class="ppi-label">Baju Putih Polos Kurung</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-user-graduate"></i></div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Abu-abu</span><span class="ppi-qty">1 Pcs (SMA)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-school"></i></div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Biru Dongker</span><span class="ppi-qty">1 Pcs (SMP)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-circle-user"></i></div><div class="ppi-info"><span class="ppi-label">Khimar</span><span class="ppi-qty">2 Pasang</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-user-check"></i></div><div class="ppi-info"><span class="ppi-label">Anak Jilbab</span><span class="ppi-qty">3 Pcs (Putih &amp; Hitam)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-hands"></i></div><div class="ppi-info"><span class="ppi-label">Ciput &amp; Handsok</span><span class="ppi-qty">1 Pasang</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-sun"></i></div><div class="ppi-info"><span class="ppi-label">Jilbab Sehari-hari</span><span class="ppi-qty">2 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-circle-user"></i></div><div class="ppi-info"><span class="ppi-label">Jilbab Bulat Putih</span><span class="ppi-qty">1 Pcs (Sepanjang pergelangan)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-person-praying"></i></div><div class="ppi-info"><span class="ppi-label">Telekung / Mukena</span><span class="ppi-qty">2 Pasang (Putih &amp; Bebas)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-rug"></i></div><div class="ppi-info"><span class="ppi-label">Sarung</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-book-quran"></i></div><div class="ppi-info"><span class="ppi-label">Mushaf Al-Qur'an</span><span class="ppi-qty">1 Pcs (Utsmani)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bath"></i></div><div class="ppi-info"><span class="ppi-label">Handuk</span><span class="ppi-qty">2 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bed"></i></div><div class="ppi-info"><span class="ppi-label">Seprei</span><span class="ppi-qty">1 Pasang</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-mattress-pillow"></i></div><div class="ppi-info"><span class="ppi-label">Sarung Bantal</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-scroll"></i></div><div class="ppi-info"><span class="ppi-label">Sarung Guling</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-snowflake"></i></div><div class="ppi-info"><span class="ppi-label">Selimut</span><span class="ppi-qty">1 Pcs (Ruang ber-AC)</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-socks"></i></div><div class="ppi-info"><span class="ppi-label">Kaus Kaki</span><span class="ppi-qty">2 Putih &amp; 2 Coklat</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-shoe-prints"></i></div><div class="ppi-info"><span class="ppi-label">Sepatu Hitam</span><span class="ppi-qty">1 Pasang</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-scissors"></i></div><div class="ppi-info"><span class="ppi-label">Potong Kuku</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-brush"></i></div><div class="ppi-info"><span class="ppi-label">Sisir</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-hand-holding-heart"></i></div><div class="ppi-info"><span class="ppi-label">Pembalut Wanita</span><span class="ppi-qty">Yang Kain</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bottle-water"></i></div><div class="ppi-info"><span class="ppi-label">Botol Minum</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-mug-hot"></i></div><div class="ppi-info"><span class="ppi-label">Cangkir</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-utensils"></i></div><div class="ppi-info"><span class="ppi-label">Piring</span><span class="ppi-qty">1 Pcs</span></div></div>
-        <div class="ppi-item"><div class="ppi-icon-box"><i class="fa-solid fa-bowl-food"></i></div><div class="ppi-info"><span class="ppi-label">Mangkok</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div class="psb-quick-nav">
+          <button type="button" class="psb-qbtn" onclick="switchMainView('syarat-pendaftaran', event)">Syarat</button>
+          <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putra', event)">Putra</button>
+          <button type="button" class="psb-qbtn active-pink" onclick="switchMainView('perlengkapan-putri', event)">Putri</button>
+        </div>
+        <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('putri')">
+          <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Daftar Putri ke WhatsApp
+        </button>
+
+        <div class="ppi-list">
+          <div class="ppi-item"><div class="ppi-num-box">1</div><div class="ppi-info"><span class="ppi-label">Gamis &amp; Jilbab</span><span class="ppi-qty">2 Stel bebas</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">2</div><div class="ppi-info"><span class="ppi-label">Gamis Hitam</span><span class="ppi-qty">1 Stel (Jum'at &amp; Sabtu)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">3</div><div class="ppi-info"><span class="ppi-label">Baju Tidur</span><span class="ppi-qty">5 Stel</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">4</div><div class="ppi-info"><span class="ppi-label">Blus Lengan Panjang</span><span class="ppi-qty">2 Pasang</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">5</div><div class="ppi-info"><span class="ppi-label">Baju Putih Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">6</div><div class="ppi-info"><span class="ppi-label">Rok Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">7</div><div class="ppi-info"><span class="ppi-label">Rok Longgar</span><span class="ppi-qty">2 Pasang</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">8</div><div class="ppi-info"><span class="ppi-label">Baju Putih Polos Kurung</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">9</div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Abu-abu</span><span class="ppi-qty">1 Pcs (SMA)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">10</div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Biru Dongker</span><span class="ppi-qty">1 Pcs (SMP)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">11</div><div class="ppi-info"><span class="ppi-label">Khimar</span><span class="ppi-qty">2 Pasang</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">12</div><div class="ppi-info"><span class="ppi-label">Anak Jilbab</span><span class="ppi-qty">3 Pcs (Putih &amp; Hitam)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">13</div><div class="ppi-info"><span class="ppi-label">Ciput &amp; Handsok</span><span class="ppi-qty">1 Pasang</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">14</div><div class="ppi-info"><span class="ppi-label">Jilbab Sehari-hari</span><span class="ppi-qty">2 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">15</div><div class="ppi-info"><span class="ppi-label">Jilbab Bulat Putih</span><span class="ppi-qty">1 Pcs (Sepanjang pergelangan)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">16</div><div class="ppi-info"><span class="ppi-label">Telekung / Mukena</span><span class="ppi-qty">2 Pasang (Putih &amp; Bebas)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">17</div><div class="ppi-info"><span class="ppi-label">Sarung</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">18</div><div class="ppi-info"><span class="ppi-label">Mushaf Al-Qur'an</span><span class="ppi-qty">1 Pcs (Utsmani)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">19</div><div class="ppi-info"><span class="ppi-label">Handuk</span><span class="ppi-qty">2 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">20</div><div class="ppi-info"><span class="ppi-label">Seprei</span><span class="ppi-qty">1 Pasang</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">21</div><div class="ppi-info"><span class="ppi-label">Sarung Bantal</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">22</div><div class="ppi-info"><span class="ppi-label">Sarung Guling</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">23</div><div class="ppi-info"><span class="ppi-label">Selimut</span><span class="ppi-qty">1 Pcs (Ruang ber-AC)</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">24</div><div class="ppi-info"><span class="ppi-label">Kaus Kaki</span><span class="ppi-qty">2 Putih &amp; 2 Coklat</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">25</div><div class="ppi-info"><span class="ppi-label">Sepatu Hitam</span><span class="ppi-qty">1 Pasang</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">26</div><div class="ppi-info"><span class="ppi-label">Potong Kuku</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">27</div><div class="ppi-info"><span class="ppi-label">Sisir</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">28</div><div class="ppi-info"><span class="ppi-label">Pembalut Wanita</span><span class="ppi-qty">Yang Kain</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">29</div><div class="ppi-info"><span class="ppi-label">Botol Minum</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">30</div><div class="ppi-info"><span class="ppi-label">Cangkir</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">31</div><div class="ppi-info"><span class="ppi-label">Piring</span><span class="ppi-qty">1 Pcs</span></div></div>
+          <div class="ppi-item"><div class="ppi-num-box">32</div><div class="ppi-info"><span class="ppi-label">Mangkok</span><span class="ppi-qty">1 Pcs</span></div></div>
+        </div>
 
         <p class="ppi-note">* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok, contoh: bajunya diberi nama menggunakan spidol/sticker nama di bagian dalam atau luarnya. Silakan klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
         <a href="https://wa.me/6282275526566" target="_blank" class="ppi-contact-box">
@@ -15936,30 +15900,89 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
-<!-- ==================== VIEW: MENU ASESMEN (HEADER HOME) ==================== -->
+<!-- ==================== VIEW: MENU ASESMEN (HEADER HOME & IKON 3D) ==================== -->
 <div id="view-menu-asesmen" class="spa-view">
-  <div class="ma-menu-grid">
-    <div class="ma-menu-item" onclick="ma_openPopup('asesmensantri')">
-      <i class="fa-solid fa-clipboard-question" style="color:#009dff;"></i>
+  <div class="daftar-wrapper">
+  <div class="menu-grid">
+    <!-- 1. Asesmen Santri Baru -->
+    <div class="menu-item" onclick="ma_openPopup('asesmensantri')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="13" y="12" width="38" height="43" rx="7" fill="url(#gBlue)"/>
+          <rect x="17" y="16" width="30" height="35" rx="4" fill="url(#gPaper)"/>
+          <rect x="23" y="8" width="18" height="8" rx="4" fill="url(#gTealD)"/>
+          <circle cx="32" cy="12" r="2.2" fill="#e2e8f0"/>
+          <circle cx="32" cy="31" r="10" fill="url(#gBlue)" opacity="0.14"/>
+          <text x="32" y="37" text-anchor="middle" fill="#2563eb" font-size="18" font-weight="900" font-family="Montserrat,sans-serif">?</text>
+          <rect x="22" y="44" width="20" height="3" rx="1.5" fill="#cbd5e1"/>
+        </svg>
+      </span>
       <span>Asesmen Santri Baru</span>
     </div>
-    <div class="ma-menu-item" onclick="ma_openPopup('asesmenwali')">
-      <i class="fa-solid fa-clipboard-user" style="color:#009dff;"></i>
+
+    <!-- 2. Asesmen Wali Santri -->
+    <div class="menu-item" onclick="ma_openPopup('asesmenwali')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="13" y="12" width="38" height="43" rx="7" fill="url(#gTeal)"/>
+          <rect x="17" y="16" width="30" height="35" rx="4" fill="url(#gPaper)"/>
+          <rect x="23" y="8" width="18" height="8" rx="4" fill="url(#gTealD)"/>
+          <circle cx="32" cy="28" r="6" fill="url(#gBlue)"/>
+          <path d="M22 44C22 38.5 26.5 36 32 36C37.5 36 42 38.5 42 44V46H22V44Z" fill="url(#gTeal)"/>
+        </svg>
+      </span>
       <span>Asesmen Wali Santri</span>
     </div>
-    <div class="ma-menu-item" onclick="switchMainView('hasil-santri-baru', event)">
-      <i class="fa-solid fa-chart-simple"></i>
+
+    <!-- 3. Hasil Santri Baru -->
+    <div class="menu-item" onclick="switchMainView('hasil-santri-baru', event)">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="9" y="11" width="46" height="41" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+          <rect x="15" y="34" width="7.5" height="13" rx="2.5" fill="url(#gBlue)"/>
+          <rect x="25.5" y="26" width="7.5" height="21" rx="2.5" fill="url(#gTeal)"/>
+          <rect x="36" y="20" width="7.5" height="27" rx="2.5" fill="url(#gGreen)"/>
+          <rect x="46" y="16" width="4.5" height="31" rx="2" fill="url(#gGold)"/>
+        </svg>
+      </span>
       <span>Hasil Santri Baru</span>
     </div>
-    <div class="ma-menu-item" onclick="switchMainView('hasil-wali-santri', event)">
-      <i class="fa-solid fa-chart-line"></i>
+
+    <!-- 4. Hasil Wali Santri -->
+    <div class="menu-item" onclick="switchMainView('hasil-wali-santri', event)">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="9" y="11" width="46" height="41" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+          <path d="M16 42L26 31L35 36L47 20" stroke="url(#gTeal)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="42" r="3.5" fill="url(#gBlue)"/>
+          <circle cx="26" cy="31" r="3.5" fill="url(#gTeal)"/>
+          <circle cx="35" cy="36" r="3.5" fill="url(#gOrg)"/>
+          <circle cx="47" cy="20" r="4" fill="url(#gGreen)"/>
+        </svg>
+      </span>
       <span>Hasil Wali Santri</span>
     </div>
-    <div class="ma-menu-item" onclick="ma_openPopup('passwordlogin')">
-      <i class="fa-solid fa-key" style="color:#f59e0b;"></i>
+
+    <!-- 5. Password Login -->
+    <div class="menu-item" onclick="ma_openPopup('passwordlogin')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <rect x="14" y="26" width="36" height="27" rx="7" fill="url(#gGold)"/>
+          <path d="M22 26V20C22 14.5 26.5 10 32 10C37.5 10 42 14.5 42 20V26" stroke="url(#gDark)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="32" cy="38" r="4.5" fill="#ffffff"/>
+          <rect x="30" y="39" width="4" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+      </span>
       <span>Password Login</span>
     </div>
   </div>
+  </div>
+
   <div class="ma-popup" id="ma_popup" onclick="if(event.target===this) ma_closePopup()">
     <div class="ma-popup-content">
       <h3 id="ma_popupTitle">Akses Terbatas</h3>
@@ -31137,6 +31160,109 @@ async function initHasilWaliSantriView() {
       container.innerHTML = '<tr><td colspan="4" style="padding:36px;text-align:center;font-size:11px;color:#94a3b8;font-weight:700;">BELUM ADA DATA MASUK</td></tr>';
     }
   });
+}
+
+function psb_kirimWA(jenis) {
+  let pesan = '';
+  if (jenis === 'syarat') {
+    pesan = [
+      '*SYARAT PENDAFTARAN SANTRI BARU*',
+      '*Pondok Pesantren Ibnul Jauzy Langkat*',
+      'TP. 2026/2027',
+      '',
+      '1. Mengisi Form Daftar Online — Wajib Diisi',
+      '2. Fotocopy Akta Kelahiran — 5 Lembar',
+      '3. Fotocopy Kartu Keluarga — 5 Lembar',
+      '4. Surat Keterangan Lulus (Asli) — 2 Lembar',
+      '5. Fotocopy KTP Kedua Orang Tua — 5 Lembar',
+      '6. Pas Photo Hitam Putih — 5 Lembar',
+      '7. Kirim Rekaman Video QS. Maryam: 1-4 (Kirim ke WA 0852-7045-5277)',
+      '   Ketentuan video: https://6a3fb65282224c3a038fb44e--frolicking-fairy-cb14c3.netlify.app/',
+      '',
+      '*Catatan:* Pastikan semua dokumen bersih dan jelas saat dikumpulkan.',
+      '',
+      '*Narahubung (Kepala Sekolah SMP-IT):*',
+      'Ust. Sabta Bukhari Muslim, S.Pd.I',
+      'WA: 0813-6234-2154'
+    ].join('\n');
+  } else if (jenis === 'putra') {
+    pesan = [
+      '*PERLENGKAPAN SANTRI PUTRA*',
+      '*Pondok Pesantren Ibnul Jauzy Langkat*',
+      'TP. 2026/2027',
+      '',
+      '1. Celana Panjang Harian — 2 Pcs',
+      '2. Celana Training — 1 Pcs',
+      '3. Peci Hitam Nasional Polos — 1 Pcs',
+      '4. Baju Kaos Harian — 2 Pcs',
+      '5. Kaos Olahraga — 2 Pcs',
+      '6. Baju Koko/Shalat — 2 Pcs',
+      '7. Jubah Putih — 1 Pcs',
+      '8. Sepatu Hitam — 1 Pasang',
+      '9. Kaos Kaki Putih — 2 Pasang',
+      '10. Potong Kuku — 1 Pcs',
+      '11. Sarung Hitam Polos — 1 Pcs',
+      '12. Handuk Mandi — 1 Pcs',
+      '13. Celana Hitam Polos Panjang — 1 Pcs',
+      '14. Baju Putih SMP/SMA Lengan Panjang — 1 Pcs',
+      '15. Celana Sekolah, Biru Dongker SMP — 1 Pcs',
+      '16. Celana Sekolah, Abu-Abu SMA — 1 Pcs',
+      '17. Mushaf Al Qur`an Utsmani — 1 Pcs',
+      '',
+      '*Catatan:* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok.',
+      '',
+      '*Narahubung (Kepala Pengasuh Putra):*',
+      'Ust. Abdurrahman',
+      'WA: 0812-1262-2716'
+    ].join('\n');
+  } else if (jenis === 'putri') {
+    pesan = [
+      '*PERLENGKAPAN SANTRI PUTRI*',
+      '*Pondok Pesantren Ibnul Jauzy Langkat*',
+      'TP. 2026/2027',
+      '',
+      '1. Gamis & Jilbab — 2 Stel bebas',
+      '2. Gamis Hitam — 1 Stel (Seragam Jum\'at & Sabtu)',
+      '3. Baju Tidur — 5 Stel',
+      '4. Blus Lengan Panjang — 2 Pasang',
+      '5. Baju Putih Biru — 1 Pcs',
+      '6. Rok Biru — 1 Pcs',
+      '7. Rok Longgar — 2 Pasang',
+      '8. Baju Putih Polos Kurung — 1 Pcs',
+      '9. Rok Berbiku Abu-abu — 1 Pcs (SMA)',
+      '10. Rok Berbiku Biru Dongker — 1 Pcs (SMP)',
+      '11. Khimar — 2 Pasang',
+      '12. Anak Jilbab — 3 Pcs (Putih & Hitam)',
+      '13. Ciput & Handsok — 1 Pasang',
+      '14. Jilbab Sehari-hari — 2 Pcs',
+      '15. Jilbab Bulat Putih — 1 Pcs (Sepanjang pergelangan)',
+      '16. Telekung / Mukena — 2 Pasang (Putih & Bebas)',
+      '17. Sarung — 1 Pcs',
+      '18. Mushaf Al-Qur\'an — 1 Pcs (Utsmani)',
+      '19. Handuk — 2 Pcs',
+      '20. Seprei — 1 Pasang',
+      '21. Sarung Bantal — 1 Pcs',
+      '22. Sarung Guling — 1 Pcs',
+      '23. Selimut — 1 Pcs (Ruang ber-AC)',
+      '24. Kaus Kaki — 2 Putih & 2 Coklat',
+      '25. Sepatu Hitam — 1 Pasang',
+      '26. Potong Kuku — 1 Pcs',
+      '27. Sisir — 1 Pcs',
+      '28. Pembalut Wanita — Yang Kain',
+      '29. Botol Minum — 1 Pcs',
+      '30. Cangkir — 1 Pcs',
+      '31. Piring — 1 Pcs',
+      '32. Mangkok — 1 Pcs',
+      '',
+      '*Catatan:* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok.',
+      '',
+      '*Narahubung (Kepala Pengasuh Putri):*',
+      'Usth. Yusmiati',
+      'WA: 0822-7552-6566'
+    ].join('\n');
+  }
+  if (!pesan) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent(pesan), '_blank');
 }
 
 function cu_calculateAge() {
