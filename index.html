@@ -24164,11 +24164,12 @@ Ustadz/ah, saya mau tanya tentang :
 
     const DB_SOAL_URL = "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app";
     const DB_BIODATA_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const CACHE_SANTRI_KEY = "izy_ujian_santri_v1";
+    const CACHE_SANTRI_KEY = "izy_ujian_santri_v2";
     const CACHE_SANTRI_TTL = 6 * 60 * 60 * 1000; // 6 jam
 
     let allQuestions = [];
     let studentData = {};
+    let studentGenderData = {};
     let examSettings = {};
 
     let isSettingLoaded = false;
@@ -24248,12 +24249,16 @@ Ustadz/ah, saya mau tanya tentang :
     }
 
     function buildStudentMap(data) {
-      const map = {};
-      if (!data) return map;
+      const kelasMap = {};
+      const genderMap = {};
+      if (!data) return { kelasMap, genderMap };
       Object.keys(data).forEach(key => {
         const s = data[key];
         if (s && s.namaSantri) {
           const nama = String(s.namaSantri).trim();
+          const kelamin = s.kelamin ? String(s.kelamin).toLowerCase() : "";
+          const genderLabel = kelamin ? (kelamin.includes("perempuan") ? "Putri" : "Putra") : "";
+          if (genderLabel) genderMap[nama] = genderLabel;
           let kls = s.sekarangKelas || s.kelasDiterima || "";
           kls = String(kls).trim();
           if (kls) {
@@ -24261,23 +24266,28 @@ Ustadz/ah, saya mau tanya tentang :
             if (kelasAngka >= 10 && kelasAngka <= 12) {
               kls = kelasAngka.toString();
             } else {
-              const kelamin = s.kelamin ? String(s.kelamin).toLowerCase() : "";
               const suffix = kelamin.includes("perempuan") ? "Putri" : "Putra";
               if (!kls.toLowerCase().includes("putr")) {
                 kls = kls + " " + suffix;
               }
             }
-            map[nama] = kls;
+            kelasMap[nama] = kls;
           } else {
-            map[nama] = "";
+            kelasMap[nama] = "";
           }
         }
       });
-      return map;
+      return { kelasMap, genderMap };
     }
 
-    function renderStudentDropdown(map) {
-      studentData = map;
+    function renderStudentDropdown(payload) {
+      if (payload && payload.kelasMap) {
+        studentData = payload.kelasMap || {};
+        studentGenderData = payload.genderMap || {};
+      } else {
+        studentData = payload || {};
+        studentGenderData = {};
+      }
       const names = Object.keys(studentData).sort();
       const opts = ['<option value="">-- Pilih Nama Santri --</option>'];
       for (let i = 0; i < names.length; i++) {
@@ -24301,7 +24311,7 @@ Ustadz/ah, saya mau tanya tentang :
             fetchJsonWithTimeout(`${DB_BIODATA_URL}/identitas_santri.json`, 15000)
               .then(fresh => {
                 const freshMap = buildStudentMap(fresh);
-                if (Object.keys(freshMap).length > 0) {
+                if (Object.keys(freshMap.kelasMap || freshMap).length > 0) {
                   localStorage.setItem(CACHE_SANTRI_KEY, JSON.stringify({ ts: Date.now(), data: freshMap }));
                   if (!selectNamaSantri.value) renderStudentDropdown(freshMap);
                 }
@@ -24441,6 +24451,39 @@ Ustadz/ah, saya mau tanya tentang :
       }
     }
 
+    function normalizeGuruName(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function detectGenderFromGuruName(guruName) {
+      const g = normalizeGuruName(guruName);
+      if (!g) return '';
+      if (/\busth\b|ustadzah/.test(g)) return 'Putri';
+      if (/\bust\b|ustadz/.test(g)) return 'Putra';
+      return '';
+    }
+
+    function getStudentGender(nama, kelas) {
+      const fromMap = studentGenderData[nama] || '';
+      if (fromMap) return fromMap;
+      const k = String(kelas || '').toLowerCase();
+      if (k.includes('putri')) return 'Putri';
+      if (k.includes('putra')) return 'Putra';
+      return '';
+    }
+
+    function resolveExamSettingNode(mapel, kelas, kategori, studentGender) {
+      const nodeKelas = (examSettings[mapel] && examSettings[mapel][kelas]) ? examSettings[mapel][kelas] : null;
+      if (!nodeKelas) return null;
+      if (studentGender && nodeKelas.by_gender && nodeKelas.by_gender[studentGender] && nodeKelas.by_gender[studentGender][kategori]) {
+        return nodeKelas.by_gender[studentGender][kategori];
+      }
+      if (nodeKelas[kategori]) {
+        return nodeKelas[kategori];
+      }
+      return null;
+    }
+
     selectMapel.addEventListener('change', () => {
       const mapel = selectMapel.value;
       const kelas = selectKelas.value;
@@ -24452,9 +24495,13 @@ Ustadz/ah, saya mau tanya tentang :
       selectKategori.disabled = false;
 
       // Jika di setting_password hanya ada 1 kategori aktif (misal PAS), pilih otomatis
-      const katObj = (examSettings[mapel] && examSettings[mapel][kelas]) ? examSettings[mapel][kelas] : null;
+      const nodeKelas = (examSettings[mapel] && examSettings[mapel][kelas]) ? examSettings[mapel][kelas] : null;
+      const studentGender = getStudentGender(selectNamaSantri.value, kelas);
+      const katObj = (studentGender && nodeKelas && nodeKelas.by_gender && nodeKelas.by_gender[studentGender])
+        ? nodeKelas.by_gender[studentGender]
+        : nodeKelas;
       if (katObj) {
-        const keys = Object.keys(katObj);
+        const keys = Object.keys(katObj).filter(k => k !== 'by_gender');
         if (keys.length === 1) {
           selectKategori.value = keys[0];
         } else {
@@ -24533,7 +24580,9 @@ Ustadz/ah, saya mau tanya tentang :
         });
       }
 
-      if (!examSettings[mapel] || !examSettings[mapel][kelas] || !examSettings[mapel][kelas][kategori]) {
+      const studentGender = getStudentGender(nama, kelas);
+      const settingUjian = resolveExamSettingNode(mapel, kelas, kategori, studentGender);
+      if (!settingUjian) {
         return showDialog({
           icon: 'error',
           title: 'Tidak Ditemukan',
@@ -24541,8 +24590,6 @@ Ustadz/ah, saya mau tanya tentang :
           confirmButtonColor: '#0a9898'
         });
       }
-
-      const settingUjian = examSettings[mapel][kelas][kategori];
       guruPengampu = settingUjian.guru || settingUjian.nama_guru || settingUjian.ustadz || '-';
       const correctPassword = String(settingUjian.password || '');
       const durasiUjian = parseInt(settingUjian.durasi, 10) || 0;
@@ -24583,7 +24630,19 @@ Ustadz/ah, saya mau tanya tentang :
         btnMulai.textContent = 'MULAI';
       }
 
-      const availableQuestions = allQuestions.filter(q => matchesQuestion(q, mapel, kelas, kategori));
+      const targetGuruNorm = normalizeGuruName(settingUjian.guru || settingUjian.nama_guru || settingUjian.ustadz || '');
+      const hasGenderSplit = !!(examSettings[mapel] && examSettings[mapel][kelas] && examSettings[mapel][kelas].by_gender);
+      const availableQuestions = allQuestions.filter(q => {
+        if (!matchesQuestion(q, mapel, kelas, kategori)) return false;
+        if (targetGuruNorm) {
+          return normalizeGuruName(q.guru) === targetGuruNorm;
+        }
+        if ((hasGenderSplit || /komputer|pkwu/i.test(mapel)) && studentGender) {
+          const gGender = detectGenderFromGuruName(q.guru);
+          if (gGender) return gGender === studentGender;
+        }
+        return true;
+      });
 
       if (availableQuestions.length === 0) {
         return showDialog({
