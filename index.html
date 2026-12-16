@@ -9600,7 +9600,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 @keyframes cinSpin { to { transform: rotate(360deg); } }
 
-/* === SHARED: NAVIGASI CEPAT & TOMBOL WA PSB === */
+/* === SHARED: NAVIGASI CEPAT, ACCORDION & KELOLA PSB === */
 .psb-quick-nav {
   display: flex;
   gap: 6px;
@@ -9626,25 +9626,183 @@ body.full-page-view #view-monitoring-ujian .wrap {
 .psb-qbtn.active-teal { background: #0d9488; border-color: #0d9488; color: #fff; box-shadow: 0 3px 8px rgba(13,148,136,0.22); }
 .psb-qbtn.active-pink { background: #db2777; border-color: #db2777; color: #fff; box-shadow: 0 3px 8px rgba(219,39,119,0.22); }
 
+.psb-top-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
 .psb-wa-share-btn {
-  width: 100%;
+  flex: 1;
   border: none;
   border-radius: 10px;
   background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #fff;
-  padding: 10px 12px;
-  font-size: 12.5px;
+  padding: 10px 10px;
+  font-size: 12px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
-  margin-bottom: 10px;
   box-shadow: 0 4px 10px rgba(22,163,74,0.22);
   -webkit-tap-highlight-color: transparent;
 }
 .psb-wa-share-btn:active { transform: scale(0.98); }
+.psb-manage-btn {
+  flex: 0 0 auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #334155;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.psb-manage-btn.unlocked {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+.psb-add-btn {
+  width: 100%;
+  border: 1.5px dashed #0d9488;
+  border-radius: 9px;
+  background: #f0fdfa;
+  color: #0f766e;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.psb-edit-mode .psb-add-btn { display: flex; }
+
+.psb-list { display: flex; flex-direction: column; gap: 5px; }
+.psb-item {
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 0.15s ease;
+}
+.psb-item-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  gap: 9px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.psb-num-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.psb-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.25;
+}
+.psb-chevron {
+  font-size: 10px;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.psb-item.open .psb-chevron { transform: rotate(180deg); }
+.psb-item-detail {
+  display: none;
+  padding: 0 10px 9px 43px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.psb-item.open .psb-item-detail { display: block; }
+.psb-item-actions {
+  display: none;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.psb-edit-mode .psb-item-actions { display: flex; }
+.psb-act-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+.psb-act-edit { background: #e0f2fe; color: #0369a1; }
+.psb-act-del { background: #fee2e2; color: #dc2626; }
+.psb-loading { text-align: center; padding: 24px 10px; font-size: 12px; color: #64748b; font-weight: 600; }
+
+/* Modal Kelola Item PSB */
+#psb_modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.48);
+  z-index: 10050;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#psb_modal.active, #psb_authModal.active, #psb_confirmModal.active { display: flex; }
+#psb_authModal, #psb_confirmModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.48);
+  z-index: 10060;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.psb-modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.24);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+.psb-modal-card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #0f766e; }
+.psb-modal-card label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin: 10px 0 4px; text-transform: uppercase; }
+.psb-modal-card input, .psb-modal-card textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+.psb-modal-card input:focus, .psb-modal-card textarea:focus { border-color: #0d9488; }
+.psb-modal-btns { display: flex; gap: 8px; margin-top: 16px; }
+.psb-modal-btns button { flex: 1; padding: 10px; border-radius: 9px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; }
+.psb-btn-cancel { background: #e2e8f0; color: #334155; }
+.psb-btn-save { background: #0d9488; color: #fff; }
 
 /* === VIEW: SYARAT PENDAFTARAN === */
 #view-syarat-pendaftaran {
@@ -9655,73 +9813,17 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-syarat-pendaftaran * { box-sizing: border-box; }
 #view-syarat-pendaftaran .sp-wrap { padding: 10px 10px 20px; display: flex; justify-content: center; }
-#view-syarat-pendaftaran .sp-card {
-  width: 100%;
-  max-width: 520px;
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
-}
+#view-syarat-pendaftaran .sp-card { width: 100%; max-width: 520px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(37,99,235,0.08); }
 #view-syarat-pendaftaran .sp-content { padding: 12px; }
-#view-syarat-pendaftaran .sp-list { display: flex; flex-direction: column; gap: 5px; }
-#view-syarat-pendaftaran .sp-item {
-  display: flex;
-  align-items: center;
-  background: #eff6ff;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border-left: 3.5px solid #3b82f6;
-  gap: 9px;
-}
-#view-syarat-pendaftaran .sp-num-box {
-  width: 24px;
-  height: 24px;
-  background: #dbeafe;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1d4ed8;
-  font-size: 11px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-#view-syarat-pendaftaran .sp-text-info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-#view-syarat-pendaftaran .sp-title { font-size: 12.5px; font-weight: 600; color: #1e293b; line-height: 1.25; }
-#view-syarat-pendaftaran .sp-desc { font-size: 11px; color: #2563eb; font-weight: 700; }
-#view-syarat-pendaftaran .sp-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
-#view-syarat-pendaftaran .sp-btn {
-  text-decoration: none;
-  font-size: 11px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
+#view-syarat-pendaftaran .psb-item { background: #eff6ff; border-left: 3.5px solid #3b82f6; }
+#view-syarat-pendaftaran .psb-num-box { background: #dbeafe; color: #1d4ed8; }
+#view-syarat-pendaftaran .psb-item-detail { color: #2563eb; }
+#view-syarat-pendaftaran .sp-actions { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+#view-syarat-pendaftaran .sp-btn { text-decoration: none; font-size: 11px; padding: 3px 9px; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
 #view-syarat-pendaftaran .sp-btn-rules { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
 #view-syarat-pendaftaran .sp-btn-wa { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-#view-syarat-pendaftaran .sp-note {
-  margin: 10px 0 8px;
-  font-size: 11px;
-  color: #d97706;
-  text-align: center;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.35;
-}
-#view-syarat-pendaftaran .sp-contact-box {
-  display: flex;
-  align-items: center;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  padding: 9px 12px;
-  border-radius: 10px;
-  text-decoration: none;
-  margin-bottom: 6px;
-}
+#view-syarat-pendaftaran .sp-note { margin: 10px 0 8px; font-size: 11px; color: #d97706; text-align: center; font-style: italic; font-weight: 500; line-height: 1.35; }
+#view-syarat-pendaftaran .sp-contact-box { display: flex; align-items: center; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 9px 12px; border-radius: 10px; text-decoration: none; margin-bottom: 6px; }
 #view-syarat-pendaftaran .sp-wa-icon { font-size: 1.65rem; color: #25d366; margin-right: 10px; }
 #view-syarat-pendaftaran .sp-contact-info { display: flex; flex-direction: column; }
 #view-syarat-pendaftaran .sp-contact-title { font-size: 9.5px; color: #166534; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
@@ -9729,7 +9831,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-syarat-pendaftaran .sp-contact-number { font-size: 11px; color: #166534; font-weight: 600; margin-top: 1px; }
 #view-syarat-pendaftaran .sp-footer { text-align: center; font-size: 10px; color: #64748b; padding-top: 7px; border-top: 1px dashed #cbd5e1; margin-top: 5px; }
 
-/* === VIEW: PERLENGKAPAN PUTRA (LIST ANGKA COMPACT) === */
+/* === VIEW: PERLENGKAPAN PUTRA === */
 #view-perlengkapan-putra {
   background: #f0f4f4;
   min-height: 100vh;
@@ -9738,61 +9840,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-perlengkapan-putra * { box-sizing: border-box; }
 #view-perlengkapan-putra .ppu-wrap { padding: 10px 10px 20px; display: flex; justify-content: center; }
-#view-perlengkapan-putra .ppu-card {
-  width: 100%;
-  max-width: 520px;
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-}
+#view-perlengkapan-putra .ppu-card { width: 100%; max-width: 520px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
 #view-perlengkapan-putra .ppu-content { padding: 12px; }
-#view-perlengkapan-putra .ppu-list { display: flex; flex-direction: column; gap: 5px; }
-#view-perlengkapan-putra .ppu-item {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  background: #f4fbfb;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border-left: 3.5px solid #20b2aa;
-  gap: 9px;
-}
-#view-perlengkapan-putra .ppu-num-box {
-  width: 24px;
-  height: 24px;
-  background: #ccfbf1;
-  border-radius: 6px;
-  color: #0f766e;
-  font-size: 11px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-#view-perlengkapan-putra .ppu-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; }
-#view-perlengkapan-putra .ppu-label { font-size: 12.5px; font-weight: 600; color: #1e293b; line-height: 1.25; }
-#view-perlengkapan-putra .ppu-qty { font-size: 11px; color: #0f766e; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
-#view-perlengkapan-putra .ppu-note {
-  text-align: center;
-  font-size: 11px;
-  color: #d97706;
-  font-style: italic;
-  margin: 10px 0 8px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-#view-perlengkapan-putra .ppu-contact-box {
-  display: flex;
-  align-items: center;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  padding: 9px 12px;
-  border-radius: 10px;
-  text-decoration: none;
-  margin-bottom: 5px;
-}
+#view-perlengkapan-putra .psb-item { background: #f4fbfb; border-left: 3.5px solid #20b2aa; }
+#view-perlengkapan-putra .psb-num-box { background: #ccfbf1; color: #0f766e; }
+#view-perlengkapan-putra .psb-item-detail { color: #0f766e; }
+#view-perlengkapan-putra .ppu-note { text-align: center; font-size: 11px; color: #d97706; font-style: italic; margin: 10px 0 8px; font-weight: 500; line-height: 1.35; }
+#view-perlengkapan-putra .ppu-contact-box { display: flex; align-items: center; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 9px 12px; border-radius: 10px; text-decoration: none; margin-bottom: 5px; }
 #view-perlengkapan-putra .ppu-wa-icon { font-size: 1.65rem; color: #25d366; margin-right: 10px; }
 #view-perlengkapan-putra .ppu-contact-info { display: flex; flex-direction: column; }
 #view-perlengkapan-putra .ppu-contact-title { font-size: 9.5px; color: #166534; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
@@ -9800,7 +9854,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-perlengkapan-putra .ppu-contact-number { font-size: 11px; color: #166534; font-weight: 600; margin-top: 1px; }
 #view-perlengkapan-putra .ppu-footer { text-align: center; font-size: 10px; color: #64748b; padding-top: 7px; border-top: 1px dashed #cbd5e1; margin-top: 5px; }
 
-/* === VIEW: PERLENGKAPAN PUTRI (LIST ANGKA COMPACT) === */
+/* === VIEW: PERLENGKAPAN PUTRI === */
 #view-perlengkapan-putri {
   background: #fcf4f6;
   min-height: 100vh;
@@ -9809,65 +9863,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-perlengkapan-putri * { box-sizing: border-box; }
 #view-perlengkapan-putri .ppi-wrap { padding: 10px 10px 20px; display: flex; justify-content: center; }
-#view-perlengkapan-putri .ppi-card {
-  width: 100%;
-  max-width: 520px;
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(216, 27, 96, 0.08);
-}
+#view-perlengkapan-putri .ppi-card { width: 100%; max-width: 520px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(216,27,96,0.08); }
 #view-perlengkapan-putri .ppi-content { padding: 12px; }
-#view-perlengkapan-putri .ppi-list { display: flex; flex-direction: column; gap: 5px; }
-#view-perlengkapan-putri .ppi-item {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  background: #fff5f8;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border-left: 3.5px solid #ec4899;
-  gap: 9px;
-}
-#view-perlengkapan-putri .ppi-num-box {
-  width: 24px;
-  height: 24px;
-  background: #fce7f3;
-  border-radius: 6px;
-  color: #be185d;
-  font-size: 11px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-#view-perlengkapan-putri .ppi-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; }
-#view-perlengkapan-putri .ppi-label { font-size: 12.5px; font-weight: 600; color: #1e293b; line-height: 1.25; }
-#view-perlengkapan-putri .ppi-qty { font-size: 11px; color: #be185d; font-weight: 700; text-align: right; flex-shrink: 0; max-width: 48%; line-height: 1.2; }
-#view-perlengkapan-putri .ppi-note {
-  text-align: center;
-  font-size: 11px;
-  color: #d97706;
-  font-style: italic;
-  margin: 10px 0 8px;
-  font-weight: 500;
-  line-height: 1.35;
-  background: #fffdf5;
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px dashed #fcd34d;
-}
-#view-perlengkapan-putri .ppi-contact-box {
-  display: flex;
-  align-items: center;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  padding: 9px 12px;
-  border-radius: 10px;
-  text-decoration: none;
-  margin-bottom: 5px;
-}
+#view-perlengkapan-putri .psb-item { background: #fff5f8; border-left: 3.5px solid #ec4899; }
+#view-perlengkapan-putri .psb-num-box { background: #fce7f3; color: #be185d; }
+#view-perlengkapan-putri .psb-item-detail { color: #be185d; }
+#view-perlengkapan-putri .ppi-note { text-align: center; font-size: 11px; color: #d97706; font-style: italic; margin: 10px 0 8px; font-weight: 500; line-height: 1.35; background: #fffdf5; padding: 8px; border-radius: 8px; border: 1px dashed #fcd34d; }
+#view-perlengkapan-putri .ppi-contact-box { display: flex; align-items: center; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 9px 12px; border-radius: 10px; text-decoration: none; margin-bottom: 5px; }
 #view-perlengkapan-putri .ppi-wa-icon { font-size: 1.65rem; color: #25d366; margin-right: 10px; }
 #view-perlengkapan-putri .ppi-contact-info { display: flex; flex-direction: column; }
 #view-perlengkapan-putri .ppi-contact-title { font-size: 9.5px; color: #166534; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
@@ -15735,34 +15737,23 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putra', event)">Putra</button>
           <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putri', event)">Putri</button>
         </div>
-        <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('syarat')">
-          <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Syarat ke WhatsApp
+        <div class="psb-top-actions">
+          <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('syarat')">
+            <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Kirim ke WA
+          </button>
+          <button type="button" class="psb-manage-btn" data-psb-manage="syarat" onclick="psb_toggleManageMode('syarat')">
+            <i class="fa-solid fa-pen-to-square"></i> Kelola
+          </button>
+        </div>
+        <button type="button" class="psb-add-btn" onclick="psb_openModal('syarat')">
+          <i class="fa-solid fa-plus"></i> Tambah Syarat Baru
         </button>
 
-        <div class="sp-list">
-          <div class="sp-item"><div class="sp-num-box">1</div><div class="sp-text-info"><span class="sp-title">Mengisi Form Daftar Online</span><span class="sp-desc">Wajib Diisi</span></div></div>
-          <div class="sp-item"><div class="sp-num-box">2</div><div class="sp-text-info"><span class="sp-title">Fotocopy Akta Kelahiran</span><span class="sp-desc">5 Lembar</span></div></div>
-          <div class="sp-item"><div class="sp-num-box">3</div><div class="sp-text-info"><span class="sp-title">Fotocopy Kartu Keluarga</span><span class="sp-desc">5 Lembar</span></div></div>
-          <div class="sp-item"><div class="sp-num-box">4</div><div class="sp-text-info"><span class="sp-title">Surat Keterangan Lulus (Asli)</span><span class="sp-desc">2 Lembar</span></div></div>
-          <div class="sp-item"><div class="sp-num-box">5</div><div class="sp-text-info"><span class="sp-title">Fotocopy KTP Kedua Orang Tua</span><span class="sp-desc">5 Lembar</span></div></div>
-          <div class="sp-item"><div class="sp-num-box">6</div><div class="sp-text-info"><span class="sp-title">Pas Photo Hitam Putih</span><span class="sp-desc">5 Lembar</span></div></div>
-          <div class="sp-item">
-            <div class="sp-num-box">7</div>
-            <div class="sp-text-info">
-              <span class="sp-title">Kirim Rekaman Video QS. Maryam: 1-4</span>
-              <div class="sp-actions">
-                <a href="https://6a3fb65282224c3a038fb44e--frolicking-fairy-cb14c3.netlify.app/" target="_blank" class="sp-btn sp-btn-rules">
-                  <i class="fa-solid fa-circle-info"></i> Ketentuan
-                </a>
-                <a href="https://wa.me/6285270455277" target="_blank" class="sp-btn sp-btn-wa">
-                  <i class="fa-brands fa-whatsapp"></i> Kirim WA
-                </a>
-              </div>
-            </div>
-          </div>
+        <div id="psb_list_syarat" class="psb-list">
+          <div class="psb-loading">Memuat data dari Firebase...</div>
         </div>
 
-        <p class="sp-note">* Pastikan semua dokumen bersih dan jelas saat dikumpulkan. Klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
+        <p class="sp-note">* Klik salah satu poin untuk melihat keterangan. Pastikan semua dokumen bersih dan jelas saat dikumpulkan.</p>
         <a href="https://wa.me/6281362342154" target="_blank" class="sp-contact-box">
           <i class="fa-brands fa-whatsapp sp-wa-icon"></i>
           <div class="sp-contact-info">
@@ -15792,31 +15783,23 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <button type="button" class="psb-qbtn active-teal" onclick="switchMainView('perlengkapan-putra', event)">Putra</button>
           <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putri', event)">Putri</button>
         </div>
-        <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('putra')">
-          <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Daftar Putra ke WhatsApp
+        <div class="psb-top-actions">
+          <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('putra')">
+            <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Kirim ke WA
+          </button>
+          <button type="button" class="psb-manage-btn" data-psb-manage="putra" onclick="psb_toggleManageMode('putra')">
+            <i class="fa-solid fa-pen-to-square"></i> Kelola
+          </button>
+        </div>
+        <button type="button" class="psb-add-btn" onclick="psb_openModal('putra')">
+          <i class="fa-solid fa-plus"></i> Tambah Perlengkapan Putra
         </button>
 
-        <div class="ppu-list">
-          <div class="ppu-item"><div class="ppu-num-box">1</div><div class="ppu-info"><span class="ppu-label">Celana Panjang Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">2</div><div class="ppu-info"><span class="ppu-label">Celana Training</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">3</div><div class="ppu-info"><span class="ppu-label">Peci Hitam Nasional Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">4</div><div class="ppu-info"><span class="ppu-label">Baju Kaos Harian</span><span class="ppu-qty">2 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">5</div><div class="ppu-info"><span class="ppu-label">Kaos Olahraga</span><span class="ppu-qty">2 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">6</div><div class="ppu-info"><span class="ppu-label">Baju Koko/Shalat</span><span class="ppu-qty">2 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">7</div><div class="ppu-info"><span class="ppu-label">Jubah Putih</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">8</div><div class="ppu-info"><span class="ppu-label">Sepatu Hitam</span><span class="ppu-qty">1 Pasang</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">9</div><div class="ppu-info"><span class="ppu-label">Kaos Kaki Putih</span><span class="ppu-qty">2 Pasang</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">10</div><div class="ppu-info"><span class="ppu-label">Potong Kuku</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">11</div><div class="ppu-info"><span class="ppu-label">Sarung Hitam Polos</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">12</div><div class="ppu-info"><span class="ppu-label">Handuk Mandi</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">13</div><div class="ppu-info"><span class="ppu-label">Celana Hitam Polos Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">14</div><div class="ppu-info"><span class="ppu-label">Baju Putih SMP/SMA Lengan Panjang</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">15</div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Biru Dongker SMP</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">16</div><div class="ppu-info"><span class="ppu-label">Celana Sekolah, Abu-Abu SMA</span><span class="ppu-qty">1 Pcs</span></div></div>
-          <div class="ppu-item"><div class="ppu-num-box">17</div><div class="ppu-info"><span class="ppu-label">Mushaf Al Qur`an Utsmani</span><span class="ppu-qty">1 Pcs</span></div></div>
+        <div id="psb_list_putra" class="psb-list">
+          <div class="psb-loading">Memuat data dari Firebase...</div>
         </div>
 
-        <p class="ppu-note">* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok, contoh: bajunya diberi nama menggunakan spidol di bagian dalam atau luarnya. Silakan klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
+        <p class="ppu-note">* Klik salah satu poin untuk melihat jumlah/keterangan. Harap tulis nama pada setiap perlengkapan sebelum masuk pondok.</p>
         <a href="https://wa.me/6281212622716" target="_blank" class="ppu-contact-box">
           <i class="fa-brands fa-whatsapp ppu-wa-icon"></i>
           <div class="ppu-contact-info">
@@ -15846,46 +15829,23 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <button type="button" class="psb-qbtn" onclick="switchMainView('perlengkapan-putra', event)">Putra</button>
           <button type="button" class="psb-qbtn active-pink" onclick="switchMainView('perlengkapan-putri', event)">Putri</button>
         </div>
-        <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('putri')">
-          <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Daftar Putri ke WhatsApp
+        <div class="psb-top-actions">
+          <button type="button" class="psb-wa-share-btn" onclick="psb_kirimWA('putri')">
+            <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Kirim ke WA
+          </button>
+          <button type="button" class="psb-manage-btn" data-psb-manage="putri" onclick="psb_toggleManageMode('putri')">
+            <i class="fa-solid fa-pen-to-square"></i> Kelola
+          </button>
+        </div>
+        <button type="button" class="psb-add-btn" onclick="psb_openModal('putri')">
+          <i class="fa-solid fa-plus"></i> Tambah Perlengkapan Putri
         </button>
 
-        <div class="ppi-list">
-          <div class="ppi-item"><div class="ppi-num-box">1</div><div class="ppi-info"><span class="ppi-label">Gamis &amp; Jilbab</span><span class="ppi-qty">2 Stel bebas</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">2</div><div class="ppi-info"><span class="ppi-label">Gamis Hitam</span><span class="ppi-qty">1 Stel (Jum'at &amp; Sabtu)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">3</div><div class="ppi-info"><span class="ppi-label">Baju Tidur</span><span class="ppi-qty">5 Stel</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">4</div><div class="ppi-info"><span class="ppi-label">Blus Lengan Panjang</span><span class="ppi-qty">2 Pasang</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">5</div><div class="ppi-info"><span class="ppi-label">Baju Putih Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">6</div><div class="ppi-info"><span class="ppi-label">Rok Biru</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">7</div><div class="ppi-info"><span class="ppi-label">Rok Longgar</span><span class="ppi-qty">2 Pasang</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">8</div><div class="ppi-info"><span class="ppi-label">Baju Putih Polos Kurung</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">9</div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Abu-abu</span><span class="ppi-qty">1 Pcs (SMA)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">10</div><div class="ppi-info"><span class="ppi-label">Rok Berbiku Biru Dongker</span><span class="ppi-qty">1 Pcs (SMP)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">11</div><div class="ppi-info"><span class="ppi-label">Khimar</span><span class="ppi-qty">2 Pasang</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">12</div><div class="ppi-info"><span class="ppi-label">Anak Jilbab</span><span class="ppi-qty">3 Pcs (Putih &amp; Hitam)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">13</div><div class="ppi-info"><span class="ppi-label">Ciput &amp; Handsok</span><span class="ppi-qty">1 Pasang</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">14</div><div class="ppi-info"><span class="ppi-label">Jilbab Sehari-hari</span><span class="ppi-qty">2 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">15</div><div class="ppi-info"><span class="ppi-label">Jilbab Bulat Putih</span><span class="ppi-qty">1 Pcs (Sepanjang pergelangan)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">16</div><div class="ppi-info"><span class="ppi-label">Telekung / Mukena</span><span class="ppi-qty">2 Pasang (Putih &amp; Bebas)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">17</div><div class="ppi-info"><span class="ppi-label">Sarung</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">18</div><div class="ppi-info"><span class="ppi-label">Mushaf Al-Qur'an</span><span class="ppi-qty">1 Pcs (Utsmani)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">19</div><div class="ppi-info"><span class="ppi-label">Handuk</span><span class="ppi-qty">2 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">20</div><div class="ppi-info"><span class="ppi-label">Seprei</span><span class="ppi-qty">1 Pasang</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">21</div><div class="ppi-info"><span class="ppi-label">Sarung Bantal</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">22</div><div class="ppi-info"><span class="ppi-label">Sarung Guling</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">23</div><div class="ppi-info"><span class="ppi-label">Selimut</span><span class="ppi-qty">1 Pcs (Ruang ber-AC)</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">24</div><div class="ppi-info"><span class="ppi-label">Kaus Kaki</span><span class="ppi-qty">2 Putih &amp; 2 Coklat</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">25</div><div class="ppi-info"><span class="ppi-label">Sepatu Hitam</span><span class="ppi-qty">1 Pasang</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">26</div><div class="ppi-info"><span class="ppi-label">Potong Kuku</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">27</div><div class="ppi-info"><span class="ppi-label">Sisir</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">28</div><div class="ppi-info"><span class="ppi-label">Pembalut Wanita</span><span class="ppi-qty">Yang Kain</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">29</div><div class="ppi-info"><span class="ppi-label">Botol Minum</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">30</div><div class="ppi-info"><span class="ppi-label">Cangkir</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">31</div><div class="ppi-info"><span class="ppi-label">Piring</span><span class="ppi-qty">1 Pcs</span></div></div>
-          <div class="ppi-item"><div class="ppi-num-box">32</div><div class="ppi-info"><span class="ppi-label">Mangkok</span><span class="ppi-qty">1 Pcs</span></div></div>
+        <div id="psb_list_putri" class="psb-list">
+          <div class="psb-loading">Memuat data dari Firebase...</div>
         </div>
 
-        <p class="ppi-note">* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok, contoh: bajunya diberi nama menggunakan spidol/sticker nama di bagian dalam atau luarnya. Silakan klik No. WA di bawah ini jika ada yang ingin ditanyakan.</p>
+        <p class="ppi-note">* Klik salah satu poin untuk melihat jumlah/keterangan. Harap tulis nama pada setiap perlengkapan sebelum masuk pondok.</p>
         <a href="https://wa.me/6282275526566" target="_blank" class="ppi-contact-box">
           <i class="fa-brands fa-whatsapp ppi-wa-icon"></i>
           <div class="ppi-contact-info">
@@ -15896,6 +15856,55 @@ body.full-page-view #view-monitoring-ujian .wrap {
         </a>
         <div class="ppi-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah/Edit Item PSB -->
+<div id="psb_modal" onclick="if(event.target===this) psb_closeModal()">
+  <div class="psb-modal-card">
+    <h3 id="psb_modalTitle">Tambah Item</h3>
+    <input type="hidden" id="psb_modalJenis">
+    <input type="hidden" id="psb_modalKey">
+    <label for="psb_modalNama">Nama Poin / Perlengkapan</label>
+    <input type="text" id="psb_modalNama" placeholder="Contoh: Gamis Hitam">
+    <label for="psb_modalKet">Keterangan / Jumlah</label>
+    <input type="text" id="psb_modalKet" placeholder="Contoh: 1 Stel (Jum'at & Sabtu)">
+    <div id="psb_modalUrutanGroup">
+      <label for="psb_modalUrutan">Nomor Urut (Sisipkan di Posisi)</label>
+      <input type="number" id="psb_modalUrutan" min="1" placeholder="1">
+    </div>
+    <div class="psb-modal-btns">
+      <button type="button" class="psb-btn-cancel" onclick="psb_closeModal()">Batal</button>
+      <button type="button" class="psb-btn-save" id="psb_modalSaveBtn" onclick="psb_saveItem()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Password Guru untuk Kelola PSB -->
+<div id="psb_authModal" onclick="if(event.target===this) psb_closeAuthModal()">
+  <div class="psb-modal-card">
+    <h3 style="text-align:center;">OTORISASI KEAMANAN</h3>
+    <input type="hidden" id="psb_authJenis">
+    <input type="password" id="psb_authInput" placeholder="Password guru..." onkeydown="if(event.key==='Enter') psb_submitAuth()">
+    <div id="psb_authErr" style="color:#dc2626;font-size:11.5px;font-weight:700;margin-top:6px;display:none;"></div>
+    <div class="psb-modal-btns">
+      <button type="button" class="psb-btn-cancel" onclick="psb_closeAuthModal()">Batal</button>
+      <button type="button" class="psb-btn-save" id="psb_authBtn" onclick="psb_submitAuth()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus PSB -->
+<div id="psb_confirmModal" onclick="if(event.target===this) psb_closeConfirmModal()">
+  <div class="psb-modal-card">
+    <h3>Hapus Item?</h3>
+    <p id="psb_confirmText" style="font-size:13px;color:#334155;margin:0 0 12px;line-height:1.4;"></p>
+    <input type="hidden" id="psb_delJenis">
+    <input type="hidden" id="psb_delKey">
+    <div class="psb-modal-btns">
+      <button type="button" class="psb-btn-cancel" onclick="psb_closeConfirmModal()">Batal</button>
+      <button type="button" class="psb-btn-save" id="psb_delBtn" style="background:#dc2626;" onclick="psb_confirmDelete()">Hapus</button>
     </div>
   </div>
 </div>
@@ -18511,6 +18520,12 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initHasilWaliSantriView();
         } else if (viewName === 'password-asesmen') {
             initPasswordAsesmenView();
+        } else if (viewName === 'syarat-pendaftaran') {
+            initPsbListView('syarat');
+        } else if (viewName === 'perlengkapan-putra') {
+            initPsbListView('putra');
+        } else if (viewName === 'perlengkapan-putri') {
+            initPsbListView('putri');
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -31162,107 +31177,338 @@ async function initHasilWaliSantriView() {
   });
 }
 
-function psb_kirimWA(jenis) {
-  let pesan = '';
-  if (jenis === 'syarat') {
-    pesan = [
-      '*SYARAT PENDAFTARAN SANTRI BARU*',
-      '*Pondok Pesantren Ibnul Jauzy Langkat*',
-      'TP. 2026/2027',
-      '',
-      '1. Mengisi Form Daftar Online — Wajib Diisi',
-      '2. Fotocopy Akta Kelahiran — 5 Lembar',
-      '3. Fotocopy Kartu Keluarga — 5 Lembar',
-      '4. Surat Keterangan Lulus (Asli) — 2 Lembar',
-      '5. Fotocopy KTP Kedua Orang Tua — 5 Lembar',
-      '6. Pas Photo Hitam Putih — 5 Lembar',
-      '7. Kirim Rekaman Video QS. Maryam: 1-4 (Kirim ke WA 0852-7045-5277)',
-      '   Ketentuan video: https://6a3fb65282224c3a038fb44e--frolicking-fairy-cb14c3.netlify.app/',
-      '',
-      '*Catatan:* Pastikan semua dokumen bersih dan jelas saat dikumpulkan.',
-      '',
-      '*Narahubung (Kepala Sekolah SMP-IT):*',
-      'Ust. Sabta Bukhari Muslim, S.Pd.I',
-      'WA: 0813-6234-2154'
-    ].join('\n');
-  } else if (jenis === 'putra') {
-    pesan = [
-      '*PERLENGKAPAN SANTRI PUTRA*',
-      '*Pondok Pesantren Ibnul Jauzy Langkat*',
-      'TP. 2026/2027',
-      '',
-      '1. Celana Panjang Harian — 2 Pcs',
-      '2. Celana Training — 1 Pcs',
-      '3. Peci Hitam Nasional Polos — 1 Pcs',
-      '4. Baju Kaos Harian — 2 Pcs',
-      '5. Kaos Olahraga — 2 Pcs',
-      '6. Baju Koko/Shalat — 2 Pcs',
-      '7. Jubah Putih — 1 Pcs',
-      '8. Sepatu Hitam — 1 Pasang',
-      '9. Kaos Kaki Putih — 2 Pasang',
-      '10. Potong Kuku — 1 Pcs',
-      '11. Sarung Hitam Polos — 1 Pcs',
-      '12. Handuk Mandi — 1 Pcs',
-      '13. Celana Hitam Polos Panjang — 1 Pcs',
-      '14. Baju Putih SMP/SMA Lengan Panjang — 1 Pcs',
-      '15. Celana Sekolah, Biru Dongker SMP — 1 Pcs',
-      '16. Celana Sekolah, Abu-Abu SMA — 1 Pcs',
-      '17. Mushaf Al Qur`an Utsmani — 1 Pcs',
-      '',
-      '*Catatan:* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok.',
-      '',
-      '*Narahubung (Kepala Pengasuh Putra):*',
-      'Ust. Abdurrahman',
-      'WA: 0812-1262-2716'
-    ].join('\n');
-  } else if (jenis === 'putri') {
-    pesan = [
-      '*PERLENGKAPAN SANTRI PUTRI*',
-      '*Pondok Pesantren Ibnul Jauzy Langkat*',
-      'TP. 2026/2027',
-      '',
-      '1. Gamis & Jilbab — 2 Stel bebas',
-      '2. Gamis Hitam — 1 Stel (Seragam Jum\'at & Sabtu)',
-      '3. Baju Tidur — 5 Stel',
-      '4. Blus Lengan Panjang — 2 Pasang',
-      '5. Baju Putih Biru — 1 Pcs',
-      '6. Rok Biru — 1 Pcs',
-      '7. Rok Longgar — 2 Pasang',
-      '8. Baju Putih Polos Kurung — 1 Pcs',
-      '9. Rok Berbiku Abu-abu — 1 Pcs (SMA)',
-      '10. Rok Berbiku Biru Dongker — 1 Pcs (SMP)',
-      '11. Khimar — 2 Pasang',
-      '12. Anak Jilbab — 3 Pcs (Putih & Hitam)',
-      '13. Ciput & Handsok — 1 Pasang',
-      '14. Jilbab Sehari-hari — 2 Pcs',
-      '15. Jilbab Bulat Putih — 1 Pcs (Sepanjang pergelangan)',
-      '16. Telekung / Mukena — 2 Pasang (Putih & Bebas)',
-      '17. Sarung — 1 Pcs',
-      '18. Mushaf Al-Qur\'an — 1 Pcs (Utsmani)',
-      '19. Handuk — 2 Pcs',
-      '20. Seprei — 1 Pasang',
-      '21. Sarung Bantal — 1 Pcs',
-      '22. Sarung Guling — 1 Pcs',
-      '23. Selimut — 1 Pcs (Ruang ber-AC)',
-      '24. Kaus Kaki — 2 Putih & 2 Coklat',
-      '25. Sepatu Hitam — 1 Pasang',
-      '26. Potong Kuku — 1 Pcs',
-      '27. Sisir — 1 Pcs',
-      '28. Pembalut Wanita — Yang Kain',
-      '29. Botol Minum — 1 Pcs',
-      '30. Cangkir — 1 Pcs',
-      '31. Piring — 1 Pcs',
-      '32. Mangkok — 1 Pcs',
-      '',
-      '*Catatan:* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok.',
-      '',
-      '*Narahubung (Kepala Pengasuh Putri):*',
-      'Usth. Yusmiati',
-      'WA: 0822-7552-6566'
-    ].join('\n');
+const psb_state = {
+  data: { syarat: [], putra: [], putri: [] },
+  loaded: { syarat: false, putra: false, putri: false },
+  editMode: false,
+  staffUnlocked: false
+};
+const PSB_RTDB_BASE = "https://asesmenpsb-default-rtdb.asia-southeast1.firebasedatabase.app/perlengkapan_psb";
+const PSB_STAFF_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json";
+
+function psb_escape(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function initPsbListView(jenis, forceRefresh = false) {
+  const viewMap = {
+    syarat: 'view-syarat-pendaftaran',
+    putra: 'view-perlengkapan-putra',
+    putri: 'view-perlengkapan-putri'
+  };
+  const viewEl = document.getElementById(viewMap[jenis]);
+  if (viewEl) {
+    viewEl.classList.toggle('psb-edit-mode', psb_state.editMode);
   }
-  if (!pesan) return;
-  window.open('https://wa.me/?text=' + encodeURIComponent(pesan), '_blank');
+  document.querySelectorAll('[data-psb-manage]').forEach(btn => {
+    btn.classList.toggle('unlocked', psb_state.editMode);
+    btn.innerHTML = psb_state.editMode
+      ? '<i class="fa-solid fa-check"></i> Selesai'
+      : '<i class="fa-solid fa-pen-to-square"></i> Kelola';
+  });
+
+  if (psb_state.loaded[jenis] && !forceRefresh) {
+    psb_renderList(jenis);
+    return;
+  }
+
+  const listEl = document.getElementById(`psb_list_${jenis}`);
+  if (listEl) listEl.innerHTML = '<div class="psb-loading">Memuat data dari Firebase...</div>';
+
+  try {
+    const resp = await fetch(`${PSB_RTDB_BASE}/${jenis}.json`);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const raw = await resp.json();
+    const arr = [];
+    if (raw && typeof raw === 'object') {
+      Object.entries(raw).forEach(([key, val]) => {
+        if (val && val.nama) {
+          arr.push({ key, ...val, urutan: Number(val.urutan || 999) });
+        }
+      });
+    }
+    arr.sort((a, b) => a.urutan - b.urutan || String(a.nama).localeCompare(String(b.nama)));
+    psb_state.data[jenis] = arr;
+    psb_state.loaded[jenis] = true;
+    psb_renderList(jenis);
+  } catch (err) {
+    if (listEl) listEl.innerHTML = '<div class="psb-loading" style="color:#dc2626;">Gagal memuat data dari Firebase.</div>';
+  }
+}
+
+function psb_renderList(jenis) {
+  const listEl = document.getElementById(`psb_list_${jenis}`);
+  if (!listEl) return;
+  const items = psb_state.data[jenis] || [];
+  if (items.length === 0) {
+    listEl.innerHTML = '<div class="psb-loading">Belum ada data. Silakan klik Kelola untuk menambahkan.</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map((item, idx) => {
+    const ketHtml = psb_escape(item.keterangan || '-');
+    let extraLinks = '';
+    if (item.ketentuan_url || item.wa_url) {
+      extraLinks = '<div class="sp-actions">';
+      if (item.ketentuan_url) {
+        extraLinks += `<a href="${psb_escape(item.ketentuan_url)}" target="_blank" class="sp-btn sp-btn-rules" onclick="event.stopPropagation()"><i class="fa-solid fa-circle-info"></i> Ketentuan</a>`;
+      }
+      if (item.wa_url) {
+        extraLinks += `<a href="${psb_escape(item.wa_url)}" target="_blank" class="sp-btn sp-btn-wa" onclick="event.stopPropagation()"><i class="fa-brands fa-whatsapp"></i> Kirim WA</a>`;
+      }
+      extraLinks += '</div>';
+    }
+    return `
+      <div class="psb-item">
+        <div class="psb-item-row" onclick="this.parentElement.classList.toggle('open')">
+          <div class="psb-num-box">${idx + 1}</div>
+          <div class="psb-item-title">${psb_escape(item.nama)}</div>
+          <div class="psb-item-actions" onclick="event.stopPropagation()">
+            <button type="button" class="psb-act-btn psb-act-edit" title="Edit" onclick="psb_openModal('${jenis}', '${psb_escape(item.key)}')"><i class="fa-solid fa-pen"></i></button>
+            <button type="button" class="psb-act-btn psb-act-del" title="Hapus" onclick="psb_deleteItem('${jenis}', '${psb_escape(item.key)}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <i class="fa-solid fa-chevron-down psb-chevron"></i>
+        </div>
+        <div class="psb-item-detail">
+          <div>${ketHtml}</div>
+          ${extraLinks}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function psb_toggleManageMode(jenis) {
+  if (psb_state.editMode) {
+    psb_state.editMode = false;
+    initPsbListView(jenis);
+    return;
+  }
+  if (psb_state.staffUnlocked) {
+    psb_state.editMode = true;
+    initPsbListView(jenis);
+    return;
+  }
+  document.getElementById('psb_authJenis').value = jenis;
+  document.getElementById('psb_authInput').value = '';
+  const errEl = document.getElementById('psb_authErr');
+  errEl.style.display = 'none';
+  errEl.innerText = '';
+  document.getElementById('psb_authModal').classList.add('active');
+  setTimeout(() => document.getElementById('psb_authInput').focus(), 50);
+}
+
+function psb_closeAuthModal() {
+  document.getElementById('psb_authModal').classList.remove('active');
+}
+
+async function psb_submitAuth() {
+  const jenis = document.getElementById('psb_authJenis').value;
+  const inp = document.getElementById('psb_authInput');
+  const errEl = document.getElementById('psb_authErr');
+  const btn = document.getElementById('psb_authBtn');
+  const pass = inp.value.trim();
+
+  if (!pass) {
+    errEl.innerText = 'Masukkan password terlebih dahulu!';
+    errEl.style.display = 'block';
+    inp.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = 'Mengecek...';
+  errEl.style.display = 'none';
+
+  try {
+    const resp = await fetch(PSB_STAFF_URL);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const staffData = await resp.json();
+    let valid = false;
+    if (staffData) {
+      for (const k in staffData) {
+        if (staffData[k] && String(staffData[k].password) === pass) {
+          valid = true;
+          break;
+        }
+      }
+    }
+    if (!valid) {
+      errEl.innerText = 'Password Guru / Kepengasuhan salah!';
+      errEl.style.display = 'block';
+      inp.value = '';
+      inp.focus();
+      return;
+    }
+    psb_state.staffUnlocked = true;
+    psb_state.editMode = true;
+    psb_closeAuthModal();
+    initPsbListView(jenis);
+  } catch (err) {
+    errEl.innerText = 'Gagal memverifikasi password: ' + err.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Masuk';
+  }
+}
+
+function psb_openModal(jenis, key = '') {
+  const modal = document.getElementById('psb_modal');
+  document.getElementById('psb_modalJenis').value = jenis;
+  document.getElementById('psb_modalKey').value = key;
+  const namaInp = document.getElementById('psb_modalNama');
+  const ketInp = document.getElementById('psb_modalKet');
+  const urutInp = document.getElementById('psb_modalUrutan');
+  const urutGroup = document.getElementById('psb_modalUrutanGroup');
+
+  if (key) {
+    const item = (psb_state.data[jenis] || []).find(x => x.key === key);
+    document.getElementById('psb_modalTitle').innerText = 'Edit Item';
+    namaInp.value = item ? (item.nama || '') : '';
+    ketInp.value = item ? (item.keterangan || '') : '';
+    urutGroup.style.display = 'none';
+  } else {
+    const nextPos = (psb_state.data[jenis] || []).length + 1;
+    document.getElementById('psb_modalTitle').innerText = 'Tambah Item Baru';
+    namaInp.value = '';
+    ketInp.value = '';
+    urutInp.max = nextPos;
+    urutInp.value = nextPos;
+    urutGroup.style.display = 'block';
+  }
+  modal.classList.add('active');
+  setTimeout(() => namaInp.focus(), 50);
+}
+
+function psb_closeModal() {
+  document.getElementById('psb_modal').classList.remove('active');
+}
+
+async function psb_saveItem() {
+  const jenis = document.getElementById('psb_modalJenis').value;
+  const key = document.getElementById('psb_modalKey').value;
+  const nama = document.getElementById('psb_modalNama').value.trim();
+  const keterangan = document.getElementById('psb_modalKet').value.trim();
+  const btn = document.getElementById('psb_modalSaveBtn');
+
+  if (!nama) {
+    alert('Nama poin / perlengkapan wajib diisi!');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+  try {
+    const { ref, push, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    if (key) {
+      await update(ref(db, `perlengkapan_psb/${jenis}/${key}`), { nama, keterangan });
+    } else {
+      const items = [...(psb_state.data[jenis] || [])];
+      let targetPos = parseInt(document.getElementById('psb_modalUrutan').value, 10);
+      if (isNaN(targetPos) || targetPos < 1) targetPos = 1;
+      if (targetPos > items.length + 1) targetPos = items.length + 1;
+
+      const newRef = push(ref(db, `perlengkapan_psb/${jenis}`));
+      const newKey = newRef.key;
+      items.splice(targetPos - 1, 0, { key: newKey, nama, keterangan, isNew: true });
+
+      const updates = {};
+      items.forEach((it, idx) => {
+        if (it.isNew) {
+          updates[it.key] = { nama: it.nama, keterangan: it.keterangan, urutan: idx + 1 };
+        } else {
+          updates[`${it.key}/urutan`] = idx + 1;
+        }
+      });
+      await update(ref(db, `perlengkapan_psb/${jenis}`), updates);
+    }
+    psb_closeModal();
+    await initPsbListView(jenis, true);
+  } catch (err) {
+    alert('Gagal menyimpan: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Simpan';
+  }
+}
+
+function psb_deleteItem(jenis, key) {
+  const item = (psb_state.data[jenis] || []).find(x => x.key === key);
+  const label = item ? item.nama : 'item ini';
+  document.getElementById('psb_delJenis').value = jenis;
+  document.getElementById('psb_delKey').value = key;
+  document.getElementById('psb_confirmText').innerText = `Yakin ingin menghapus "${label}"?`;
+  document.getElementById('psb_confirmModal').classList.add('active');
+}
+
+function psb_closeConfirmModal() {
+  document.getElementById('psb_confirmModal').classList.remove('active');
+}
+
+async function psb_confirmDelete() {
+  const jenis = document.getElementById('psb_delJenis').value;
+  const key = document.getElementById('psb_delKey').value;
+  const btn = document.getElementById('psb_delBtn');
+  btn.disabled = true;
+  btn.innerText = 'Menghapus...';
+  try {
+    const { ref, remove, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    await remove(ref(db, `perlengkapan_psb/${jenis}/${key}`));
+
+    const remaining = (psb_state.data[jenis] || []).filter(x => x.key !== key);
+    if (remaining.length > 0) {
+      const updates = {};
+      remaining.forEach((it, idx) => {
+        updates[`${it.key}/urutan`] = idx + 1;
+      });
+      await update(ref(db, `perlengkapan_psb/${jenis}`), updates);
+    }
+
+    psb_closeConfirmModal();
+    await initPsbListView(jenis, true);
+  } catch (err) {
+    alert('Gagal menghapus: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Hapus';
+  }
+}
+
+async function psb_kirimWA(jenis) {
+  if (!psb_state.loaded[jenis]) {
+    await initPsbListView(jenis, true);
+  }
+  const items = psb_state.data[jenis] || [];
+  const meta = {
+    syarat: {
+      judul: '*SYARAT PENDAFTARAN SANTRI BARU*',
+      catatan: '*Catatan:* Pastikan semua dokumen bersih dan jelas saat dikumpulkan.',
+      kontak: '*Narahubung (Kepala Sekolah SMP-IT):*\nUst. Sabta Bukhari Muslim, S.Pd.I\nWA: 0813-6234-2154'
+    },
+    putra: {
+      judul: '*PERLENGKAPAN SANTRI PUTRA*',
+      catatan: '*Catatan:* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok.',
+      kontak: '*Narahubung (Kepala Pengasuh Putra):*\nUst. Abdurrahman\nWA: 0812-1262-2716'
+    },
+    putri: {
+      judul: '*PERLENGKAPAN SANTRI PUTRI*',
+      catatan: '*Catatan:* Harap tulis nama pada setiap perlengkapan masing-masing sebelum masuk pondok.',
+      kontak: '*Narahubung (Kepala Pengasuh Putri):*\nUsth. Yusmiati\nWA: 0822-7552-6566'
+    }
+  }[jenis];
+  if (!meta) return;
+
+  const lines = [meta.judul, '*Pondok Pesantren Ibnul Jauzy Langkat*', 'TP. 2026/2027', ''];
+  items.forEach((it, idx) => {
+    const ket = it.keterangan ? ` — ${it.keterangan}` : '';
+    lines.push(`${idx + 1}. ${it.nama}${ket}`);
+    if (it.ketentuan_url) lines.push(`   Ketentuan: ${it.ketentuan_url}`);
+  });
+  lines.push('', meta.catatan, '', meta.kontak);
+  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
 }
 
 function cu_calculateAge() {
