@@ -10160,8 +10160,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 
 /* ==================== SOAL DASAR SMP & SMA (INTERNAL SPA) ==================== */
-#view-soal-dasar-smp,
-#view-soal-dasar-sma,
 #view-soal-dasar-islam,
 #view-soal-mtk-smp,
 #view-soal-mtk-sma,
@@ -10793,6 +10791,314 @@ body.full-page-view #view-monitoring-ujian .wrap {
   color: #64748b;
   font-weight: 600;
   border: 1px dashed #cbd5e1;
+}
+
+
+/* ==================== KST INTERNAL SPA VIEWS ==================== */
+#view-absensi-kst,
+#view-input-setoran-harian,
+#view-input-setoran-tasmi,
+#view-input-tilawah-ramadhan,
+#view-nilai-ujian-tahfizh {
+  background: #f2f7f6;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.kstf-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 12px 28px;
+}
+
+.kstf-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.kstf-card-teal {
+  border-top: 6px solid #008080;
+}
+
+.kstf-card-gold {
+  border: 2px solid #d4af37;
+}
+
+.kstf-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f766e;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.kstf-sub {
+  text-align: center;
+  font-size: 12px;
+  color: #b45309;
+  font-style: italic;
+  margin: -8px 0 16px;
+  font-weight: 600;
+}
+
+.kstf-banner {
+  text-align: center;
+  background: linear-gradient(90deg, #00a976, #12dab8);
+  color: #ffffff;
+  padding: 11px 12px;
+  border-radius: 11px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.kstf-field {
+  margin-bottom: 12px;
+}
+
+.kstf-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 5px;
+}
+
+.kstf-field input,
+.kstf-field select,
+.kstf-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 11px;
+  border-radius: 9px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  outline: none;
+}
+
+.kstf-field input:focus,
+.kstf-field select:focus,
+.kstf-field textarea:focus {
+  border-color: #0d9488;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.kstf-field input[readonly],
+.kstf-field input:disabled,
+.kstf-field select:disabled {
+  background: #e2e8f0;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.kstf-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.kstf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.kstf-grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+
+.kstf-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.kstf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.kstf-table th,
+.kstf-table td {
+  padding: 7px 5px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+.kstf-table th {
+  background: #039e72;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.kstf-table td.kstf-name {
+  text-align: left;
+  font-weight: 600;
+  color: #1e293b;
+  padding-left: 8px;
+}
+
+.kstf-ket {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.kstf-ket h4 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: #166534;
+  text-align: center;
+}
+
+.kstf-ket ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kstf-ket li::before {
+  content: "✅ ";
+}
+
+.kstf-btn-row {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.kstf-btn {
+  flex: 1;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  cursor: pointer;
+  background: #039e72;
+  box-shadow: 0 3px 10px rgba(3, 158, 114, 0.22);
+}
+
+.kstf-btn-blue { background: #2563eb; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2); }
+.kstf-btn-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
+.kstf-btn-gray { background: #e2e8f0; color: #334155; box-shadow: none; }
+.kstf-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.kstf-notif {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  display: none;
+  line-height: 1.5;
+}
+
+.kstf-notif.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.kstf-notif.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.kstf-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #d4af37, transparent);
+  margin: 22px 0 18px;
+  position: relative;
+}
+
+.kstf-divider::after {
+  content: "✨ Detail Tilawah ✨";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b45309;
+  white-space: nowrap;
+}
+
+.kstf-hidden { display: none !important; }
+
+.kstf-modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  align-items: center;
+  justify-content: center;
+  z-index: 10060;
+  padding: 16px;
+}
+
+.kstf-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 16px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.kstf-modal-box h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.kstf-modal-box p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.kstf-modal-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.kstf-modal-box input:focus {
+  border-color: #0d9488;
+}
+
+.kstf-modal-err {
+  color: #dc2626;
+  font-size: 11.5px;
+  font-weight: 700;
+  min-height: 16px;
+  margin-bottom: 8px;
 }
 
 </style>
@@ -13453,27 +13759,27 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <div id="view-kst" class="spa-view">
     <div class="kst-wrapper">
 <div class="menu-grid">
-    <div class="menu-item" onclick="window.open('https://6b0ef6ea898cdd2358aafdf7--dazzling-fairy-500432.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('absensi-kst', event)">
       <i class="fa-solid fa-user-check" style="color: #ff9800;"></i>
       <span>Absen KST</span>
     </div>
 
-    <div class="menu-item" onclick="window.open('https://6b0ef7982e2a4c01c9caca2e--cute-puffpuff-5d2e43.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('input-setoran-harian', event)">
       <i class="fa-solid fa-book-quran" style="color: #ff9800;"></i>
       <span>Setoran Harian</span>
     </div>
 
-    <div class="menu-item" onclick="window.open('https://6b0ef897c449df2e5250a49e--poetic-duckanoo-248430.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('input-setoran-tasmi', event)">
       <i class="fa-solid fa-microphone-lines"></i>
       <span>Setoran Tasmi'</span>
     </div>
 
-    <div class="menu-item" onclick="window.open('https://6b0ef8f6587e8baba31d08c4--glowing-gingersnap-914701.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('input-tilawah-ramadhan', event)">
       <i class="fa-solid fa-moon"></i>
       <span>Tilawah Ramadhan</span>
     </div>
 
-    <div class="menu-item" onclick="window.open('https://6b19f314b9cb5746bc9e9d26--polite-semifreddo-e6e7aa.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('nilai-ujian-tahfizh', event)">
       <i class="fa-solid fa-file-pen"></i>
       <span>Nilai Ujian Tahfizh</span>
     </div>
@@ -16824,12 +17130,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: MENU SOAL DASAR SMP ==================== -->
 <div id="view-soal-dasar-smp" class="spa-view">
-  <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SOAL SMP | IBNUL JAUZY</span>
-    <span style="width:68px;"></span>
-  </div>
-  <div class="sd-wrap">
+  <div class="daftar-wrapper">
     <div class="sd-menu-grid">
       <div class="sd-menu-item" onclick="sd_openPopup('soaldsr_smp', 'soal-dasar-smp')">
         <span class="icon-3d" aria-hidden="true">
@@ -16914,12 +17215,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: MENU SOAL DASAR SMA ==================== -->
 <div id="view-soal-dasar-sma" class="spa-view">
-  <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SOAL SMA | IBNUL JAUZY</span>
-    <span style="width:68px;"></span>
-  </div>
-  <div class="sd-wrap">
+  <div class="daftar-wrapper">
     <div class="sd-menu-grid">
       <div class="sd-menu-item" onclick="sd_openPopup('soaldsr_sma', 'soal-dasar-sma')">
         <span class="icon-3d" aria-hidden="true">
@@ -17203,6 +17499,369 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <div class="hsd-empty">Memuat data nilai dari Firebase...</div>
     </div>
     <div class="sd-footer-note">&copy; 2026 Pondok Pesantren Ibnul Jauzy</div>
+  </div>
+</div>
+
+
+<!-- ==================== VIEW: ABSENSI KST ==================== -->
+<div id="view-absensi-kst" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ABSENSI KST</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="kstf-wrap">
+    <div class="kstf-card">
+      <div class="kstf-banner">Absensi Kegiatan Setoran Tahfizh</div>
+      <form id="akst_form">
+        <div class="kstf-field">
+          <label>Tanggal:</label>
+          <div class="kstf-grid-3">
+            <select id="akst_hari" required></select>
+            <select id="akst_bulan" required></select>
+            <select id="akst_tahun" required></select>
+          </div>
+        </div>
+        <div class="kstf-field">
+          <label for="akst_ustadz">Ustadz/Ustadzah Pembimbing:</label>
+          <select id="akst_ustadz" required onchange="akst_tampilkanSantri()">
+            <option value="">Memuat Data Halaqoh...</option>
+          </select>
+        </div>
+        <div id="akst_daftarSantri" class="kstf-table-wrap"></div>
+        <div class="kstf-ket">
+          <h4>Keterangan Kode Absensi:</h4>
+          <ul>
+            <li><b>S1</b> = Sakit, berobat di pondok</li>
+            <li><b>S2</b> = Sakit, pulang berobat</li>
+            <li><b>I1</b> = Izin, masih di pondok</li>
+            <li><b>I2</b> = Izin, pulang ada keperluan</li>
+            <li><b>A</b> = Tanpa keterangan</li>
+          </ul>
+        </div>
+        <div class="kstf-btn-row">
+          <button type="submit" id="akst_btnSubmit" class="kstf-btn">Simpan Absensi</button>
+          <button type="button" class="kstf-btn kstf-btn-blue" onclick="switchMainView('rekap-absen-halaqoh', event)">Tampilkan Rekap</button>
+        </div>
+        <div id="akst_notif" class="kstf-notif"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SETORAN HARIAN ==================== -->
+<div id="view-input-setoran-harian" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN HARIAN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="kstf-wrap" style="max-width:540px;">
+    <div class="kstf-card kstf-card-teal">
+      <h2 class="kstf-title">FORM SETORAN TAHFIZH</h2>
+      <form id="ish_form">
+        <div class="kstf-grid-2">
+          <div class="kstf-field">
+            <label for="ish_jenisSetoran">Jenis Setoran</label>
+            <select id="ish_jenisSetoran">
+              <option value="">. . .</option>
+              <option>Ziyadah</option>
+              <option>Muroja'ah</option>
+              <option>Qiro`ah</option>
+              <option>Tahsin</option>
+              <option>Iqro`-1</option>
+              <option>Iqro`-2</option>
+              <option>Iqro`-3</option>
+              <option>Iqro`-4</option>
+              <option>Iqro`-5</option>
+              <option>Iqro`-6</option>
+            </select>
+          </div>
+          <div class="kstf-field">
+            <label for="ish_ustadz">Nama Muhafizh/ah</label>
+            <select id="ish_ustadz"><option value="">Memuat Nama Ustadz...</option></select>
+          </div>
+        </div>
+        <div class="kstf-field">
+          <label for="ish_namaSantri">Nama Anggota Halaqoh</label>
+          <select id="ish_namaSantri" disabled><option value="">Memuat Data...</option></select>
+        </div>
+        <div class="kstf-grid-2">
+          <div class="kstf-field">
+            <label for="ish_kelas">Kelas</label>
+            <input type="text" id="ish_kelas" disabled placeholder="Otomatis...">
+          </div>
+          <div class="kstf-field">
+            <label for="ish_jenisKelamin">Jenis Kelamin</label>
+            <input type="text" id="ish_jenisKelamin" disabled placeholder="Otomatis...">
+          </div>
+        </div>
+        <div class="kstf-grid-3">
+          <div class="kstf-field">
+            <label for="ish_tanggal" style="text-align:center;">Tanggal</label>
+            <select id="ish_tanggal"></select>
+          </div>
+          <div class="kstf-field">
+            <label for="ish_bulan" style="text-align:center;">Bulan</label>
+            <select id="ish_bulan"></select>
+          </div>
+          <div class="kstf-field">
+            <label for="ish_tahun" style="text-align:center;">Tahun</label>
+            <select id="ish_tahun">
+              <option value="">--Pilih--</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+        </div>
+        <div class="kstf-field" id="ish_wadahNamaSurat">
+          <label for="ish_namaSurat">Nama Surah</label>
+          <select id="ish_namaSurat">
+            <option value="">. . .</option>
+            <optgroup label="Juz 1 - 15">
+              <option>Al-Fatihah</option><option>Al-Baqoroh</option><option>Aali Imran</option><option>An-Nisa</option><option>Al-Maidah</option>
+              <option>Al-An’am</option><option>Al-A’rof</option><option>Al-Anfal</option><option>At-Taubah</option><option>Yunus</option>
+              <option>Hud</option><option>Yusuf</option><option>Ar-Ro’d</option><option>Ibrohim</option><option>Al-Hijr</option>
+            </optgroup>
+            <optgroup label="Juz 26">
+              <option>Al-Ahqof</option><option>Muhammad</option><option>Al-Fath</option><option>Al-Qomar</option><option>Al-Hujurot</option><option>Qof</option><option>Adz-Dzariyat</option>
+            </optgroup>
+            <optgroup label="Juz 27">
+              <option>Adz-Dzariyat</option><option>At-Thur</option><option>An-Najm</option><option>Al-Qomar</option><option>Ar-Rohman</option><option>Al-Waqi’ah</option><option>Al-Hadid</option>
+            </optgroup>
+            <optgroup label="Juz 28">
+              <option>Al-Mujadilah</option><option>Al-Hasyr</option><option>Al-Mumtahanah</option><option>As-Shof</option><option>Al-Jumu’ah</option><option>Al-Munafiqun</option><option>At-Taghobun</option><option>At-Tholaq</option><option>At-Tahrim</option>
+            </optgroup>
+            <optgroup label="Juz 29">
+              <option>Al-Mulk</option><option>Al-Qolam</option><option>Al-Haqqah</option><option>Al-Ma’arij</option><option>Nuh</option><option>Al-Jinn</option><option>Al-Muzzammil</option><option>Al-Mudatsir</option><option>Al-Qiyamah</option><option>Al-Insan</option><option>Al-Mursalat</option>
+            </optgroup>
+            <optgroup label="Juz 30">
+              <option>An-Naba`</option><option>An-Nazi’at</option><option>‘Abasa</option><option>At-Takwir</option><option>Al-Infithor</option><option>Al-Muthoffifin</option><option>Al-Insyiqoq</option><option>Al-Buruj</option><option>Ath-Thoriq</option><option>Al-A’la</option><option>Al-Ghasyiyah</option><option>Al-Fajr</option><option>Al-Balad</option><option>Asy-Syams</option><option>Al-Lail</option><option>Adh-Dhuha</option><option>Asy-Syarh</option><option>At-Tin</option><option>Al-‘Alaq</option><option>Al-Qodr</option><option>Al-Bayyinah</option><option>Az-Zalzalah</option><option>Al-‘Adiyat</option><option>Al-Qori’ah</option><option>At-Takatsur</option><option>Al-‘Ashr</option><option>Al-Humazah</option><option>Al-Fil</option><option>Quraisy</option><option>Al-Ma’un</option><option>Al-Kautsar</option><option>Al-Kafirun</option><option>An-Nashr</option><option>Al-Lahab</option><option>Al-Ikhlas</option><option>Al-Falaq</option><option>An-Nas</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="kstf-grid-2">
+          <div class="kstf-field">
+            <label for="ish_ayatMulai" id="ish_labelMulai">Ayat Mulai</label>
+            <input type="number" inputmode="numeric" id="ish_ayatMulai" placeholder=". . .">
+          </div>
+          <div class="kstf-field">
+            <label for="ish_ayatAkhir" id="ish_labelAkhir">Ayat Akhir</label>
+            <input type="number" inputmode="numeric" id="ish_ayatAkhir" placeholder=". . .">
+          </div>
+        </div>
+        <div class="kstf-field">
+          <label for="ish_nilai">Nilai</label>
+          <select id="ish_nilai"></select>
+        </div>
+        <div class="kstf-btn-row">
+          <button type="submit" id="ish_btnSubmit" class="kstf-btn">Kirim Laporan</button>
+          <button type="button" class="kstf-btn kstf-btn-blue" onclick="document.getElementById('ish_modalNilai').style.display='flex'">Info Nilai</button>
+        </div>
+        <div id="ish_notif" class="kstf-notif"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Info Nilai Setoran Harian -->
+<div id="ish_modalNilai" class="kstf-modal-bg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="kstf-modal-box" style="max-width:440px;text-align:left;">
+    <h3 style="text-align:center;margin-bottom:10px;">Keterangan Penilaian Tahfizh</h3>
+    <table class="kstf-table" style="font-size:12px;">
+      <thead><tr><th>Nilai</th><th>Rentang</th><th>Arti</th><th>Makna Kualitas</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:800;color:#15803d;">A+</td><td>96–100</td><td>Sangat Istimewa</td><td>Sangat memahami materi, hafalan lancar tanpa kesalahan.</td></tr>
+        <tr><td style="font-weight:800;color:#16a34a;">A</td><td>90–95</td><td>Istimewa</td><td>Sangat baik, ada sedikit kekurangan kecil.</td></tr>
+      </tbody>
+    </table>
+    <div class="kstf-btn-row">
+      <button type="button" class="kstf-btn kstf-btn-gray" onclick="document.getElementById('ish_modalNilai').style.display='none'">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SETORAN TASMI' ==================== -->
+<div id="view-input-setoran-tasmi" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN TASMI'</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="kstf-wrap" style="max-width:580px;">
+    <div class="kstf-card kstf-card-teal">
+      <h2 class="kstf-title"><i class="fas fa-quran"></i> FORM INPUT TASMI'</h2>
+      <form id="ist_form">
+        <div class="kstf-field">
+          <label for="ist_nama">Nama Santri</label>
+          <select id="ist_nama" name="nama" required><option value="">Memuat Nama Santri...</option></select>
+        </div>
+        <div class="kstf-grid-2">
+          <div class="kstf-field">
+            <label for="ist_kelas">Kelas</label>
+            <input type="text" id="ist_kelas" name="kelas" readonly placeholder="Terisi otomatis..." required>
+          </div>
+          <div class="kstf-field">
+            <label for="ist_ustadz">Ustadz Pembimbing</label>
+            <select id="ist_ustadz" name="ustadz" required><option value="">Memuat Nama Ustadz...</option></select>
+          </div>
+          <div class="kstf-field">
+            <label for="ist_tanggal">Tanggal</label>
+            <input type="date" id="ist_tanggal" name="tanggal" required>
+          </div>
+          <div class="kstf-field">
+            <label for="ist_nilai">Nilai</label>
+            <select id="ist_nilai" name="nilai" required>
+              <option value="">-- Pilih Nilai --</option>
+              <option>100.A+</option><option>99.A+</option><option>98.A+</option><option>97.A+</option><option>96.A+</option>
+              <option>95.A</option><option>94.A</option><option>93.A</option><option>92.A</option><option>90.A</option>
+              <option>89.B+</option><option>88.B+</option><option>87.B+</option><option>86.B+</option><option>85.B+</option>
+              <option>84.B+</option><option>83.B+</option><option>82.B+</option><option>81.B+</option><option>80.B+</option>
+              <option>79.B</option><option>78.B</option><option>77.B</option><option>76.B</option><option>75.B</option>
+              <option>74.B</option><option>73.B</option><option>72.B</option><option>71.B</option><option>70.B</option>
+              <option>69.C</option><option>68.C</option><option>67.C</option><option>66.C</option><option>65.C</option>
+              <option>30.C</option>
+            </select>
+          </div>
+        </div>
+        <div class="kstf-field">
+          <label for="ist_juzTasmi">Juz yang Ditasmi'</label>
+          <input type="text" id="ist_juzTasmi" name="juzTasmi" placeholder="Contoh: 30 atau 30, 29" required>
+        </div>
+        <button type="submit" id="ist_btnSimpan" class="kstf-btn kstf-btn-teal" style="width:100%;">💾 Simpan Data Tasmi'</button>
+        <div id="ist_notif" class="kstf-notif"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: TILAWAH RAMADHAN ==================== -->
+<div id="view-input-tilawah-ramadhan" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">TILAWAH RAMADHAN</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="kstf-wrap" style="max-width:540px;">
+    <div class="kstf-card kstf-card-gold">
+      <h2 class="kstf-title">🌙 Form Tilawah</h2>
+      <p class="kstf-sub">"Bulan Ramadhan adalah Bulannya Al Qur'an"</p>
+      <form id="itr_form">
+        <div class="kstf-field">
+          <label for="itr_tanggal">📅 Tanggal Input</label>
+          <input type="date" id="itr_tanggal" required>
+        </div>
+        <div class="kstf-field">
+          <label for="itr_namaSantri">👤 Nama Santri</label>
+          <select id="itr_namaSantri" required><option value="">Memuat Nama Santri...</option></select>
+        </div>
+        <div class="kstf-field">
+          <label for="itr_pembimbing">👨‍🏫 Pembimbing</label>
+          <select id="itr_pembimbing" required><option value="">Memuat Nama Pembimbing...</option></select>
+        </div>
+        <div class="kstf-divider"></div>
+        <div class="kstf-grid-2-1">
+          <div class="kstf-field">
+            <label for="itr_mulaiSurah">Surah</label>
+            <select id="itr_mulaiSurah" required></select>
+          </div>
+          <div class="kstf-field">
+            <label for="itr_mulaiAyat">Ayat</label>
+            <input type="number" id="itr_mulaiAyat" min="1" placeholder="..." required>
+          </div>
+        </div>
+        <button type="submit" id="itr_btnSimpan" class="kstf-btn kstf-btn-teal" style="width:100%;border:2px solid #d4af37;">Simpan Setoran</button>
+        <div id="itr_notif" class="kstf-notif"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: NILAI UJIAN TAHFIZH ==================== -->
+<div id="view-nilai-ujian-tahfizh" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">NILAI UJIAN TAHFIZH</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="kstf-wrap" style="max-width:600px;">
+    <div class="kstf-card kstf-card-teal">
+      <h2 class="kstf-title">FORM NILAI UJIAN TAHFIZH</h2>
+      <form id="nut_form">
+        <div class="kstf-field">
+          <label for="nut_namaSantri">Nama Santri:</label>
+          <select id="nut_namaSantri" name="namaSantri" required><option value="">Memuat...</option></select>
+        </div>
+        <div class="kstf-grid-2">
+          <div class="kstf-field">
+            <label for="nut_kelas">Kelas:</label>
+            <input type="text" id="nut_kelas" name="kelas" readonly placeholder="Terisi otomatis..." required>
+          </div>
+          <div class="kstf-field">
+            <label for="nut_kategori">Kategori:</label>
+            <select id="nut_kategori" name="kategori" required>
+              <option value="">-- Pilih --</option>
+              <option value="PH">PH</option>
+              <option value="PTS">PTS</option>
+              <option value="PAS">PAS</option>
+            </select>
+          </div>
+          <div class="kstf-field">
+            <label for="nut_jumlahJuz">Jumlah Juz:</label>
+            <select id="nut_jumlahJuz" name="jumlahJuz" required>
+              <option value="">-- Pilih --</option>
+              <option>0.5 Juz</option>
+              <option>1 Juz</option>
+              <option>2 Juz</option>
+              <option>3 Juz</option>
+              <option>5 Juz</option>
+            </select>
+          </div>
+          <div class="kstf-field">
+            <label for="nut_semester">Semester:</label>
+            <select id="nut_semester" name="semester" required>
+              <option>Ganjil</option>
+              <option>Genap</option>
+            </select>
+          </div>
+        </div>
+        <div class="kstf-field">
+          <label for="nut_penguji">Penguji:</label>
+          <select id="nut_penguji" name="penguji" required><option value="">Memuat...</option></select>
+        </div>
+        <div class="kstf-grid-2">
+          <div class="kstf-field">
+            <label for="nut_tanggal">Tanggal Ujian:</label>
+            <input type="date" id="nut_tanggal" name="tanggal" required>
+          </div>
+          <div class="kstf-field">
+            <label for="nut_nilai">Nilai:</label>
+            <select id="nut_nilai" name="nilai" required><option value="">-- Pilih --</option></select>
+          </div>
+        </div>
+        <div class="kstf-field">
+          <label for="nut_catatan">Catatan:</label>
+          <textarea id="nut_catatan" name="catatan" rows="3" style="resize:vertical;"></textarea>
+        </div>
+        <button type="submit" id="nut_btnSimpan" class="kstf-btn kstf-btn-teal" style="width:100%;">Simpan</button>
+        <div id="nut_notif" class="kstf-notif"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL VERIFIKASI PASSWORD BERSAMA KST ==================== -->
+<div id="kstf_passModal" class="kstf-modal-bg" onclick="if(event.target===this)kstf_closePassModal()">
+  <div class="kstf-modal-box">
+    <h3 id="kstf_passTitle">Verifikasi Keamanan</h3>
+    <p id="kstf_passSubtitle">-</p>
+    <input type="password" id="kstf_passInput" placeholder="Password Ustadz" autocomplete="off">
+    <div id="kstf_passErr" class="kstf-modal-err"></div>
+    <div class="kstf-btn-row" style="margin-top:6px;">
+      <button type="button" class="kstf-btn kstf-btn-gray" onclick="kstf_closePassModal()">Batal</button>
+      <button type="button" class="kstf-btn" id="kstf_passVerifyBtn" onclick="kstf_confirmPassword()">Verifikasi</button>
+    </div>
   </div>
 </div>
 
@@ -19429,7 +20088,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-smp', 'soal-dasar-sma', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -19566,6 +20225,16 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initSoalArabSmaView();
         } else if (viewName === 'hasil-soal-dasar') {
             initHasilSoalDasarView();
+        } else if (viewName === 'absensi-kst') {
+            initAbsensiKstView();
+        } else if (viewName === 'input-setoran-harian') {
+            initInputSetoranHarianView();
+        } else if (viewName === 'input-setoran-tasmi') {
+            initInputSetoranTasmiView();
+        } else if (viewName === 'input-tilawah-ramadhan') {
+            initInputTilawahRamadhanView();
+        } else if (viewName === 'nilai-ujian-tahfizh') {
+            initNilaiUjianTahfizhView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -41638,6 +42307,602 @@ function hsd_render() {
         <div class="hsd-score ${badgeCls}">${r.skor}</div>
       </div>`;
   }).join('');
+}
+</script>
+
+
+<script>
+// ==================== MODUL KST (5 FORM INTERNAL SPA) ====================
+const kstf_fbApps = {};
+async function kstf_getDb(name, config) {
+  if (!kstf_fbApps[name]) {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+    const { getDatabase } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const app = initializeApp(config, "kstf_" + name);
+    kstf_fbApps[name] = getDatabase(app);
+  }
+  return kstf_fbApps[name];
+}
+
+const KSTF_CFG_BIODATA = {
+  apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+  authDomain: "data-guru-santri.firebaseapp.com",
+  databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "data-guru-santri",
+  storageBucket: "data-guru-santri.firebasestorage.app",
+  messagingSenderId: "35617025202",
+  appId: "1:35617025202:web:e81d4a7af282dbf125adab"
+};
+const KSTF_CFG_ABSENSI = {
+  apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
+  authDomain: "absensihalaqoh.firebaseapp.com",
+  projectId: "absensihalaqoh",
+  storageBucket: "absensihalaqoh.firebasestorage.app",
+  messagingSenderId: "998204047007",
+  appId: "1:998204047007:web:242659d6213eac8983ecaa",
+  databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+const KSTF_CFG_SETORAN = {
+  apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
+  authDomain: "data-setoran-hafalan-quran.firebaseapp.com",
+  databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "data-setoran-hafalan-quran",
+  storageBucket: "data-setoran-hafalan-quran.firebasestorage.app",
+  messagingSenderId: "695576793081",
+  appId: "1:695576793081:web:9aaf6212fc1cdad3f2f728"
+};
+const KSTF_CFG_TASMI = {
+  apiKey: "AIzaSyDmUnpTU5FpgMRoHIpeD4zTMJ-xV7Aop74",
+  authDomain: "tasmi-78b21.firebaseapp.com",
+  databaseURL: "https://tasmi-78b21-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "tasmi-78b21",
+  storageBucket: "tasmi-78b21.appspot.com",
+  messagingSenderId: "1011281767957",
+  appId: "1:1011281767957:web:031005b185acba3fb0e81c"
+};
+const KSTF_CFG_TILAWAH = {
+  apiKey: "AIzaSyBmUsSz8I2cJA_gGDLSNxc-QkkaxpS-n2c",
+  authDomain: "inputramadhan.firebaseapp.com",
+  databaseURL: "https://inputramadhan-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "inputramadhan",
+  storageBucket: "inputramadhan.firebasestorage.app",
+  messagingSenderId: "71685908152",
+  appId: "1:71685908152:web:a8c078983e4afea479764d"
+};
+const KSTF_CFG_TAHFIZH = {
+  databaseURL: "https://nilai-ujian-tahfizh-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+
+function kstf_norm(nama = "") {
+  return String(nama).normalize("NFKC").toLocaleLowerCase("id-ID").replace(/_/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ");
+}
+
+function kstf_title(str) {
+  if (!str) return "";
+  let t = String(str).toLocaleLowerCase("id-ID").replace(/\b\w/g, s => s.toUpperCase());
+  if (t.includes("Ja'Far")) t = t.replace("Ja'Far", "Ja'far");
+  return t;
+}
+
+function kstf_todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function kstf_notif(elId, html, isErr = false, ms = 4500) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.className = "kstf-notif " + (isErr ? "err" : "ok");
+  el.innerHTML = html;
+  el.style.display = "block";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.display = "none"; }, ms);
+}
+
+// Modal password bersama
+let kstf_passCallback = null;
+function kstf_openPassModal(title, subtitle, onVerify) {
+  document.getElementById("kstf_passTitle").innerText = title || "Verifikasi Keamanan";
+  document.getElementById("kstf_passSubtitle").innerText = subtitle || "";
+  document.getElementById("kstf_passInput").value = "";
+  document.getElementById("kstf_passErr").innerText = "";
+  kstf_passCallback = onVerify;
+  document.getElementById("kstf_passModal").style.display = "flex";
+  setTimeout(() => document.getElementById("kstf_passInput")?.focus(), 60);
+}
+function kstf_closePassModal() {
+  document.getElementById("kstf_passModal").style.display = "none";
+  document.getElementById("kstf_passInput").value = "";
+  document.getElementById("kstf_passErr").innerText = "";
+  kstf_passCallback = null;
+}
+async function kstf_confirmPassword() {
+  const pwd = document.getElementById("kstf_passInput").value;
+  if (!pwd) {
+    document.getElementById("kstf_passErr").innerText = "Password tidak boleh kosong!";
+    return;
+  }
+  if (typeof kstf_passCallback === "function") {
+    const res = await kstf_passCallback(pwd);
+    if (res === true) {
+      kstf_closePassModal();
+    } else if (typeof res === "string") {
+      document.getElementById("kstf_passErr").innerText = res;
+      document.getElementById("kstf_passInput").select();
+    }
+  }
+}
+document.getElementById("kstf_passInput")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); kstf_confirmPassword(); }
+});
+
+// Cache biodata bersama untuk 5 form KST
+let kstf_biodataCachePromise = null;
+async function kstf_loadBiodata() {
+  if (!kstf_biodataCachePromise) {
+    kstf_biodataCachePromise = (async () => {
+      const { ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const db = await kstf_getDb("biodata", KSTF_CFG_BIODATA);
+      const snap = await get(ref(db, "/"));
+      const root = snap.val() || {};
+      const passMap = new Map();
+      const santriList = [];
+      const ustadzSet = new Set();
+      const halaqohMap = {};
+      const kelasMap = {};
+      const kelaminMap = {};
+
+      if (root.identitas_santri) {
+        Object.values(root.identitas_santri).forEach(s => {
+          if (!s || !s.namaSantri) return;
+          const asli = String(s.namaSantri).trim();
+          const title = kstf_title(asli);
+          let kls = String(s.sekarangKelas || "-").trim();
+          if (asli.toLowerCase() === "h. nauli ara" || title === "H. Nauli Ara") kls = "12";
+          const kel = String(s.kelamin || "-").trim();
+          santriList.push(title);
+          kelasMap[title] = kls;
+          kelasMap[asli] = kls;
+          kelaminMap[title] = kel;
+          const h = String(s.halaqoh || "").trim();
+          if (h && h !== "-") {
+            ustadzSet.add(h);
+            if (!halaqohMap[h]) halaqohMap[h] = [];
+            if (!halaqohMap[h].includes(title)) halaqohMap[h].push(title);
+          }
+        });
+      }
+      if (root.identitas_staf) {
+        Object.values(root.identitas_staf).forEach(st => {
+          if (st && st.namaUstadz) ustadzSet.add(String(st.namaUstadz).trim());
+        });
+      }
+      if (root.password_staf) {
+        Object.entries(root.password_staf).forEach(([k, st]) => {
+          if (!st || typeof st !== "object" || st.password == null) return;
+          const namaAsli = String(st.namaAsli || k).trim();
+          if (!namaAsli) return;
+          passMap.set(kstf_norm(namaAsli), String(st.password));
+          ustadzSet.add(namaAsli);
+        });
+      }
+      Object.keys(halaqohMap).forEach(h => halaqohMap[h].sort((a, b) => a.localeCompare(b, "id")));
+      return {
+        passMap,
+        santriUnique: [...new Set(santriList)].sort((a, b) => a.localeCompare(b, "id")),
+        ustadzUnique: [...ustadzSet].sort((a, b) => a.localeCompare(b, "id")),
+        halaqohMap,
+        kelasMap,
+        kelaminMap
+      };
+    })();
+  }
+  return kstf_biodataCachePromise;
+}
+
+// ---------- 1. ABSENSI KST ----------
+let akst_inited = false;
+let akst_bio = null;
+function akst_setTanggal() {
+  const h = document.getElementById("akst_hari"), b = document.getElementById("akst_bulan"), t = document.getElementById("akst_tahun");
+  if (!h || !b || !t) return;
+  h.innerHTML = '<option value="">Tgl</option>';
+  for (let i = 1; i <= 31; i++) h.innerHTML += `<option value="${i}">${i}</option>`;
+  const nb = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  b.innerHTML = '<option value="">Bulan</option>';
+  for (let i = 1; i <= 12; i++) b.innerHTML += `<option value="${String(i).padStart(2,'0')}">${nb[i-1]}</option>`;
+  const yr = new Date().getFullYear();
+  t.innerHTML = '<option value="">Tahun</option>';
+  for (let i = yr - 1; i <= yr + 1; i++) t.innerHTML += `<option value="${i}">${i}</option>`;
+  const now = new Date();
+  h.value = now.getDate();
+  b.value = String(now.getMonth() + 1).padStart(2, "0");
+  t.value = now.getFullYear();
+}
+function akst_tampilkanSantri() {
+  const u = document.getElementById("akst_ustadz").value;
+  const wrap = document.getElementById("akst_daftarSantri");
+  if (!u || !akst_bio || !akst_bio.halaqohMap[u]) { wrap.innerHTML = ""; return; }
+  let rows = akst_bio.halaqohMap[u].map(n => `
+    <tr>
+      <td class="kstf-name">${n}</td>
+      <td><input type="checkbox" onclick="akst_check(this)"></td>
+      <td><input type="checkbox" onclick="akst_check(this)"></td>
+      <td><input type="checkbox" onclick="akst_check(this)"></td>
+      <td><input type="checkbox" onclick="akst_check(this)"></td>
+      <td><input type="checkbox" onclick="akst_check(this)"></td>
+    </tr>`).join("");
+  wrap.innerHTML = `<table class="kstf-table"><thead><tr><th>Nama Santri</th><th>S1</th><th>S2</th><th>I1</th><th>I2</th><th>A</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function akst_check(cb) {
+  cb.closest("tr").querySelectorAll('input[type="checkbox"]').forEach(x => { if (x !== cb) x.checked = false; });
+}
+async function initAbsensiKstView() {
+  if (akst_inited) return;
+  akst_inited = true;
+  akst_setTanggal();
+  const sel = document.getElementById("akst_ustadz");
+  try {
+    akst_bio = await kstf_loadBiodata();
+    const halaqohKeys = Object.keys(akst_bio.halaqohMap).sort((a, b) => a.localeCompare(b, "id"));
+    sel.innerHTML = '<option value="">-- Pilih Pembimbing --</option>';
+    halaqohKeys.forEach(k => sel.appendChild(new Option(k, k)));
+  } catch (err) {
+    sel.innerHTML = '<option value="">Gagal memuat data</option>';
+  }
+
+  document.getElementById("akst_form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const hari = document.getElementById("akst_hari").value;
+    const bulan = document.getElementById("akst_bulan").value;
+    const tahun = document.getElementById("akst_tahun").value;
+    const hName = sel.value;
+    if (!hari || !bulan || !tahun || !hName) return kstf_notif("akst_notif", "Lengkapi tanggal dan pembimbing!", true);
+    const list = akst_bio?.halaqohMap[hName] || [];
+    if (!list.length) return kstf_notif("akst_notif", "Tidak ada santri di halaqoh ini!", true);
+
+    const baseName = hName.replace(/-[A-Z]$/i, "").trim();
+    const savedPass = akst_bio.passMap.get(kstf_norm(baseName));
+    if (savedPass === undefined) {
+      return kstf_notif("akst_notif", `Ustadz/ah ini belum memiliki password di sistem. Hubungi Admin via <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 9000);
+    }
+
+    const tanggal = `${tahun}-${bulan}-${String(hari).padStart(2, "0")}`;
+    const absensi = list.map(nama => {
+      const tr = Array.from(document.querySelectorAll("#akst_daftarSantri tr")).find(r => r.querySelector(".kstf-name")?.innerText === nama);
+      let ket = "-";
+      const cb = tr?.querySelector('input[type="checkbox"]:checked');
+      if (cb) ket = ["","S1","S2","I1","I2","A"][cb.closest("td").cellIndex] || "-";
+      return { nama, ket };
+    });
+    const payload = {
+      tanggal,
+      ustadz: hName,
+      absensi,
+      waktu_input: new Date().toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" }).replace(" ", "T")
+    };
+
+    kstf_openPassModal("Verifikasi Keamanan", `Halaqoh: ${hName}`, async (pwd) => {
+      if (pwd !== savedPass) return "Password salah!";
+      const btn = document.getElementById("akst_btnSubmit");
+      btn.disabled = true; btn.innerText = "Menyimpan...";
+      try {
+        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const db = await kstf_getDb("absensi", KSTF_CFG_ABSENSI);
+        await push(ref(db, "absensi_halaqoh"), payload);
+        kstf_notif("akst_notif", "✅ Data Absensi Berhasil Disimpan!");
+        e.target.reset();
+        document.getElementById("akst_daftarSantri").innerHTML = "";
+        akst_setTanggal();
+      } catch (err) {
+        kstf_notif("akst_notif", "❌ Gagal menyimpan: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.innerText = "Simpan Absensi";
+      }
+      return true;
+    });
+  });
+}
+
+// ---------- 2. SETORAN HARIAN ----------
+let ish_inited = false;
+async function initInputSetoranHarianView() {
+  if (ish_inited) return;
+  ish_inited = true;
+
+  const tglSel = document.getElementById("ish_tanggal"), blnSel = document.getElementById("ish_bulan"), thnSel = document.getElementById("ish_tahun");
+  const nilaiSel = document.getElementById("ish_nilai");
+  tglSel.innerHTML = '<option value="">--Pilih--</option>';
+  for (let i = 1; i <= 31; i++) tglSel.innerHTML += `<option value="${i}">${i}</option>`;
+  const blnList = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  blnSel.innerHTML = '<option value="">--Pilih--</option>';
+  const now = new Date();
+  blnList.forEach((b, i) => {
+    const o = new Option(b, b);
+    if (i === now.getMonth()) o.selected = true;
+    blnSel.appendChild(o);
+  });
+  tglSel.value = now.getDate();
+  thnSel.value = now.getFullYear();
+
+  nilaiSel.innerHTML = '<option value="">. . .</option>';
+  for (let n = 100; n >= 30; n--) {
+    const grade = n >= 96 ? "A+" : (n >= 90 ? "A" : (n >= 80 ? "B+" : (n >= 70 ? "B" : "C")));
+    nilaiSel.appendChild(new Option(`${n}.${grade}`, `${n}.${grade}`));
+  }
+
+  document.getElementById("ish_jenisSetoran").addEventListener("change", function() {
+    const iqro = this.value.includes("Iqro`");
+    document.getElementById("ish_wadahNamaSurat").classList.toggle("kstf-hidden", iqro);
+    document.getElementById("ish_labelMulai").innerText = iqro ? "Dari Halaman" : "Ayat Mulai";
+    document.getElementById("ish_labelAkhir").innerText = iqro ? "Sampai Halaman" : "Ayat Akhir";
+    if (iqro) document.getElementById("ish_namaSurat").value = "";
+  });
+
+  const uSel = document.getElementById("ish_ustadz"), sSel = document.getElementById("ish_namaSantri");
+  const klsIn = document.getElementById("ish_kelas"), kelIn = document.getElementById("ish_jenisKelamin");
+  let bio = null;
+  try {
+    bio = await kstf_loadBiodata();
+    uSel.innerHTML = '<option value="">. . .</option>';
+    bio.ustadzUnique.forEach(u => uSel.appendChild(new Option(u, u)));
+    sSel.innerHTML = '<option value="">Pilih Muhafizh/ah dulu...</option>';
+  } catch (err) {
+    uSel.innerHTML = '<option value="">Gagal Server</option>';
+  }
+
+  uSel.addEventListener("change", function() {
+    klsIn.value = ""; kelIn.value = "";
+    const list = bio?.halaqohMap[this.value] || [];
+    if (!this.value) {
+      sSel.disabled = true; sSel.innerHTML = '<option value="">Pilih Muhafizh/ah dulu...</option>';
+    } else if (list.length) {
+      sSel.disabled = false; sSel.innerHTML = '<option value="">. . .</option>';
+      list.forEach(s => sSel.appendChild(new Option(s, s)));
+    } else {
+      sSel.disabled = true; sSel.innerHTML = '<option value="">Tidak Punya Anggota</option>';
+    }
+  });
+  sSel.addEventListener("change", function() {
+    klsIn.value = this.value ? (bio?.kelasMap[this.value] || "") : "";
+    kelIn.value = this.value ? (bio?.kelaminMap[this.value] || "") : "";
+  });
+
+  document.getElementById("ish_form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const isIqro = document.getElementById("ish_jenisSetoran").value.includes("Iqro`");
+    const fields = ["jenisSetoran","ustadz","namaSantri","kelas","jenisKelamin","tanggal","bulan","tahun","namaSurat","ayatMulai","ayatAkhir","nilai"];
+    const payload = {};
+    let miss = false;
+    fields.forEach(f => {
+      const val = document.getElementById("ish_" + f).value;
+      if (f === "namaSurat" && isIqro) payload[f] = "-";
+      else { if (!val) miss = true; payload[f] = val; }
+    });
+    if (miss) return kstf_notif("ish_notif", "⚠️ Harap isi semua kolom formulir!", true);
+    const savedPass = bio?.passMap.get(kstf_norm(payload.ustadz));
+    if (savedPass === undefined) return kstf_notif("ish_notif", "Ustadz/ah ini belum memiliki password di sistem. Hubungi Admin.", true);
+
+    kstf_openPassModal("Verifikasi Keamanan", `Kirim sebagai: ${payload.ustadz}`, async (pwd) => {
+      if (pwd !== savedPass) return "Password salah!";
+      payload.waktuInput = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).format(new Date());
+      const btn = document.getElementById("ish_btnSubmit");
+      btn.disabled = true; btn.innerText = "Mengirim Data...";
+      try {
+        const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const db = await kstf_getDb("setoran", KSTF_CFG_SETORAN);
+        await set(push(ref(db, "setoran_hafalan")), payload);
+        kstf_notif("ish_notif", "✅ Alhamdulillaah, Data berhasil dikirim!");
+        document.getElementById("ish_ayatAkhir").value = "";
+        document.getElementById("ish_nilai").value = "";
+      } catch (err) {
+        kstf_notif("ish_notif", "❌ Gagal Terhubung: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.innerText = "Kirim Laporan";
+      }
+      return true;
+    });
+  });
+}
+
+// ---------- 3. SETORAN TASMI' ----------
+let ist_inited = false;
+async function initInputSetoranTasmiView() {
+  if (ist_inited) return;
+  ist_inited = true;
+
+  const sSel = document.getElementById("ist_nama"), uSel = document.getElementById("ist_ustadz");
+  const klsIn = document.getElementById("ist_kelas"), tglIn = document.getElementById("ist_tanggal");
+  tglIn.value = kstf_todayISO();
+
+  let bio = null;
+  try {
+    bio = await kstf_loadBiodata();
+    sSel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>';
+    bio.santriUnique.forEach(n => sSel.appendChild(new Option(n, n)));
+    uSel.innerHTML = '<option value="">-- Pilih Ustadz --</option>';
+    bio.ustadzUnique.forEach(u => uSel.appendChild(new Option(u, u)));
+  } catch (err) {
+    sSel.innerHTML = '<option value="">Gagal memuat data</option>';
+  }
+  sSel.addEventListener("change", () => { klsIn.value = sSel.value ? (bio?.kelasMap[sSel.value] || "-") : ""; });
+
+  document.getElementById("ist_form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ustadz = uSel.value.trim();
+    const juzArray = document.getElementById("ist_juzTasmi").value.split(",").map(x => Number(x.trim())).filter(x => !isNaN(x) && x >= 1 && x <= 30);
+    if (!juzArray.length) return kstf_notif("ist_notif", "Input Juz tidak valid! Masukkan angka 1–30.", true);
+    const savedPass = bio?.passMap.get(kstf_norm(ustadz));
+    if (savedPass === undefined) {
+      return kstf_notif("ist_notif", `Ustadz/ah ini belum memiliki password. Hubungi <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 8000);
+    }
+    const payload = {
+      namaSantri: sSel.value,
+      kelas: klsIn.value,
+      ustadz,
+      tanggal: tglIn.value,
+      juz: juzArray,
+      nilai: document.getElementById("ist_nilai").value,
+      waktuInput: Date.now()
+    };
+    kstf_openPassModal("Verifikasi Keamanan", `Ustadz: ${ustadz}`, async (pwd) => {
+      if (pwd !== savedPass) return "Password salah!";
+      const btn = document.getElementById("ist_btnSimpan");
+      btn.disabled = true; btn.innerText = "Menyimpan...";
+      try {
+        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const db = await kstf_getDb("tasmi", KSTF_CFG_TASMI);
+        await push(ref(db, "tasmi"), payload);
+        kstf_notif("ist_notif", `✅ Data tasmi' santri <b>${payload.namaSantri}</b> (Juz ${juzArray.join(", ")}) berhasil disimpan!`);
+        e.target.reset();
+        uSel.value = ustadz;
+        tglIn.value = kstf_todayISO();
+        klsIn.value = "";
+      } catch (err) {
+        kstf_notif("ist_notif", "❌ Gagal menyimpan: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.innerText = "💾 Simpan Data Tasmi'";
+      }
+      return true;
+    });
+  });
+}
+
+// ---------- 4. TILAWAH RAMADHAN ----------
+let itr_inited = false;
+async function initInputTilawahRamadhanView() {
+  if (itr_inited) return;
+  itr_inited = true;
+
+  const surahList = [
+    "Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa'","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra'","Al-Kahf","Maryam","Thaha","Al-Anbiya'","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara'","An-Naml","Al-Qashash","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba'","Fathir","Yasin","Ash-Shaffat","Shad","Az-Zumar","Ghafir","Fushshilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jatsiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adz-Dzariyat","Ath-Thur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hasyr","Al-Mumtahanah","Ash-Shaff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","Ath-Thalaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddatstsir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba'","An-Nazi'at","'Abasa","At-Takwir","Al-Infithar","Al-Muthaffifin","Al-Insyiqaq","Al-Buruj","Ath-Thariq","Al-A'la","Al-Ghasyiyah","Al-Fajr","Al-Balad","Asy-Syams","Al-Lail","Adh-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat","Al-Qari'ah","At-Takatsur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kautsar","Al-Kafirun","An-Nashr","Al-Lahab","Al-Ikhlash","Al-Falaq","An-Naas"
+  ];
+  const surahSel = document.getElementById("itr_mulaiSurah");
+  surahSel.innerHTML = '<option value="">-- Pilih --</option>';
+  surahList.forEach(s => surahSel.appendChild(new Option(s, s)));
+
+  const tglIn = document.getElementById("itr_tanggal");
+  tglIn.value = kstf_todayISO();
+
+  const sSel = document.getElementById("itr_namaSantri"), pSel = document.getElementById("itr_pembimbing");
+  let bio = null;
+  try {
+    bio = await kstf_loadBiodata();
+    sSel.innerHTML = '<option value="">-- Pilih --</option>';
+    bio.santriUnique.forEach(n => sSel.appendChild(new Option(n, n)));
+    pSel.innerHTML = '<option value="">-- Pilih --</option>';
+    bio.ustadzUnique.forEach(u => pSel.appendChild(new Option(u, u)));
+  } catch (err) {
+    sSel.innerHTML = '<option value="">Gagal memuat data</option>';
+  }
+
+  document.getElementById("itr_form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pemb = pSel.value;
+    const savedPass = bio?.passMap.get(kstf_norm(pemb));
+    if (savedPass === undefined) return kstf_notif("itr_notif", "Password pembimbing belum terdaftar di password_staf.", true);
+    const now = new Date();
+    const jam = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
+    const payload = {
+      tanggal: tglIn.value,
+      waktu_input: jam,
+      nama_santri: sSel.value,
+      pembimbing: pemb,
+      bacaan: {
+        surah: surahSel.value,
+        ayat: document.getElementById("itr_mulaiAyat").value
+      }
+    };
+    kstf_openPassModal("Verifikasi Pembimbing", `Pembimbing: ${pemb}`, async (pwd) => {
+      if (pwd !== savedPass) return "Password salah!";
+      const btn = document.getElementById("itr_btnSimpan");
+      btn.disabled = true; btn.innerText = "Menyimpan...";
+      try {
+        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const db = await kstf_getDb("tilawah", KSTF_CFG_TILAWAH);
+        await push(ref(db, "laporan_qiroah"), payload);
+        kstf_notif("itr_notif", "✅ Alhamdulillaah, data sudah disimpan.");
+        e.target.reset();
+        tglIn.value = kstf_todayISO();
+        pSel.value = pemb;
+      } catch (err) {
+        kstf_notif("itr_notif", "❌ Gagal: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.innerText = "Simpan Setoran";
+      }
+      return true;
+    });
+  });
+}
+
+// ---------- 5. NILAI UJIAN TAHFIZH ----------
+let nut_inited = false;
+async function initNilaiUjianTahfizhView() {
+  if (nut_inited) return;
+  nut_inited = true;
+
+  const nSel = document.getElementById("nut_nilai");
+  nSel.innerHTML = '<option value="">-- Pilih --</option>';
+  for (let i = 100; i >= 10; i--) nSel.appendChild(new Option(String(i), String(i)));
+
+  const tglIn = document.getElementById("nut_tanggal");
+  tglIn.value = kstf_todayISO();
+
+  const sSel = document.getElementById("nut_namaSantri"), pSel = document.getElementById("nut_penguji"), klsIn = document.getElementById("nut_kelas");
+  let bio = null;
+  try {
+    bio = await kstf_loadBiodata();
+    sSel.innerHTML = '<option value="">-- Pilih Santri --</option>';
+    bio.santriUnique.forEach(n => sSel.appendChild(new Option(n, n)));
+    pSel.innerHTML = '<option value="">-- Pilih Penguji --</option>';
+    bio.ustadzUnique.forEach(u => pSel.appendChild(new Option(u, u)));
+  } catch (err) {
+    sSel.innerHTML = '<option value="">Gagal memuat data</option>';
+  }
+  sSel.addEventListener("change", () => { klsIn.value = sSel.value ? (bio?.kelasMap[sSel.value] || "-") : ""; });
+
+  document.getElementById("nut_form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const penguji = pSel.value;
+    const savedPass = bio?.passMap.get(kstf_norm(penguji));
+    if (savedPass === undefined) return kstf_notif("nut_notif", "Password untuk penguji ini belum terdaftar di password_staf.", true);
+    const iso = tglIn.value;
+    const parts = iso.split("-");
+    const tglFormatted = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+    const payload = {
+      namaSantri: sSel.value,
+      kelas: klsIn.value,
+      kategori: document.getElementById("nut_kategori").value,
+      jumlahJuz: document.getElementById("nut_jumlahJuz").value,
+      semester: document.getElementById("nut_semester").value,
+      penguji,
+      tanggal: tglFormatted,
+      nilai: nSel.value,
+      catatan: document.getElementById("nut_catatan").value
+    };
+    kstf_openPassModal("Verifikasi Penguji", `Penguji: ${penguji}`, async (pwd) => {
+      if (pwd !== savedPass) return "Password salah!";
+      const btn = document.getElementById("nut_btnSimpan");
+      btn.disabled = true; btn.innerText = "Menyimpan...";
+      try {
+        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const db = await kstf_getDb("tahfizh", KSTF_CFG_TAHFIZH);
+        await push(ref(db, "nilai_ujian_tahfizh"), payload);
+        kstf_notif("nut_notif", "✅ Data nilai ujian tahfizh berhasil disimpan!");
+        e.target.reset();
+        klsIn.value = "";
+        tglIn.value = kstf_todayISO();
+      } catch (err) {
+        kstf_notif("nut_notif", "❌ Gagal menyimpan: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.innerText = "Simpan";
+      }
+      return true;
+    });
+  });
 }
 </script>
 
