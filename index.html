@@ -43892,21 +43892,26 @@ window.izymodLoadTable = async function(mod) {
     const attrs = `data-skey="${escHtml(sKey)}" data-nama="${escHtml(s.nama)}" data-gender="${genderCode}" data-saved="${isSaved ? '1' : '0'}"`;
 
     if (mod === 'pd') {
-      const cells = ['arab', 'indonesia', 'inggris', 'ist'].map(f => {
-        const val = isSaved && saved[f] !== undefined ? saved[f] : '';
-        return isSaved
-          ? `<td><span class="izymod-score-pill">${escHtml(val !== '' ? val : '-')}</span></td>`
-          : `<td><input type="number" min="0" max="100" class="izymod-score-inp" data-field="${f}" placeholder="-"></td>`;
+      const pdFields = ['arab', 'indonesia', 'inggris', 'ist'];
+      let hasAnyPd = false;
+      const cells = pdFields.map(f => {
+        const rawVal = isSaved ? saved[f] : undefined;
+        const hasVal = rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== '';
+        if (hasVal) {
+          hasAnyPd = true;
+          return `<td><span class="izymod-score-pill">${escHtml(rawVal)}</span></td>`;
+        }
+        return `<td><input type="number" min="0" max="100" class="izymod-score-inp" data-field="${f}" placeholder="-"></td>`;
       }).join('');
-      const act = isSaved
+      const act = hasAnyPd
         ? `<div class="izymod-act-group">
              <button type="button" class="izymod-btn-icon izymod-btn-edit" onclick="window.izymodStartEdit('pd', this)"><i class="fa-solid fa-pen"></i></button>
              <button type="button" class="izymod-btn-icon izymod-btn-del" onclick="window.izymodDeleteRow('pd', this)"><i class="fa-solid fa-trash"></i></button>
            </div>`
         : `<span style="font-size:10px;color:#94a3b8;font-weight:700;">Baru</span>`;
-      html += `<tr ${attrs} class="${isSaved ? 'is-saved' : ''}">
+      html += `<tr ${attrs} class="${hasAnyPd ? 'is-saved' : ''}">
         <td>${idx + 1}</td>
-        <td class="left"><div class="izymod-nama">${escHtml(s.nama)}</div><div class="izymod-submeta">${escHtml(s.kelas)}${isSaved && saved.pengasuh ? ' • ' + escHtml(saved.pengasuh) : ''}</div></td>
+        <td class="left"><div class="izymod-nama">${escHtml(s.nama)}</div><div class="izymod-submeta">${escHtml(s.kelas)}${hasAnyPd && saved.pengasuh ? ' • ' + escHtml(saved.pengasuh) : ''}</div></td>
         ${cells}
         <td>${act}</td>
       </tr>`;
@@ -43972,20 +43977,35 @@ window.izymodSaveEdit = async function(mod, btn) {
   if (!tr || !kls) return;
 
   const inps = Array.from(tr.querySelectorAll('.izymod-score-inp'));
+  const existing = savedCache[mod][tr.dataset.skey] || {};
   const payload = {
     nama: tr.dataset.nama,
     kelas: kls,
     gender: tr.dataset.gender || 'L',
     updatedAt: Date.now()
   };
+  let filledCount = 0;
   for (const inp of inps) {
     const v = inp.value.trim();
+    const f = inp.dataset.field;
+    if (mod === 'pd' && v === '') {
+      inp.style.borderColor = '';
+      if (existing[f] !== undefined && existing[f] !== null && String(existing[f]).trim() !== '') {
+        payload[f] = null; // hapus field jika dikosongkan saat edit
+      }
+      continue;
+    }
     const num = parseFloat(v);
     if (v === '' || isNaN(num) || num < 0 || num > 100) {
       inp.style.borderColor = '#dc2626';
       return showToast('Nilai harus angka 0 - 100', true);
     }
-    payload[inp.dataset.field] = Math.round(num);
+    inp.style.borderColor = '';
+    payload[f] = Math.round(num);
+    filledCount++;
+  }
+  if (mod === 'pd' && filledCount === 0) {
+    return showToast('Isi minimal satu kategori nilai (atau gunakan tombol Hapus)', true);
   }
   if (mod === 'lm') {
     payload.tp = document.getElementById('izylmTP')?.value || '2026/2027';
@@ -44004,7 +44024,13 @@ window.izymodSaveEdit = async function(mod, btn) {
 
   try {
     const { db, basePath } = getFirebaseTarget(mod, kls, mapel);
-    await update(ref(db), { [`${basePath}/${tr.dataset.skey}`]: payload });
+    if (mod === 'pd') {
+      const fieldUpdates = {};
+      Object.keys(payload).forEach(fk => { fieldUpdates[`${basePath}/${tr.dataset.skey}/${fk}`] = payload[fk]; });
+      await update(ref(db), fieldUpdates);
+    } else {
+      await update(ref(db), { [`${basePath}/${tr.dataset.skey}`]: payload });
+    }
     showToast('Revisi nilai berhasil disimpan');
     await window.izymodLoadTable(mod);
   } catch (e) {
@@ -44045,11 +44071,42 @@ window.izymodSaveAll = async function(mod) {
   let count = 0;
   let invalid = false;
 
+  const pdRowKeys = [];
   rows.forEach(tr => {
-    if (tr.dataset.saved === '1') return;
+    if (mod !== 'pd' && tr.dataset.saved === '1') return;
     const inps = Array.from(tr.querySelectorAll('.izymod-score-inp'));
     if (!inps.length) return;
     if (inps.every(i => i.value.trim() === '')) return;
+
+    if (mod === 'pd') {
+      const rowBase = `${basePath}/${tr.dataset.skey}`;
+      let rowAdded = 0;
+      inps.forEach(inp => {
+        const v = inp.value.trim();
+        if (v === '') {
+          inp.style.borderColor = '';
+          return;
+        }
+        const num = parseFloat(v);
+        if (isNaN(num) || num < 0 || num > 100) {
+          invalid = true;
+          inp.style.borderColor = '#dc2626';
+        } else {
+          inp.style.borderColor = '';
+          updates[`${rowBase}/${inp.dataset.field}`] = Math.round(num);
+          rowAdded++;
+        }
+      });
+      if (rowAdded > 0) {
+        updates[`${rowBase}/nama`] = tr.dataset.nama;
+        updates[`${rowBase}/kelas`] = kls;
+        updates[`${rowBase}/gender`] = tr.dataset.gender || 'L';
+        updates[`${rowBase}/updatedAt`] = now;
+        pdRowKeys.push(rowBase);
+        count++;
+      }
+      return;
+    }
 
     const rec = {
       nama: tr.dataset.nama,
@@ -44080,18 +44137,21 @@ window.izymodSaveAll = async function(mod) {
     count++;
   });
 
-  if (invalid) return showToast('Pastikan semua nilai diisi angka 0 - 100', true);
+  if (invalid) return showToast('Pastikan nilai yang diisi adalah angka 0 - 100', true);
   if (count === 0) return showToast('Belum ada nilai baru yang diisi', true);
 
   const label = mod === 'pd' ? 'Pengembangan Diri' : (mod === 'lm' ? 'Lintas Minat' : `Nilai Lisan (${mapel})`);
   const auth = await requestAuth(mod, `Simpan <b>${count}</b> data ${escHtml(label)} (${escHtml(kls)})`, jk);
   if (!auth) return;
 
-  Object.keys(updates).forEach(k => {
-    if (mod === 'pd') updates[k].pengasuh = auth.guru;
-    else if (mod === 'lm') updates[k].guru = auth.guru;
-    else updates[k].penguji = auth.guru;
-  });
+  if (mod === 'pd') {
+    pdRowKeys.forEach(rb => { updates[`${rb}/pengasuh`] = auth.guru; });
+  } else {
+    Object.keys(updates).forEach(k => {
+      if (mod === 'lm') updates[k].guru = auth.guru;
+      else updates[k].penguji = auth.guru;
+    });
+  }
 
   const btn = document.getElementById(`izy${mod}SaveBtn`);
   const orig = btn.innerHTML;
