@@ -43678,16 +43678,27 @@ async function ensureMasterData() {
       Object.keys(rawSantri || {}).forEach(k => {
         const d = rawSantri[k];
         if (!d) return;
-        const nama = String(d.namaSantri || d.nama || '').trim();
+        let nama = String(d.namaSantri || d.nama || '').trim();
         if (!nama) return;
         const status = String(d.status || d.statusSantri || 'aktif').toLowerCase();
         if (status.includes('keluar') || status.includes('alumni') || status.includes('pindah') || status.includes('non')) return;
-        const kelas = String(d.kelas || '').replace(/^Kelas\s+/i, '').trim();
-        const gender = String(d.jenisKelamin || d.gender || d.jk || '').trim();
+        nama = nama.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+        if (nama === 'Firiyal') nama = 'Firial';
+        const rawKelas = d.sekarangKelas || d.kelas || '';
+        const kelas = String(rawKelas).replace(/^Kelas\s+/i, '').trim();
+        const gender = String(d.kelamin || d.jenisKelamin || d.gender || d.jk || '').trim();
         tmpSantri.push({ nama, kelas, gender });
       });
-      tmpSantri.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
-      santriList = tmpSantri;
+      const seenNama = new Set();
+      const uniqSantri = [];
+      tmpSantri.forEach(item => {
+        if (!seenNama.has(item.nama)) {
+          seenNama.add(item.nama);
+          uniqSantri.push(item);
+        }
+      });
+      uniqSantri.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      santriList = uniqSantri;
 
       const rawPass = pSnap.exists() ? pSnap.val() : {};
       const tmpPass = {};
@@ -43821,12 +43832,13 @@ window.izymodConfirmAuth = async function() {
 };
 
 function getFilteredSantri(kls, jk) {
-  const targetKls = kls.replace(/^Kelas\s+/i, '').trim();
+  const targetKls = String(kls || '').replace(/^Kelas\s+/i, '').trim();
   return santriList.filter(s => {
-    const matchKls = s.kelas === targetKls || s.kelas.startsWith(targetKls + ' ');
-    const g = s.gender.toLowerCase();
-    const matchJK = (jk === 'L' && (g.startsWith('l') || g === 'putra')) ||
-                    (jk === 'P' && (g.startsWith('p') || g === 'putri'));
+    const sk = String(s.kelas || '').replace(/^Kelas\s+/i, '').trim();
+    const matchKls = sk === targetKls || sk.startsWith(targetKls + ' ');
+    const g = String(s.gender || '').trim().toLowerCase();
+    const matchJK = (jk === 'L' && (g.startsWith('l') || g.includes('putra') || g.includes('laki'))) ||
+                    (jk === 'P' && (g.startsWith('p') || g.includes('putri') || g.includes('perempuan')));
     return matchKls && matchJK;
   });
 }
