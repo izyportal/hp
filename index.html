@@ -11102,6 +11102,375 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 
 </style>
+<style>
+/* === MODUL BARU: PENGEMBANGAN DIRI, LINTAS MINAT, NILAI LISAN SEMESTER === */
+.izymod-view {
+    background: #f1f5f9;
+    min-height: 100vh;
+    padding-bottom: 92px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+}
+.izymod-view * { box-sizing: border-box; }
+.izymod-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 12px;
+    background: linear-gradient(135deg, #006d77 0%, #0f766e 100%);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 109, 119, 0.22);
+}
+.izymod-back-btn, .izymod-report-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+.izymod-back-btn {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+}
+.izymod-back-btn:active, .izymod-report-btn:active { transform: scale(0.96); }
+.izymod-report-btn {
+    background: #fbbf24;
+    border: 1px solid #f59e0b;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+}
+.izymod-title {
+    flex: 1;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+}
+.izymod-subtitle {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.88;
+    margin-top: 1px;
+}
+.izymod-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px;
+}
+.izymod-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 13px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    margin-bottom: 12px;
+}
+.izymod-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+.izymod-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.izymod-field.full { grid-column: 1 / -1; }
+.izymod-field label {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.izymod-field select, .izymod-field input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #f8fafc;
+    outline: none;
+}
+.izymod-field select:focus, .izymod-field input:focus {
+    border-color: #0f766e;
+    background: #fff;
+}
+.izymod-field input[readonly] {
+    background: #e2e8f0;
+    color: #334155;
+}
+.izymod-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 0 2px;
+}
+.izymod-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+}
+.izymod-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+.izymod-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: #fff;
+}
+.izymod-table thead th {
+    background: #0f766e;
+    color: #fff;
+    padding: 8px 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+    text-align: center;
+}
+.izymod-table thead th.left { text-align: left; }
+.izymod-table tbody td {
+    padding: 8px 7px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    text-align: center;
+}
+.izymod-table tbody td.left { text-align: left; }
+.izymod-table tbody tr:last-child td { border-bottom: none; }
+.izymod-table tbody tr.is-saved { background: #f0fdfa; }
+.izymod-nama { font-weight: 700; color: #0f172a; font-size: 12px; }
+.izymod-submeta { font-size: 10px; color: #64748b; margin-top: 2px; }
+.izymod-score-inp {
+    width: 56px;
+    padding: 6px 4px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    background: #fff;
+    color: #0f172a;
+}
+.izymod-score-inp:focus {
+    border-color: #0f766e;
+    outline: none;
+    background: #f0fdfa;
+}
+.izymod-score-pill {
+    display: inline-block;
+    min-width: 34px;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    font-size: 11.5px;
+}
+.izymod-act-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.izymod-btn-icon {
+    border: none;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+.izymod-btn-edit { background: #e0f2fe; color: #0369a1; }
+.izymod-btn-del { background: #fee2e2; color: #b91c1c; }
+.izymod-btn-ok { background: #0f766e; color: #fff; }
+.izymod-btn-cancel { background: #e2e8f0; color: #334155; }
+.izymod-save-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #006d77 0%, #0f766e 100%);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(15,118,110,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.izymod-save-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.izymod-empty {
+    padding: 24px 12px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Modal Laporan & Otorisasi Keamanan */
+.izymod-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 99990;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+.izymod-overlay.open { display: flex; }
+.izymod-modal {
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.izymod-modal.auth { max-width: 390px; }
+.izymod-modal-head {
+    background: linear-gradient(135deg, #006d77 0%, #0f766e 100%);
+    color: #fff;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.izymod-modal-head.centered {
+    justify-content: center;
+    position: relative;
+}
+.izymod-modal-head h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+.izymod-modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.izymod-modal-body {
+    padding: 13px;
+    overflow-y: auto;
+    flex: 1;
+}
+.izymod-report-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+.izymod-report-tools input, .izymod-report-tools select {
+    padding: 7px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f8fafc;
+}
+.izymod-report-tools input { flex: 1; min-width: 140px; }
+.izymod-auth-sub {
+    padding: 8px 10px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    color: #115e59;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.izymod-auth-err {
+    display: none;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+}
+.izymod-auth-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+.izymod-auth-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 9px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.izymod-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 99999;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    display: none;
+    max-width: 90vw;
+    text-align: center;
+}
+</style>
 </head>
 <body>
 
@@ -13039,6 +13408,11 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <span>Monitoring Ujian</span>
     </div>
 
+    <div class="menu-item" onclick="switchMainView('nilai-lisan', event)">
+      <i class="fa-solid fa-microphone-lines" style="color: #ff9800;"></i>
+      <span>Nilai Lisan Semester</span>
+    </div>
+
   </div>
 
   <!-- WIDGET AGENDA SEMESTER -->
@@ -13823,6 +14197,16 @@ body.full-page-view #view-monitoring-ujian .wrap {
     <div class="menu-item" onclick="switchMainView('rab', event)">
       <i class="fa-solid fa-file-invoice-dollar" style="color: #0a9898;"></i>
       <span>Input RAB</span>
+    </div>
+
+    <div class="menu-item" onclick="switchMainView('pengembangan-diri', event)">
+      <i class="fa-solid fa-award" style="color: #0a9898;"></i>
+      <span>Pengembangan Diri</span>
+    </div>
+
+    <div class="menu-item" onclick="switchMainView('lintas-minat', event)">
+      <i class="fa-solid fa-sliders" style="color: #0a9898;"></i>
+      <span>Lintas Minat</span>
     </div>
 
   </div>
@@ -20088,7 +20472,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -20103,7 +20487,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
         // Highlight link kategori atas & footer HOME
         document.querySelectorAll('.link-kategori > a, #tabLinkAudio').forEach(a => a.classList.remove('active-tab'));
-        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', 'ujian-online': 'navKbmBtn', 'monitoring-ujian': 'navKbmBtn', 'input-jurnal': 'navKbmBtn', 'input-nilai': 'navKbmBtn', 'bank-soal': 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn', 'amal-yaumi': 'navPngBtn', 'adab': 'navPngBtn', 'rab': 'navPngBtn' };
+        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', 'ujian-online': 'navKbmBtn', 'monitoring-ujian': 'navKbmBtn', 'input-jurnal': 'navKbmBtn', 'input-nilai': 'navKbmBtn', 'bank-soal': 'navKbmBtn', 'nilai-lisan': 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn', 'amal-yaumi': 'navPngBtn', 'adab': 'navPngBtn', 'rab': 'navPngBtn', 'pengembangan-diri': 'navPngBtn', 'lintas-minat': 'navPngBtn' };
         Object.values(footerMap).forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.remove('active');
@@ -20111,6 +20495,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
         if (footerMap[viewName]) {
             const activeFoot = document.getElementById(footerMap[viewName]);
             if (activeFoot) activeFoot.classList.add('active');
+        }
+        if (viewName === 'pengembangan-diri' && typeof window.izymodOpenView === 'function') {
+            window.izymodOpenView('pd');
+        } else if (viewName === 'lintas-minat' && typeof window.izymodOpenView === 'function') {
+            window.izymodOpenView('lm');
+        } else if (viewName === 'nilai-lisan' && typeof window.izymodOpenView === 'function') {
+            window.izymodOpenView('nl');
         }
         if (viewName === 'home') {
         } else {
@@ -42904,6 +43295,968 @@ async function initNilaiUjianTahfizhView() {
     });
   });
 }
+</script>
+
+
+<!-- ==================== VIEW: PENGEMBANGAN DIRI (PNG) ==================== -->
+<div id="view-pengembangan-diri" class="spa-view izymod-view">
+  <div class="izymod-topbar">
+    <button type="button" class="izymod-back-btn" onclick="switchMainView('png', event)">← PNG</button>
+    <div class="izymod-title">PENGEMBANGAN DIRI<span class="izymod-subtitle">Pidato Arab, Indo, Ing &amp; IST</span></div>
+    <button type="button" class="izymod-report-btn" onclick="window.izymodOpenReport('pd')"><i class="fa-solid fa-table-list"></i> Laporan</button>
+  </div>
+  <div class="izymod-body">
+    <div class="izymod-card">
+      <div class="izymod-filters">
+        <div class="izymod-field">
+          <label for="izypdKelas">Kelas</label>
+          <select id="izypdKelas" onchange="window.izymodLoadTable('pd')">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="Kelas 7">Kelas 7</option>
+            <option value="Kelas 8">Kelas 8</option>
+            <option value="Kelas 9">Kelas 9</option>
+            <option value="Kelas 10">Kelas 10</option>
+            <option value="Kelas 11">Kelas 11</option>
+            <option value="Kelas 12">Kelas 12</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izypdJK">Jenis Kelamin</label>
+          <select id="izypdJK" onchange="window.izymodLoadTable('pd')">
+            <option value="">-- Pilih JK --</option>
+            <option value="L">Putra (L)</option>
+            <option value="P">Putri (P)</option>
+          </select>
+        </div>
+        <div class="izymod-field full">
+          <label for="izypdPengasuh">Pengasuh / Ustadz</label>
+          <select id="izypdPengasuh">
+            <option value="">-- Memuat Data Pengasuh... --</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="izymod-card">
+      <div class="izymod-summary-bar">
+        <span style="font-size:12px; font-weight:800; color:#334155;">DAFTAR SANTRI</span>
+        <span id="izypdCount" class="izymod-badge">0 Santri</span>
+      </div>
+      <div class="izymod-table-wrap">
+        <table class="izymod-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th class="left">Nama Santri</th>
+              <th>Arab</th>
+              <th>Indo</th>
+              <th>Ing</th>
+              <th>IST</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="izypdBody">
+            <tr><td colspan="7" class="izymod-empty">Pilih Kelas &amp; Jenis Kelamin untuk memuat daftar santri...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" id="izypdSaveBtn" class="izymod-save-btn" onclick="window.izymodSaveAll('pd')">
+        <i class="fa-solid fa-floppy-disk"></i> SIMPAN NILAI PENGEMBANGAN DIRI
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: LINTAS MINAT (PNG) ==================== -->
+<div id="view-lintas-minat" class="spa-view izymod-view">
+  <div class="izymod-topbar">
+    <button type="button" class="izymod-back-btn" onclick="switchMainView('png', event)">← PNG</button>
+    <div class="izymod-title">LINTAS MINAT<span class="izymod-subtitle">Bahasa Arab Kelas 10 – 12</span></div>
+    <button type="button" class="izymod-report-btn" onclick="window.izymodOpenReport('lm')"><i class="fa-solid fa-table-list"></i> Laporan</button>
+  </div>
+  <div class="izymod-body">
+    <div class="izymod-card">
+      <div class="izymod-filters">
+        <div class="izymod-field">
+          <label for="izylmTP">Tahun Pelajaran</label>
+          <input id="izylmTP" type="text" value="2026/2027" readonly>
+        </div>
+        <div class="izymod-field">
+          <label for="izylmSem">Semester</label>
+          <select id="izylmSem">
+            <option value="Ganjil" selected>Ganjil</option>
+            <option value="Genap">Genap</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izylmKelas">Kelas (10 – 12)</label>
+          <select id="izylmKelas" onchange="window.izymodLoadTable('lm')">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="Kelas 10">Kelas 10</option>
+            <option value="Kelas 11">Kelas 11</option>
+            <option value="Kelas 12">Kelas 12</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izylmJK">Jenis Kelamin</label>
+          <select id="izylmJK" onchange="window.izymodSyncLmGuru(); window.izymodLoadTable('lm')">
+            <option value="">-- Pilih JK --</option>
+            <option value="L">Putra (L)</option>
+            <option value="P">Putri (P)</option>
+          </select>
+        </div>
+        <div class="izymod-field full">
+          <label for="izylmGuru">Guru Pengampu</label>
+          <select id="izylmGuru">
+            <option value="Ust. Ahmad Afi Abdul Aziz">Putra: Ust. Ahmad Afi Abdul Aziz</option>
+            <option value="Usth. Laila Rahma Agustina Siregar, S.Pd.I">Putri: Usth. Laila Rahma Agustina Siregar, S.Pd.I</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="izymod-card">
+      <div class="izymod-summary-bar">
+        <span style="font-size:12px; font-weight:800; color:#334155;">DAFTAR SANTRI</span>
+        <span id="izylmCount" class="izymod-badge">0 Santri</span>
+      </div>
+      <div class="izymod-table-wrap">
+        <table class="izymod-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th class="left">Nama Santri</th>
+              <th>Nilai</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="izylmBody">
+            <tr><td colspan="4" class="izymod-empty">Pilih Kelas (10 – 12) &amp; Jenis Kelamin untuk memuat daftar santri...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" id="izylmSaveBtn" class="izymod-save-btn" onclick="window.izymodSaveAll('lm')">
+        <i class="fa-solid fa-floppy-disk"></i> SIMPAN NILAI LINTAS MINAT
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: NILAI LISAN SEMESTER (KBM) ==================== -->
+<div id="view-nilai-lisan" class="spa-view izymod-view">
+  <div class="izymod-topbar">
+    <button type="button" class="izymod-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+    <div class="izymod-title">NILAI LISAN SEMESTER<span class="izymod-subtitle">Bahasa Arab, Inggris &amp; Fiqih</span></div>
+    <button type="button" class="izymod-report-btn" onclick="window.izymodOpenReport('nl')"><i class="fa-solid fa-table-list"></i> Laporan</button>
+  </div>
+  <div class="izymod-body">
+    <div class="izymod-card">
+      <div class="izymod-filters">
+        <div class="izymod-field">
+          <label for="izynlTP">Tahun Pelajaran</label>
+          <input id="izynlTP" type="text" value="2026/2027" readonly>
+        </div>
+        <div class="izymod-field">
+          <label for="izynlSem">Semester</label>
+          <select id="izynlSem">
+            <option value="Ganjil" selected>Ganjil</option>
+            <option value="Genap">Genap</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izynlKelas">Kelas</label>
+          <select id="izynlKelas" onchange="window.izymodLoadTable('nl')">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="Kelas 7">Kelas 7</option>
+            <option value="Kelas 8">Kelas 8</option>
+            <option value="Kelas 9">Kelas 9</option>
+            <option value="Kelas 10">Kelas 10</option>
+            <option value="Kelas 11">Kelas 11</option>
+            <option value="Kelas 12">Kelas 12</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izynlJK">Jenis Kelamin</label>
+          <select id="izynlJK" onchange="window.izymodLoadTable('nl')">
+            <option value="">-- Pilih JK --</option>
+            <option value="L">Putra (L)</option>
+            <option value="P">Putri (P)</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izynlMapel">Mapel Lisan</label>
+          <select id="izynlMapel" onchange="window.izymodLoadTable('nl')">
+            <option value="Bahasa Arab">Bahasa Arab</option>
+            <option value="Bahasa Inggris">Bahasa Inggris</option>
+            <option value="Fiqih">Fiqih</option>
+          </select>
+        </div>
+        <div class="izymod-field">
+          <label for="izynlUstadz">Ustadz Penguji</label>
+          <select id="izynlUstadz">
+            <option value="">-- Memuat Data Ustadz... --</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="izymod-card">
+      <div class="izymod-summary-bar">
+        <span style="font-size:12px; font-weight:800; color:#334155;">DAFTAR SANTRI</span>
+        <span id="izynlCount" class="izymod-badge">0 Santri</span>
+      </div>
+      <div class="izymod-table-wrap">
+        <table class="izymod-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th class="left">Nama Santri</th>
+              <th>Nilai</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="izynlBody">
+            <tr><td colspan="4" class="izymod-empty">Pilih Kelas, Jenis Kelamin &amp; Mapel Lisan untuk memuat daftar santri...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" id="izynlSaveBtn" class="izymod-save-btn" onclick="window.izymodSaveAll('nl')">
+        <i class="fa-solid fa-floppy-disk"></i> SIMPAN NILAI LISAN SEMESTER
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL LAPORAN GABUNGAN ==================== -->
+<div id="izyModReportOverlay" class="izymod-overlay" onclick="if(event.target===this) window.izymodCloseReport()">
+  <div class="izymod-modal">
+    <div class="izymod-modal-head">
+      <h3 id="izyModReportTitle">LAPORAN HASIL INPUT</h3>
+      <button type="button" class="izymod-modal-close" onclick="window.izymodCloseReport()">&times;</button>
+    </div>
+    <div class="izymod-modal-body">
+      <div class="izymod-report-tools">
+        <input type="text" id="izyModReportSearch" placeholder="Cari nama santri..." oninput="window.izymodRenderReport()">
+        <select id="izyModReportKelas" onchange="window.izymodRenderReport()">
+          <option value="">Semua Kelas</option>
+        </select>
+        <select id="izyModReportMapel" onchange="window.izymodRenderReport()" style="display:none;">
+          <option value="">Semua Mapel</option>
+          <option value="Bahasa Arab">Bahasa Arab</option>
+          <option value="Bahasa Inggris">Bahasa Inggris</option>
+          <option value="Fiqih">Fiqih</option>
+        </select>
+        <span id="izyModReportCount" class="izymod-badge">0 Data</span>
+      </div>
+      <div class="izymod-table-wrap" style="max-height:58vh; overflow-y:auto;">
+        <table class="izymod-table">
+          <thead id="izyModReportHead"></thead>
+          <tbody id="izyModReportBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL OTORISASI KEAMANAN ==================== -->
+<div id="izyModAuthOverlay" class="izymod-overlay">
+  <div class="izymod-modal auth">
+    <div class="izymod-modal-head centered">
+      <h3>OTORISASI KEAMANAN</h3>
+    </div>
+    <div class="izymod-modal-body">
+      <div id="izyModAuthSub" class="izymod-auth-sub" style="display:none;"></div>
+      <div class="izymod-field" style="margin-bottom:10px;">
+        <label id="izyModAuthLabel" for="izyModAuthUser">Pengasuh / Ustadz</label>
+        <select id="izyModAuthUser"></select>
+      </div>
+      <div class="izymod-field">
+        <label for="izyModAuthPass">Password</label>
+        <input type="password" id="izyModAuthPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') window.izymodConfirmAuth()">
+      </div>
+      <div id="izyModAuthErr" class="izymod-auth-err"></div>
+      <div class="izymod-auth-actions">
+        <button type="button" class="izymod-btn-cancel" onclick="window.izymodCancelAuth()">Batal</button>
+        <button type="button" class="izymod-btn-ok" onclick="window.izymodConfirmAuth()">Verifikasi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="izyModToast" class="izymod-toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const appBio = initializeApp({
+  apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+  authDomain: "data-guru-santri.firebaseapp.com",
+  projectId: "data-guru-santri",
+  databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+}, "izymodBiodataApp");
+
+const appKbm = initializeApp({
+  authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+  projectId: "nilai-absensi-kbm-01",
+  databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app"
+}, "izymodKbmApp");
+
+const appAdab = initializeApp({
+  apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM",
+  authDomain: "nilaiadabsantri.firebaseapp.com",
+  projectId: "nilaiadabsantri",
+  databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app",
+  appId: "1:955510125946:web:50e5a8dca81e02245752c3"
+}, "izymodAdabApp");
+
+const dbBio = getDatabase(appBio);
+const dbKbm = getDatabase(appKbm);
+const dbAdab = getDatabase(appAdab);
+
+const LM_GURU_PUTRA = "Ust. Ahmad Afi Abdul Aziz";
+const LM_GURU_PUTRI = "Usth. Laila Rahma Agustina Siregar, S.Pd.I";
+
+let masterLoaded = false;
+let masterLoading = null;
+let santriList = [];
+let stafNames = [];
+let stafPassMap = {};
+const savedCache = { pd: {}, lm: {}, nl: {} };
+let reportState = { mod: null, rows: [] };
+let authResolve = null;
+
+function sanitizeKey(str) {
+  return String(str || '').trim().replace(/[.#$\[\]\/]/g, '_') || 'Lainnya';
+}
+
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function stripGelar(nm) {
+  return String(nm || '')
+    .split(',')[0]
+    .replace(/^(ust\.?|usth\.?|ustadz|ustadzah)\s+/i, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function showToast(msg, isErr = false) {
+  const el = document.getElementById('izyModToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.background = isErr ? '#b91c1c' : '#0f766e';
+  el.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function getStafPassword(nama) {
+  const exact = stafPassMap[nama];
+  if (exact !== undefined && exact !== null && String(exact).trim() !== '') return String(exact).trim();
+  const base = stripGelar(nama);
+  for (const k of Object.keys(stafPassMap)) {
+    if (stripGelar(k) === base && stafPassMap[k]) return String(stafPassMap[k]).trim();
+  }
+  return null;
+}
+
+async function ensureMasterData() {
+  if (masterLoaded) return;
+  if (masterLoading) return masterLoading;
+  masterLoading = (async () => {
+    try {
+      const [sSnap, pSnap] = await Promise.all([
+        get(ref(dbBio, 'identitas_santri')),
+        get(ref(dbBio, 'password_staf'))
+      ]);
+      const rawSantri = sSnap.exists() ? sSnap.val() : {};
+      const tmpSantri = [];
+      Object.keys(rawSantri || {}).forEach(k => {
+        const d = rawSantri[k];
+        if (!d) return;
+        const nama = String(d.namaSantri || d.nama || '').trim();
+        if (!nama) return;
+        const status = String(d.status || d.statusSantri || 'aktif').toLowerCase();
+        if (status.includes('keluar') || status.includes('alumni') || status.includes('pindah') || status.includes('non')) return;
+        const kelas = String(d.kelas || '').replace(/^Kelas\s+/i, '').trim();
+        const gender = String(d.jenisKelamin || d.gender || d.jk || '').trim();
+        tmpSantri.push({ nama, kelas, gender });
+      });
+      tmpSantri.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      santriList = tmpSantri;
+
+      const rawPass = pSnap.exists() ? pSnap.val() : {};
+      const tmpPass = {};
+      const tmpNames = new Set();
+      Object.keys(rawPass || {}).forEach(k => {
+        const d = rawPass[k];
+        if (!d) return;
+        const nm = String(d.namaAsli || d.nama || k).trim();
+        if (!nm) return;
+        tmpNames.add(nm);
+        if (d.password !== undefined && d.password !== null && String(d.password).trim() !== '') {
+          tmpPass[nm] = String(d.password).trim();
+        }
+      });
+      stafPassMap = tmpPass;
+      stafNames = Array.from(tmpNames).sort((a, b) => a.localeCompare(b, 'id'));
+
+      populateStafSelect('izypdPengasuh', '-- Pilih Pengasuh / Ustadz --');
+      populateStafSelect('izynlUstadz', '-- Pilih Ustadz Penguji --');
+      masterLoaded = true;
+    } catch (e) {
+      console.error('Gagal memuat master data izymod:', e);
+      showToast('Gagal memuat data master santri/staf', true);
+    } finally {
+      masterLoading = null;
+    }
+  })();
+  return masterLoading;
+}
+
+function populateStafSelect(elId, placeholder) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const cur = el.value;
+  el.innerHTML = `<option value="">${placeholder}</option>` +
+    stafNames.map(n => `<option value="${escHtml(n)}" ${n === cur ? 'selected' : ''}>${escHtml(n)}</option>`).join('');
+}
+
+window.izymodSyncLmGuru = function() {
+  const jk = document.getElementById('izylmJK')?.value || '';
+  const sel = document.getElementById('izylmGuru');
+  if (!sel) return;
+  if (jk === 'P') sel.value = LM_GURU_PUTRI;
+  else if (jk === 'L') sel.value = LM_GURU_PUTRA;
+};
+
+function requestAuth(mod, subHtml, jkHint = 'L') {
+  return new Promise(resolve => {
+    authResolve = resolve;
+    const overlay = document.getElementById('izyModAuthOverlay');
+    const sub = document.getElementById('izyModAuthSub');
+    const sel = document.getElementById('izyModAuthUser');
+    const lbl = document.getElementById('izyModAuthLabel');
+    const pass = document.getElementById('izyModAuthPass');
+    const err = document.getElementById('izyModAuthErr');
+
+    if (subHtml) { sub.innerHTML = subHtml; sub.style.display = 'block'; }
+    else { sub.style.display = 'none'; }
+    err.style.display = 'none';
+    pass.value = '';
+
+    if (mod === 'lm') {
+      lbl.textContent = 'Guru Lintas Minat';
+      const defG = document.getElementById('izylmGuru')?.value || (jkHint === 'P' ? LM_GURU_PUTRI : LM_GURU_PUTRA);
+      sel.innerHTML = `
+        <option value="${escHtml(LM_GURU_PUTRA)}" ${defG === LM_GURU_PUTRA ? 'selected' : ''}>${escHtml(LM_GURU_PUTRA)} (Putra)</option>
+        <option value="${escHtml(LM_GURU_PUTRI)}" ${defG === LM_GURU_PUTRI ? 'selected' : ''}>${escHtml(LM_GURU_PUTRI)} (Putri)</option>
+      `;
+    } else {
+      lbl.textContent = mod === 'pd' ? 'Pengasuh / Ustadz' : 'Ustadz Penguji';
+      const defG = document.getElementById(mod === 'pd' ? 'izypdPengasuh' : 'izynlUstadz')?.value || '';
+      sel.innerHTML = `<option value="">-- Pilih Nama --</option>` +
+        stafNames.map(n => `<option value="${escHtml(n)}" ${n === defG ? 'selected' : ''}>${escHtml(n)}</option>`).join('');
+    }
+
+    overlay.classList.add('open');
+    setTimeout(() => pass.focus(), 80);
+  });
+}
+
+window.izymodCancelAuth = function() {
+  document.getElementById('izyModAuthOverlay').classList.remove('open');
+  if (authResolve) { const r = authResolve; authResolve = null; r(null); }
+};
+
+window.izymodConfirmAuth = async function() {
+  const user = document.getElementById('izyModAuthUser').value;
+  const pw = document.getElementById('izyModAuthPass').value.trim();
+  const err = document.getElementById('izyModAuthErr');
+  err.style.display = 'none';
+  if (!user) {
+    err.textContent = 'Pilih nama terlebih dahulu.';
+    err.style.display = 'block';
+    return;
+  }
+  if (!pw) {
+    err.textContent = 'Masukkan password terlebih dahulu.';
+    err.style.display = 'block';
+    return;
+  }
+  let expected = getStafPassword(user);
+  if (expected === null || expected !== pw) {
+    // Refresh password terbaru dari Firebase sekali
+    try {
+      const pSnap = await get(ref(dbBio, 'password_staf'));
+      if (pSnap.exists()) {
+        const raw = pSnap.val() || {};
+        Object.keys(raw).forEach(k => {
+          const d = raw[k];
+          if (d && d.password !== undefined && d.password !== null) {
+            const nm = String(d.namaAsli || d.nama || k).trim();
+            stafPassMap[nm] = String(d.password).trim();
+          }
+        });
+        expected = getStafPassword(user);
+      }
+    } catch (_) {}
+  }
+  if (expected === null) {
+    err.textContent = 'Akun belum memiliki password di sistem.';
+    err.style.display = 'block';
+    return;
+  }
+  if (pw !== expected) {
+    err.textContent = 'Password tidak sesuai.';
+    err.style.display = 'block';
+    return;
+  }
+  document.getElementById('izyModAuthOverlay').classList.remove('open');
+  if (authResolve) { const r = authResolve; authResolve = null; r({ guru: user }); }
+};
+
+function getFilteredSantri(kls, jk) {
+  const targetKls = kls.replace(/^Kelas\s+/i, '').trim();
+  return santriList.filter(s => {
+    const matchKls = s.kelas === targetKls || s.kelas.startsWith(targetKls + ' ');
+    const g = s.gender.toLowerCase();
+    const matchJK = (jk === 'L' && (g.startsWith('l') || g === 'putra')) ||
+                    (jk === 'P' && (g.startsWith('p') || g === 'putri'));
+    return matchKls && matchJK;
+  });
+}
+
+window.izymodOpenView = async function(mod) {
+  await ensureMasterData();
+  window.izymodLoadTable(mod);
+};
+
+window.izymodLoadTable = async function(mod) {
+  await ensureMasterData();
+  const tbody = document.getElementById(`izy${mod}Body`);
+  const countEl = document.getElementById(`izy${mod}Count`);
+  const kls = document.getElementById(`izy${mod}Kelas`)?.value || '';
+  const jk = document.getElementById(`izy${mod}JK`)?.value || '';
+  const mapel = mod === 'nl' ? (document.getElementById('izynlMapel')?.value || '') : '';
+  const colSpan = mod === 'pd' ? 7 : 4;
+
+  if (!kls || !jk || (mod === 'nl' && !mapel)) {
+    countEl.textContent = '0 Santri';
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" class="izymod-empty">Lengkapi filter Kelas${mod === 'nl' ? ', Mapel' : ''} &amp; Jenis Kelamin untuk memuat daftar santri...</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = `<tr><td colspan="${colSpan}" class="izymod-empty" style="color:#0f766e;"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data...</td></tr>`;
+  const klsKey = sanitizeKey(kls);
+  try {
+    let snap;
+    if (mod === 'pd') snap = await get(ref(dbAdab, `pengembangan_diri/${klsKey}`));
+    else if (mod === 'lm') snap = await get(ref(dbKbm, `akademik/LINTAS_MINAT/${klsKey}`));
+    else snap = await get(ref(dbKbm, `akademik/NILAI_LISAN/${klsKey}/${sanitizeKey(mapel)}`));
+    savedCache[mod] = snap.exists() ? (snap.val() || {}) : {};
+  } catch (e) {
+    savedCache[mod] = {};
+    showToast('Gagal memuat nilai tersimpan', true);
+  }
+
+  const list = getFilteredSantri(kls, jk);
+  countEl.textContent = `${list.length} Santri`;
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" class="izymod-empty">Tidak ada santri ditemukan untuk filter ini.</td></tr>`;
+    return;
+  }
+
+  let html = '';
+  list.forEach((s, idx) => {
+    const sKey = sanitizeKey(s.nama);
+    const saved = savedCache[mod][sKey];
+    const isSaved = Boolean(saved);
+    const genderCode = (s.gender.toLowerCase().startsWith('p') || s.gender.toLowerCase() === 'putri') ? 'P' : 'L';
+    const attrs = `data-skey="${escHtml(sKey)}" data-nama="${escHtml(s.nama)}" data-gender="${genderCode}" data-saved="${isSaved ? '1' : '0'}"`;
+
+    if (mod === 'pd') {
+      const cells = ['arab', 'indonesia', 'inggris', 'ist'].map(f => {
+        const val = isSaved && saved[f] !== undefined ? saved[f] : '';
+        return isSaved
+          ? `<td><span class="izymod-score-pill">${escHtml(val !== '' ? val : '-')}</span></td>`
+          : `<td><input type="number" min="0" max="100" class="izymod-score-inp" data-field="${f}" placeholder="-"></td>`;
+      }).join('');
+      const act = isSaved
+        ? `<div class="izymod-act-group">
+             <button type="button" class="izymod-btn-icon izymod-btn-edit" onclick="window.izymodStartEdit('pd', this)"><i class="fa-solid fa-pen"></i></button>
+             <button type="button" class="izymod-btn-icon izymod-btn-del" onclick="window.izymodDeleteRow('pd', this)"><i class="fa-solid fa-trash"></i></button>
+           </div>`
+        : `<span style="font-size:10px;color:#94a3b8;font-weight:700;">Baru</span>`;
+      html += `<tr ${attrs} class="${isSaved ? 'is-saved' : ''}">
+        <td>${idx + 1}</td>
+        <td class="left"><div class="izymod-nama">${escHtml(s.nama)}</div><div class="izymod-submeta">${escHtml(s.kelas)}${isSaved && saved.pengasuh ? ' • ' + escHtml(saved.pengasuh) : ''}</div></td>
+        ${cells}
+        <td>${act}</td>
+      </tr>`;
+    } else {
+      const val = isSaved && saved.nilai !== undefined ? saved.nilai : '';
+      const scoreCell = isSaved
+        ? `<td><span class="izymod-score-pill">${escHtml(val !== '' ? val : '-')}</span></td>`
+        : `<td><input type="number" min="0" max="100" class="izymod-score-inp" data-field="nilai" placeholder="0-100"></td>`;
+      const metaOwner = mod === 'lm' ? (saved?.guru || '') : (saved?.penguji || '');
+      const act = isSaved
+        ? `<div class="izymod-act-group">
+             <button type="button" class="izymod-btn-icon izymod-btn-edit" onclick="window.izymodStartEdit('${mod}', this)"><i class="fa-solid fa-pen"></i></button>
+             <button type="button" class="izymod-btn-icon izymod-btn-del" onclick="window.izymodDeleteRow('${mod}', this)"><i class="fa-solid fa-trash"></i></button>
+           </div>`
+        : `<span style="font-size:10px;color:#94a3b8;font-weight:700;">Baru</span>`;
+      html += `<tr ${attrs} class="${isSaved ? 'is-saved' : ''}">
+        <td>${idx + 1}</td>
+        <td class="left"><div class="izymod-nama">${escHtml(s.nama)}</div><div class="izymod-submeta">${escHtml(s.kelas)}${isSaved && metaOwner ? ' • ' + escHtml(metaOwner) : ''}</div></td>
+        ${scoreCell}
+        <td>${act}</td>
+      </tr>`;
+    }
+  });
+  tbody.innerHTML = html;
+};
+
+window.izymodStartEdit = function(mod, btn) {
+  const tr = btn.closest('tr');
+  if (!tr) return;
+  const sKey = tr.dataset.skey;
+  const d = savedCache[mod][sKey] || {};
+  const tds = tr.querySelectorAll('td');
+  if (mod === 'pd') {
+    ['arab', 'indonesia', 'inggris', 'ist'].forEach((f, idx) => {
+      const val = d[f] !== undefined ? d[f] : '';
+      tds[2 + idx].innerHTML = `<input type="number" min="0" max="100" class="izymod-score-inp" data-field="${f}" value="${escHtml(val)}">`;
+    });
+    tds[6].innerHTML = `<div class="izymod-act-group">
+      <button type="button" class="izymod-btn-icon izymod-btn-ok" onclick="window.izymodSaveEdit('pd', this)"><i class="fa-solid fa-check"></i></button>
+      <button type="button" class="izymod-btn-icon izymod-btn-cancel" onclick="window.izymodLoadTable('pd')"><i class="fa-solid fa-xmark"></i></button>
+    </div>`;
+  } else {
+    const val = d.nilai !== undefined ? d.nilai : '';
+    tds[2].innerHTML = `<input type="number" min="0" max="100" class="izymod-score-inp" data-field="nilai" value="${escHtml(val)}">`;
+    tds[3].innerHTML = `<div class="izymod-act-group">
+      <button type="button" class="izymod-btn-icon izymod-btn-ok" onclick="window.izymodSaveEdit('${mod}', this)"><i class="fa-solid fa-check"></i></button>
+      <button type="button" class="izymod-btn-icon izymod-btn-cancel" onclick="window.izymodLoadTable('${mod}')"><i class="fa-solid fa-xmark"></i></button>
+    </div>`;
+  }
+};
+
+function getFirebaseTarget(mod, kls, mapel) {
+  const klsKey = sanitizeKey(kls);
+  if (mod === 'pd') return { db: dbAdab, basePath: `pengembangan_diri/${klsKey}` };
+  if (mod === 'lm') return { db: dbKbm, basePath: `akademik/LINTAS_MINAT/${klsKey}` };
+  return { db: dbKbm, basePath: `akademik/NILAI_LISAN/${klsKey}/${sanitizeKey(mapel)}` };
+}
+
+window.izymodSaveEdit = async function(mod, btn) {
+  const tr = btn.closest('tr');
+  const kls = document.getElementById(`izy${mod}Kelas`)?.value || '';
+  const mapel = mod === 'nl' ? (document.getElementById('izynlMapel')?.value || '') : '';
+  if (!tr || !kls) return;
+
+  const inps = Array.from(tr.querySelectorAll('.izymod-score-inp'));
+  const payload = {
+    nama: tr.dataset.nama,
+    kelas: kls,
+    gender: tr.dataset.gender || 'L',
+    updatedAt: Date.now()
+  };
+  for (const inp of inps) {
+    const v = inp.value.trim();
+    const num = parseFloat(v);
+    if (v === '' || isNaN(num) || num < 0 || num > 100) {
+      inp.style.borderColor = '#dc2626';
+      return showToast('Nilai harus angka 0 - 100', true);
+    }
+    payload[inp.dataset.field] = Math.round(num);
+  }
+  if (mod === 'lm') {
+    payload.tp = document.getElementById('izylmTP')?.value || '2026/2027';
+    payload.semester = document.getElementById('izylmSem')?.value || 'Ganjil';
+  } else if (mod === 'nl') {
+    payload.mapel = mapel;
+    payload.tp = document.getElementById('izynlTP')?.value || '2026/2027';
+    payload.semester = document.getElementById('izynlSem')?.value || 'Ganjil';
+  }
+
+  const auth = await requestAuth(mod, `Simpan revisi nilai <b>${escHtml(tr.dataset.nama)}</b> (${escHtml(kls)})`, tr.dataset.gender);
+  if (!auth) return;
+  if (mod === 'pd') payload.pengasuh = auth.guru;
+  else if (mod === 'lm') payload.guru = auth.guru;
+  else payload.penguji = auth.guru;
+
+  try {
+    const { db, basePath } = getFirebaseTarget(mod, kls, mapel);
+    await update(ref(db), { [`${basePath}/${tr.dataset.skey}`]: payload });
+    showToast('Revisi nilai berhasil disimpan');
+    await window.izymodLoadTable(mod);
+  } catch (e) {
+    showToast('Gagal menyimpan: ' + e.message, true);
+  }
+};
+
+window.izymodDeleteRow = async function(mod, btn) {
+  const tr = btn.closest('tr');
+  const kls = document.getElementById(`izy${mod}Kelas`)?.value || '';
+  const mapel = mod === 'nl' ? (document.getElementById('izynlMapel')?.value || '') : '';
+  if (!tr || !kls) return;
+
+  const auth = await requestAuth(mod, `Hapus nilai milik <b>${escHtml(tr.dataset.nama)}</b>?`, tr.dataset.gender);
+  if (!auth) return;
+  try {
+    const { db, basePath } = getFirebaseTarget(mod, kls, mapel);
+    await update(ref(db), { [`${basePath}/${tr.dataset.skey}`]: null });
+    showToast('Nilai berhasil dihapus');
+    await window.izymodLoadTable(mod);
+  } catch (e) {
+    showToast('Gagal menghapus: ' + e.message, true);
+  }
+};
+
+window.izymodSaveAll = async function(mod) {
+  const kls = document.getElementById(`izy${mod}Kelas`)?.value || '';
+  const jk = document.getElementById(`izy${mod}JK`)?.value || '';
+  const mapel = mod === 'nl' ? (document.getElementById('izynlMapel')?.value || '') : '';
+  if (!kls || !jk || (mod === 'nl' && !mapel)) {
+    return showToast('Pilih filter Kelas & JK terlebih dahulu', true);
+  }
+
+  const rows = Array.from(document.querySelectorAll(`#izy${mod}Body tr[data-skey]`));
+  const updates = {};
+  const now = Date.now();
+  const { db, basePath } = getFirebaseTarget(mod, kls, mapel);
+  let count = 0;
+  let invalid = false;
+
+  rows.forEach(tr => {
+    if (tr.dataset.saved === '1') return;
+    const inps = Array.from(tr.querySelectorAll('.izymod-score-inp'));
+    if (!inps.length) return;
+    if (inps.every(i => i.value.trim() === '')) return;
+
+    const rec = {
+      nama: tr.dataset.nama,
+      kelas: kls,
+      gender: tr.dataset.gender || 'L',
+      updatedAt: now
+    };
+    inps.forEach(inp => {
+      const v = inp.value.trim();
+      const num = parseFloat(v);
+      if (v === '' || isNaN(num) || num < 0 || num > 100) {
+        invalid = true;
+        inp.style.borderColor = '#dc2626';
+      } else {
+        inp.style.borderColor = '';
+        rec[inp.dataset.field] = Math.round(num);
+      }
+    });
+    if (mod === 'lm') {
+      rec.tp = document.getElementById('izylmTP')?.value || '2026/2027';
+      rec.semester = document.getElementById('izylmSem')?.value || 'Ganjil';
+    } else if (mod === 'nl') {
+      rec.mapel = mapel;
+      rec.tp = document.getElementById('izynlTP')?.value || '2026/2027';
+      rec.semester = document.getElementById('izynlSem')?.value || 'Ganjil';
+    }
+    updates[`${basePath}/${tr.dataset.skey}`] = rec;
+    count++;
+  });
+
+  if (invalid) return showToast('Pastikan semua nilai diisi angka 0 - 100', true);
+  if (count === 0) return showToast('Belum ada nilai baru yang diisi', true);
+
+  const label = mod === 'pd' ? 'Pengembangan Diri' : (mod === 'lm' ? 'Lintas Minat' : `Nilai Lisan (${mapel})`);
+  const auth = await requestAuth(mod, `Simpan <b>${count}</b> data ${escHtml(label)} (${escHtml(kls)})`, jk);
+  if (!auth) return;
+
+  Object.keys(updates).forEach(k => {
+    if (mod === 'pd') updates[k].pengasuh = auth.guru;
+    else if (mod === 'lm') updates[k].guru = auth.guru;
+    else updates[k].penguji = auth.guru;
+  });
+
+  const btn = document.getElementById(`izy${mod}SaveBtn`);
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+  try {
+    await update(ref(db), updates);
+    showToast(`${count} data berhasil disimpan!`);
+    await window.izymodLoadTable(mod);
+  } catch (e) {
+    showToast('Gagal menyimpan: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+};
+
+// ==================== LAPORAN HASIL INPUTAN ====================
+window.izymodOpenReport = async function(mod) {
+  reportState = { mod, rows: [] };
+  const overlay = document.getElementById('izyModReportOverlay');
+  const titleEl = document.getElementById('izyModReportTitle');
+  const klsSel = document.getElementById('izyModReportKelas');
+  const mapelSel = document.getElementById('izyModReportMapel');
+  const searchEl = document.getElementById('izyModReportSearch');
+  const thead = document.getElementById('izyModReportHead');
+  const tbody = document.getElementById('izyModReportBody');
+
+  searchEl.value = '';
+  if (mod === 'pd') {
+    titleEl.textContent = 'LAPORAN PENGEMBANGAN DIRI';
+    klsSel.innerHTML = '<option value="">Semua Kelas</option>' + [7,8,9,10,11,12].map(k => `<option value="${k}">Kelas ${k}</option>`).join('');
+    mapelSel.style.display = 'none';
+    thead.innerHTML = '<tr><th>No</th><th class="left">Nama</th><th>Kls</th><th>Arab</th><th>Indo</th><th>Ing</th><th>IST</th></tr>';
+  } else if (mod === 'lm') {
+    titleEl.textContent = 'LAPORAN NILAI LINTAS MINAT';
+    klsSel.innerHTML = '<option value="">Semua Kelas</option>' + [10,11,12].map(k => `<option value="${k}">Kelas ${k}</option>`).join('');
+    mapelSel.style.display = 'none';
+    thead.innerHTML = '<tr><th>No</th><th class="left">Nama</th><th>Kls</th><th>JK</th><th>Sem</th><th>Nilai</th></tr>';
+  } else {
+    titleEl.textContent = 'LAPORAN NILAI LISAN SEMESTER';
+    klsSel.innerHTML = '<option value="">Semua Kelas</option>' + [7,8,9,10,11,12].map(k => `<option value="${k}">Kelas ${k}</option>`).join('');
+    mapelSel.style.display = '';
+    mapelSel.value = '';
+    thead.innerHTML = '<tr><th>No</th><th class="left">Nama</th><th>Kls</th><th>Mapel</th><th>Nilai</th></tr>';
+  }
+
+  tbody.innerHTML = '<tr><td colspan="7" class="izymod-empty" style="color:#0f766e;"><i class="fa-solid fa-spinner fa-spin"></i> Memuat laporan...</td></tr>';
+  overlay.classList.add('open');
+
+  try {
+    const rows = [];
+    if (mod === 'pd') {
+      const snap = await get(ref(dbAdab, 'pengembangan_diri'));
+      const raw = snap.exists() ? (snap.val() || {}) : {};
+      Object.keys(raw).forEach(klsKey => {
+        const node = raw[klsKey] || {};
+        Object.keys(node).forEach(sKey => {
+          const d = node[sKey];
+          if (!d || !d.nama) return;
+          rows.push({
+            nama: String(d.nama).trim(),
+            kelas: String(d.kelas || klsKey).replace(/^Kelas\s+/i, '').trim(),
+            arab: d.arab ?? '-',
+            indonesia: d.indonesia ?? '-',
+            inggris: d.inggris ?? '-',
+            ist: d.ist ?? '-',
+            pengasuh: String(d.pengasuh || '-').trim()
+          });
+        });
+      });
+      rows.sort((a, b) => a.kelas.localeCompare(b.kelas, 'id', { numeric: true }) || a.nama.localeCompare(b.nama, 'id'));
+    } else if (mod === 'lm') {
+      const snap = await get(ref(dbKbm, 'akademik/LINTAS_MINAT'));
+      const raw = snap.exists() ? (snap.val() || {}) : {};
+      Object.keys(raw).forEach(klsKey => {
+        const node = raw[klsKey] || {};
+        Object.keys(node).forEach(sKey => {
+          const d = node[sKey];
+          if (!d || !d.nama) return;
+          rows.push({
+            nama: String(d.nama).trim(),
+            kelas: String(d.kelas || klsKey).replace(/^Kelas\s+/i, '').trim(),
+            gender: String(d.gender || '-').trim(),
+            semester: String(d.semester || '-').trim(),
+            nilai: d.nilai ?? '-',
+            guru: String(d.guru || '-').trim()
+          });
+        });
+      });
+      rows.sort((a, b) => a.kelas.localeCompare(b.kelas, 'id', { numeric: true }) || a.nama.localeCompare(b.nama, 'id'));
+    } else {
+      const snap = await get(ref(dbKbm, 'akademik/NILAI_LISAN'));
+      const raw = snap.exists() ? (snap.val() || {}) : {};
+      Object.keys(raw).forEach(klsKey => {
+        const mplNodes = raw[klsKey] || {};
+        Object.keys(mplNodes).forEach(mplKey => {
+          const sNodes = mplNodes[mplKey] || {};
+          Object.keys(sNodes).forEach(sKey => {
+            const d = sNodes[sKey];
+            if (!d || !d.nama) return;
+            rows.push({
+              nama: String(d.nama).trim(),
+              kelas: String(d.kelas || klsKey).replace(/^Kelas\s+/i, '').trim(),
+              mapel: String(d.mapel || mplKey).trim(),
+              nilai: d.nilai ?? '-',
+              penguji: String(d.penguji || '-').trim()
+            });
+          });
+        });
+      });
+      rows.sort((a, b) => a.kelas.localeCompare(b.kelas, 'id', { numeric: true }) || a.mapel.localeCompare(b.mapel, 'id') || a.nama.localeCompare(b.nama, 'id'));
+    }
+    reportState.rows = rows;
+    window.izymodRenderReport();
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="7" class="izymod-empty" style="color:#b91c1c;">Gagal memuat laporan: ${escHtml(e.message)}</td></tr>`;
+  }
+};
+
+window.izymodCloseReport = function() {
+  document.getElementById('izyModReportOverlay').classList.remove('open');
+};
+
+window.izymodRenderReport = function() {
+  const { mod, rows } = reportState;
+  const q = (document.getElementById('izyModReportSearch')?.value || '').trim().toLowerCase();
+  const kFilter = document.getElementById('izyModReportKelas')?.value || '';
+  const mFilter = document.getElementById('izyModReportMapel')?.value || '';
+  const tbody = document.getElementById('izyModReportBody');
+  const countEl = document.getElementById('izyModReportCount');
+
+  const filtered = rows.filter(r => {
+    if (q && !r.nama.toLowerCase().includes(q)) return false;
+    if (kFilter && r.kelas !== kFilter && !r.kelas.startsWith(kFilter + ' ')) return false;
+    if (mod === 'nl' && mFilter && r.mapel !== mFilter) return false;
+    return true;
+  });
+  countEl.textContent = `${filtered.length} Data`;
+
+  const colSpan = mod === 'pd' ? 7 : (mod === 'lm' ? 6 : 5);
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" class="izymod-empty">Belum ada data laporan yang cocok.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((r, i) => {
+    if (mod === 'pd') {
+      return `<tr>
+        <td>${i + 1}</td>
+        <td class="left"><div class="izymod-nama">${escHtml(r.nama)}</div><div class="izymod-submeta">${escHtml(r.pengasuh)}</div></td>
+        <td>${escHtml(r.kelas)}</td>
+        <td><span class="izymod-score-pill">${escHtml(r.arab)}</span></td>
+        <td><span class="izymod-score-pill">${escHtml(r.indonesia)}</span></td>
+        <td><span class="izymod-score-pill">${escHtml(r.inggris)}</span></td>
+        <td><span class="izymod-score-pill">${escHtml(r.ist)}</span></td>
+      </tr>`;
+    }
+    if (mod === 'lm') {
+      return `<tr>
+        <td>${i + 1}</td>
+        <td class="left"><div class="izymod-nama">${escHtml(r.nama)}</div><div class="izymod-submeta">${escHtml(r.guru)}</div></td>
+        <td>${escHtml(r.kelas)}</td>
+        <td>${escHtml(r.gender)}</td>
+        <td>${escHtml(r.semester)}</td>
+        <td><span class="izymod-score-pill">${escHtml(r.nilai)}</span></td>
+      </tr>`;
+    }
+    return `<tr>
+      <td>${i + 1}</td>
+      <td class="left"><div class="izymod-nama">${escHtml(r.nama)}</div><div class="izymod-submeta">${escHtml(r.penguji)}</div></td>
+      <td>${escHtml(r.kelas)}</td>
+      <td>${escHtml(r.mapel)}</td>
+      <td><span class="izymod-score-pill">${escHtml(r.nilai)}</span></td>
+    </tr>`;
+  }).join('');
+};
 </script>
 
 </body>
