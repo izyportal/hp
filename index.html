@@ -10158,6 +10158,643 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-cek-umur .cu-bday { background: #064e3b; color: #fff; margin-top: 16px; padding: 14px; border-radius: 14px; text-align: center; font-size: 13px; }
 #view-cek-umur .cu-bday span { color: #fbbf24; font-weight: 700; }
 
+
+/* ==================== SOAL DASAR SMP & SMA (INTERNAL SPA) ==================== */
+#view-soal-dasar-smp,
+#view-soal-dasar-sma,
+#view-soal-dasar-islam,
+#view-soal-mtk-smp,
+#view-soal-mtk-sma,
+#view-soal-arab-sma,
+#view-hasil-soal-dasar {
+  background: #f2f6fa;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+.sd-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+}
+
+.sd-summary-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.sd-summary-box p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.sd-summary-box h2 {
+  margin: 5px 0 0;
+  font-size: 14.5px;
+  color: #038a5f;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.sd-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sd-menu-item {
+  background: #ffffff;
+  border-radius: 14px;
+  text-align: center;
+  padding: 16px 6px 14px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.sd-menu-item:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.sd-menu-item i {
+  font-size: 26px;
+}
+
+.sd-menu-item .icon-3d {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.sd-menu-item .icon-3d svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#view-password-soal-dasar {
+  background: #f2f6fa;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+.psd-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 14px 30px;
+}
+
+.psd-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  border-top: 6px solid #038a5f;
+}
+
+.psd-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.psd-head h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.psd-badge {
+  display: inline-block;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #a7f3d0;
+}
+
+.psd-field {
+  margin-bottom: 13px;
+}
+
+.psd-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 5px;
+}
+
+.psd-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+}
+
+.psd-field input:focus {
+  border-color: #038a5f;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(3, 138, 95, 0.14);
+}
+
+.psd-btn-save {
+  width: 100%;
+  background: #038a5f;
+  color: #ffffff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.psd-btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.psd-status {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 18px;
+}
+
+.sd-menu-item span {
+  display: block;
+  color: #1e293b;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sd-footer-note {
+  text-align: center;
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 700;
+  margin-top: 22px;
+  letter-spacing: 0.4px;
+}
+
+/* Modal Password & Notifikasi Soal Dasar */
+.sd-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  justify-content: center;
+  align-items: center;
+  z-index: 10050;
+  padding: 16px;
+}
+
+.sd-modal-box {
+  background: #ffffff;
+  padding: 22px 20px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+}
+
+.sd-modal-box h3 {
+  margin: 0 0 12px;
+  color: #038a5f;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.sd-modal-box input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.sd-modal-box input:focus {
+  border-color: #038a5f;
+  box-shadow: 0 0 0 3px rgba(3, 138, 95, 0.16);
+}
+
+.sd-modal-err {
+  color: #dc2626;
+  font-size: 11.5px;
+  font-weight: 700;
+  min-height: 16px;
+  margin-bottom: 10px;
+}
+
+.sd-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.sd-btn {
+  border: none;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sd-btn-primary {
+  background: #038a5f;
+  color: #ffffff;
+}
+
+.sd-btn-cancel {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* Form Ujian Soal Dasar */
+.sd-exam-wrap {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 14px 12px 32px;
+}
+
+.sd-exam-header {
+  background: #ffffff;
+  padding: 18px 14px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-top: 7px solid #008080;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sd-exam-header h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1f2937;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.sd-exam-header p {
+  margin: 5px 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #008080;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sd-name-card {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  margin-bottom: 14px;
+}
+
+.sd-name-card label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.sd-name-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+}
+
+.sd-name-card input:focus {
+  border-color: #008080;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.14);
+}
+
+.sd-section-header {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #008080;
+  margin: 18px 0 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #ccfbf1;
+  padding-bottom: 4px;
+}
+
+.sd-soal-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid transparent;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 11px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.sd-soal-card:focus-within {
+  border-left-color: #008080;
+  background: #f0fdfa;
+}
+
+.sd-soal-q {
+  margin: 0 0 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.55;
+}
+
+.sd-soal-q-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.sd-q-num {
+  background: #008080;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sd-opt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.sd-opt-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sd-radio-container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.sd-radio-container input {
+  display: none;
+}
+
+.sd-radio-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 7px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  font-weight: 800;
+  color: #94a3b8;
+  font-size: 12.5px;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.sd-radio-container input:checked + .sd-radio-tile {
+  background: #008080;
+  border-color: #008080;
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.sd-opt-text {
+  margin-left: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.sd-arabic-text {
+  font-family: 'Amiri', serif;
+  font-size: 1.32rem;
+  line-height: 1.8;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.sd-opt-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.sd-submit-btn {
+  width: 100%;
+  background: #008080;
+  color: #ffffff;
+  border: none;
+  font-weight: 800;
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 128, 128, 0.25);
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.sd-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* View Hasil Soal Dasar */
+.hsd-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hsd-stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 11px 8px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.hsd-stat-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: #038a5f;
+  display: block;
+}
+
+.hsd-stat-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-top: 2px;
+  display: block;
+}
+
+.hsd-search-wrap {
+  margin-bottom: 12px;
+}
+
+.hsd-search-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.hsd-search-wrap input:focus {
+  border-color: #038a5f;
+}
+
+.hsd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hsd-row {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 11px 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hsd-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hsd-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hsd-info {
+  min-width: 0;
+}
+
+.hsd-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.hsd-time {
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.hsd-score {
+  font-size: 14px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.hsd-score-high { background: #dcfce7; color: #166534; }
+.hsd-score-mid { background: #fef9c3; color: #854d0e; }
+.hsd-score-low { background: #fee2e2; color: #991b1b; }
+
+.hsd-empty {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 600;
+  border: 1px dashed #cbd5e1;
+}
+
 </style>
 </head>
 <body>
@@ -11530,7 +12167,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 8. Soal Dasar SMP -->
-    <div class="menu-item" onclick="window.open('https://69fd52287450d4c921000d5f--jade-douhua-ab00bd.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('soal-dasar-smp', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -11547,7 +12184,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 9. Soal Dasar SMA -->
-    <div class="menu-item" onclick="window.open('https://6a1bb196e32bfc99619b7f8d--stirring-klepon-762cc6.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('soal-dasar-sma', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -15762,6 +16399,14 @@ body.full-page-view #view-monitoring-ujian .wrap {
             <span class="sp-contact-number"><i class="fa-solid fa-phone" style="font-size:0.65rem;margin-right:3px;"></i> 0813-6234-2154</span>
           </div>
         </a>
+        <a href="https://wa.me/6285194429090" target="_blank" class="sp-contact-box">
+          <i class="fa-brands fa-whatsapp sp-wa-icon"></i>
+          <div class="sp-contact-info">
+            <span class="sp-contact-title">Kepala Sekolah SMA-IT</span>
+            <span class="sp-contact-name">Ust. Rahmat Saleh Siregar, S.Sos.</span>
+            <span class="sp-contact-number"><i class="fa-solid fa-phone" style="font-size:0.65rem;margin-right:3px;"></i> 0851-9442-9090</span>
+          </div>
+        </a>
         <div class="sp-footer">PANITIA PENERIMAAN SANTRI BARU | TP. 2026/2027</div>
       </div>
     </div>
@@ -16173,6 +16818,391 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <button type="button" id="pa_btnSave" class="pa-btn-save" onclick="pa_savePasswords()">Simpan Perubahan</button>
       <div id="pa_statusMsg" class="pa-status"></div>
     </div>
+  </div>
+</div>
+
+
+<!-- ==================== VIEW: MENU SOAL DASAR SMP ==================== -->
+<div id="view-soal-dasar-smp" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SOAL SMP | IBNUL JAUZY</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-wrap">
+    <div class="sd-menu-grid">
+      <div class="sd-menu-item" onclick="sd_openPopup('soaldsr_smp', 'soal-dasar-smp')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="13" y="10" width="38" height="44" rx="7" fill="url(#gTeal)"/>
+            <rect x="13" y="10" width="9" height="44" rx="4" fill="url(#gTealD)"/>
+            <rect x="26" y="18" width="19" height="24" rx="4" fill="url(#gPaper)" opacity="0.95"/>
+            <path d="M36 23.5A6.5 6.5 0 1 0 36 36.5A5.2 5.2 0 1 1 36 23.5Z" fill="url(#gGold)"/>
+            <path d="M39 27.5L39.8 29.2L41.6 29.4L40.3 30.6L40.6 32.4L39 31.5L37.4 32.4L37.7 30.6L36.4 29.4L38.2 29.2L39 27.5Z" fill="url(#gOrg)"/>
+            <rect x="26" y="45.5" width="19" height="3" rx="1.5" fill="#fef08a" opacity="0.85"/>
+          </svg>
+        </span>
+        <span>Dasar-dasar Islam</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openPopup('soalmtk_smp', 'soal-dasar-smp')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="14" y="8" width="36" height="47" rx="8" fill="url(#gBlue)"/>
+            <rect x="19" y="13" width="26" height="12" rx="3.5" fill="#e0f2fe"/>
+            <rect x="24" y="17" width="16" height="4" rx="2" fill="#0284c7" opacity="0.55"/>
+            <rect x="19" y="30" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="28.5" y="30" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="38" y="30" width="7" height="7.5" rx="2" fill="url(#gGold)"/>
+            <rect x="19" y="40.5" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="28.5" y="40.5" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="38" y="40.5" width="7" height="7.5" rx="2" fill="url(#gOrg)"/>
+          </svg>
+        </span>
+        <span>Matematika</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openResult('penilaian_agama', 'Hasil Dasar Islam', 'soal-dasar-smp')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="10" y="12" width="44" height="40" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="16" y="33" width="7" height="13" rx="2" fill="url(#gTeal)"/>
+            <rect x="26" y="25" width="7" height="21" rx="2" fill="url(#gGreen)"/>
+            <rect x="36" y="19" width="7" height="27" rx="2" fill="url(#gGold)"/>
+            <circle cx="46" cy="18" r="9" fill="url(#gTealD)"/>
+            <path d="M46 12.8L47.6 16L51 16.5L48.5 18.9L49.1 22.3L46 20.6L42.9 22.3L43.5 18.9L41 16.5L44.4 16L46 12.8Z" fill="#fde047"/>
+          </svg>
+        </span>
+        <span>Cek Hasil Dasar Islam</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openResult('penilaian_matematika', 'Hasil Matematika SMP', 'soal-dasar-smp')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="10" y="14" width="44" height="38" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="16" y="32" width="8" height="14" rx="2.5" fill="url(#gBlue)"/>
+            <rect x="27" y="26" width="8" height="20" rx="2.5" fill="url(#gTeal)"/>
+            <rect x="38" y="20" width="8" height="26" rx="2.5" fill="url(#gGreen)"/>
+            <path d="M18 24L30 16L42 24L30 30L18 24Z" fill="url(#gTealD)"/>
+            <path d="M23 26.8V31.5C23 33.4 26.1 35 30 35C33.9 35 37 33.4 37 31.5V26.8L30 30.5L23 26.8Z" fill="url(#gBlue)"/>
+          </svg>
+        </span>
+        <span>Cek Hasil Matematika</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openPopup('setting_smp', 'soal-dasar-smp')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="18" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <path d="M22 28V21C22 15.5 26.5 11 32 11C37.5 11 42 15.5 42 21V28" stroke="url(#gTealD)" stroke-width="6" stroke-linecap="round"/>
+            <rect x="15" y="26" width="34" height="27" rx="7" fill="url(#gGold)"/>
+            <rect x="19" y="30" width="26" height="19" rx="4" fill="url(#gOrg)" opacity="0.22"/>
+            <circle cx="32" cy="38" r="4.2" fill="#78350f"/>
+            <rect x="30.2" y="40" width="3.6" height="7" rx="1.8" fill="#78350f"/>
+          </svg>
+        </span>
+        <span>Setting Password</span>
+      </div>
+    </div>
+    <div class="sd-footer-note">&copy; 2026 Pondok Pesantren Ibnul Jauzy</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: MENU SOAL DASAR SMA ==================== -->
+<div id="view-soal-dasar-sma" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SOAL SMA | IBNUL JAUZY</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-wrap">
+    <div class="sd-menu-grid">
+      <div class="sd-menu-item" onclick="sd_openPopup('soaldsr_sma', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="13" y="10" width="38" height="44" rx="7" fill="url(#gTeal)"/>
+            <rect x="13" y="10" width="9" height="44" rx="4" fill="url(#gTealD)"/>
+            <rect x="26" y="18" width="19" height="24" rx="4" fill="url(#gPaper)" opacity="0.95"/>
+            <path d="M36 23.5A6.5 6.5 0 1 0 36 36.5A5.2 5.2 0 1 1 36 23.5Z" fill="url(#gGold)"/>
+            <path d="M39 27.5L39.8 29.2L41.6 29.4L40.3 30.6L40.6 32.4L39 31.5L37.4 32.4L37.7 30.6L36.4 29.4L38.2 29.2L39 27.5Z" fill="url(#gOrg)"/>
+            <rect x="26" y="45.5" width="19" height="3" rx="1.5" fill="#fef08a" opacity="0.85"/>
+          </svg>
+        </span>
+        <span>Dasar-dasar Islam</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openPopup('soalmtk_sma', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="14" y="8" width="36" height="47" rx="8" fill="url(#gBlue)"/>
+            <rect x="19" y="13" width="26" height="12" rx="3.5" fill="#e0f2fe"/>
+            <rect x="24" y="17" width="16" height="4" rx="2" fill="#0284c7" opacity="0.55"/>
+            <rect x="19" y="30" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="28.5" y="30" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="38" y="30" width="7" height="7.5" rx="2" fill="url(#gGold)"/>
+            <rect x="19" y="40.5" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="28.5" y="40.5" width="7.5" height="7.5" rx="2" fill="url(#gPaper)"/>
+            <rect x="38" y="40.5" width="7" height="7.5" rx="2" fill="url(#gOrg)"/>
+          </svg>
+        </span>
+        <span>Matematika</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openPopup('soalbhs_sma', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <path d="M10 17C10 14.5 12 13 14.5 13H29C30.8 13 32 14.2 32 16V49C30 47.5 27.5 47 24.5 47H13C11.3 47 10 45.7 10 44V17Z" fill="url(#gPurple)"/>
+            <path d="M54 17C54 14.5 52 13 49.5 13H35C33.2 13 32 14.2 32 16V49C34 47.5 36.5 47 39.5 47H51C52.7 47 54 45.7 54 44V17Z" fill="url(#gOrg)"/>
+            <rect x="15" y="18" width="13" height="23" rx="2.5" fill="url(#gPaper)" opacity="0.95"/>
+            <rect x="36" y="18" width="13" height="23" rx="2.5" fill="url(#gPaper)" opacity="0.95"/>
+            <text x="42.5" y="34" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="800" font-family="Amiri,serif">ض</text>
+            <rect x="18" y="24" width="7" height="2.4" rx="1.2" fill="#94a3b8"/>
+            <rect x="18" y="30" width="7" height="2.4" rx="1.2" fill="#cbd5e1"/>
+            <rect x="18" y="36" width="5" height="2.4" rx="1.2" fill="#cbd5e1"/>
+          </svg>
+        </span>
+        <span>Bahasa Arab</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openResult('penilaian_agama', 'Hasil Dasar Islam', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="10" y="12" width="44" height="40" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="16" y="33" width="7" height="13" rx="2" fill="url(#gTeal)"/>
+            <rect x="26" y="25" width="7" height="21" rx="2" fill="url(#gGreen)"/>
+            <rect x="36" y="19" width="7" height="27" rx="2" fill="url(#gGold)"/>
+            <circle cx="46" cy="18" r="9" fill="url(#gTealD)"/>
+            <path d="M46 12.8L47.6 16L51 16.5L48.5 18.9L49.1 22.3L46 20.6L42.9 22.3L43.5 18.9L41 16.5L44.4 16L46 12.8Z" fill="#fde047"/>
+          </svg>
+        </span>
+        <span>Cek Hasil Dasar Islam</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openResult('penilaian_matematika_ulya', 'Hasil Matematika SMA', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="10" y="14" width="44" height="38" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="16" y="32" width="8" height="14" rx="2.5" fill="url(#gBlue)"/>
+            <rect x="27" y="26" width="8" height="20" rx="2.5" fill="url(#gTeal)"/>
+            <rect x="38" y="20" width="8" height="26" rx="2.5" fill="url(#gGreen)"/>
+            <path d="M18 24L30 16L42 24L30 30L18 24Z" fill="url(#gTealD)"/>
+            <path d="M23 26.8V31.5C23 33.4 26.1 35 30 35C33.9 35 37 33.4 37 31.5V26.8L30 30.5L23 26.8Z" fill="url(#gBlue)"/>
+          </svg>
+        </span>
+        <span>Cek Hasil Matematika</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openResult('penilaian_bahasa_arab_ulya', 'Hasil Bahasa Arab SMA', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <rect x="10" y="14" width="44" height="38" rx="8" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="16" y="33" width="7" height="13" rx="2" fill="url(#gPurple)"/>
+            <rect x="26" y="26" width="7" height="20" rx="2" fill="url(#gOrg)"/>
+            <rect x="36" y="19" width="7" height="27" rx="2" fill="url(#gTeal)"/>
+            <circle cx="46" cy="18" r="9" fill="url(#gPurple)"/>
+            <text x="46" y="22.5" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Amiri,serif">ض</text>
+          </svg>
+        </span>
+        <span>Cek Hasil Bahasa Arab</span>
+      </div>
+
+      <div class="sd-menu-item" onclick="sd_openPopup('setting_sma', 'soal-dasar-sma')">
+        <span class="icon-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="56" rx="18" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <path d="M22 28V21C22 15.5 26.5 11 32 11C37.5 11 42 15.5 42 21V28" stroke="url(#gTealD)" stroke-width="6" stroke-linecap="round"/>
+            <rect x="15" y="26" width="34" height="27" rx="7" fill="url(#gGold)"/>
+            <rect x="19" y="30" width="26" height="19" rx="4" fill="url(#gOrg)" opacity="0.22"/>
+            <circle cx="32" cy="38" r="4.2" fill="#78350f"/>
+            <rect x="30.2" y="40" width="3.6" height="7" rx="1.8" fill="#78350f"/>
+          </svg>
+        </span>
+        <span>Setting Password</span>
+      </div>
+    </div>
+    <div class="sd-footer-note">&copy; 2026 Pondok Pesantren Ibnul Jauzy</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SETTING PASSWORD SOAL DASAR (PER JENJANG) ==================== -->
+<div id="view-password-soal-dasar" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="sd_goBackOrigin(event)">← Kembali</button>
+    <span id="psd_topbarTitle" style="font-weight:800;font-size:12px;white-space:nowrap;">SETTING PASSWORD</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="psd-wrap">
+    <div class="psd-card">
+      <div class="psd-head">
+        <h2 id="psd_heading">Setting Password Soal</h2>
+        <span class="psd-badge" id="psd_guruBadge">Otorisasi Guru</span>
+      </div>
+      <div id="psd_fields"></div>
+      <button type="button" id="psd_btnSave" class="psd-btn-save" onclick="psd_savePasswords()">Simpan Perubahan</button>
+      <div id="psd_statusMsg" class="psd-status"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL PASSWORD SOAL DASAR ==================== -->
+<div class="sd-modal-backdrop" id="sd_popup">
+  <div class="sd-modal-box">
+    <h3 id="sd_popupTitle">Akses Soal</h3>
+    <input type="password" id="sd_passwordInput" placeholder="Masukkan Password..." autocomplete="off">
+    <div class="sd-modal-err" id="sd_popupErr"></div>
+    <div class="sd-modal-actions">
+      <button type="button" class="sd-btn sd-btn-cancel" onclick="sd_closePopup()">Batal</button>
+      <button type="button" class="sd-btn sd-btn-primary" onclick="sd_checkPassword()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL INFO HASIL SIMPAN SOAL DASAR ==================== -->
+<div class="sd-modal-backdrop" id="sd_infoModal">
+  <div class="sd-modal-box">
+    <h3 id="sd_infoTitle">BERHASIL</h3>
+    <p id="sd_infoMsg" style="font-size:13px;color:#334155;font-weight:600;line-height:1.5;margin:0 0 16px;white-space:pre-line;"></p>
+    <div class="sd-modal-actions">
+      <button type="button" class="sd-btn sd-btn-primary" onclick="sd_closeInfoModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SOAL DASAR ISLAM (SMP & SMA) ==================== -->
+<div id="view-soal-dasar-islam" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="sd_goBackOrigin(event)">← Kembali</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DASAR AGAMA ISLAM</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-exam-wrap">
+    <div class="sd-exam-header">
+      <h1>Penilaian Dasar Agama Islam</h1>
+      <p>Pondok Pesantren Ibnul Jauzy Langkat</p>
+    </div>
+    <form id="sdi_form">
+      <div class="sd-name-card">
+        <label for="sdi_nama">Nama Lengkap Calon Santri :</label>
+        <input type="text" id="sdi_nama" required placeholder="Ketik nama sesuai KK...">
+      </div>
+      <div id="sdi_container"></div>
+      <button type="submit" id="sdi_btnSubmit" class="sd-submit-btn">SIMPAN</button>
+      <div class="sd-footer-note">Ibnul Jauzy Langkat Digital &copy; 2026</div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SOAL MATEMATIKA DASAR SMP ==================== -->
+<div id="view-soal-mtk-smp" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('soal-dasar-smp', event)">← Soal SMP</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">MATEMATIKA SMP</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-exam-wrap">
+    <div class="sd-exam-header">
+      <h1>Matematika Dasar – Wustho</h1>
+      <p>PP. Ibnul Jauzy Langkat &bull; TP 2026/2027</p>
+    </div>
+    <form id="sms_form">
+      <div class="sd-name-card">
+        <label for="sms_nama">Nama Calon Santri :</label>
+        <input type="text" id="sms_nama" required placeholder="Masukkan nama lengkap...">
+      </div>
+      <div id="sms_container"></div>
+      <button type="submit" id="sms_btnSubmit" class="sd-submit-btn">KIRIM JAWABAN</button>
+      <div class="sd-footer-note">Ibnul Jauzy Digital System</div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SOAL MATEMATIKA DASAR SMA ==================== -->
+<div id="view-soal-mtk-sma" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('soal-dasar-sma', event)">← Soal SMA</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">MATEMATIKA SMA</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-exam-wrap">
+    <div class="sd-exam-header">
+      <h1>Matematika Dasar – Ulya</h1>
+      <p>PP. Ibnul Jauzy Langkat &bull; TP 2026/2027</p>
+    </div>
+    <form id="sma_form">
+      <div class="sd-name-card">
+        <label for="sma_nama">Nama Lengkap Santri :</label>
+        <input type="text" id="sma_nama" required placeholder="Ketik nama lengkap...">
+      </div>
+      <div id="sma_container"></div>
+      <button type="submit" id="sma_btnSubmit" class="sd-submit-btn">SIMPAN JAWABAN</button>
+      <div class="sd-footer-note">Ibnul Jauzy Digital Exam System</div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== VIEW: SOAL BAHASA ARAB SMA ==================== -->
+<div id="view-soal-arab-sma" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="switchMainView('soal-dasar-sma', event)">← Soal SMA</button>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">BAHASA ARAB SMA</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-exam-wrap">
+    <div class="sd-exam-header">
+      <h1>Bahasa Arab Dasar – Ulya</h1>
+      <p>Pondok Pesantren Ibnul Jauzy Langkat &bull; TP 2026/2027</p>
+    </div>
+    <form id="sba_form">
+      <div class="sd-name-card">
+        <label for="sba_nama">Nama Lengkap Calon Santri :</label>
+        <input type="text" id="sba_nama" required placeholder="Masukkan nama sesuai ijazah...">
+      </div>
+      <div id="sba_container"></div>
+      <button type="submit" id="sba_btnSubmit" class="sd-submit-btn">KIRIM JAWABAN</button>
+      <div class="sd-footer-note">Digital Placement Test System &bull; IZY</div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== VIEW: HASIL SOAL DASAR (REUSABLE) ==================== -->
+<div id="view-hasil-soal-dasar" class="spa-view">
+  <div class="jurnal-nav-topbar">
+    <button type="button" class="jurnal-nav-back" onclick="sd_goBackOrigin(event)">← Kembali</button>
+    <span id="hsd_title" style="font-weight:800;font-size:12px;white-space:nowrap;">HASIL SOAL DASAR</span>
+    <span style="width:68px;"></span>
+  </div>
+  <div class="sd-wrap">
+    <div class="hsd-stats">
+      <div class="hsd-stat-card">
+        <span class="hsd-stat-val" id="hsd_count">0</span>
+        <span class="hsd-stat-lbl">Peserta</span>
+      </div>
+      <div class="hsd-stat-card">
+        <span class="hsd-stat-val" id="hsd_avg">0</span>
+        <span class="hsd-stat-lbl">Rata-rata</span>
+      </div>
+      <div class="hsd-stat-card">
+        <span class="hsd-stat-val" id="hsd_max">0</span>
+        <span class="hsd-stat-lbl">Tertinggi</span>
+      </div>
+    </div>
+    <div class="hsd-search-wrap">
+      <input type="text" id="hsd_search" placeholder="Cari nama santri..." oninput="hsd_render()">
+    </div>
+    <div id="hsd_list" class="hsd-list">
+      <div class="hsd-empty">Memuat data nilai dari Firebase...</div>
+    </div>
+    <div class="sd-footer-note">&copy; 2026 Pondok Pesantren Ibnul Jauzy</div>
   </div>
 </div>
 
@@ -18399,7 +19429,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-smp', 'soal-dasar-sma', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -18526,6 +19556,16 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initPsbListView('putra');
         } else if (viewName === 'perlengkapan-putri') {
             initPsbListView('putri');
+        } else if (viewName === 'soal-dasar-islam') {
+            initSoalDasarIslamView();
+        } else if (viewName === 'soal-mtk-smp') {
+            initSoalMtkSmpView();
+        } else if (viewName === 'soal-mtk-sma') {
+            initSoalMtkSmaView();
+        } else if (viewName === 'soal-arab-sma') {
+            initSoalArabSmaView();
+        } else if (viewName === 'hasil-soal-dasar') {
+            initHasilSoalDasarView();
         } else if (viewName === 'input-nilai') {
             initInputNilaiView();
         } else if (viewName === 'bank-soal') {
@@ -31486,7 +32526,7 @@ async function psb_kirimWA(jenis) {
     syarat: {
       judul: '*SYARAT PENDAFTARAN SANTRI BARU*',
       catatan: '*Catatan:* Pastikan semua dokumen bersih dan jelas saat dikumpulkan.',
-      kontak: '*Narahubung (Kepala Sekolah SMP-IT):*\nUst. Sabta Bukhari Muslim, S.Pd.I\nWA: 0813-6234-2154'
+      kontak: '*Narahubung:*\n• Kepala Sekolah SMP-IT: Ust. Sabta Bukhari Muslim, S.Pd.I (WA: 0813-6234-2154)\n• Kepala Sekolah SMA-IT: Ust. Rahmat Saleh Siregar, S.Sos. (WA: 0851-9442-9090)'
     },
     putra: {
       judul: '*PERLENGKAPAN SANTRI PUTRA*',
@@ -39951,5 +40991,655 @@ async function initAkunWaliView() {
 }
 
 </script>
+
+<script>
+// ==================== MODUL SOAL DASAR SMP & SMA (INTERNAL SPA) ====================
+window.sd_originView = 'soal-dasar-smp';
+window.sd_currentMode = '';
+window.hsd_currentNode = 'penilaian_agama';
+window.hsd_currentTitle = 'HASIL DASAR ISLAM';
+window.hsd_allRows = [];
+window.hsd_unsub = null;
+
+const SD_STAFF_URL = 'https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json';
+window.psd_currentJenjang = 'smp';
+window.psd_guruNama = '';
+window.psd_cache = {
+  smp_islam: '250',
+  smp_mtk: '250',
+  sma_islam: '250',
+  sma_mtk: '250',
+  sma_arab: '250'
+};
+
+const SD_CONFIG = {
+  soaldsr_smp: { view: 'soal-dasar-islam', passKey: 'smp_islam', title: 'Soal Dasar-dasar Islam SMP' },
+  soalmtk_smp: { view: 'soal-mtk-smp', passKey: 'smp_mtk', title: 'Soal Matematika SMP' },
+  soaldsr_sma: { view: 'soal-dasar-islam', passKey: 'sma_islam', title: 'Soal Dasar-dasar Islam SMA' },
+  soalmtk_sma: { view: 'soal-mtk-sma', passKey: 'sma_mtk', title: 'Soal Matematika SMA' },
+  soalbhs_sma: { view: 'soal-arab-sma', passKey: 'sma_arab', title: 'Soal Bahasa Arab SMA' },
+  setting_smp: { isGuruAuth: true, jenjang: 'smp', title: 'OTORISASI KEAMANAN' },
+  setting_sma: { isGuruAuth: true, jenjang: 'sma', title: 'OTORISASI KEAMANAN' }
+};
+
+const PSD_FIELD_DEFS = {
+  smp: [
+    { key: 'smp_islam', label: 'Password Dasar-dasar Islam (SMP)' },
+    { key: 'smp_mtk', label: 'Password Matematika (SMP)' }
+  ],
+  sma: [
+    { key: 'sma_islam', label: 'Password Dasar-dasar Islam (SMA)' },
+    { key: 'sma_mtk', label: 'Password Matematika (SMA)' },
+    { key: 'sma_arab', label: 'Password Bahasa Arab (SMA)' }
+  ]
+};
+
+async function sd_loadPasswordsFromDb() {
+  try {
+    const { ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    const snap = await get(ref(db, 'pengaturan_password_soal'));
+    if (snap.exists()) {
+      const val = snap.val() || {};
+      Object.keys(window.psd_cache).forEach(k => {
+        if (val[k] !== undefined && val[k] !== null && String(val[k]).trim() !== '') {
+          window.psd_cache[k] = String(val[k]).trim();
+        }
+      });
+    }
+  } catch (e) {
+    console.warn('Gagal memuat pengaturan_password_soal:', e);
+  }
+  return window.psd_cache;
+}
+
+function sd_openPopup(mode, originView) {
+  window.sd_originView = originView || 'soal-dasar-smp';
+  window.sd_currentMode = mode;
+  const cfg = SD_CONFIG[mode];
+  if (!cfg) return;
+  const titleEl = document.getElementById('sd_popupTitle');
+  titleEl.innerText = cfg.title;
+  titleEl.style.textAlign = 'center';
+  document.getElementById('sd_passwordInput').value = '';
+  document.getElementById('sd_popupErr').innerText = '';
+  document.getElementById('sd_popup').style.display = 'flex';
+  setTimeout(() => {
+    const inp = document.getElementById('sd_passwordInput');
+    if (inp) inp.focus();
+  }, 60);
+}
+
+function sd_closePopup() {
+  document.getElementById('sd_popup').style.display = 'none';
+  document.getElementById('sd_passwordInput').value = '';
+  document.getElementById('sd_popupErr').innerText = '';
+  window.sd_currentMode = '';
+}
+
+async function sd_checkPassword() {
+  const input = document.getElementById('sd_passwordInput').value.trim();
+  const errEl = document.getElementById('sd_popupErr');
+  const cfg = SD_CONFIG[window.sd_currentMode];
+  if (!cfg) return;
+  if (!input) {
+    errEl.innerText = 'Masukkan password terlebih dahulu.';
+    return;
+  }
+
+  if (cfg.isGuruAuth) {
+    errEl.style.color = '#038a5f';
+    errEl.innerText = 'Memverifikasi...';
+    try {
+      const resp = await fetch(SD_STAFF_URL, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('Gagal memeriksa password guru.');
+      const staffData = await resp.json();
+      let guruNama = '';
+      if (staffData) {
+        for (const key in staffData) {
+          if (staffData[key] && String(staffData[key].password) === input) {
+            guruNama = staffData[key].namaAsli || key;
+            break;
+          }
+        }
+      }
+      if (guruNama) {
+        const jenjang = cfg.jenjang;
+        window.psd_guruNama = guruNama;
+        window.psd_currentJenjang = jenjang;
+        sd_closePopup();
+        errEl.style.color = '#dc2626';
+        await psd_openSettings(jenjang, guruNama);
+      } else {
+        errEl.style.color = '#dc2626';
+        errEl.innerText = 'Password guru tidak ditemukan!';
+        const inp = document.getElementById('sd_passwordInput');
+        inp.value = '';
+        inp.focus();
+      }
+    } catch (e) {
+      errEl.style.color = '#dc2626';
+      errEl.innerText = 'Gagal terhubung ke server otorisasi.';
+    }
+    return;
+  }
+
+  // Verifikasi password soal dari Firebase (per jenjang & mapel)
+  errEl.style.color = '#038a5f';
+  errEl.innerText = 'Memeriksa password...';
+  const mapPass = await sd_loadPasswordsFromDb();
+  const expected = String(mapPass[cfg.passKey] || '250').trim();
+  errEl.style.color = '#dc2626';
+  if (input === expected) {
+    const targetView = cfg.view;
+    sd_closePopup();
+    switchMainView(targetView);
+  } else {
+    errEl.innerText = 'Password salah! Silakan coba lagi.';
+    const inp = document.getElementById('sd_passwordInput');
+    inp.value = '';
+    inp.focus();
+  }
+}
+
+async function psd_openSettings(jenjang, guruNama) {
+  window.psd_currentJenjang = jenjang;
+  window.sd_originView = jenjang === 'sma' ? 'soal-dasar-sma' : 'soal-dasar-smp';
+  const labelJenjang = jenjang === 'sma' ? 'SMA' : 'SMP';
+  document.getElementById('psd_topbarTitle').innerText = `SETTING PASSWORD ${labelJenjang}`;
+  document.getElementById('psd_heading').innerText = `Setting Password Soal ${labelJenjang}`;
+  document.getElementById('psd_guruBadge').innerText = guruNama ? `Guru: ${guruNama}` : 'Otorisasi Guru';
+  document.getElementById('psd_statusMsg').innerText = '';
+
+  const fieldsWrap = document.getElementById('psd_fields');
+  const defs = PSD_FIELD_DEFS[jenjang] || PSD_FIELD_DEFS.smp;
+  fieldsWrap.innerHTML = defs.map(f => `
+    <div class="psd-field">
+      <label for="psd_inp_${f.key}">${f.label}</label>
+      <input type="text" id="psd_inp_${f.key}" placeholder="Memuat dari Firebase..." autocomplete="off">
+    </div>`).join('');
+
+  switchMainView('password-soal-dasar');
+  const mapPass = await sd_loadPasswordsFromDb();
+  defs.forEach(f => {
+    const inp = document.getElementById(`psd_inp_${f.key}`);
+    if (inp) inp.value = mapPass[f.key] || '250';
+  });
+}
+
+async function psd_savePasswords() {
+  const jenjang = window.psd_currentJenjang || 'smp';
+  const defs = PSD_FIELD_DEFS[jenjang] || PSD_FIELD_DEFS.smp;
+  const btn = document.getElementById('psd_btnSave');
+  const statusEl = document.getElementById('psd_statusMsg');
+
+  const updates = {};
+  for (const f of defs) {
+    const inp = document.getElementById(`psd_inp_${f.key}`);
+    const val = (inp ? inp.value : '').trim();
+    if (!val) {
+      statusEl.style.color = '#dc2626';
+      statusEl.innerText = `${f.label} tidak boleh kosong!`;
+      if (inp) inp.focus();
+      return;
+    }
+    updates[f.key] = val;
+  }
+
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+  statusEl.style.color = '#64748b';
+  statusEl.innerText = 'Menyimpan ke Firebase...';
+
+  try {
+    const { ref, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    updates[`${jenjang}_updated_by`] = window.psd_guruNama || 'Guru';
+    updates[`${jenjang}_updated_at`] = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+    await update(ref(db, 'pengaturan_password_soal'), updates);
+    defs.forEach(f => {
+      window.psd_cache[f.key] = updates[f.key];
+    });
+    statusEl.style.color = '#047857';
+    statusEl.innerText = `Password Soal ${jenjang.toUpperCase()} berhasil disimpan!`;
+  } catch (err) {
+    statusEl.style.color = '#dc2626';
+    statusEl.innerText = 'Gagal menyimpan: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Simpan Perubahan';
+  }
+}
+
+function sd_showInfoModal(title, msg) {
+  document.getElementById('sd_infoTitle').innerText = title;
+  document.getElementById('sd_infoMsg').innerText = msg;
+  document.getElementById('sd_infoModal').style.display = 'flex';
+}
+
+function sd_closeInfoModal() {
+  document.getElementById('sd_infoModal').style.display = 'none';
+}
+
+function sd_goBackOrigin(ev) {
+  switchMainView(window.sd_originView || 'soal-dasar-smp', ev);
+}
+
+function sd_openResult(node, title, originView) {
+  window.sd_originView = originView || 'soal-dasar-smp';
+  window.hsd_currentNode = node;
+  window.hsd_currentTitle = title.toUpperCase();
+  const titleEl = document.getElementById('hsd_title');
+  if (titleEl) titleEl.innerText = window.hsd_currentTitle;
+  const searchEl = document.getElementById('hsd_search');
+  if (searchEl) searchEl.value = '';
+  switchMainView('hasil-soal-dasar');
+}
+
+(function() {
+  const pwInput = document.getElementById('sd_passwordInput');
+  if (pwInput) {
+    pwInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sd_checkPassword();
+      }
+    });
+  }
+  const popupEl = document.getElementById('sd_popup');
+  if (popupEl) {
+    popupEl.addEventListener('click', function(e) {
+      if (e.target === popupEl) sd_closePopup();
+    });
+  }
+})();
+
+let sdiInitialized = false;
+function initSoalDasarIslamView() {
+  if (sdiInitialized) return;
+  sdiInitialized = true;
+
+  const daftarSoal = [
+    { id: 1, cat: "A. Aqidah / Tauhid", q: "Rukun iman berjumlah …", opt: ["4", "5", "6", "7"], ans: "C" },
+    { id: 2, cat: "A. Aqidah / Tauhid", q: "Iman kepada Allah termasuk rukun iman yang ke …", opt: ["1", "2", "3", "4"], ans: "A" },
+    { id: 3, cat: "A. Aqidah / Tauhid", q: "Allah Maha Melihat disebut …", opt: ["Al-'Alim", "As-Sami'", "Al-Bashir", "Al-Hakim"], ans: "C" },
+    { id: 4, cat: "A. Aqidah / Tauhid", q: "Al-Qur'an adalah …", opt: ["Kitab ulama", "Wahyu Allah", "Cerita nabi", "Sejarah Islam"], ans: "B" },
+    { id: 5, cat: "A. Aqidah / Tauhid", q: "Nabi terakhir adalah …", opt: ["Nabi Isa", "Nabi Musa", "Nabi Muhammad", "Nabi Ibrahim"], ans: "C" },
+    { id: 6, cat: "B. Fiqih / Syariat", q: "Shalat wajib dalam sehari semalam berjumlah …", opt: ["3", "4", "5", "6"], ans: "C" },
+    { id: 7, cat: "B. Fiqih / Syariat", q: "Wudhu dilakukan untuk …", opt: ["Membersihkan badan", "Membersihkan pakaian", "Bersuci sebelum ibadah", "Membersihkan tempat"], ans: "C" },
+    { id: 8, cat: "B. Fiqih / Syariat", q: "Puasa Ramadhan hukumnya …", opt: ["Sunnah", "Wajib", "Makruh", "Mubah"], ans: "B" },
+    { id: 9, cat: "B. Fiqih / Syariat", q: "Arah kiblat umat Islam adalah …", opt: ["Masjid Nabawi", "Ka'bah", "Palestina", "Madinah"], ans: "B" },
+    { id: 10, cat: "B. Fiqih / Syariat", q: "Takbir pertama dalam shalat disebut …", opt: ["Takbir ruku'", "Takbir intiqal", "Takbiratul ihram", "Takbir ied"], ans: "C" },
+    { id: 11, cat: "B. Fiqih / Syariat", q: "Zakat fitrah dikeluarkan pada bulan …", opt: ["Rajab", "Sya'ban", "Ramadhan", "Muharram"], ans: "C" },
+    { id: 12, cat: "B. Fiqih / Syariat", q: "Membaca Al-Fatihah dalam shalat hukumnya …", opt: ["Sunnah", "Wajib", "Makruh", "Haram"], ans: "B" },
+    { id: 13, cat: "C. Akhlaq / Adab", q: "Berbakti kepada orang tua hukumnya …", opt: ["Sunnah", "Wajib", "Makruh", "Mubah"], ans: "B" },
+    { id: 14, cat: "C. Akhlaq / Adab", q: "Berkata jujur adalah akhlaq …", opt: ["Tercela", "Buruk", "Terpuji", "Makruh"], ans: "C" },
+    { id: 15, cat: "C. Akhlaq / Adab", q: "Lawan dari sifat sabar adalah …", opt: ["Ikhlas", "Syukur", "Marah", "Tergesa-gesa"], ans: "C" },
+    { id: 16, cat: "C. Akhlaq / Adab", q: "Mengucapkan salam ketika bertemu hukumnya …", opt: ["Sunnah", "Haram", "Makruh", "Mubah"], ans: "A" },
+    { id: 17, cat: "C. Akhlaq / Adab", q: "Menolong teman termasuk akhlaq …", opt: ["Buruk", "Tercela", "Terpuji", "Makruh"], ans: "C" },
+    { id: 18, cat: "C. Akhlaq / Adab", q: "Membuang sampah sembarangan adalah perbuatan …", opt: ["Baik", "Terpuji", "Buruk", "Sunnah"], ans: "C" },
+    { id: 19, cat: "C. Akhlaq / Adab", q: "Adab kepada guru adalah …", opt: ["Membantah", "Menghormati", "Mengabaikan", "Menentang"], ans: "B" },
+    { id: 20, cat: "C. Akhlaq / Adab", q: "Mengucapkan terima kasih termasuk akhlaq …", opt: ["Tercela", "Terpuji", "Makruh", "Haram"], ans: "B" }
+  ];
+
+  const container = document.getElementById('sdi_container');
+  container.innerHTML = '';
+  let currentCat = '';
+  daftarSoal.forEach((s, idx) => {
+    if (currentCat !== s.cat) {
+      currentCat = s.cat;
+      const h = document.createElement('div');
+      h.className = 'sd-section-header';
+      h.innerText = currentCat;
+      container.appendChild(h);
+    }
+    const card = document.createElement('div');
+    card.className = 'sd-soal-card';
+    card.innerHTML = `
+      <p class="sd-soal-q">${idx + 1}. ${s.q}</p>
+      <div class="sd-opt-grid">
+        ${s.opt.map((o, i) => {
+          const letter = String.fromCharCode(65 + i);
+          return `<label class="sd-radio-container"><input type="radio" name="sdi_soal_${s.id}" value="${letter}" required><div class="sd-radio-tile">${letter}</div><span class="sd-opt-text">${o}</span></label>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+
+  document.getElementById('sdi_form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('sdi_btnSubmit');
+    const nama = document.getElementById('sdi_nama').value.trim();
+    btn.disabled = true;
+    btn.innerText = 'MENYIMPAN...';
+    try {
+      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const db = await getAsesmenPsbDb();
+      let skorBenar = 0;
+      const rincianJawaban = {};
+      daftarSoal.forEach(s => {
+        const terpilih = document.querySelector(`input[name="sdi_soal_${s.id}"]:checked`).value;
+        rincianJawaban[`soal_${s.id}`] = terpilih;
+        if (terpilih === s.ans) skorBenar++;
+      });
+      const totalSkor = skorBenar * 5;
+      await set(push(ref(db, 'penilaian_agama')), {
+        nama_santri: nama,
+        skor: totalSkor,
+        jawaban: rincianJawaban,
+        waktu: new Date().toLocaleString('id-ID')
+      });
+      e.target.reset();
+      sd_showInfoModal('ALHAMDULILLAH!', `Jawaban ${nama} telah tersimpan.\nSkor Anda: ${totalSkor}`);
+    } catch (err) {
+      sd_showInfoModal('GAGAL MENYIMPAN', err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'SIMPAN';
+    }
+  });
+}
+
+let smsInitialized = false;
+function initSoalMtkSmpView() {
+  if (smsInitialized) return;
+  smsInitialized = true;
+
+  const soalMatematika = [
+    { id: 1, q: "25 + 37 = …", opt: ["52", "62", "72", "82"], ans: "B" },
+    { id: 2, q: "84 − 29 = …", opt: ["45", "55", "65", "75"], ans: "B" },
+    { id: 3, q: "7 × 8 = …", opt: ["48", "54", "56", "64"], ans: "C" },
+    { id: 4, q: "72 ÷ 9 = …", opt: ["6", "7", "8", "9"], ans: "C" },
+    { id: 5, q: "1/2 + 1/4 = …", opt: ["1/6", "2/6", "3/4", "2/4"], ans: "C" },
+    { id: 6, q: "3/5 dari 20 adalah …", opt: ["10", "12", "15", "18"], ans: "B" },
+    { id: 7, q: "15, 20, 25, 30, … angka selanjutnya adalah …", opt: ["32", "34", "35", "40"], ans: "C" },
+    { id: 8, q: "Keliling persegi dengan sisi 6 cm adalah …", opt: ["12 cm", "18 cm", "24 cm", "36 cm"], ans: "C" },
+    { id: 9, q: "2 jam = … menit", opt: ["60", "90", "120", "180"], ans: "C" },
+    { id: 10, q: "1000 − 275 = …", opt: ["625", "675", "725", "775"], ans: "C" }
+  ];
+
+  const container = document.getElementById('sms_container');
+  container.innerHTML = '';
+  soalMatematika.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'sd-soal-card';
+    card.innerHTML = `
+      <p class="sd-soal-q">${i + 1}. ${s.q}</p>
+      <div class="sd-opt-grid-2">
+        ${s.opt.map((o, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          return `<label class="sd-radio-container"><input type="radio" name="sms_soal_${s.id}" value="${letter}" required><div class="sd-radio-tile">${letter}</div><span class="sd-opt-text">${o}</span></label>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+
+  document.getElementById('sms_form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('sms_btnSubmit');
+    const nama = document.getElementById('sms_nama').value.trim();
+    btn.disabled = true;
+    btn.innerText = 'MENGIRIM...';
+    try {
+      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const db = await getAsesmenPsbDb();
+      let skorBenar = 0;
+      soalMatematika.forEach(s => {
+        const terpilih = document.querySelector(`input[name="sms_soal_${s.id}"]:checked`).value;
+        if (terpilih === s.ans) skorBenar++;
+      });
+      const totalSkor = skorBenar * 10;
+      await set(push(ref(db, 'penilaian_matematika')), {
+        nama_santri: nama,
+        skor: totalSkor,
+        waktu: new Date().toLocaleString('id-ID')
+      });
+      e.target.reset();
+      sd_showInfoModal('BERHASIL!', `Data nilai ${nama} telah disimpan.\nSkor: ${totalSkor}`);
+    } catch (err) {
+      sd_showInfoModal('GAGAL MENYIMPAN', err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'KIRIM JAWABAN';
+    }
+  });
+}
+
+let smaInitialized = false;
+function initSoalMtkSmaView() {
+  if (smaInitialized) return;
+  smaInitialized = true;
+
+  const soalUlya = [
+    { id: 1, q: "3² + 4² = …", opt: ["12", "20", "25", "49"], ans: "C" },
+    { id: 2, q: "2/3 + 5/6 = …", opt: ["7/9", "9/6", "3/2", "7/6"], ans: "C" },
+    { id: 3, q: "0,5 × 0,2 = …", opt: ["0,01", "0,1", "0,2", "1"], ans: "B" },
+    { id: 4, q: "120 : (5 × 4) = …", opt: ["4", "5", "6", "8"], ans: "C" },
+    { id: 5, q: "15% dari 200 = …", opt: ["20", "25", "30", "35"], ans: "C" },
+    { id: 6, q: "2x + 5 = 15, maka x = …", opt: ["3", "4", "5", "6"], ans: "C" },
+    { id: 7, q: "Keliling persegi panjang (p=12 cm, l=5 cm) adalah …", opt: ["17 cm", "24 cm", "34 cm", "60 cm"], ans: "C" },
+    { id: 8, q: "5³ = …", opt: ["15", "25", "75", "125"], ans: "D" },
+    { id: 9, q: "1/4 dari 3/8 = …", opt: ["3/32", "3/12", "4/32", "3/16"], ans: "A" },
+    { id: 10, q: "45 menit = … jam", opt: ["1/2", "3/4", "2/3", "1/3"], ans: "B" }
+  ];
+
+  const container = document.getElementById('sma_container');
+  container.innerHTML = '';
+  soalUlya.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'sd-soal-card';
+    card.innerHTML = `
+      <p class="sd-soal-q">${i + 1}. ${s.q}</p>
+      <div class="sd-opt-grid-2">
+        ${s.opt.map((o, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          return `<label class="sd-radio-container"><input type="radio" name="sma_soal_${s.id}" value="${letter}" required><div class="sd-radio-tile">${letter}</div><span class="sd-opt-text">${o}</span></label>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+
+  document.getElementById('sma_form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('sma_btnSubmit');
+    const nama = document.getElementById('sma_nama').value.trim();
+    btn.disabled = true;
+    btn.innerText = 'PROSES...';
+    try {
+      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const db = await getAsesmenPsbDb();
+      let skorBenar = 0;
+      soalUlya.forEach(s => {
+        const terpilih = document.querySelector(`input[name="sma_soal_${s.id}"]:checked`).value;
+        if (terpilih === s.ans) skorBenar++;
+      });
+      const totalSkor = skorBenar * 10;
+      await set(push(ref(db, 'penilaian_matematika_ulya')), {
+        nama_santri: nama,
+        skor: totalSkor,
+        waktu: new Date().toLocaleString('id-ID')
+      });
+      e.target.reset();
+      sd_showInfoModal('ALHAMDULILLAH!', `Nilai ${nama} berhasil terkirim.\nSkor: ${totalSkor}`);
+    } catch (err) {
+      sd_showInfoModal('GAGAL MENYIMPAN', err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'SIMPAN JAWABAN';
+    }
+  });
+}
+
+let sbaInitialized = false;
+function initSoalArabSmaView() {
+  if (sbaInitialized) return;
+  sbaInitialized = true;
+
+  const soalArab = [
+    { id: 1, q: "Dalam kalimat: <span class='sd-arabic-text'>كتَبَ الطالبُ الدرسَ بالقَلمِ</span><br>Kata manakah yang merupakan fi’il (kata kerja)?", opt: ["الطالبُ", "كتَبَ", "الدرسَ", "بالقَلمِ"], ans: "B", isArabOpt: true },
+    { id: 2, q: "Dalam kalimat: <span class='sd-arabic-text'>يقرأُ الطلابُ في المسجدِ</span><br>Manakah yang merupakan isim (kata benda)?", opt: ["يقرأُ", "الطلابُ", "في", "المسجدِ"], ans: "B", isArabOpt: true },
+    { id: 3, q: "Dalam kalimat: <span class='sd-arabic-text'>دخلَ الولدُ البيتَ من البابِ</span><br>Manakah yang merupakan huruf (preposisi)?", opt: ["دخلَ", "الولدُ", "البيتَ", "من"], ans: "D", isArabOpt: true },
+    { id: 4, q: "Dalam kalimat: <span class='sd-arabic-text'>الطالبُ مجتهدٌ</span><br>Apa kedudukan kata <span class='sd-arabic-text'>الطالبُ</span> dalam kalimat tersebut?", opt: ["Maf’ul bih", "Fi’il", "Mubtada’", "Khobar"], ans: "C" },
+    { id: 5, q: "Dalam kalimat: <span class='sd-arabic-text'>الكتابُ مفيدٌ</span><br>Apa kedudukan kata <span class='sd-arabic-text'>مفيدٌ</span> dalam kalimat tersebut?", opt: ["Mubtada’", "Khobar", "Fa’il", "Isim isyarah"], ans: "B" },
+    { id: 6, q: "Manakah kalimat yang benar dari segi mubtada’ & khobar?", opt: ["هي طالبةً", "هي طالبةُ", "هي طالبةَ", "هي طالبةِ"], ans: "B", isArabOpt: true },
+    { id: 7, q: "Kata yang berfungsi sebagai isim maushul di bawah ini adalah…", opt: ["ها هو", "هذا", "الذي", "من"], ans: "C", isArabOpt: true },
+    { id: 8, q: "Kata <span class='sd-arabic-text'>هذا</span> dalam kalimat <span class='sd-arabic-text'>هذا كتابٌ</span> termasuk jenis?", opt: ["Isim maushul", "Isim isyarah", "Isim istifham", "Dhomir"], ans: "B" },
+    { id: 9, q: "Kata yang berfungsi sebagai isim istifham (tanya) berikut adalah…", opt: ["هو", "هذا", "من", "هما"], ans: "C", isArabOpt: true },
+    { id: 10, q: "Kata <span class='sd-arabic-text'>هما</span> dalam kalimat <span class='sd-arabic-text'>هما طالبانِ</span> termasuk…", opt: ["Tamyiz", "Dhomir", "Isim maushul", "Huruf"], ans: "B" },
+    { id: 11, q: "Manakah yang merupakan isim muannats (bentuk perempuan)?", opt: ["الطالبُ", "الكتابُ", "المدرسةُ", "المعلمُ"], ans: "C", isArabOpt: true },
+    { id: 12, q: "Dalam kalimat: <span class='sd-arabic-text'>الطالبةُ تكتبُ الدرسَ</span><br>Kata <span class='sd-arabic-text'>تكتبُ</span> bentuk fi’il mudhari’ untuk…", opt: ["Mudzakkar ghoyib", "Muannats ghoyib", "Mudzakkar mudzakkar", "Muannats mudzakkar"], ans: "B" },
+    { id: 13, q: "Kata <span class='sd-arabic-text'>كتابٌ</span> termasuk isim…", opt: ["Maushul", "Nakiroh", "Makrifah", "Dhomir"], ans: "B" },
+    { id: 14, q: "Kata <span class='sd-arabic-text'>الطالبُ</span> termasuk isim…", opt: ["Nakiroh", "Makrifah", "Isyarah", "Istifham"], ans: "B" },
+    { id: 15, q: "Dalam kalimat: <span class='sd-arabic-text'>كتبَ المعلمُ الدرسَ</span><br>Apa kedudukan kata <span class='sd-arabic-text'>المعلمُ</span>?", opt: ["Maf’ul bih", "Fa’il", "Naibul fa’il", "Khobar"], ans: "B" },
+    { id: 16, q: "Dalam kalimat: <span class='sd-arabic-text'>قرأتِ الطالبةُ الدرسَ</span><br>Apa kedudukan kata <span class='sd-arabic-text'>الدرسَ</span>?", opt: ["Fi’il", "Maf’ul bih", "Mubtada’", "Khobar"], ans: "B" },
+    { id: 17, q: "Dalam kalimat: <span class='sd-arabic-text'>يُنظَّفُ الفصلُ من قِبَلِ الطالبِ</span><br>Apa kedudukan kata <span class='sd-arabic-text'>الفصلُ</span>?", opt: ["Fa’il", "Maf’ul bih", "Naibul fa’il", "Khobar"], ans: "C" },
+    { id: 18, q: "Bentuk fi’il majhul dari <span class='sd-arabic-text'>كتبَ</span> adalah…", opt: ["كتبَ", "كُتِبَ", "يكتُبُ", "كاتبٌ"], ans: "B", isArabOpt: true },
+    { id: 19, q: "Dalam kalimat: <span class='sd-arabic-text'>يُسمَعُ الصوتُ من بعيدٍ</span><br>Fi’il <span class='sd-arabic-text'>يُسمَعُ</span> termasuk bentuk…", opt: ["Fi’il ma’lum", "Fi’il majhul", "Fi’il naqis", "Fi’il lazim"], ans: "B" },
+    { id: 20, q: "Dalam kalimat: <span class='sd-arabic-text'>علَّمَ المعلمُ الطالبَ الدرسَ</span>, maka <span class='sd-arabic-text'>الدرسَ</span> adalah…", opt: ["Maf’ul bih awwal", "Maf’ul bih tsani", "Maf’ul mutlak", "Maf’ul fiihi"], ans: "B" }
+  ];
+
+  const container = document.getElementById('sba_container');
+  container.innerHTML = '';
+  soalArab.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'sd-soal-card';
+    card.innerHTML = `
+      <div class="sd-soal-q-row">
+        <span class="sd-q-num">${i + 1}</span>
+        <p class="sd-soal-q" style="margin:0;">${s.q}</p>
+      </div>
+      <div class="sd-opt-grid-2">
+        ${s.opt.map((o, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          const arabCls = s.isArabOpt ? 'sd-opt-arabic' : '';
+          return `<label class="sd-radio-container"><input type="radio" name="sba_soal_${s.id}" value="${letter}" required><div class="sd-radio-tile">${letter}</div><span class="sd-opt-text ${arabCls}">${o}</span></label>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+
+  document.getElementById('sba_form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('sba_btnSubmit');
+    const nama = document.getElementById('sba_nama').value.trim();
+    btn.disabled = true;
+    btn.innerText = 'SEDANG MENGIRIM...';
+    try {
+      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const db = await getAsesmenPsbDb();
+      let skorBenar = 0;
+      soalArab.forEach(s => {
+        const terpilih = document.querySelector(`input[name="sba_soal_${s.id}"]:checked`).value;
+        if (terpilih === s.ans) skorBenar++;
+      });
+      const totalSkor = skorBenar * 5;
+      await set(push(ref(db, 'penilaian_bahasa_arab_ulya')), {
+        nama_santri: nama,
+        skor: totalSkor,
+        waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+        kategori: "Ulya (SMA)"
+      });
+      e.target.reset();
+      sd_showInfoModal('MA SYAA ALLAH!', `Jawaban ${nama} berhasil tersimpan.\nSkor: ${totalSkor}`);
+    } catch (err) {
+      sd_showInfoModal('KESALAHAN SISTEM', err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'KIRIM JAWABAN';
+    }
+  });
+}
+
+async function initHasilSoalDasarView() {
+  const listEl = document.getElementById('hsd_list');
+  const titleEl = document.getElementById('hsd_title');
+  if (titleEl) titleEl.innerText = window.hsd_currentTitle || 'HASIL SOAL DASAR';
+  listEl.innerHTML = '<div class="hsd-empty">Memuat data nilai dari Firebase...</div>';
+
+  if (typeof window.hsd_unsub === 'function') {
+    window.hsd_unsub();
+    window.hsd_unsub = null;
+  }
+
+  try {
+    const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const db = await getAsesmenPsbDb();
+    const dbRef = ref(db, window.hsd_currentNode || 'penilaian_agama');
+    window.hsd_unsub = onValue(dbRef, (snap) => {
+      const val = snap.val();
+      const rows = [];
+      if (val && typeof val === 'object') {
+        Object.keys(val).forEach(k => {
+          const item = val[k];
+          if (item && typeof item === 'object') {
+            rows.push({
+              id: k,
+              nama: String(item.nama_santri || item.nama || '-'),
+              skor: Number(item.skor || 0),
+              waktu: String(item.waktu || '-')
+            });
+          }
+        });
+      }
+      rows.sort((a, b) => b.skor - a.skor || a.nama.localeCompare(b.nama));
+      window.hsd_allRows = rows;
+      hsd_render();
+    }, (err) => {
+      listEl.innerHTML = `<div class="hsd-empty">Gagal memuat data: ${err.message}</div>`;
+    });
+  } catch (err) {
+    listEl.innerHTML = `<div class="hsd-empty">Gagal menghubungkan Firebase: ${err.message}</div>`;
+  }
+}
+
+function hsd_esc(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function hsd_render() {
+  const rows = window.hsd_allRows || [];
+  const q = (document.getElementById('hsd_search')?.value || '').trim().toLowerCase();
+  const filtered = q ? rows.filter(r => r.nama.toLowerCase().includes(q)) : rows;
+
+  const countEl = document.getElementById('hsd_count');
+  const avgEl = document.getElementById('hsd_avg');
+  const maxEl = document.getElementById('hsd_max');
+  if (countEl) countEl.innerText = rows.length;
+  if (avgEl) {
+    const avg = rows.length ? Math.round((rows.reduce((a, b) => a + b.skor, 0) / rows.length) * 10) / 10 : 0;
+    avgEl.innerText = avg;
+  }
+  if (maxEl) {
+    const mx = rows.length ? Math.max(...rows.map(r => r.skor)) : 0;
+    maxEl.innerText = mx;
+  }
+
+  const listEl = document.getElementById('hsd_list');
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="hsd-empty">Belum ada data nilai yang tersimpan.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((r, idx) => {
+    const badgeCls = r.skor >= 80 ? 'hsd-score-high' : (r.skor >= 60 ? 'hsd-score-mid' : 'hsd-score-low');
+    return `
+      <div class="hsd-row">
+        <div class="hsd-row-left">
+          <div class="hsd-rank">${idx + 1}</div>
+          <div class="hsd-info">
+            <div class="hsd-name">${hsd_esc(r.nama)}</div>
+            <div class="hsd-time">${hsd_esc(r.waktu)}</div>
+          </div>
+        </div>
+        <div class="hsd-score ${badgeCls}">${r.skor}</div>
+      </div>`;
+  }).join('');
+}
+</script>
+
 </body>
 </html>
