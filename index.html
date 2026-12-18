@@ -7573,9 +7573,28 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
   
 #view-khotib { background: #ffffff; min-height: 100vh; padding: 0 0 85px; }
-#view-khotib .kh-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #008080; color: #fff; }
-#view-khotib .kh-back-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-#view-khotib .kh-back-btn:hover { background: rgba(255,255,255,0.3); }
+#view-khotib .kh-topbar { display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 10px 14px; background: #008080; color: #fff; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#view-khotib .kh-action-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; }
+#view-khotib .kh-action-btn:hover, #view-khotib .kh-action-btn.active { background: #fff; color: #006666; }
+#view-khotib .kh-row-actions { display: inline-flex; gap: 5px; justify-content: center; }
+#view-khotib .kh-mini-btn { border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; color: #fff; }
+#view-khotib .kh-mini-edit { background: #0d9488; }
+#view-khotib .kh-mini-del { background: #dc2626; }
+#khModalOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 10050; align-items: center; justify-content: center; padding: 16px; }
+#khModalOverlay.open { display: flex; }
+#khModalBox { background: #fff; width: 100%; max-width: 380px; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.22); }
+#khModalHead { background: #008080; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 14px; }
+#khModalClose { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; padding: 0 4px; line-height: 1; }
+#khModalBody { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+#khModalBody label { font-size: 11.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px; }
+#khModalBody input { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; }
+#khModalBody input:focus { border-color: #008080; box-shadow: 0 0 0 2px rgba(0,128,128,0.15); }
+#khModalFoot { padding: 0 16px 14px; display: flex; gap: 8px; justify-content: flex-end; }
+#khModalFoot button { padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: none; }
+#khBtnBatal { background: #e2e8f0; color: #334155; }
+#khBtnSimpan { background: #008080; color: #fff; }
+#khBtnSimpan:disabled { opacity: 0.6; cursor: not-allowed; }
+#khModalStatus { font-size: 11.5px; font-weight: 600; color: #dc2626; min-height: 14px; }
 #view-khotib .container { max-width: 100%; border-radius: 0; box-shadow: none; }
 
 
@@ -15016,7 +15035,10 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: KHOTIB JUMAT ==================== -->
 <div id="view-khotib" class="spa-view">
-<div class="kh-topbar"><button type="button" class="kh-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button><span style="font-weight:700;font-size:14px;">Jadwal Khothib Jum'at</span><span style="width:74px;"></span></div>
+<div class="kh-topbar">
+  <button type="button" class="kh-action-btn" id="khBtnOpenInput" onclick="window.khOpenModal('add')"><i class="fa-solid fa-plus"></i> Input</button>
+  <button type="button" class="kh-action-btn" id="khBtnToggleEdit" onclick="window.khToggleEditMode()"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+</div>
 <div class="container">
     <h1><i class="fa-solid fa-mosque"></i>Jadwal Khothib Jum'at | IZY</h1>
 
@@ -15026,6 +15048,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <th>No</th>
           <th>Tanggal</th>
           <th>Petugas Khothib</th>
+          <th id="khThAksi" style="display:none; width:108px;">Aksi</th>
         </tr>
       </thead>
       <tbody id="table-body">
@@ -15043,6 +15066,30 @@ body.full-page-view #view-monitoring-ujian .wrap {
       </a>
     </div>
   </div>
+<div id="khModalOverlay" onclick="if(event.target===this) window.khCloseModal()">
+  <div id="khModalBox">
+    <div id="khModalHead">
+      <span id="khModalTitle">Input Jadwal Khothib</span>
+      <button type="button" id="khModalClose" onclick="window.khCloseModal()">&times;</button>
+    </div>
+    <div id="khModalBody">
+      <input type="hidden" id="khEditKey" value="">
+      <div>
+        <label for="khInputTanggal">Tanggal Jum'at</label>
+        <input type="date" id="khInputTanggal">
+      </div>
+      <div>
+        <label for="khInputNama">Nama Petugas Khothib</label>
+        <input type="text" id="khInputNama" placeholder="Masukkan nama khothib...">
+      </div>
+      <div id="khModalStatus"></div>
+    </div>
+    <div id="khModalFoot">
+      <button type="button" id="khBtnBatal" onclick="window.khCloseModal()">Batal</button>
+      <button type="button" id="khBtnSimpan" onclick="window.khSaveData()">Simpan</button>
+    </div>
+  </div>
+</div>
 </div>
 
 
@@ -39389,6 +39436,9 @@ function initKhotibView() {
   if (khotibInitialized) return;
   khotibInitialized = true;
   (function() {
+    const BASE_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/jadwal_khotib";
+    let jadwalList = [];
+    let editMode = false;
 
     function formatDate(dateStr) {
       if (!dateStr) return "-";
@@ -39399,57 +39449,82 @@ function initKhotibView() {
       return dateStr;
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderRows() {
+      const tbody = document.getElementById('table-body');
+      const thAksi = document.getElementById('khThAksi');
+      const btnEdit = document.getElementById('khBtnToggleEdit');
+      if (thAksi) thAksi.style.display = editMode ? '' : 'none';
+      if (btnEdit) {
+        btnEdit.classList.toggle('active', editMode);
+        btnEdit.innerHTML = editMode
+          ? '<i class="fa-solid fa-check"></i> Selesai'
+          : '<i class="fa-solid fa-pen-to-square"></i> Edit';
+      }
+
+      if (jadwalList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${editMode ? 4 : 3}" style="text-align: center; color: var(--tosca-dark); padding: 20px;">
+              Belum ada data jadwal di database.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      jadwalList.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${formatDate(item.tanggal)}</td>
+          <td>${escapeHtml(item.nama)}</td>
+          ${editMode ? `<td>
+            <div class="kh-row-actions">
+              <button type="button" class="kh-mini-btn kh-mini-edit" data-key="${escapeHtml(item.key)}"><i class="fa-solid fa-pen"></i></button>
+              <button type="button" class="kh-mini-btn kh-mini-del" data-key="${escapeHtml(item.key)}"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>` : ''}
+        `;
+        if (editMode) {
+          const eBtn = tr.querySelector('.kh-mini-edit');
+          const dBtn = tr.querySelector('.kh-mini-del');
+          if (eBtn) eBtn.addEventListener('click', () => window.khOpenModal('edit', item));
+          if (dBtn) dBtn.addEventListener('click', () => window.khDeleteData(item));
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
     async function loadFirebaseData() {
       const tbody = document.getElementById('table-body');
-      
       try {
-        const dbUrl = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/jadwal_khotib.json";
-        const response = await fetch(dbUrl);
+        const response = await fetch(`${BASE_URL}.json?t=${Date.now()}`);
         const data = await response.json();
-        
-        let jadwalList = [];
-        
+        jadwalList = [];
         if (data) {
           for (let key in data) {
             let item = data[key];
             if (item && item.tanggalKhotib) {
               jadwalList.push({
+                key: key,
                 tanggal: item.tanggalKhotib,
                 nama: item.namaKhotib ? item.namaKhotib : "-"
               });
             }
           }
         }
-        
-        if (jadwalList.length === 0) {
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="3" style="text-align: center; color: var(--tosca-dark); padding: 20px;">
-                Belum ada data jadwal di database.
-              </td>
-            </tr>
-          `;
-          return;
-        }
-
         jadwalList.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
-        
-        tbody.innerHTML = ''; 
-        jadwalList.forEach((item, index) => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${formatDate(item.tanggal)}</td>
-            <td>${item.nama}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-        
+        renderRows();
       } catch(error) {
         console.error("Gagal menarik data dari Firebase:", error);
         tbody.innerHTML = `
           <tr>
-            <td colspan="3" style="text-align: center; color: red; padding: 20px;">
+            <td colspan="${editMode ? 4 : 3}" style="text-align: center; color: red; padding: 20px;">
               Gagal memuat data dari Firebase. Pastikan koneksi internet aktif.
             </td>
           </tr>
@@ -39457,8 +39532,96 @@ function initKhotibView() {
       }
     }
 
+    window.khToggleEditMode = function() {
+      editMode = !editMode;
+      renderRows();
+    };
+
+    window.khOpenModal = function(mode, item) {
+      const overlay = document.getElementById('khModalOverlay');
+      const title = document.getElementById('khModalTitle');
+      const keyInp = document.getElementById('khEditKey');
+      const tglInp = document.getElementById('khInputTanggal');
+      const namaInp = document.getElementById('khInputNama');
+      const statusEl = document.getElementById('khModalStatus');
+      if (!overlay) return;
+      statusEl.textContent = '';
+      if (mode === 'edit' && item) {
+        title.textContent = 'Edit Jadwal Khothib';
+        keyInp.value = item.key || '';
+        tglInp.value = item.tanggal || '';
+        namaInp.value = item.nama === '-' ? '' : (item.nama || '');
+      } else {
+        title.textContent = 'Input Jadwal Khothib';
+        keyInp.value = '';
+        tglInp.value = '';
+        namaInp.value = '';
+      }
+      overlay.classList.add('open');
+      setTimeout(() => tglInp && tglInp.focus(), 80);
+    };
+
+    window.khCloseModal = function() {
+      const overlay = document.getElementById('khModalOverlay');
+      if (overlay) overlay.classList.remove('open');
+    };
+
+    window.khSaveData = async function() {
+      const key = (document.getElementById('khEditKey').value || '').trim();
+      const tanggal = (document.getElementById('khInputTanggal').value || '').trim();
+      const nama = (document.getElementById('khInputNama').value || '').trim();
+      const statusEl = document.getElementById('khModalStatus');
+      const btn = document.getElementById('khBtnSimpan');
+
+      if (!tanggal) {
+        statusEl.textContent = 'Tanggal wajib diisi.';
+        return;
+      }
+      if (!nama) {
+        statusEl.textContent = 'Nama petugas khothib wajib diisi.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      statusEl.textContent = '';
+
+      try {
+        const url = key ? `${BASE_URL}/${encodeURIComponent(key)}.json` : `${BASE_URL}.json`;
+        const method = key ? 'PATCH' : 'POST';
+        const res = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tanggalKhotib: tanggal, namaKhotib: nama })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        window.khCloseModal();
+        await loadFirebaseData();
+      } catch (err) {
+        console.error('Gagal menyimpan jadwal khothib:', err);
+        statusEl.textContent = 'Gagal menyimpan. Periksa koneksi internet.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan';
+      }
+    };
+
+    window.khDeleteData = async function(item) {
+      if (!item || !item.key) return;
+      if (!confirm(`Hapus jadwal ${formatDate(item.tanggal)} (${item.nama})?`)) return;
+      try {
+        const res = await fetch(`${BASE_URL}/${encodeURIComponent(item.key)}.json`, {
+          method: 'DELETE'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        await loadFirebaseData();
+      } catch (err) {
+        console.error('Gagal menghapus jadwal khothib:', err);
+        alert('Gagal menghapus data. Periksa koneksi internet.');
+      }
+    };
+
     loadFirebaseData();
-  
   })();
 }
 
