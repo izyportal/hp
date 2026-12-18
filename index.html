@@ -7587,8 +7587,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #khModalClose { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; padding: 0 4px; line-height: 1; }
 #khModalBody { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 #khModalBody label { font-size: 11.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px; }
-#khModalBody input { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; }
-#khModalBody input:focus { border-color: #008080; box-shadow: 0 0 0 2px rgba(0,128,128,0.15); }
+#khModalBody input, #khModalBody select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: #fff; }
+#khModalBody input:focus, #khModalBody select:focus { border-color: #008080; box-shadow: 0 0 0 2px rgba(0,128,128,0.15); }
+#khFilterNama { margin-bottom: 6px; background: #f8fafc !important; }
 #khModalFoot { padding: 0 16px 14px; display: flex; gap: 8px; justify-content: flex-end; }
 #khModalFoot button { padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: none; }
 #khBtnBatal { background: #e2e8f0; color: #334155; }
@@ -15079,8 +15080,15 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <input type="date" id="khInputTanggal">
       </div>
       <div>
-        <label for="khInputNama">Nama Petugas Khothib</label>
-        <input type="text" id="khInputNama" placeholder="Masukkan nama khothib...">
+        <label for="khInputNama">Nama Petugas Khothib (Guru / Santri)</label>
+        <input type="text" id="khFilterNama" placeholder="Cari nama guru / santri..." oninput="window.khRenderNamaOptions(this.value)">
+        <select id="khInputNama">
+          <option value="">Memuat daftar guru &amp; santri...</option>
+        </select>
+      </div>
+      <div>
+        <label for="khInputPass">Password Guru</label>
+        <input type="password" id="khInputPass" placeholder="Masukkan password guru..." autocomplete="off">
       </div>
       <div id="khModalStatus"></div>
     </div>
@@ -39436,9 +39444,125 @@ function initKhotibView() {
   if (khotibInitialized) return;
   khotibInitialized = true;
   (function() {
-    const BASE_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/jadwal_khotib";
+    const ROOT_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const BASE_URL = `${ROOT_DB_URL}/jadwal_khotib`;
+    const STAFF_URL = `${ROOT_DB_URL}/password_staf.json`;
+    const SANTRI_URL = `${ROOT_DB_URL}/identitas_santri.json`;
     let jadwalList = [];
     let editMode = false;
+    let khGuruList = [];
+    let khSantriList = [];
+    let khMasterLoaded = false;
+    let khMasterLoadingPromise = null;
+
+    async function loadMasterGuruSantri(force = false) {
+      if (khMasterLoaded && !force) return;
+      if (khMasterLoadingPromise && !force) return khMasterLoadingPromise;
+      khMasterLoadingPromise = (async () => {
+        try {
+          const [staffResp, santriResp] = await Promise.all([
+            fetch(`${STAFF_URL}?t=${Date.now()}`),
+            fetch(`${SANTRI_URL}?t=${Date.now()}`)
+          ]);
+          const staffData = staffResp.ok ? await staffResp.json() : null;
+          const santriData = santriResp.ok ? await santriResp.json() : null;
+
+          const guruSet = new Set();
+          if (staffData) {
+            for (const key in staffData) {
+              const s = staffData[key];
+              const nm = (s && s.namaAsli ? String(s.namaAsli) : String(key)).trim();
+              if (nm) guruSet.add(nm);
+            }
+          }
+          khGuruList = Array.from(guruSet).sort((a, b) => a.localeCompare(b, 'id'));
+
+          const santriSet = new Set();
+          if (santriData) {
+            Object.values(santriData).forEach((d) => {
+              const nm = (d && d.namaSantri ? String(d.namaSantri) : '').trim();
+              if (nm) santriSet.add(nm);
+            });
+          }
+          khSantriList = Array.from(santriSet).sort((a, b) => a.localeCompare(b, 'id'));
+          khMasterLoaded = true;
+        } catch (err) {
+          console.error('Gagal memuat daftar guru/santri:', err);
+        } finally {
+          khMasterLoadingPromise = null;
+        }
+      })();
+      return khMasterLoadingPromise;
+    }
+
+    async function verifyPasswordGuru(passInput) {
+      const cleanPass = String(passInput || '').trim();
+      if (!cleanPass) return null;
+      const resp = await fetch(`${STAFF_URL}?t=${Date.now()}`);
+      if (!resp.ok) throw new Error('Gagal cek password guru');
+      const staffData = await resp.json();
+      if (!staffData) return null;
+      for (const key in staffData) {
+        const s = staffData[key];
+        if (s && s.password !== undefined && String(s.password).trim() === cleanPass) {
+          return s.namaAsli || key;
+        }
+      }
+      return null;
+    }
+
+    window.khRenderNamaOptions = function(filterText, selectedValue) {
+      const sel = document.getElementById('khInputNama');
+      if (!sel) return;
+      const q = String(filterText || '').trim().toLowerCase();
+      const prevVal = selectedValue !== undefined ? String(selectedValue || '') : String(sel.value || '');
+      sel.innerHTML = '';
+
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = '-- Pilih Nama Guru / Santri --';
+      sel.appendChild(defOpt);
+
+      const gFiltered = khGuruList.filter((n) => !q || n.toLowerCase().includes(q));
+      const sFiltered = khSantriList.filter((n) => !q || n.toLowerCase().includes(q));
+
+      let matchedVal = '';
+      const addGroup = (label, arr) => {
+        if (!arr.length) return;
+        const grp = document.createElement('optgroup');
+        grp.label = label;
+        arr.forEach((n) => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = n;
+          if (prevVal && n.toLowerCase() === prevVal.toLowerCase()) {
+            opt.selected = true;
+            matchedVal = n;
+          }
+          grp.appendChild(opt);
+        });
+        sel.appendChild(grp);
+      };
+
+      addGroup('Guru / Ustadz', gFiltered);
+      addGroup('Santri', sFiltered);
+
+      if (prevVal && !matchedVal && !q) {
+        const opt = document.createElement('option');
+        opt.value = prevVal;
+        opt.textContent = prevVal + ' (Data sebelumnya)';
+        opt.selected = true;
+        sel.insertBefore(opt, sel.children[1] || null);
+      }
+
+      if (!gFiltered.length && !sFiltered.length && q) {
+        const noOpt = document.createElement('option');
+        noOpt.value = '';
+        noOpt.disabled = true;
+        noOpt.textContent = 'Nama tidak ditemukan';
+        sel.appendChild(noOpt);
+      }
+    };
 
     function formatDate(dateStr) {
       if (!dateStr) return "-";
@@ -39537,27 +39661,37 @@ function initKhotibView() {
       renderRows();
     };
 
-    window.khOpenModal = function(mode, item) {
+    window.khOpenModal = async function(mode, item) {
       const overlay = document.getElementById('khModalOverlay');
       const title = document.getElementById('khModalTitle');
       const keyInp = document.getElementById('khEditKey');
       const tglInp = document.getElementById('khInputTanggal');
-      const namaInp = document.getElementById('khInputNama');
+      const filterInp = document.getElementById('khFilterNama');
+      const passInp = document.getElementById('khInputPass');
       const statusEl = document.getElementById('khModalStatus');
       if (!overlay) return;
       statusEl.textContent = '';
+      if (filterInp) filterInp.value = '';
+      if (passInp) passInp.value = '';
+
+      let targetNama = '';
       if (mode === 'edit' && item) {
         title.textContent = 'Edit Jadwal Khothib';
         keyInp.value = item.key || '';
         tglInp.value = item.tanggal || '';
-        namaInp.value = item.nama === '-' ? '' : (item.nama || '');
+        targetNama = item.nama === '-' ? '' : (item.nama || '');
       } else {
         title.textContent = 'Input Jadwal Khothib';
         keyInp.value = '';
         tglInp.value = '';
-        namaInp.value = '';
+        targetNama = '';
       }
+
       overlay.classList.add('open');
+      if (!khMasterLoaded) {
+        await loadMasterGuruSantri();
+      }
+      window.khRenderNamaOptions('', targetNama);
       setTimeout(() => tglInp && tglInp.focus(), 80);
     };
 
@@ -39570,6 +39704,7 @@ function initKhotibView() {
       const key = (document.getElementById('khEditKey').value || '').trim();
       const tanggal = (document.getElementById('khInputTanggal').value || '').trim();
       const nama = (document.getElementById('khInputNama').value || '').trim();
+      const pass = (document.getElementById('khInputPass').value || '').trim();
       const statusEl = document.getElementById('khModalStatus');
       const btn = document.getElementById('khBtnSimpan');
 
@@ -39578,15 +39713,26 @@ function initKhotibView() {
         return;
       }
       if (!nama) {
-        statusEl.textContent = 'Nama petugas khothib wajib diisi.';
+        statusEl.textContent = 'Silakan pilih nama guru atau santri dari daftar.';
+        return;
+      }
+      if (!pass) {
+        statusEl.textContent = 'Password guru wajib diisi.';
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
+      btn.textContent = 'Memverifikasi...';
       statusEl.textContent = '';
 
       try {
+        const guruValid = await verifyPasswordGuru(pass);
+        if (!guruValid) {
+          statusEl.textContent = 'Password guru salah!';
+          return;
+        }
+
+        btn.textContent = 'Menyimpan...';
         const url = key ? `${BASE_URL}/${encodeURIComponent(key)}.json` : `${BASE_URL}.json`;
         const method = key ? 'PATCH' : 'POST';
         const res = await fetch(url, {
@@ -39608,8 +39754,14 @@ function initKhotibView() {
 
     window.khDeleteData = async function(item) {
       if (!item || !item.key) return;
-      if (!confirm(`Hapus jadwal ${formatDate(item.tanggal)} (${item.nama})?`)) return;
+      const pass = prompt(`Masukkan password guru untuk menghapus jadwal ${formatDate(item.tanggal)} (${item.nama}):`);
+      if (pass === null) return;
       try {
+        const guruValid = await verifyPasswordGuru(pass);
+        if (!guruValid) {
+          alert('Password guru salah!');
+          return;
+        }
         const res = await fetch(`${BASE_URL}/${encodeURIComponent(item.key)}.json`, {
           method: 'DELETE'
         });
