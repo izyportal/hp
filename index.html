@@ -853,7 +853,7 @@
 /* =====================================================================
        GAME HOST ARCHITECTURE (RINGAN, TANPA BLUR BERAT, ZERO JANK)
        ===================================================================== */
-    html, body { overscroll-behavior-y: none; }
+    html, body { overscroll-behavior: none !important; overscroll-behavior-y: none !important; }
     .game-host-overlay {
       overscroll-behavior-y: none;
       display: none;
@@ -44399,5 +44399,59 @@ window.izymodRenderReport = function() {
 };
 </script>
 
+
+<script>
+/* === GLOBAL PULL-TO-REFRESH LOCK (SELURUH HALAMAN) === */
+(function initGlobalPullToRefreshLock() {
+  if (window.__izyGlobalPtrLocked) return;
+  window.__izyGlobalPtrLocked = true;
+
+  let startY = 0;
+  let scrollEl = null;
+
+  function findScrollableY(target) {
+    let el = target && target.nodeType === 1 ? target : (target ? target.parentElement : null);
+    while (el && el !== document.body && el !== document.documentElement) {
+      const style = window.getComputedStyle(el);
+      const oy = style.overflowY;
+      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight > el.clientHeight + 1) {
+        return el;
+      }
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  window.addEventListener('touchstart', function (e) {
+    if (!e.touches || e.touches.length !== 1) {
+      scrollEl = null;
+      return;
+    }
+    startY = e.touches[0].clientY;
+    scrollEl = findScrollableY(e.target);
+  }, { passive: true, capture: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    const curY = e.touches[0].clientY;
+    const deltaY = curY - startY;
+    // Hanya blokir tarikan ke bawah (deltaY > 0) saat sudah di posisi paling atas
+    if (deltaY <= 0) return;
+
+    if (scrollEl) {
+      if (scrollEl.scrollTop <= 0) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    } else {
+      const winTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      if (winTop <= 0) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }
+  }, { passive: false, capture: true });
+})();
+</script>
 </body>
 </html>
