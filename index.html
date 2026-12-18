@@ -4784,15 +4784,17 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 /* === VIEW: SANTRI BERPRESTASI === */
 #view-santri-berprestasi {
     --tosca: #008080; --tosca-dark: #005a5a; --blue-scholar: #007bff;
+    overscroll-behavior: none; overscroll-behavior-y: none;
 }
 #view-santri-berprestasi .dsb-shell {
     max-width: 540px; margin: 4px auto 14px; background: #fff;
     border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     display: flex; flex-direction: column;
+    overscroll-behavior: none; overscroll-behavior-y: none;
 }
 #view-santri-berprestasi .header {
     background: linear-gradient(135deg, var(--tosca), var(--tosca-dark));
-    color: white; padding: 12px 48px; text-align: center;
+    color: white; padding: 12px 16px; text-align: center;
     position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 #view-santri-berprestasi .header h1 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
@@ -4814,6 +4816,7 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 }
 #view-santri-berprestasi .table-wrapper {
     max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: white;
+    overscroll-behavior: none; overscroll-behavior-y: none;
 }
 #view-santri-berprestasi table { width: 100%; border-collapse: collapse; background: white; font-size: 9px; table-layout: fixed; }
 #view-santri-berprestasi thead { position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
@@ -15882,7 +15885,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW 19: SANTRI BERPRESTASI ==================== -->
 <div id="view-santri-berprestasi" class="spa-view">
 <div class="dsb-shell">
-<div class="header"><button type="button" class="dsb-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button><h1>KLASEMEN SANTRI BERPRESTASI SAAT INI</h1></div>
+<div class="header"><h1>DAFTAR SANTRI BERPRESTASI</h1></div>
 <div class="search-container">
     <input type="text" id="searchInput" placeholder="Cari nama santri..." oninput="handleSearch()">
 </div>
@@ -29056,8 +29059,8 @@ Ustadz/ah, saya mau tanya tentang :
         }
 
         tbody.innerHTML = pageData.map((item) => {
-            const isTop20 = item.originalRank <= 20;
-            return `<tr class="${isTop20 ? "scholarship-row" : ""}">
+            const isTop4 = item.originalRank <= 4;
+            return `<tr class="${isTop4 ? "scholarship-row" : ""}">
                 <td class="col-no">${item.originalRank}</td>
                 <td class="col-nama">${item.nama}</td>
                 <td class="col-pct">${item.kbm30.toFixed(1)}</td>
@@ -29094,6 +29097,32 @@ Ustadz/ah, saya mau tanya tentang :
             document.querySelector(".table-wrapper").scrollTop = 0;
         }, 150);
     };
+
+    (function lockSantriBerprestasiPTR() {
+        const viewEl = document.getElementById('view-santri-berprestasi');
+        if (!viewEl || viewEl.dataset.ptrLocked === '1') return;
+        viewEl.dataset.ptrLocked = '1';
+        let startY = 0;
+        let activeScrollEl = null;
+        viewEl.addEventListener('touchstart', (e) => {
+            if (!e.touches || e.touches.length !== 1) return;
+            startY = e.touches[0].clientY;
+            activeScrollEl = e.target.closest('#view-santri-berprestasi .table-wrapper');
+        }, { passive: true });
+        viewEl.addEventListener('touchmove', (e) => {
+            if (!e.touches || e.touches.length !== 1) return;
+            const curY = e.touches[0].clientY;
+            const pullingDown = curY > startY;
+            if (!pullingDown) return;
+            if (activeScrollEl) {
+                if (activeScrollEl.scrollTop <= 0) {
+                    e.preventDefault();
+                }
+            } else if ((window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    })();
 
     loadData();
 
