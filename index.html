@@ -4782,6 +4782,9 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 
 
 /* === VIEW: SANTRI BERPRESTASI === */
+html.sb-lock-ptr, body.sb-lock-ptr {
+    overflow: hidden !important; height: 100vh !important; overscroll-behavior: none !important; overscroll-behavior-y: none !important;
+}
 #view-santri-berprestasi {
     --tosca: #008080; --tosca-dark: #005a5a; --blue-scholar: #007bff;
     overscroll-behavior: none; overscroll-behavior-y: none;
@@ -4796,6 +4799,7 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
     background: linear-gradient(135deg, var(--tosca), var(--tosca-dark));
     color: white; padding: 12px 16px; text-align: center;
     position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    touch-action: none;
 }
 #view-santri-berprestasi .header h1 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
 #view-santri-berprestasi .dsb-back-btn {
@@ -4834,6 +4838,7 @@ div:where(.swal2-icon) { transform: scale(0.75); margin: 0.4em auto !important; 
 #view-santri-berprestasi .pagination {
     padding: 10px; background: white; border-top: 1px solid #eee;
     display: flex; justify-content: center; align-items: center; gap: 15px;
+    touch-action: none;
 }
 #view-santri-berprestasi .btn-page {
     background: var(--tosca); color: white; border: none; padding: 6px 14px;
@@ -29102,26 +29107,60 @@ Ustadz/ah, saya mau tanya tentang :
         const viewEl = document.getElementById('view-santri-berprestasi');
         if (!viewEl || viewEl.dataset.ptrLocked === '1') return;
         viewEl.dataset.ptrLocked = '1';
+        const tableWrap = viewEl.querySelector('.table-wrapper');
+
+        const syncBodyLock = () => {
+            const isActive = viewEl.classList.contains('active');
+            document.documentElement.classList.toggle('sb-lock-ptr', isActive);
+            document.body.classList.toggle('sb-lock-ptr', isActive);
+            if (isActive && tableWrap && tableWrap.scrollTop === 0) {
+                tableWrap.scrollTop = 1;
+            }
+        };
+        syncBodyLock();
+        new MutationObserver(syncBodyLock).observe(viewEl, { attributes: true, attributeFilter: ['class'] });
+
+        if (tableWrap) {
+            tableWrap.addEventListener('scroll', () => {
+                if (!viewEl.classList.contains('active')) return;
+                if (tableWrap.scrollTop === 0) {
+                    tableWrap.scrollTop = 1;
+                }
+            }, { passive: true });
+        }
+
         let startY = 0;
         let activeScrollEl = null;
-        viewEl.addEventListener('touchstart', (e) => {
+        window.addEventListener('touchstart', (e) => {
+            if (!viewEl.classList.contains('active')) return;
             if (!e.touches || e.touches.length !== 1) return;
             startY = e.touches[0].clientY;
-            activeScrollEl = e.target.closest('#view-santri-berprestasi .table-wrapper');
-        }, { passive: true });
-        viewEl.addEventListener('touchmove', (e) => {
+            activeScrollEl = e.target.closest && e.target.closest('#view-santri-berprestasi .table-wrapper');
+            if (activeScrollEl && activeScrollEl.scrollTop === 0) {
+                activeScrollEl.scrollTop = 1;
+            }
+        }, { passive: true, capture: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!viewEl.classList.contains('active')) return;
             if (!e.touches || e.touches.length !== 1) return;
             const curY = e.touches[0].clientY;
-            const pullingDown = curY > startY;
-            if (!pullingDown) return;
+            const deltaY = curY - startY;
+            if (Math.abs(deltaY) < 2) return;
             if (activeScrollEl) {
-                if (activeScrollEl.scrollTop <= 0) {
+                const maxScroll = activeScrollEl.scrollHeight - activeScrollEl.clientHeight;
+                if (deltaY > 0 && activeScrollEl.scrollTop <= 1) {
                     e.preventDefault();
+                    e.stopPropagation();
+                } else if (deltaY < 0 && activeScrollEl.scrollTop >= maxScroll - 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
                 }
-            } else if ((window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+            } else {
                 e.preventDefault();
+                e.stopPropagation();
             }
-        }, { passive: false });
+        }, { passive: false, capture: true });
     })();
 
     loadData();
