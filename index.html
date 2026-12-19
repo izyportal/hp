@@ -9104,6 +9104,163 @@ body.full-page-view #view-monitoring-ujian .wrap {
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
+
+/* === VIEW: HUTANG SANTRI (HUB, INPUT, LAPORAN) === */
+#view-hutang, #view-hutang-input, #view-hutang-laporan {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding-bottom: 92px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+}
+#view-hutang *, #view-hutang-input *, #view-hutang-laporan *, #ht_modalPass * { box-sizing: border-box; }
+.ht-topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(135deg, #008080 0%, #0f766e 100%);
+  color: #fff; padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.ht-topbar-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+.ht-topbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ht-top-btn {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+  color: #fff; font-size: 12px; font-weight: 700;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+.ht-top-btn.active { background: #fff; color: #0f766e; border-color: #fff; }
+.ht-wrap { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.ht-card {
+  background: #fff; border: 1px solid #ccfbf1; border-radius: 14px;
+  padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.ht-hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ht-hub-btn {
+  background: #fff; border: 1.5px solid #99f6e4; border-radius: 16px;
+  padding: 24px 12px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-shadow: 0 3px 10px rgba(15,118,110,0.08);
+  transition: transform 0.12s ease;
+}
+.ht-hub-btn:active { transform: scale(0.97); }
+.ht-hub-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: #ccfbf1; color: #0f766e;
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.ht-hub-btn.lap .ht-hub-icon { background: #e0f2fe; color: #0369a1; }
+.ht-hub-btn-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+.ht-hub-btn-sub { font-size: 11.5px; color: #64748b; }
+.ht-summary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ht-sum-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px;
+  padding: 10px 12px; text-align: center;
+}
+.ht-sum-lbl { font-size: 11px; color: #991b1b; font-weight: 700; }
+.ht-sum-val { font-size: 18px; color: #dc2626; font-weight: 900; margin-top: 2px; }
+.ht-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ht-switch-btn {
+  padding: 11px 10px; border-radius: 11px; border: 1.5px solid #99f6e4;
+  background: #fff; color: #0f766e; font-weight: 800; font-size: 14px; cursor: pointer;
+}
+.ht-switch-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+.ht-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.ht-field label { font-size: 12.5px; font-weight: 700; color: #334155; }
+.ht-field input, .ht-field select, .ht-field textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a;
+  font-size: 14px; font-family: inherit; outline: none;
+}
+.ht-field input:focus, .ht-field select:focus, .ht-field textarea:focus {
+  border-color: #0d9488;
+}
+.ht-rp-preview { font-size: 12px; font-weight: 700; color: #0f766e; margin-top: 2px; }
+.ht-auth-note {
+  background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+  border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-bottom: 12px;
+}
+.ht-submit-btn {
+  width: 100%; padding: 12px; border: none; border-radius: 12px;
+  background: #0f766e; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+}
+.ht-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+.ht-hero {
+  border-radius: 14px; padding: 14px 12px; text-align: center; color: #fff;
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  box-shadow: 0 3px 10px rgba(15,118,110,0.2);
+}
+.ht-hero.has-debt { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+.ht-hero-lbl { font-size: 11px; text-transform: uppercase; font-weight: 700; opacity: 0.9; }
+.ht-hero-val { font-size: 26px; font-weight: 900; margin: 3px 0; color: #fde047; }
+.ht-hero.has-debt .ht-hero-val { color: #fff; }
+.ht-hero-sub { font-size: 11.5px; opacity: 0.9; }
+.ht-sec-title {
+  font-size: 13.5px; font-weight: 800; color: #0f766e;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0;
+}
+.ht-item {
+  border-radius: 11px; padding: 10px 12px; margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border: 1.5px solid #fecaca; background: #fef2f2;
+}
+.ht-item.done { border-color: #bbf7d0; background: #f0fdf4; }
+.ht-item:last-child { margin-bottom: 0; }
+.ht-item-info { flex: 1; min-width: 0; }
+.ht-item-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+.ht-item-meta { font-size: 11.5px; color: #475569; margin-top: 2px; }
+.ht-item-amt { font-size: 14.5px; font-weight: 900; color: #dc2626; margin-top: 3px; }
+.ht-item.done .ht-item-amt { color: #15803d; text-decoration: line-through; }
+.ht-badge {
+  display: inline-block; font-size: 10px; font-weight: 800;
+  padding: 2px 7px; border-radius: 999px; margin-top: 4px;
+  background: #dc2626; color: #fff;
+}
+.ht-item.done .ht-badge { background: #16a34a; }
+.ht-check-btn {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  border: 2px solid #dc2626; background: #fff; color: #dc2626;
+  font-size: 18px; font-weight: 900; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ht-item.done .ht-check-btn {
+  border-color: #16a34a; background: #16a34a; color: #fff;
+}
+.ht-filter-row { display: flex; gap: 6px; }
+.ht-pill {
+  padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  border: 1px solid #99f6e4; background: #fff; color: #0f766e; cursor: pointer;
+}
+.ht-pill.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+.ht-empty { text-align: center; padding: 18px 10px; font-size: 13px; color: #64748b; }
+#ht_modalPass {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15,23,42,0.55); align-items: center; justify-content: center; padding: 16px;
+}
+#ht_modalPass.show { display: flex; }
+.ht-modal-box {
+  width: 100%; max-width: 340px; background: #fff; border-radius: 16px;
+  padding: 18px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+.ht-modal-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+.ht-modal-desc { font-size: 12.5px; color: #475569; margin-bottom: 12px; }
+.ht-modal-err { color: #dc2626; font-size: 12px; font-weight: 700; margin-bottom: 8px; display: none; }
+.ht-modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ht-btn-cancel {
+  padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+  background: #f1f5f9; color: #334155; font-weight: 700; cursor: pointer;
+}
+.ht-btn-ok {
+  padding: 10px; border-radius: 10px; border: none;
+  background: #0f766e; color: #fff; font-weight: 800; cursor: pointer;
+}
+.ht-toast {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; z-index: 10000; display: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25); white-space: nowrap;
+}
+
 /* === VIEW: SALDO PONDOK === */
 #view-saldo-pondok {
   background: #f0fdfa; min-height: 100vh; padding-bottom: 86px;
@@ -14548,6 +14705,11 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <span>Lintas Minat</span>
     </div>
 
+    <div class="menu-item" onclick="switchMainView('hutang', event)">
+      <i class="fa-solid fa-hand-holding-dollar" style="color: #0a9898;"></i>
+      <span>Hutang</span>
+    </div>
+
   </div>
 
   <!-- WIDGET AGENDA PENGASUHAN -->
@@ -16868,6 +17030,189 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
   </div>
 </div>
+
+<!-- ==================== VIEW: HUTANG SANTRI ==================== -->
+<div id="view-hutang" class="spa-view">
+  <div class="ht-topbar">
+    <div class="ht-topbar-title"><i class="fa-solid fa-hand-holding-dollar"></i> Hutang Santri</div>
+  </div>
+  <div class="ht-wrap">
+    <div class="ht-summary-row">
+      <div class="ht-sum-box">
+        <div class="ht-sum-lbl">Belum Dibayar</div>
+        <div id="ht_hubTotalUang" class="ht-sum-val">Rp 0</div>
+      </div>
+      <div class="ht-sum-box">
+        <div class="ht-sum-lbl">Barang Belum Kembali</div>
+        <div id="ht_hubTotalBrg" class="ht-sum-val">0</div>
+      </div>
+    </div>
+
+    <div class="ht-hub-grid">
+      <button type="button" class="ht-hub-btn" onclick="switchMainView('hutang-input', event)">
+        <div class="ht-hub-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+        <div class="ht-hub-btn-title">Input</div>
+        <div class="ht-hub-btn-sub">Catat hutang uang &amp; pinjam barang</div>
+      </button>
+      <button type="button" class="ht-hub-btn lap" onclick="switchMainView('hutang-laporan', event)">
+        <div class="ht-hub-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+        <div class="ht-hub-btn-title">Laporan</div>
+        <div class="ht-hub-btn-sub">Rekap per nama &amp; status lunas</div>
+      </button>
+    </div>
+
+    <div class="ht-card" style="font-size:12.5px;color:#475569;line-height:1.5;">
+      <strong style="color:#0f766e;"><i class="fa-solid fa-shield-halved"></i> Aturan Akses:</strong>
+      Yang berhak menginput data dan mencentang lunas/kembali adalah <strong>Yang Dihutangi</strong> (uang) atau <strong>Yang Dipinjam</strong> (barang) menggunakan password akun masing-masing.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: HUTANG - INPUT ==================== -->
+<div id="view-hutang-input" class="spa-view">
+  <div class="ht-topbar">
+    <div class="ht-topbar-title">Input Hutang</div>
+    <div class="ht-topbar-actions">
+      <button type="button" class="ht-top-btn" onclick="switchMainView('hutang-laporan', event)">Laporan</button>
+    </div>
+  </div>
+  <div class="ht-wrap">
+    <div class="ht-switch">
+      <button type="button" id="ht_tabUang" class="ht-switch-btn active" onclick="window.ht_setInputTab('uang')">Hutang</button>
+      <button type="button" id="ht_tabBarang" class="ht-switch-btn" onclick="window.ht_setInputTab('barang')">Pinjaman</button>
+    </div>
+
+    <!-- Form Hutang Uang -->
+    <form id="ht_formUang" class="ht-card" onsubmit="window.ht_simpanUang(event)">
+      <div class="ht-field">
+        <label for="ht_u_tgl">Tanggal</label>
+        <input type="date" id="ht_u_tgl" required>
+      </div>
+      <div class="ht-field">
+        <label for="ht_u_berhutang">Yang Berhutang</label>
+        <select id="ht_u_berhutang" required>
+          <option value="">Memuat daftar nama...</option>
+        </select>
+      </div>
+      <div class="ht-field">
+        <label for="ht_u_kepada">Berhutang Kepada (Yang Dihutangi)</label>
+        <select id="ht_u_kepada" required>
+          <option value="">Memuat daftar nama...</option>
+        </select>
+      </div>
+      <div class="ht-field">
+        <label for="ht_u_jumlah">Jumlah (Rp)</label>
+        <input type="number" id="ht_u_jumlah" min="1" inputmode="numeric" placeholder="Contoh: 20000" required oninput="window.ht_updateRpPreview()">
+        <div id="ht_u_rpPreview" class="ht-rp-preview">Rp 0</div>
+      </div>
+      <div class="ht-auth-note">
+        <i class="fa-solid fa-lock"></i> Wajib masukkan password milik <strong>Berhutang Kepada</strong> (Yang Dihutangi) untuk menyimpan.
+      </div>
+      <div class="ht-field">
+        <label for="ht_u_pass">Password Yang Dihutangi</label>
+        <input type="password" id="ht_u_pass" placeholder="Masukkan password..." autocomplete="off" required>
+      </div>
+      <button type="submit" id="ht_u_btnSimpan" class="ht-submit-btn">Simpan Hutang</button>
+    </form>
+
+    <!-- Form Pinjam Barang -->
+    <form id="ht_formBarang" class="ht-card" style="display:none;" onsubmit="window.ht_simpanBarang(event)">
+      <div class="ht-field">
+        <label for="ht_b_tgl">Tanggal</label>
+        <input type="date" id="ht_b_tgl" required>
+      </div>
+      <div class="ht-field">
+        <label for="ht_b_peminjam">Yang Meminjam</label>
+        <select id="ht_b_peminjam" required>
+          <option value="">Memuat daftar nama...</option>
+        </select>
+      </div>
+      <div class="ht-field">
+        <label for="ht_b_pemilik">Yang Dipinjam (Pemilik Barang)</label>
+        <select id="ht_b_pemilik" required>
+          <option value="">Memuat daftar nama...</option>
+        </select>
+      </div>
+      <div class="ht-field">
+        <label for="ht_b_ket">Keterangan Barang</label>
+        <textarea id="ht_b_ket" rows="2" placeholder="Contoh: Sajadah hijau, Buku Fiqih, dll." required></textarea>
+      </div>
+      <div class="ht-auth-note">
+        <i class="fa-solid fa-lock"></i> Wajib masukkan password milik <strong>Yang Dipinjam</strong> (Pemilik Barang) untuk menyimpan.
+      </div>
+      <div class="ht-field">
+        <label for="ht_b_pass">Password Yang Dipinjam</label>
+        <input type="password" id="ht_b_pass" placeholder="Masukkan password..." autocomplete="off" required>
+      </div>
+      <button type="submit" id="ht_b_btnSimpan" class="ht-submit-btn">Simpan Pinjaman</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== VIEW: HUTANG - LAPORAN ==================== -->
+<div id="view-hutang-laporan" class="spa-view">
+  <div class="ht-topbar">
+    <div class="ht-topbar-title">Laporan Hutang</div>
+    <div class="ht-topbar-actions">
+      <button type="button" class="ht-top-btn" onclick="switchMainView('hutang-input', event)">Input</button>
+    </div>
+  </div>
+  <div class="ht-wrap">
+    <div class="ht-card" style="padding:12px;">
+      <div class="ht-field" style="margin-bottom:8px;">
+        <label for="ht_lapNama">Pilih Nama Santri</label>
+        <select id="ht_lapNama" onchange="window.ht_renderLaporan()">
+          <option value="">-- Pilih Nama Santri --</option>
+        </select>
+      </div>
+      <div class="ht-filter-row">
+        <button type="button" id="ht_fltSemua" class="ht-pill active" onclick="window.ht_setFilter('semua')">Semua</button>
+        <button type="button" id="ht_fltBelum" class="ht-pill" onclick="window.ht_setFilter('belum')">Belum Lunas / Kembali</button>
+      </div>
+    </div>
+
+    <div id="ht_lapHero" class="ht-hero">
+      <div class="ht-hero-lbl">Total Keseluruhan Uang Belum Dibayar</div>
+      <div id="ht_lapTotalVal" class="ht-hero-val">Rp 0</div>
+      <div id="ht_lapTotalSub" class="ht-hero-sub">Pilih nama santri untuk melihat rincian</div>
+    </div>
+
+    <div id="ht_lapHasil" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="ht-card">
+        <div class="ht-sec-title">
+          <span><i class="fa-solid fa-money-bill-wave"></i> Hutang Uang</span>
+          <span id="ht_cntUang" style="font-size:12px;">0</span>
+        </div>
+        <div id="ht_listUang" class="ht-empty">Silakan pilih nama santri di atas.</div>
+      </div>
+
+      <div class="ht-card">
+        <div class="ht-sec-title">
+          <span><i class="fa-solid fa-box-open"></i> Pinjam Barang</span>
+          <span id="ht_cntBarang" style="font-size:12px;">0</span>
+        </div>
+        <div id="ht_listBarang" class="ht-empty">Silakan pilih nama santri di atas.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Verifikasi Centang Hutang/Pinjaman -->
+<div id="ht_modalPass">
+  <div class="ht-modal-box">
+    <div id="ht_modalTitle" class="ht-modal-title">Konfirmasi Status</div>
+    <div id="ht_modalDesc" class="ht-modal-desc">Masukkan password pemilik.</div>
+    <div id="ht_modalErr" class="ht-modal-err"></div>
+    <div class="ht-field" style="margin-bottom:10px;">
+      <input type="password" id="ht_modalInput" placeholder="Masukkan password..." autocomplete="off">
+    </div>
+    <div class="ht-modal-btns">
+      <button type="button" class="ht-btn-cancel" onclick="window.ht_closeModal()">Batal</button>
+      <button type="button" id="ht_modalOkBtn" class="ht-btn-ok" onclick="window.ht_confirmModal()">Konfirmasi</button>
+    </div>
+  </div>
+</div>
+<div id="ht_toast" class="ht-toast"></div>
 
 <!-- ==================== VIEW: SALDO PONDOK ==================== -->
 <div id="view-saldo-pondok" class="spa-view">
@@ -21345,7 +21690,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -21535,6 +21880,12 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initGajiStafView();
         } else if (viewName === 'bendahara-input') {
             initBendaharaInputView();
+        } else if (viewName === 'hutang') {
+            if (window.initHutangHub) window.initHutangHub();
+        } else if (viewName === 'hutang-input') {
+            if (window.initHutangInput) window.initHutangInput();
+        } else if (viewName === 'hutang-laporan') {
+            if (window.initHutangLaporan) window.initHutangLaporan();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -47422,6 +47773,448 @@ window.akbmIn_tutupInfoAbsensi = function() {
       window.scrollTo(0, 1);
     }
   }, { passive: true });
+})();
+</script>
+
+<script>
+(function() {
+  let _santriList = [];
+  let _stafList = [];
+  let _allNamesLoaded = false;
+  let _listenerReady = false;
+  let _uangMap = {};
+  let _barangMap = {};
+  let _filterMode = 'semua';
+  let _pendingAction = null;
+
+  function htDb() {
+    if (window.dbChat) return window.dbChat;
+    return null;
+  }
+  function bioDb() {
+    if (window.dbBiodata) return window.dbBiodata;
+    return null;
+  }
+  function todayIso() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function fmtRp(n) {
+    return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmtTgl(iso) {
+    if (!iso) return '-';
+    const p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    return `${p[2]}-${p[1]}-${p[0]}`;
+  }
+  function showToast(msg) {
+    const el = document.getElementById('ht_toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  }
+
+  async function ensureNamesLoaded() {
+    if (_allNamesLoaded) return;
+    const bdb = bioDb();
+    if (!bdb) return;
+    try {
+      const [idSnap, psSnap, stSnap] = await Promise.all([
+        bdb.ref('identitas_santri').once('value'),
+        bdb.ref('password_santri').once('value'),
+        bdb.ref('password_staf').once('value')
+      ]);
+      const santriSet = new Set();
+      if (idSnap.exists()) {
+        Object.values(idSnap.val()).forEach(v => {
+          const n = (v && (v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'])) || '';
+          if (String(n).trim()) santriSet.add(String(n).trim());
+        });
+      }
+      if (psSnap.exists()) {
+        Object.values(psSnap.val()).forEach(v => {
+          const n = (v && v.namaAsli) || '';
+          if (String(n).trim()) santriSet.add(String(n).trim());
+        });
+      }
+      const stafSet = new Set();
+      if (stSnap.exists()) {
+        Object.entries(stSnap.val()).forEach(([k, v]) => {
+          const n = (v && v.namaAsli) ? String(v.namaAsli).trim() : String(k).trim();
+          if (n) stafSet.add(n);
+        });
+      }
+      _santriList = Array.from(santriSet).sort((a, b) => a.localeCompare(b, 'id'));
+      _stafList = Array.from(stafSet).sort((a, b) => a.localeCompare(b, 'id'));
+      _allNamesLoaded = true;
+      populateDropdowns();
+    } catch (e) {
+      console.error('Hutang load names error:', e);
+    }
+  }
+
+  function buildOptions(placeholder, includeStaf) {
+    let html = `<option value="">${placeholder}</option>`;
+    if (_santriList.length) {
+      html += `<optgroup label="Santri">` + _santriList.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('') + `</optgroup>`;
+    }
+    if (includeStaf && _stafList.length) {
+      html += `<optgroup label="Guru / Staf">` + _stafList.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('') + `</optgroup>`;
+    }
+    return html;
+  }
+
+  function populateDropdowns() {
+    const uBer = document.getElementById('ht_u_berhutang');
+    const uKep = document.getElementById('ht_u_kepada');
+    const bPem = document.getElementById('ht_b_peminjam');
+    const bOwn = document.getElementById('ht_b_pemilik');
+    if (uBer) { const v = uBer.value; uBer.innerHTML = buildOptions('-- Pilih Santri --', false); if (v) uBer.value = v; }
+    if (uKep) { const v = uKep.value; uKep.innerHTML = buildOptions('-- Pilih Yang Dihutangi --', true); if (v) uKep.value = v; }
+    if (bPem) { const v = bPem.value; bPem.innerHTML = buildOptions('-- Pilih Santri --', false); if (v) bPem.value = v; }
+    if (bOwn) { const v = bOwn.value; bOwn.innerHTML = buildOptions('-- Pilih Yang Dipinjam --', true); if (v) bOwn.value = v; }
+    populateLaporanDropdown();
+  }
+
+  function populateLaporanDropdown() {
+    const sel = document.getElementById('ht_lapNama');
+    if (!sel) return;
+    const prev = sel.value;
+    const names = new Set(_santriList);
+    Object.values(_uangMap).forEach(x => { if (x && x.berhutang) names.add(String(x.berhutang).trim()); });
+    Object.values(_barangMap).forEach(x => { if (x && x.peminjam) names.add(String(x.peminjam).trim()); });
+    const sorted = Array.from(names).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id'));
+    sel.innerHTML = `<option value="">-- Pilih Nama Santri --</option>` +
+      sorted.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+    if (prev && sorted.includes(prev)) sel.value = prev;
+  }
+
+  function ensureRealtimeListener() {
+    if (_listenerReady) return;
+    const db = htDb();
+    if (!db) return;
+    _listenerReady = true;
+    db.ref('hutang_santri/uang').on('value', snap => {
+      _uangMap = snap.exists() ? snap.val() : {};
+      updateHubSummary();
+      populateLaporanDropdown();
+      if (window.currentMainView === 'hutang-laporan') window.ht_renderLaporan();
+    });
+    db.ref('hutang_santri/barang').on('value', snap => {
+      _barangMap = snap.exists() ? snap.val() : {};
+      updateHubSummary();
+      populateLaporanDropdown();
+      if (window.currentMainView === 'hutang-laporan') window.ht_renderLaporan();
+    });
+  }
+
+  function updateHubSummary() {
+    let totalUang = 0;
+    Object.values(_uangMap).forEach(x => {
+      if (x && !x.lunas) totalUang += Number(x.jumlah || 0);
+    });
+    let totalBrg = 0;
+    Object.values(_barangMap).forEach(x => {
+      if (x && !x.dikembalikan) totalBrg++;
+    });
+    const elU = document.getElementById('ht_hubTotalUang');
+    const elB = document.getElementById('ht_hubTotalBrg');
+    if (elU) elU.textContent = fmtRp(totalUang);
+    if (elB) elB.textContent = totalBrg + ' item';
+  }
+
+  async function verifyOwnerPassword(ownerName, inputPass) {
+    const bdb = bioDb();
+    if (!bdb) return { ok: false, msg: 'Koneksi database akun belum siap.' };
+    const target = String(ownerName || '').trim().toLowerCase();
+    const pass = String(inputPass || '');
+    if (!target || !pass) return { ok: false, msg: 'Nama dan password wajib diisi.' };
+
+    const [psSnap, stSnap] = await Promise.all([
+      bdb.ref('password_santri').once('value'),
+      bdb.ref('password_staf').once('value')
+    ]);
+    let foundName = false;
+    let matched = false;
+    const check = (snap, useKeyFallback) => {
+      if (!snap.exists()) return;
+      Object.entries(snap.val()).forEach(([k, v]) => {
+        if (!v) return;
+        const n = String((v.namaAsli || (useKeyFallback ? k : ''))).trim().toLowerCase();
+        if (n === target) {
+          foundName = true;
+          if (String(v.password) === pass) matched = true;
+        }
+      });
+    };
+    check(psSnap, false);
+    check(stSnap, true);
+    if (!foundName) return { ok: false, msg: 'Akun/password untuk "' + ownerName + '" belum terdaftar.' };
+    if (!matched) return { ok: false, msg: 'Password salah untuk ' + ownerName + '.' };
+    return { ok: true };
+  }
+
+  window.initHutangHub = function() {
+    ensureRealtimeListener();
+    ensureNamesLoaded();
+    updateHubSummary();
+  };
+
+  window.initHutangInput = function() {
+    ensureRealtimeListener();
+    ensureNamesLoaded();
+    const tU = document.getElementById('ht_u_tgl');
+    const tB = document.getElementById('ht_b_tgl');
+    if (tU && !tU.value) tU.value = todayIso();
+    if (tB && !tB.value) tB.value = todayIso();
+  };
+
+  window.initHutangLaporan = function() {
+    ensureRealtimeListener();
+    ensureNamesLoaded();
+    populateLaporanDropdown();
+    window.ht_renderLaporan();
+  };
+
+  window.ht_setInputTab = function(tab) {
+    const isUang = tab === 'uang';
+    document.getElementById('ht_tabUang').classList.toggle('active', isUang);
+    document.getElementById('ht_tabBarang').classList.toggle('active', !isUang);
+    document.getElementById('ht_formUang').style.display = isUang ? 'block' : 'none';
+    document.getElementById('ht_formBarang').style.display = isUang ? 'none' : 'block';
+  };
+
+  window.ht_updateRpPreview = function() {
+    const v = Number(document.getElementById('ht_u_jumlah').value || 0);
+    document.getElementById('ht_u_rpPreview').textContent = fmtRp(v);
+  };
+
+  window.ht_simpanUang = async function(e) {
+    e.preventDefault();
+    const db = htDb();
+    if (!db) { alert('Database belum siap.'); return; }
+    const tanggal = document.getElementById('ht_u_tgl').value;
+    const berhutang = document.getElementById('ht_u_berhutang').value;
+    const kepada = document.getElementById('ht_u_kepada').value;
+    const jumlah = Number(document.getElementById('ht_u_jumlah').value || 0);
+    const pass = document.getElementById('ht_u_pass').value;
+    if (!tanggal || !berhutang || !kepada || jumlah <= 0) { alert('Lengkapi semua kolom.'); return; }
+    if (berhutang === kepada) { alert('Yang berhutang dan yang dihutangi tidak boleh sama.'); return; }
+
+    const btn = document.getElementById('ht_u_btnSimpan');
+    btn.disabled = true; btn.textContent = 'Memverifikasi...';
+    try {
+      const auth = await verifyOwnerPassword(kepada, pass);
+      if (!auth.ok) { alert(auth.msg); return; }
+      await db.ref('hutang_santri/uang').push({
+        tanggal, berhutang, kepada, jumlah,
+        lunas: false, tgl_lunas: '', created_at: Date.now()
+      });
+      document.getElementById('ht_u_jumlah').value = '';
+      document.getElementById('ht_u_pass').value = '';
+      window.ht_updateRpPreview();
+      showToast('Hutang berhasil disimpan');
+    } catch (err) {
+      alert('Gagal menyimpan: ' + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Hutang';
+    }
+  };
+
+  window.ht_simpanBarang = async function(e) {
+    e.preventDefault();
+    const db = htDb();
+    if (!db) { alert('Database belum siap.'); return; }
+    const tanggal = document.getElementById('ht_b_tgl').value;
+    const peminjam = document.getElementById('ht_b_peminjam').value;
+    const pemilik = document.getElementById('ht_b_pemilik').value;
+    const keterangan = document.getElementById('ht_b_ket').value.trim();
+    const pass = document.getElementById('ht_b_pass').value;
+    if (!tanggal || !peminjam || !pemilik || !keterangan) { alert('Lengkapi semua kolom.'); return; }
+    if (peminjam === pemilik) { alert('Yang meminjam dan yang dipinjam tidak boleh sama.'); return; }
+
+    const btn = document.getElementById('ht_b_btnSimpan');
+    btn.disabled = true; btn.textContent = 'Memverifikasi...';
+    try {
+      const auth = await verifyOwnerPassword(pemilik, pass);
+      if (!auth.ok) { alert(auth.msg); return; }
+      await db.ref('hutang_santri/barang').push({
+        tanggal, peminjam, pemilik, keterangan,
+        dikembalikan: false, tgl_kembali: '', created_at: Date.now()
+      });
+      document.getElementById('ht_b_ket').value = '';
+      document.getElementById('ht_b_pass').value = '';
+      showToast('Pinjaman barang berhasil disimpan');
+    } catch (err) {
+      alert('Gagal menyimpan: ' + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Pinjaman';
+    }
+  };
+
+  window.ht_setFilter = function(mode) {
+    _filterMode = mode;
+    document.getElementById('ht_fltSemua').classList.toggle('active', mode === 'semua');
+    document.getElementById('ht_fltBelum').classList.toggle('active', mode === 'belum');
+    window.ht_renderLaporan();
+  };
+
+  window.ht_renderLaporan = function() {
+    const nama = (document.getElementById('ht_lapNama') || {}).value || '';
+    const hero = document.getElementById('ht_lapHero');
+    const totalVal = document.getElementById('ht_lapTotalVal');
+    const totalSub = document.getElementById('ht_lapTotalSub');
+    const listU = document.getElementById('ht_listUang');
+    const listB = document.getElementById('ht_listBarang');
+    const cntU = document.getElementById('ht_cntUang');
+    const cntB = document.getElementById('ht_cntBarang');
+
+    if (!nama) {
+      hero.classList.remove('has-debt');
+      totalVal.textContent = 'Rp 0';
+      totalSub.textContent = 'Pilih nama santri untuk melihat rincian';
+      listU.className = 'ht-empty'; listU.textContent = 'Silakan pilih nama santri di atas.';
+      listB.className = 'ht-empty'; listB.textContent = 'Silakan pilih nama santri di atas.';
+      cntU.textContent = '0'; cntB.textContent = '0';
+      return;
+    }
+
+    const namaLow = nama.toLowerCase();
+    const arrU = Object.entries(_uangMap)
+      .map(([id, v]) => Object.assign({ id }, v))
+      .filter(x => String(x.berhutang || '').toLowerCase() === namaLow)
+      .sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+
+    const arrB = Object.entries(_barangMap)
+      .map(([id, v]) => Object.assign({ id }, v))
+      .filter(x => String(x.peminjam || '').toLowerCase() === namaLow)
+      .sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+
+    const totalBelum = arrU.filter(x => !x.lunas).reduce((s, x) => s + Number(x.jumlah || 0), 0);
+    const totalLunas = arrU.filter(x => x.lunas).reduce((s, x) => s + Number(x.jumlah || 0), 0);
+    const brgBelum = arrB.filter(x => !x.dikembalikan).length;
+
+    hero.classList.toggle('has-debt', totalBelum > 0 || brgBelum > 0);
+    totalVal.textContent = fmtRp(totalBelum);
+    totalSub.textContent = totalLunas > 0
+      ? `${nama} • Sudah dibayar: ${fmtRp(totalLunas)} • Barang belum kembali: ${brgBelum}`
+      : `${nama} • Barang belum kembali: ${brgBelum}`;
+
+    const viewU = _filterMode === 'belum' ? arrU.filter(x => !x.lunas) : arrU;
+    const viewB = _filterMode === 'belum' ? arrB.filter(x => !x.dikembalikan) : arrB;
+    cntU.textContent = viewU.length;
+    cntB.textContent = viewB.length;
+
+    if (!viewU.length) {
+      listU.className = 'ht-empty';
+      listU.textContent = _filterMode === 'belum' ? 'Tidak ada hutang uang yang belum dibayar.' : 'Belum ada catatan hutang uang.';
+    } else {
+      listU.className = '';
+      listU.innerHTML = viewU.map(x => `
+        <div class="ht-item ${x.lunas ? 'done' : ''}">
+          <div class="ht-item-info">
+            <div class="ht-item-title">Kepada: ${escHtml(x.kepada)}</div>
+            <div class="ht-item-meta">${fmtTgl(x.tanggal)}${x.lunas && x.tgl_lunas ? ' • Lunas ' + fmtTgl(x.tgl_lunas) : ''}</div>
+            <div class="ht-item-amt">${fmtRp(x.jumlah)}</div>
+            <span class="ht-badge">${x.lunas ? 'Sudah Bayar' : 'Belum Bayar'}</span>
+          </div>
+          <button type="button" class="ht-check-btn" title="${x.lunas ? 'Batalkan status lunas' : 'Tandai sudah bayar'}"
+            onclick="window.ht_openToggle('uang', '${escHtml(x.id)}', ${x.lunas ? 'true' : 'false'})">
+            ${x.lunas ? '✓' : '○'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    if (!viewB.length) {
+      listB.className = 'ht-empty';
+      listB.textContent = _filterMode === 'belum' ? 'Tidak ada barang yang belum dikembalikan.' : 'Belum ada catatan pinjam barang.';
+    } else {
+      listB.className = '';
+      listB.innerHTML = viewB.map(x => `
+        <div class="ht-item ${x.dikembalikan ? 'done' : ''}">
+          <div class="ht-item-info">
+            <div class="ht-item-title">${escHtml(x.keterangan)}</div>
+            <div class="ht-item-meta">Milik: <strong>${escHtml(x.pemilik)}</strong> • ${fmtTgl(x.tanggal)}${x.dikembalikan && x.tgl_kembali ? ' • Kembali ' + fmtTgl(x.tgl_kembali) : ''}</div>
+            <span class="ht-badge">${x.dikembalikan ? 'Sudah Dikembalikan' : 'Belum Kembali'}</span>
+          </div>
+          <button type="button" class="ht-check-btn" title="${x.dikembalikan ? 'Batalkan status kembali' : 'Tandai sudah dikembalikan'}"
+            onclick="window.ht_openToggle('barang', '${escHtml(x.id)}', ${x.dikembalikan ? 'true' : 'false'})">
+            ${x.dikembalikan ? '✓' : '○'}
+          </button>
+        </div>
+      `).join('');
+    }
+  };
+
+  window.ht_openToggle = function(type, id, currentState) {
+    const item = type === 'uang' ? _uangMap[id] : _barangMap[id];
+    if (!item) return;
+    const owner = type === 'uang' ? item.kepada : item.pemilik;
+    const nextState = !currentState;
+    _pendingAction = { type, id, owner, nextState };
+    document.getElementById('ht_modalTitle').textContent =
+      type === 'uang'
+        ? (nextState ? 'Tandai Sudah Bayar' : 'Batalkan Status Lunas')
+        : (nextState ? 'Tandai Sudah Dikembalikan' : 'Batalkan Status Kembali');
+    document.getElementById('ht_modalDesc').textContent =
+      `Masukkan password milik ${owner} untuk mengubah status.`;
+    document.getElementById('ht_modalErr').style.display = 'none';
+    document.getElementById('ht_modalInput').value = '';
+    document.getElementById('ht_modalPass').classList.add('show');
+    setTimeout(() => document.getElementById('ht_modalInput').focus(), 80);
+  };
+
+  window.ht_closeModal = function() {
+    _pendingAction = null;
+    document.getElementById('ht_modalPass').classList.remove('show');
+  };
+
+  window.ht_confirmModal = async function() {
+    if (!_pendingAction) return;
+    const db = htDb();
+    if (!db) return;
+    const pass = document.getElementById('ht_modalInput').value;
+    const errEl = document.getElementById('ht_modalErr');
+    const btn = document.getElementById('ht_modalOkBtn');
+    btn.disabled = true; btn.textContent = 'Cek...';
+    errEl.style.display = 'none';
+    try {
+      const auth = await verifyOwnerPassword(_pendingAction.owner, pass);
+      if (!auth.ok) {
+        errEl.textContent = auth.msg;
+        errEl.style.display = 'block';
+        return;
+      }
+      if (_pendingAction.type === 'uang') {
+        await db.ref('hutang_santri/uang/' + _pendingAction.id).update({
+          lunas: _pendingAction.nextState,
+          tgl_lunas: _pendingAction.nextState ? todayIso() : ''
+        });
+      } else {
+        await db.ref('hutang_santri/barang/' + _pendingAction.id).update({
+          dikembalikan: _pendingAction.nextState,
+          tgl_kembali: _pendingAction.nextState ? todayIso() : ''
+        });
+      }
+      window.ht_closeModal();
+      showToast('Status berhasil diperbarui');
+    } catch (e) {
+      errEl.textContent = 'Gagal memperbarui: ' + e.message;
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Konfirmasi';
+    }
+  };
 })();
 </script>
 </body>
