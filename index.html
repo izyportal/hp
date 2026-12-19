@@ -9117,18 +9117,23 @@ body.full-page-view #view-monitoring-ujian .wrap {
 .ht-sum-box.clickable { cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
 .ht-sum-box.clickable:active { transform: scale(0.97); }
 .ht-sum-hint { font-size: 10px; color: #b91c1c; opacity: 0.85; margin-top: 3px; font-weight: 700; }
-#ht_modalDaftar {
-  display: none; position: fixed; inset: 0; z-index: 9998;
-  background: #f0fdfa; align-items: stretch; justify-content: flex-start; padding: 0;
+#view-hutang-daftar {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
 }
-#ht_modalDaftar.show { display: flex; }
+#view-hutang-daftar * { box-sizing: border-box; }
 .ht-daftar-box {
-  width: 100%; max-width: 100%; height: 100vh; max-height: 100vh; display: flex; flex-direction: column;
-  background: #f0fdfa; border-radius: 0; overflow: hidden; box-shadow: none;
+  width: 100%; display: flex; flex-direction: column;
+  background: #f0fdfa;
 }
 .ht-daftar-head {
+  position: sticky; top: 0; z-index: 40;
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 .ht-daftar-head-title { font-size: 15px; font-weight: 800; }
 .ht-daftar-close {
@@ -17231,12 +17236,14 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
-<!-- Modal Daftar Nama Belum Bayar / Belum Kembali -->
-<div id="ht_modalDaftar" onclick="if(event.target===this) window.ht_closeDaftar()">
+<!-- ==================== VIEW: HUTANG - DAFTAR BELUM BAYAR / BELUM KEMBALI ==================== -->
+<div id="view-hutang-daftar" class="spa-view">
   <div class="ht-daftar-box">
     <div class="ht-daftar-head">
       <div id="ht_daftarTitle" class="ht-daftar-head-title">Daftar Belum Bayar</div>
-      <button type="button" class="ht-daftar-close" onclick="window.ht_closeDaftar()">×</button>
+      <div class="ht-topbar-actions">
+        <button type="button" class="ht-top-btn" onclick="switchMainView('hutang', event)">Menu Hutang</button>
+      </div>
     </div>
     <div id="ht_daftarBody" class="ht-daftar-body"></div>
   </div>
@@ -21735,7 +21742,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -21931,6 +21938,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             if (window.initHutangInput) window.initHutangInput();
         } else if (viewName === 'hutang-laporan') {
             if (window.initHutangLaporan) window.initHutangLaporan();
+        } else if (viewName === 'hutang-daftar') {
+            if (window.initHutangDaftar) window.initHutangDaftar();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -47831,6 +47840,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   let _barangMap = {};
   let _filterMode = 'semua';
   let _pendingAction = null;
+  let _daftarMode = 'uang';
 
   function htDb() {
     if (window.dbChat) return window.dbChat;
@@ -47868,6 +47878,15 @@ window.akbmIn_tutupInfoAbsensi = function() {
     el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
   }
 
+  function toTitleCase(s) {
+    const str = String(s || '').trim().replace(/\s+/g, ' ');
+    if (!str) return '';
+    if (str === str.toUpperCase()) {
+      return str.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+    }
+    return str;
+  }
+
   async function ensureNamesLoaded() {
     if (_allNamesLoaded) return;
     const bdb = bioDb();
@@ -47878,28 +47897,34 @@ window.akbmIn_tutupInfoAbsensi = function() {
         bdb.ref('password_santri').once('value'),
         bdb.ref('password_staf').once('value')
       ]);
-      const santriSet = new Set();
-      if (idSnap.exists()) {
-        Object.values(idSnap.val()).forEach(v => {
-          const n = (v && (v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'])) || '';
-          if (String(n).trim()) santriSet.add(String(n).trim());
-        });
-      }
+      const santriMap = new Map();
+      // Prioritize Title Case namaAsli from password_santri
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = (v && v.namaAsli) || '';
-          if (String(n).trim()) santriSet.add(String(n).trim());
+          const n = String((v && v.namaAsli) || '').trim().replace(/\s+/g, ' ');
+          if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
-      const stafSet = new Set();
+      // Include ALL students from identitas_santri (field: namaSantri)
+      if (idSnap.exists()) {
+        Object.values(idSnap.val()).forEach(v => {
+          if (!v) return;
+          const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+          const n = toTitleCase(raw);
+          if (n && !santriMap.has(n.toLowerCase())) {
+            santriMap.set(n.toLowerCase(), n);
+          }
+        });
+      }
+      const stafMap = new Map();
       if (stSnap.exists()) {
         Object.entries(stSnap.val()).forEach(([k, v]) => {
           const n = (v && v.namaAsli) ? String(v.namaAsli).trim() : String(k).trim();
-          if (n) stafSet.add(n);
+          if (n && !stafMap.has(n.toLowerCase())) stafMap.set(n.toLowerCase(), n);
         });
       }
-      _santriList = Array.from(santriSet).sort((a, b) => a.localeCompare(b, 'id'));
-      _stafList = Array.from(stafSet).sort((a, b) => a.localeCompare(b, 'id'));
+      _santriList = Array.from(santriMap.values()).sort((a, b) => a.localeCompare(b, 'id'));
+      _stafList = Array.from(stafMap.values()).sort((a, b) => a.localeCompare(b, 'id'));
       _allNamesLoaded = true;
       populateDropdowns();
     } catch (e) {
@@ -47953,12 +47978,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
       updateHubSummary();
       populateLaporanDropdown();
       if (window.currentMainView === 'hutang-laporan') window.ht_renderLaporan();
+      if (window.currentMainView === 'hutang-daftar') window.ht_renderDaftarView();
     });
     db.ref('hutang_santri/barang').on('value', snap => {
       _barangMap = snap.exists() ? snap.val() : {};
       updateHubSummary();
       populateLaporanDropdown();
       if (window.currentMainView === 'hutang-laporan') window.ht_renderLaporan();
+      if (window.currentMainView === 'hutang-daftar') window.ht_renderDaftarView();
     });
   }
 
@@ -48064,13 +48091,12 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }, 280);
   };
 
-  window.ht_openDaftar = function(type) {
+  window.ht_renderDaftarView = function() {
     const titleEl = document.getElementById('ht_daftarTitle');
     const bodyEl = document.getElementById('ht_daftarBody');
-    const modalEl = document.getElementById('ht_modalDaftar');
-    if (!titleEl || !bodyEl || !modalEl) return;
+    if (!titleEl || !bodyEl) return;
 
-    if (type === 'uang') {
+    if (_daftarMode === 'uang') {
       titleEl.textContent = 'Belum Bayar Hutang';
       const byName = {};
       Object.values(_uangMap).forEach(x => {
@@ -48120,16 +48146,27 @@ window.akbmIn_tutupInfoAbsensi = function() {
         `).join('');
       }
     }
-    modalEl.classList.add('show');
+  };
+
+  window.initHutangDaftar = function() {
+    ensureRealtimeListener();
+    window.ht_renderDaftarView();
+  };
+
+  window.ht_openDaftar = function(type) {
+    _daftarMode = type || 'uang';
+    if (typeof switchMainView === 'function') {
+      switchMainView('hutang-daftar');
+    } else {
+      window.ht_renderDaftarView();
+    }
   };
 
   window.ht_closeDaftar = function() {
-    const modalEl = document.getElementById('ht_modalDaftar');
-    if (modalEl) modalEl.classList.remove('show');
+    if (typeof switchMainView === 'function') switchMainView('hutang');
   };
 
   window.ht_pilihDariDaftar = function(nama) {
-    window.ht_closeDaftar();
     if (typeof switchMainView === 'function') switchMainView('hutang-laporan');
     setTimeout(() => {
       populateLaporanDropdown();
