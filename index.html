@@ -9090,6 +9090,66 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 
 
+/* === VIEW: TUNGGAKAN SPP === */
+#view-tunggakan-spp {
+  background: #f0fdfa; min-height: 100vh; padding-bottom: 90px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; color: #1e293b;
+}
+#view-tunggakan-spp * { box-sizing: border-box; }
+#view-tunggakan-spp .tspp-topbar {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 10px 14px; background: #008080; color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+#view-tunggakan-spp .tspp-rekap-btn {
+  background: #ffffff; color: #00695c; border: none; border-radius: 8px;
+  padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+#view-tunggakan-spp .tspp-rekap-btn:hover { background: #e6fffa; }
+#view-tunggakan-spp .tspp-card {
+  max-width: 760px; margin: 12px auto; background: #fff; padding: 14px;
+  border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+#view-tunggakan-spp .tspp-title {
+  text-align: center; font-weight: 800; font-size: 14.5px; color: #0f766e;
+  margin: 0 0 12px; letter-spacing: 0.2px;
+}
+#view-tunggakan-spp .tspp-controls {
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+#view-tunggakan-spp .tspp-select {
+  border: 1px solid #cbd5e1; padding: 7px 10px; border-radius: 8px;
+  font-size: 12.5px; background: #fff; outline: none; min-width: 150px;
+}
+#view-tunggakan-spp .tspp-select:focus { border-color: #0d9488; }
+#view-tunggakan-spp .tspp-btn-all {
+  background: #0d9488; color: #fff; border: none; border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
+}
+#view-tunggakan-spp .tspp-btn-all:hover { background: #0f766e; }
+#view-tunggakan-spp .tspp-tbl-wrap { overflow-x: auto; }
+#view-tunggakan-spp table { width: 100%; border-collapse: collapse; }
+#view-tunggakan-spp th {
+  background: #ccfbf1; color: #134e4a; border: 1px solid #cbd5e1;
+  padding: 8px 6px; font-size: 12px; font-weight: 800; text-align: left;
+}
+#view-tunggakan-spp th.tspp-center, #view-tunggakan-spp td.tspp-center { text-align: center; }
+#view-tunggakan-spp td {
+  border: 1px solid #e2e8f0; padding: 8px 6px; font-size: 12.5px; vertical-align: middle;
+}
+#view-tunggakan-spp tbody tr:hover { background: #fef2f2; }
+#view-tunggakan-spp .tspp-nama { font-weight: 700; color: #b91c1c; }
+#view-tunggakan-spp .tspp-sub { font-size: 10.5px; color: #d97706; font-weight: 500; margin-top: 2px; }
+#view-tunggakan-spp .tspp-btn-wa {
+  background: #0d9488; color: #fff; border: none; border-radius: 6px;
+  padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#view-tunggakan-spp .tspp-btn-wa:hover { background: #0f766e; }
+
 /* === VIEW: ABSENSI KBM (INPUT) === */
 #view-absensi-kbm {
   background: #f4f7f6; font-size: 13px; font-family: 'Segoe UI', sans-serif;
@@ -16668,6 +16728,55 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: TUNGGAKAN SPP ==================== -->
+<div id="view-tunggakan-spp" class="spa-view">
+  <div class="tspp-topbar">
+    <button type="button" class="tspp-rekap-btn" onclick="window.tspp_kirimRekapWA()">
+      <i class="fa-solid fa-file-lines"></i> Rekap
+    </button>
+  </div>
+  <div style="padding:0 8px;">
+    <div class="tspp-card">
+      <h1 class="tspp-title">TUNGGAKAN SPP SANTRI ( NON SUBSIDI )</h1>
+      <div class="tspp-controls">
+        <select id="tspp_filterBulan" class="tspp-select" onchange="window.tspp_filterData()">
+          <option value="">-- Bulan --</option>
+          <option value="Jan 2026">Jan 2026</option>
+          <option value="Feb 2026">Feb 2026</option>
+          <option value="Mar 2026">Mar 2026</option>
+          <option value="Apr 2026">Apr 2026</option>
+          <option value="May 2026">May 2026</option>
+          <option value="Jun 2026">Jun 2026</option>
+          <option value="Jul 2026">Jul 2026</option>
+          <option value="Aug 2026">Aug 2026</option>
+          <option value="Sep 2026">Sep 2026</option>
+          <option value="Oct 2026">Oct 2026</option>
+          <option value="Nov 2026">Nov 2026</option>
+          <option value="Dec 2026">Dec 2026</option>
+        </select>
+        <button type="button" class="tspp-btn-all" onclick="window.tspp_kirimPesanWA('', '', '')">
+          📲 Ingatkan Semua
+        </button>
+      </div>
+      <div class="tspp-tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="tspp-center" style="width:40px;">No</th>
+              <th>Nama Santri</th>
+              <th class="tspp-center" style="width:86px;">Ingatkan</th>
+            </tr>
+          </thead>
+          <tbody id="tspp_tabel">
+            <tr><td colspan="3" class="tspp-center" style="padding:16px;color:#64748b;">Memuat data tunggakan SPP...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="tspp_detail" style="display:none;margin-top:12px;background:#f0fdfa;padding:10px;border-radius:8px;border:1px solid #99f6e4;"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: ABSENSI KBM (INPUT) ==================== -->
 <div id="view-absensi-kbm" class="spa-view">
   <div class="jurnal-nav-topbar" style="gap:6px;">
@@ -20750,7 +20859,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -20924,6 +21033,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initTabunganView();
         } else if (viewName === 'khotib') {
             initKhotibView();
+        } else if (viewName === 'tunggakan-spp') {
+            initTunggakanSppView();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -27688,6 +27799,8 @@ Ustadz/ah, saya mau tanya tentang :
             if (err) err.style.display = 'none';
             document.getElementById('bendaharaInputPassModal').classList.add('active');
             if (inp) setTimeout(() => inp.focus(), 80);
+        } else if (target === 'cek_spp') {
+            switchMainView('tunggakan-spp');
         } else if (links[target]) {
             window.open(links[target], '_blank');
         }
@@ -45376,6 +45489,488 @@ window.initAbsensiKbmView = function() {
     const m = document.getElementById('akbmIn_modalInfo');
     if (m) m.classList.remove('open');
   };
+};
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+let tsppInitialized = false;
+window.initTunggakanSppView = async function() {
+  if (tsppInitialized) return;
+  tsppInitialized = true;
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM",
+    authDomain: "bendahara-f505e.firebaseapp.com",
+    databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "bendahara-f505e",
+    storageBucket: "bendahara-f505e.firebasestorage.app",
+    messagingSenderId: "624648718476",
+    appId: "1:624648718476:web:03801f93a45eb2d11493a9"
+  };
+  const app = initializeApp(firebaseConfig, "tunggakanSppApp");
+  const db = getDatabase(app);
+
+  const URUTAN_BULAN = [
+  "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026",
+  "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"
+];
+  const DATA_SANTRI_WA = [
+  { nama: "Abdul Halim", wa: "6283899744931" },
+  { nama: "Abdullah Azzam", wa: "6281260202024" },
+  { nama: "Ada Satria Mulya", wa: "6282260391033" },
+  { nama: "Aghistna Kaila Alfaza", wa: "6285359946213" },
+  { nama: "Agung Kurniawan", wa: "6285261762014" },
+  { nama: "Ahmad Al-Ghifari", wa: "6281270457481" },
+  { nama: "Aiza Fadilah Sadiqa", wa: "6285370996626" },
+  { nama: "Anas Adami", wa: "6282228979493" },
+  { nama: "Anas Mahfudz", wa: "" },
+  { nama: "Aniesah Muthmainnah", wa: "6282290847852" },
+  { nama: "Aqila Humairah", wa: "6282281200268" },
+  { nama: "Aqyl Akhdan Hartoto", wa: "6282163752457" },
+  { nama: "Arisqa Fitri Aulia", wa: "" },
+  { nama: "As Shidiq", wa: "" },
+  { nama: "Askar Alsabit Mukti", wa: "6282276565681" },
+  { nama: "Asyifa Khanzania Azzahra", wa: "" },
+  { nama: "Athaya Uqailah", wa: "6282276287466" },
+  { nama: "Barock", wa: "6282134087744" },
+  { nama: "Bunga Lestari Helmi", wa: "6282276346792" },
+  { nama: "Daffa Al Haqqi", wa: "" },
+  { nama: "Davi Rahadi", wa: "" },
+  { nama: "Dika Faqihuddin Alysha", wa: "" },
+  { nama: "Dzaki Aditya Daisuke", wa: "" },
+  { nama: "Evan Bayu Prasetya", wa: "" },
+  { nama: "Fadhlan Hadi", wa: "" },
+  { nama: "Faiz Al Faruq Ritonga", wa: "" },
+  { nama: "Faqih Abdurrahman", wa: "" },
+  { nama: "Farzan Jabbar Argani", wa: "" },
+  { nama: "Fatir Al-Fachri", wa: "" },
+  { nama: "Firiyal Aulia Putri Bahri", wa: "" },
+  { nama: "Ghoziya Hafiza", wa: "" },
+  { nama: "H. Nauli Ara", wa: "" },
+  { nama: "Habib Al- Qorni", wa: "" },
+  { nama: "Hafizah Lubna", wa: "" },
+  { nama: "Hafizh Mujahidur Rohman", wa: "" },
+  { nama: "Hanisa", wa: "" },
+  { nama: "Haris Kurniawan", wa: "" },
+  { nama: "Herna Ramadhani", wa: "" },
+  { nama: "Hilyah Qanitah", wa: "" },
+  { nama: "Humaira Balqis", wa: "" },
+  { nama: "Ikhsan Nur Fajar", wa: "" },
+  { nama: "Ilham Dermawan", wa: "" },
+  { nama: "Inayah Husna", wa: "" },
+  { nama: "Irfandy", wa: "" },
+  { nama: "Ja'far Al-Mansyur", wa: "" },
+  { nama: "Jaisur Rahman", wa: "" },
+  { nama: "Jarja Kholid Al-Mutsanna Sihombing", wa: "" },
+  { nama: "Jefri Alpriyansyah Pratama", wa: "" },
+  { nama: "Jerian Naufal Ikhsan Sikumbang", wa: "" },
+  { nama: "Jihan Aqilah", wa: "" },
+  { nama: "Jihan Munayya Syahidah", wa: "" },
+  { nama: "Karen Marsha Stann", wa: "" },
+  { nama: "Kevin Marshall Stann", wa: "" },
+  { nama: "Khairil Fadil", wa: "" },
+  { nama: "Khairu Azzam Az-Zaki", wa: "" },
+  { nama: "Khodijah", wa: "" },
+  { nama: "Kurnia Lestari", wa: "" },
+  { nama: "Lintang Fajri Rizky Abdillah", wa: "" },
+  { nama: "Luthfiyah Khairunnisa", wa: "" },
+  { nama: "M Athar Al-Faqih Tanjung", wa: "" },
+  { nama: "M. Habil Hazizil Haq", wa: "" },
+  { nama: "M. Febriansyah", wa: "" },
+  { nama: "M. Fitrah Andika Nst", wa: "" },
+  { nama: "M. Ikhsan Handoko", wa: "" },
+  { nama: "M.Kurnia Hafiz", wa: "" },
+  { nama: "Maher Latif Ismail", wa: "" },
+  { nama: "Mahira Ulya", wa: "" },
+  { nama: "Maulana Khoiri Syahputra", wa: "" },
+  { nama: "Mhd Rayhan Aditya", wa: "" },
+  { nama: "Mhd. Althaf Awraq Saragih", wa: "" },
+  { nama: "Mhd. Faris Alfaeyza", wa: "" },
+  { nama: "Mhd. Nashiruddin Naufal", wa: "" },
+  { nama: "Mhd. Tegar Syahputra", wa: "" },
+  { nama: "Mhd. Zidane Gunawan Hrp", wa: "" },
+  { nama: "Muhamad Fahri Nurhidayat", wa: "" },
+  { nama: "Muhammad Akramul Fikri", wa: "" },
+  { nama: "Muhammad Al Fatih", wa: "" },
+  { nama: "Muhammad Ammar", wa: "" },
+  { nama: "Muhammad Arif Tsaqif", wa: "" },
+  { nama: "Muhammad Azzam Alhisyam", wa: "" },
+  { nama: "Muhammad Dafi", wa: "" },
+  { nama: "Muhammad Fadhil Maulana", wa: "" },
+  { nama: "Muhammad Fahri Adinata", wa: "" },
+  { nama: "Muhammad Fajar Maulana", wa: "" },
+  { nama: "Muhammad Fakhri Kurniawan", wa: "" },
+  { nama: "Muhammad Farihan Al Khairi", wa: "" },
+  { nama: "Muhammad Irfan Dawami", wa: "" },
+  { nama: "Muhammad Sulaiman Dawood", wa: "" },
+  { nama: "Muhammad Ulil Albab", wa: "" },
+  { nama: "Muhammad Zaki Firja", wa: "" },
+  { nama: "Muhammad Zikri Kurniawan", wa: "" },
+  { nama: "Muharram Adrian Jaya", wa: "" },
+  { nama: "Maulana Alamsyah Marpaung", wa: "" },
+  { nama: "Nailah Khairiyah", wa: "" },
+  { nama: "Najla Mumtazah", wa: "" },
+  { nama: "Naya Adelia", wa: "" },
+  { nama: "Naila Najma Majidah", wa: "" },
+  { nama: "Nazla Rahma Afika", wa: "" },
+  { nama: "Noufal Ibnu Haidir", wa: "" },
+  { nama: "Nuha Adilah", wa: "" },
+  { nama: "Nur Alayya Adzana Shidqia", wa: "" },
+  { nama: "Nurhalifa", wa: "" },
+  { nama: "Nurhidayah", wa: "" },
+  { nama: "Nurmaijar Apriani", wa: "" },
+  { nama: "Nurmala Dyah Amaly Sasmita", wa: "" },
+  { nama: "Rafa Aqila Rangkuti", wa: "" },
+  { nama: "Rafa Gusti Aulia", wa: "" },
+  { nama: "Rafi Ilman Ritonga", wa: "" },
+  { nama: "Rafi Raihan Sarmahita Saragih", wa: "" },
+  { nama: "Rahmadan Alva Firansyah", wa: "" },
+  { nama: "Raihana Yasmina Faiha Nasution", wa: "" },
+  { nama: "Raissa Restu Syasya", wa: "" },
+  { nama: "Rajjwa Ameera Roito Siregar", wa: "" },
+  { nama: "Refa Aulia Ananda", wa: "" },
+  { nama: "Reyhan Sananta", wa: "" },
+  { nama: "Reza Fah Lepi", wa: "" },
+  { nama: "Riandi Al Predo Sembiring", wa: "" },
+  { nama: "Ridwan Maulana Lubis", wa: "" },
+  { nama: "Ririn Sabrina", wa: "" },
+  { nama: "Rizki Adil", wa: "" },
+  { nama: "Rizky Ramadhan", wa: "" },
+  { nama: "Rumaisoh", wa: "" },
+  { nama: "S. Catrine Gunawan Hrp", wa: "" },
+  { nama: "Safira Aini", wa: "" },
+  { nama: "Saifullah Al Amin", wa: "" },
+  { nama: "Sarah", wa: "" },
+  { nama: "Shafwan Mubarok", wa: "" },
+  { nama: "Sholih Al-Fauzan", wa: "" },
+  { nama: "Suci Gustia Ramadhani", wa: "" },
+  { nama: "Syaddad Shofil Amam", wa: "" },
+  { nama: "Syahira Mubtakira", wa: "" },
+  { nama: "Syamil Ramadhan", wa: "" },
+  { nama: "Syifa Aulia", wa: "" },
+  { nama: "Tasnim Bukhari Muslim", wa: "" },
+  { nama: "Tengku Fachri Ramadhan", wa: "" },
+  { nama: "Thalita Retri Syafiqoh", wa: "" },
+  { nama: "Ulayya Afifah", wa: "" },
+  { nama: "Usman Hartaji Hutabarat", wa: "" },
+  { nama: "Wahid Al Fatih Ritonga", wa: "" },
+  { nama: "Yaumil Faiz", wa: "" },
+  { nama: "Yumna Thasa Khalisha", wa: "" },
+  { nama: "Zahra Humairah", wa: "" },
+  { nama: "Zahrotul Jannah", wa: "" },
+  { nama: "Zaid Ajrul Amilin", wa: "" }
+];
+  const EXCLUDE_RULES = {
+  "Abdul Halim": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Abdullah Azzam": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Ada Satria Mulya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Aghistna Kaila Alfaza": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Agung Kurniawan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Ahmad Al-Ghifari": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Aiza Fadilah Sadiqa": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Anas Adami": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
+  "Anas Mahfudz": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Aniesah Muthmainnah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Aqila Humairah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Aqyl Akhdan Hartoto": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Arisqa Fitri Aulia": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "As Shidiq": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Askar Alsabit Mukti": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Asyifa Khanzania Azzahra": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Athaya Uqailah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Barock": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Bunga Lestari Helmi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Daffa Al Haqqi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Davi Rahadi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Dika Faqihuddin Alysha": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Dzaki Aditya Daisuke": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Evan Bayu Prasetya": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Fadhlan Hadi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Faiz Al Faruq Ritonga": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Faqih Abdurrahman": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Farzan Jabbar Argani": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Fatir Al-Fachri": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026","Dec 2026"],
+  "Firiyal Aulia Putri Bahri": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
+  "Ghoziya Hafiza": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "H. Nauli Ara": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Habib Al- Qorni": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Hafizah Lubna": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Hafizh Mujahidur Rohman": ["Jul 2025","Aug 2025","Sep 2025"],
+  "Hanisa": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026","Dec 2026"],
+  "Haris Kurniawan": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Herna Ramadhani": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026"],
+  "Hilyah Qanitah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Humaira Balqis": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Ikhsan Nur Fajar": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Ilham Dermawan": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Inayah Husna": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
+  "Irfandy": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Ja'far Al-Mansyur": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Jaisur Rahman": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Jarja Kholid Al-Mutsanna Sihombing": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Jefri Alpriyansyah Pratama": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Jerian Naufal Ikhsan Sikumbang": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Jihan Aqilah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Jihan Munayya Syahidah": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Karen Marsha Stann": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Kevin Marshall Stann": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
+  "Khairil Fadil": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Khairu Azzam Az-Zaki": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Khodijah": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Kurnia Lestari": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Lintang Fajri Rizky Abdillah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
+  "Luthfiyah Khairunnisa": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "M Athar Al-Faqih Tanjung": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "M. Habil Hazizil Haq": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "M. Febriansyah": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "M. Fitrah Andika Nst": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "M. Ikhsan Handoko": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "M.Kurnia Hafiz": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Maher Latif Ismail": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Mahira Ulya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Maulana Khoiri Syahputra": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Mhd Rayhan Aditya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Mhd. Althaf Awraq Saragih": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Mhd. Faris Al Faeyza": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Mhd. Nashiruddin Naufal": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Mhd. Tegar Syahputra": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Mhd. Zidane Gunawan Hrp": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Muhamad Fahri Nurhidayat": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Muhammad Akramul Fikri": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Muhammad Al Fatih": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Muhammad Ammar": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muhammad Arif Tsaqif": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Muhammad Azzam Alhisyam": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muhammad Dafi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muhammad Fadhil Maulana": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muhammad Fahri Adinata": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Muhammad Fajar Maulana": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Muhammad Fakhri Kurniawan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muhammad Farihan Al Khairi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Muhammad Irfan Dawami": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muhammad Sulaiman Dawood": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Muhammad Ulil Albab": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Muhammad Zaki Firja": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Muhammad Zikri Kurniawan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Muharram Adrian Jaya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Maulana Alamsyah Marpaung": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Nailah Khairiyah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Naya Adelia": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Najla Mumtazah": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Naila Najma Majidah": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Nazla Rahma Afika": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Nuha Adilah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Nur Alayya Adzana Shidqia": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Nurhalifa": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Nurhidayah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Nurmaijar Apriani": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Nurmala Dyah Amaly Sasmita": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Rafa Aqila Rangkuti": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Rafa Gusti Aulia": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Rafi Raihan Sarmahita Saragih": ["Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Rahmadan Alva Firansyah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Raihana Yasmina Faiha Nasution": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Raissa Restu Syasya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Rajjwa Ameera Roito Siregar": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Refa Aulia Ananda": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Reyhan Sananta": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Reza Fah Lepi": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Riandi Al Predo Sembiring": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Ridwan Maulana Lubis": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Ririn Sabrina": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+  "Rizki Adil": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Rizky Ramadhan": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Rumaisoh": ["Jul 2025","Aug 2025","Sep 2025"],
+  "S. Catrine Gunawan Hrp": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Safira Aini": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Saifullah Al Amin": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Sarah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026"],
+  "Shafwan Mubarok": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Sholih Al-Fauzan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Suci Gustia Ramadhani": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Syaddad Shofil Amam": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Syahira Mubtakira": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Syamil Ramadhan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Syifa Aulia": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Tasnim Bukhari Muslim": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Tengku Fachri Ramadhan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Thalita Retri Syafiqoh": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Ulayya Afifah": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
+  "Usman Hartaji Hutabarat": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
+  "Wahid Al Fatih Ritonga": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026"],
+  "Yaumil Faiz": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
+  "Yumna Thasa Khalisha": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Zahra Humairah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026"],
+  "Zahrotul Jannah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
+  "Zaid Ajrul Amilin": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
+};
+
+  let dataSPP = [];
+  let lastDaftarTunggakan = [];
+
+  window.tspp_filterData = function() {
+    const tbody = document.getElementById("tspp_tabel");
+    const detail = document.getElementById("tspp_detail");
+    const bulanDipilih = document.getElementById("tspp_filterBulan").value;
+    tbody.innerHTML = "";
+    if (detail) {
+      detail.style.display = "none";
+      detail.innerHTML = "";
+    }
+    lastDaftarTunggakan = [];
+    if (!bulanDipilih) return;
+
+    const indexBulanDipilih = URUTAN_BULAN.indexOf(bulanDipilih);
+    if (indexBulanDipilih === -1) return;
+    const cakupanBulan = URUTAN_BULAN.slice(0, indexBulanDipilih + 1);
+
+    const daftarTunggakanSantri = [];
+    DATA_SANTRI_WA.forEach(santri => {
+      const listBelumBayar = [];
+      cakupanBulan.forEach(bln => {
+        if (EXCLUDE_RULES[santri.nama]?.includes(bln)) return;
+        const sudahBayar = dataSPP.some(d => d.nama === santri.nama && d.bulan === bln);
+        if (!sudahBayar) listBelumBayar.push(bln);
+      });
+      if (listBelumBayar.includes(bulanDipilih)) {
+        daftarTunggakanSantri.push({
+          nama: santri.nama,
+          wa: santri.wa,
+          tunggakan: listBelumBayar
+        });
+      }
+    });
+
+    lastDaftarTunggakan = daftarTunggakanSantri;
+
+    if (daftarTunggakanSantri.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" class="tspp-center" style="padding:14px;color:#0d9488;font-weight:700;">✅ Semua santri sudah bayar SPP.</td></tr>`;
+      return;
+    }
+
+    let no = 1;
+    let html = "";
+    daftarTunggakanSantri.forEach(santri => {
+      const namaEscaped = santri.nama.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const stringTunggakan = santri.tunggakan.join(", ");
+      const stringTunggakanEsc = stringTunggakan.replace(/'/g, "\\'");
+      html += `<tr>
+        <td class="tspp-center">${no++}</td>
+        <td>
+          <div class="tspp-nama">${santri.nama}</div>
+          <div class="tspp-sub">Tunggakan: [ ${stringTunggakan} ]</div>
+        </td>
+        <td class="tspp-center">
+          <button type="button" class="tspp-btn-wa" onclick="window.tspp_kirimPesanWA('${namaEscaped}', '${santri.wa}', '${stringTunggakanEsc}')">Ingatkan</button>
+        </td>
+      </tr>`;
+    });
+    tbody.innerHTML = html;
+  };
+
+  window.tspp_kirimPesanWA = function(namaSantri = "", noWa = "", listBulanTunggakan = "") {
+    const bulan = document.getElementById("tspp_filterBulan").value || "(bulan belum dipilih)";
+    let pesan = "";
+    if (namaSantri) {
+      pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,_
+
+Kami mengingatkan kembali kepada Bpk/Ibu Wali dari *${namaSantri}*. Berdasarkan pencatatan keuangan, terdapat tunggakan SPP yang belum dibayarkan, yaitu bulan:
+
+*${listBulanTunggakan}*
+
+Mohon untuk segera melakukan penyelesaian pembayaran/transfer paling lambat tanggal 10 pada bulan berjalan ini ya Bpk/Ibu, agar kegiatan operasional pesantren berjalan dengan baik dan lancar. Terima kasih banyak atas perhatian dan kerjasamanya.
+
+No. Rek. Pondok
+*BSI - 7182595408*
+a.n *PONDOK PRESANTREN IBNUL JAUZY*
+
+TTD,
+*Bendahara IZY*`;
+    } else {
+      pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,_
+
+Kami mengingatkan kembali kepada seluruh Bpk/Ibu Wali Santri Pondok Pesantren Ibnul Jauzy عزكم الله. Untuk pembayaran SPP Bulan *${bulan}* (serta tunggakan bulan-bulan sebelumnya jika ada), diharapkan dapat diselesaikan paling lambat Tgl. 10 ya bpk/ibu. 
+
+Ketepatan waktu Bpk/Ibu sangat membantu kelancaran seluruh kegiatan operasional dan program belajar para santri. _Syukron Wa Jazaakumulloohu khoiron_.
+
+No. Rek. Pondok
+*BSI - 7182595408*
+a.n *PONDOK PRESANTREN IBNUL JAUZY*
+
+TTD,
+*Bendahara IZY*`;
+    }
+    const linkWA = noWa
+      ? `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`
+      : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+    window.open(linkWA, "_blank");
+  };
+
+  window.tspp_kirimRekapWA = function() {
+    if (!lastDaftarTunggakan || lastDaftarTunggakan.length === 0) {
+      alert("Tidak ada data tunggakan SPP untuk direkap.");
+      return;
+    }
+    const now = new Date();
+    const tglStr = now.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    const jamStr = now.toLocaleTimeString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+    let pesan = "*Daftar Tunggakan SPP. Santri*\n\n";
+    lastDaftarTunggakan.forEach((santri, idx) => {
+      const jmlBulan = santri.tunggakan.length;
+      pesan += `${idx + 1}. ${santri.nama} (${jmlBulan} bln)\n`;
+    });
+    pesan += `\n_${tglStr}, pukul ${jamStr} WIB_\n_dari Apk. IZY_`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(pesan)}`, "_blank");
+  };
+
+  try {
+    const snap = await get(ref(db, "pemasukan"));
+    if (snap.exists()) {
+      Object.values(snap.val()).forEach(item => {
+        if ((item.uraian || "").includes("SPP") && item.statusSubsidi === "Non Subsidi") {
+          dataSPP.push({
+            nama: (item.namaSantri || "").trim(),
+            jumlah: parseInt(item.jumlah || item.total || 0),
+            bulan: (item.bulanSPP || "").trim(),
+            tanggal: item.tanggal || "",
+            no: item.no || ""
+          });
+        }
+      });
+    }
+  } catch (err) {
+    console.error("Gagal memuat pemasukan SPP:", err);
+    const tbody = document.getElementById("tspp_tabel");
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="tspp-center" style="padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
+    return;
+  }
+
+  const now = new Date();
+  const listBulan = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const formatBulan = `${listBulan[now.getMonth()]} ${now.getFullYear()}`;
+  const selectBulan = document.getElementById("tspp_filterBulan");
+  for (let i = 0; i < selectBulan.options.length; i++) {
+    if (selectBulan.options[i].value === formatBulan) {
+      selectBulan.selectedIndex = i;
+      break;
+    }
+  }
+  if (selectBulan.value) window.tspp_filterData();
 };
 </script>
 <script>
