@@ -19665,10 +19665,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: SETORAN HARIAN TAHFIZH ==================== -->
 <div id="view-setoran-harian" class="spa-view">
-  <div class="jurnal-nav-topbar">
-    
+  <div class="jurnal-nav-topbar" style="justify-content:space-between;">
     <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN TAHFIZH</span>
-    <button type="button" id="sh_btnExport" class="jurnal-nav-pill" style="padding:5px 10px;font-size:11px;">Excel</button>
+    <button type="button" class="jurnal-nav-pill" style="padding:5px 10px;font-size:11px;white-space:nowrap;" onclick="switchMainView('tasmi', event)">Laporan Tasmi'</button>
   </div>
   <div class="sh-card">
     <div class="sh-filters">
@@ -19703,9 +19702,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: TASMI' QUR'AN ==================== -->
 <div id="view-tasmi" class="spa-view">
-  <div class="jurnal-nav-topbar">
-    
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA TASMI' QUR'AN</span>
+  <div class="jurnal-nav-topbar" style="justify-content:space-between;">
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA TASMI' QUR'AN</span>
+    <button type="button" class="jurnal-nav-pill" style="padding:5px 10px;font-size:11px;white-space:nowrap;" onclick="switchMainView('setoran-harian', event)">Laporan Setoran Harian</button>
   </div>
   <div class="card">
     <div class="filters">
@@ -31995,7 +31994,8 @@ async function initSetoranHarianView() {
     renderTable(filteredData);
   }
 
-  document.getElementById("sh_btnExport").onclick = async () => {
+  const shBtnExportEl = document.getElementById("sh_btnExport");
+  if (shBtnExportEl) shBtnExportEl.onclick = async () => {
     if (filteredData.length === 0) return;
     await loadExternalScriptOnce("https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js");
     if (typeof XLSX === 'undefined') return;
