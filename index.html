@@ -7611,6 +7611,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 /* === AKUN GURU === */
 
 #view-akun-guru { min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased; }
+#view-akun-guru { overflow-y: visible !important; overflow-x: clip !important; touch-action: pan-y; }
+#view-akun-guru #ag_mainContent { overflow-y: visible !important; overflow-x: clip !important; padding-bottom: 110px !important; touch-action: pan-y; }
 #view-akun-guru * { box-sizing: border-box; }
 #view-akun-guru button, #view-akun-guru input, #view-akun-guru select, #view-akun-guru textarea { font-family: inherit; }
 #view-akun-guru button { background: transparent; border: 0; cursor: pointer; }
@@ -12536,12 +12538,6 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW 2: INFO PONDOK ==================== -->
 <div id="view-info" class="spa-view">
     <div class="info-feed-container">
-        <div class="info-topbar">
-            <div class="info-nav-logo">informasi-izy</div>
-            <div class="info-mini-box">
-                <span>👁️</span> Akses Halaman ini : <span id="infoAksesVal" class="counter-val">...</span>
-            </div>
-        </div>
         <div id="infoSlider"><div style="text-align:center; font-size:12px; color:#64748b; padding:15px;">Memuat informasi...</div></div>
     </div>
 
@@ -13951,44 +13947,18 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
   <!-- WIDGET AGENDA SEMESTER -->
   <div class="timeline-widget">
-      <div class="timeline-title"><i class="fa-solid fa-clock-rotate-left"></i> AGENDA SEMESTER GANJIL - TP. 2026/2027</div>
+      <div class="timeline-title"><i class="fa-solid fa-clock-rotate-left"></i> AGENDA SEMESTER GENAP - TP. 2026/2027</div>
       
       <div class="timeline-item">
           <div class="timeline-header">
               <div class="timeline-info">
-                  <h4>Akhir KBM Sem. Ganjil</h4>
-                  <p>5 Desember 2026</p>
+                  <h4>Persiapan KBM Sem.2 - TP. 2026/2027</h4>
+                  <p>3 Januari 2027</p>
               </div>
           </div>
           <div class="timeline-bar-bg">
-              <div class="timeline-bar-fill" id="akhirkbm-bar"></div>
-              <div class="timeline-status" id="akhirkbm-status">Memuat...</div>
-          </div>
-      </div>
-
-      <div class="timeline-item">
-          <div class="timeline-header">
-              <div class="timeline-info">
-                  <h4>Penilaian Akhir Semester (PAS)</h4>
-                  <p>11 Desember 2026</p>
-              </div>
-          </div>
-          <div class="timeline-bar-bg">
-              <div class="timeline-bar-fill" id="pas-bar"></div>
-              <div class="timeline-status" id="pas-status">Memuat...</div>
-          </div>
-      </div>
-
-      <div class="timeline-item">
-          <div class="timeline-header">
-              <div class="timeline-info">
-                  <h4>Pembagian Rapor Santri</h4>
-                  <p>19 Desember 2026</p>
-              </div>
-          </div>
-          <div class="timeline-bar-bg">
-              <div class="timeline-bar-fill" id="rapor-bar"></div>
-              <div class="timeline-status" id="rapor-status">Memuat...</div>
+              <div class="timeline-bar-fill" id="persiapankbm2-bar"></div>
+              <div class="timeline-status" id="persiapankbm2-status">Memuat...</div>
           </div>
       </div>
   </div>
@@ -14764,6 +14734,19 @@ body.full-page-view #view-monitoring-ujian .wrap {
           <div class="timeline-bar-bg">
               <div class="timeline-bar-fill" id="libur-bar"></div>
               <div class="timeline-status" id="libur-status">Memuat...</div>
+          </div>
+      </div>
+
+      <div class="timeline-item">
+          <div class="timeline-header">
+              <div class="timeline-info">
+                  <h4>Santri Kembali ke Pondok</h4>
+                  <p>3 Januari 2027</p>
+              </div>
+          </div>
+          <div class="timeline-bar-bg">
+              <div class="timeline-bar-fill" id="kembalipondok-bar"></div>
+              <div class="timeline-status" id="kembalipondok-status">Memuat...</div>
           </div>
       </div>
   </div>
@@ -15683,7 +15666,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 </div>
 
 <!-- =================== LAYAR UTAMA (DASHBOARD) =================== -->
-<div id="ag_mainContent" class="content min-h-screen w-full overflow-x-hidden bg-[#f8fafc]">
+<div id="ag_mainContent" class="content min-h-screen w-full bg-[#f8fafc]">
     <!-- Header -->
     <div class="bg-[#036c6c] pt-10 pb-16 px-6 relative print-hide">
         <div class="max-w-7xl mx-auto flex gap-4 items-center relative">
@@ -28760,15 +28743,14 @@ Ustadz/ah, saya mau tanya tentang :
 
         const eventsByView = {
             kbm: [
-                { id: 'akhirkbm', start: new Date(2026, 11, 5), end: new Date(2026, 11, 5), ongoingMsg: 'Hari ini terakhir', endedMsg: 'Selesai..' },
-                { id: 'pas', start: new Date(2026, 11, 11), end: new Date(2026, 11, 17), ongoingMsg: 'Santri Sedang Melaksanakan PAS', endedMsg: 'Selesai..' },
-                { id: 'rapor', start: new Date(2026, 11, 19), end: new Date(2026, 11, 19), ongoingMsg: 'Hari ini Bagi Rapor', endedMsg: 'Selesai..' }
+                { id: 'persiapankbm2', start: new Date(2027, 0, 3), end: new Date(2027, 0, 3), ongoingMsg: 'Hari ini Persiapan KBM Sem.2', endedMsg: 'Selesai..' }
             ],
             kst: [
                 { id: 'tahfizh', start: new Date(2026, 11, 8), end: new Date(2026, 11, 9), ongoingMsg: 'Santri Sedang Melaksanakan Ujian Tahfizh', endedMsg: 'Ujian Tahfizh Sudah Berakhir' }
             ],
             png: [
-                { id: 'libur', start: new Date(2026, 11, 20), end: new Date(2027, 0, 2), ongoingMsg: 'Santri Sedang Liburan', endedMsg: 'Liburan Santri Sudah Berakhir' }
+                { id: 'libur', start: new Date(2026, 11, 20), end: new Date(2027, 0, 2), ongoingMsg: 'Santri Sedang Liburan', endedMsg: 'Liburan Santri Sudah Berakhir' },
+                { id: 'kembalipondok', start: new Date(2027, 0, 3), end: new Date(2027, 0, 3), ongoingMsg: 'Hari ini Santri Kembali ke Pondok', endedMsg: 'Selesai..' }
             ]
         };
 
@@ -47774,7 +47756,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     while (el && el !== document.body && el !== document.documentElement) {
       const style = window.getComputedStyle(el);
       const oy = style.overflowY;
-      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight > el.clientHeight + 1) {
+      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight > el.clientHeight + 8) {
         return el;
       }
       el = el.parentElement;
