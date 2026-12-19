@@ -9090,6 +9090,147 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 
 
+/* === SHARED BENDAHARA QUICK NAV === */
+.bnd-subnav { display: inline-flex; align-items: center; gap: 5px; }
+.bnd-subnav-btn {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.45);
+  color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+}
+.bnd-subnav-btn.active, .bnd-subnav-btn:hover { background: #fff; color: #00695c; }
+.bnd-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; background: #008080; color: #fff; flex-wrap: wrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* === VIEW: SALDO PONDOK === */
+#view-saldo-pondok {
+  background: #f0fdfa; min-height: 100vh; padding-bottom: 86px;
+  font-family: system-ui, -apple-system, sans-serif; color: #1e293b;
+}
+#view-saldo-pondok * { box-sizing: border-box; }
+#view-saldo-pondok .sp-wrap { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+#view-saldo-pondok .sp-hero {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  border-radius: 12px; padding: 14px 12px; color: #fff; text-align: center;
+  box-shadow: 0 4px 12px rgba(13,148,136,0.25);
+}
+#view-saldo-pondok .sp-hero-lbl { font-size: 10px; opacity: 0.85; text-transform: uppercase; font-weight: 800; }
+#view-saldo-pondok .sp-hero-val { font-size: 28px; font-weight: 900; color: #fde047; margin: 2px 0; }
+#view-saldo-pondok .sp-hero-sub { font-size: 8.5px; font-weight: 700; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 6px; padding-top: 5px; letter-spacing: 0.5px; opacity: 0.9; }
+#view-saldo-pondok .sp-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #ccfbf1; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+#view-saldo-pondok table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#view-saldo-pondok thead { background: #f0fdfa; color: #115e59; border-bottom: 2px solid #99f6e4; }
+#view-saldo-pondok th { padding: 8px 12px; font-weight: 800; }
+#view-saldo-pondok td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+#view-saldo-pondok .sp-minus-box {
+  display: none; margin: 8px; padding: 10px 12px; background: #fee2e2;
+  border-left: 5px solid #dc2626; border-radius: 0 8px 8px 0;
+}
+#view-saldo-pondok .sp-minus-box.show { display: block; }
+#view-saldo-pondok .sp-filter-head { display: flex; justify-content: space-between; align-items: center; margin: 2px 4px 6px; font-size: 10.5px; }
+#view-saldo-pondok .sp-grid-filter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+#view-saldo-pondok .sp-filter-item {
+  padding: 6px 6px; font-size: 10.5px; display: flex; align-items: center; gap: 5px;
+  background: #fff; border: 1px solid #ccfbf1; border-radius: 6px; cursor: pointer;
+}
+
+/* === VIEW: TUNGGAKAN PANGKAL & DAFTAR === */
+#view-tunggakan-pangkal, #view-tunggakan-daftar {
+  background: #ecfdf5; min-height: 100vh; padding-bottom: 88px;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: #1e293b;
+}
+#view-tunggakan-pangkal *, #view-tunggakan-daftar * { box-sizing: border-box; }
+.bnd-wide-card { width: 100%; background: #fff; padding: 10px; min-height: calc(100vh - 50px); }
+.bnd-page-title { text-align: center; font-weight: 800; font-size: 14.5px; color: #047857; margin: 4px 0 10px; text-transform: uppercase; letter-spacing: 0.3px; }
+.bnd-ctrl-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 10px; background: #ecfdf5; padding: 8px 10px; border-radius: 8px; border: 1px solid #d1fae5; flex-wrap: wrap;
+}
+.bnd-ctrl-select { border: 1px solid #6ee7b7; padding: 6px 8px; border-radius: 6px; background: #fff; font-size: 12px; outline: none; }
+.bnd-wa-btn {
+  background: #16a34a; color: #fff; border: none; padding: 7px 12px; border-radius: 6px;
+  font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.bnd-tbl { width: 100%; border-collapse: collapse; }
+.bnd-tbl th { background: #059669; color: #fff; border: 1px solid #047857; padding: 8px 6px; font-size: 12px; }
+.bnd-tbl td { border: 1px solid #cbd5e1; padding: 8px 6px; font-size: 12.5px; }
+.bnd-tbl tbody tr:hover { background: #ecfdf5; }
+
+/* === VIEW: KAS MASUK & KAS KELUAR === */
+#view-kas-masuk, #view-kas-keluar {
+  background: #f0fdfa; min-height: 100vh; padding-bottom: 88px;
+  font-family: system-ui, -apple-system, sans-serif; color: #1e293b;
+}
+#view-kas-masuk *, #view-kas-keluar * { box-sizing: border-box; }
+.kas-card { width: 100%; background: #fff; padding: 10px; border-top: 4px solid #0d9488; min-height: 100vh; }
+.kas-title { text-align: center; color: #0f766e; font-weight: 800; font-size: 16px; margin: 4px 0 10px; }
+.kas-input, .kas-select {
+  width: 100%; border: 1px solid #99f6e4; padding: 7px 10px; border-radius: 8px;
+  font-size: 13px; background: #fff; outline: none;
+}
+.kas-tbl { width: 100%; border-collapse: collapse; }
+.kas-tbl th { background: #ccfbf1; color: #115e59; border: 1px solid #cbd5e1; padding: 8px 6px; font-size: 12px; }
+.kas-tbl td { border: 1px solid #e2e8f0; padding: 7px 6px; font-size: 12px; }
+.kas-hidden { display: none; }
+
+/* === VIEW: GAJI STAF === */
+#view-gaji-staf {
+  background: #f1f5f9; min-height: 100vh; padding-bottom: 88px;
+  font-family: system-ui, -apple-system, sans-serif; color: #1e293b;
+}
+#view-gaji-staf * { box-sizing: border-box; }
+#view-gaji-staf .gs-wrap { width: 100%; background: #fff; min-height: 100vh; }
+#view-gaji-staf .gs-head {
+  background: #064e3b; color: #fff; padding: 12px; display: flex;
+  justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#view-gaji-staf .gs-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+#view-gaji-staf .gs-tbl th { background: #d1fae5; color: #064e3b; border: 1px solid #a7f3d0; padding: 8px 6px; font-size: 11px; text-transform: uppercase; }
+#view-gaji-staf .gs-tbl td { border: 1px solid #e2e8f0; padding: 7px 6px; }
+#gs_modalDetail {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 10070; align-items: center; justify-content: center; padding: 14px;
+}
+#gs_modalDetail.open { display: flex; }
+
+/* === VIEW: INPUT KEUANGAN === */
+#view-bendahara-input {
+  background: #f1f5f9; min-height: 100vh; padding-bottom: 92px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #334155;
+}
+#view-bendahara-input * { box-sizing: border-box; }
+#view-bendahara-input .bi-wrap { width: 100%; background: #fff; padding: 14px; min-height: 100vh; }
+#view-bendahara-input .bi-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;
+}
+#view-bendahara-input .bi-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px;
+  background: #f1f5f9; border-radius: 14px; margin-bottom: 14px;
+}
+#view-bendahara-input .bi-tab-btn {
+  padding: 11px; border: none; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+#view-bendahara-input .bi-lbl {
+  display: block; font-size: 11px; font-weight: 700; color: #64748b;
+  letter-spacing: 0.4px; margin-bottom: 4px; text-transform: uppercase;
+}
+#view-bendahara-input .bi-inp {
+  width: 100%; border: 1px solid #cbd5e1; background: #f8fafc; padding: 10px 12px;
+  border-radius: 10px; font-size: 13.5px; outline: none;
+}
+#view-bendahara-input .bi-inp:focus { border-color: #059669; background: #fff; }
+#view-bendahara-input .bi-inp.invalid { border-color: #f43f5e !important; background: #fff1f2 !important; }
+#view-bendahara-input .bi-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#view-bendahara-input .bi-field { margin-bottom: 12px; }
+#view-bendahara-input .bi-hidden { display: none; }
+#view-bendahara-input .bi-btn-save {
+  width: 100%; border: none; color: #fff; font-weight: 800; font-size: 14px;
+  padding: 13px; border-radius: 12px; cursor: pointer;
+}
+
 /* === VIEW: TUNGGAKAN SPP === */
 #view-tunggakan-spp {
   background: #f0fdfa; min-height: 100vh; padding-bottom: 90px;
@@ -9109,8 +9250,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-tunggakan-spp .tspp-rekap-btn:hover { background: #e6fffa; }
 #view-tunggakan-spp .tspp-card {
-  max-width: 760px; margin: 12px auto; background: #fff; padding: 14px;
-  border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  max-width: 100%; margin: 0; background: #fff; padding: 10px;
+  border-radius: 0; box-shadow: none;
 }
 #view-tunggakan-spp .tspp-title {
   text-align: center; font-weight: 800; font-size: 14.5px; color: #0f766e;
@@ -16728,9 +16869,354 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: SALDO PONDOK ==================== -->
+<div id="view-saldo-pondok" class="spa-view">
+  <div class="sp-wrap">
+    <div class="sp-hero">
+      <div class="sp-hero-lbl">Saldo Terpilih</div>
+      <div id="sp_grandTotal" class="sp-hero-val">Rp 0</div>
+      <div class="sp-hero-sub">PONDOK PESANTREN IBNUL JAUZY - KEC. BINJAI - KAB. LANGKAT</div>
+    </div>
+    <div class="sp-card">
+      <table>
+        <thead>
+          <tr><th style="text-align:left;">Kategori</th><th style="text-align:right;">Saldo</th></tr>
+        </thead>
+        <tbody id="sp_tabelLaporan">
+          <tr><td colspan="2" style="text-align:center;padding:16px;color:#64748b;">Memuat saldo pondok...</td></tr>
+        </tbody>
+      </table>
+      <div id="sp_boxNasehat" class="sp-minus-box">
+        <div style="color:#991b1b;font-weight:900;font-size:12px;margin-bottom:2px;">⚠️ Peringatan Penting!</div>
+        <div style="color:#b91c1c;font-weight:700;font-size:10.5px;">Ada saldo minus! Segera evaluasi pengeluaran dan prioritaskan penghematan ketat.</div>
+      </div>
+    </div>
+    <div>
+      <div class="sp-filter-head">
+        <strong style="color:#134e4a;">PILIH: <span id="sp_countSelected" style="color:#0d9488;">0/12</span></strong>
+        <div style="display:flex;gap:14px;">
+          <button type="button" onclick="window.sp_toggleAll(true)" style="background:none;border:none;color:#0f766e;font-weight:800;font-size:10.5px;text-decoration:underline;cursor:pointer;">SEMUA</button>
+          <button type="button" onclick="window.sp_toggleAll(false)" style="background:none;border:none;color:#ef4444;font-weight:800;font-size:10.5px;text-decoration:underline;cursor:pointer;">HAPUS</button>
+        </div>
+      </div>
+      <div id="sp_filterContainer" class="sp-grid-filter"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: TUNGGAKAN PANGKAL ==================== -->
+<div id="view-tunggakan-pangkal" class="spa-view">
+  <div class="bnd-topbar">
+    <div class="bnd-subnav">
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-daftar', event)">Daftar</button>
+      <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
+    </div>
+    <button type="button" class="bnd-wa-btn" onclick="window.tpkl_kirimPesanWA()">📲 Ingatkan Lagi</button>
+  </div>
+  <div class="bnd-wide-card">
+    <h1 class="bnd-page-title">Data Tunggakan Pangkal Santri | IZY</h1>
+    <div class="bnd-ctrl-bar">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label style="font-weight:800;color:#065f46;font-size:12px;">Filter:</label>
+        <select id="tpkl_filterTP" class="bnd-ctrl-select" onchange="window.tpkl_tampilkanData()">
+          <option value="">🔎 Pilih Tahun Ajaran</option>
+          <option value="TP.2024/2025">TP. 2024/2025</option>
+          <option value="TP.2025/2026">TP. 2025/2026</option>
+          <option value="TP.2026/2027">TP. 2026/2027</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="bnd-tbl">
+        <thead>
+          <tr><th style="width:42px;text-align:center;">No</th><th style="text-align:left;">Nama Santri</th><th style="text-align:center;width:120px;">Tunggakan</th></tr>
+        </thead>
+        <tbody id="tpkl_tabel">
+          <tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data tunggakan pangkal...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:12px;text-align:center;font-size:10px;color:#94a3b8;">PONDOK PESANTREN IBNUL JAUZY - KEC. BINJAI - KAB. LANGKAT</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: TUNGGAKAN DAFTAR ==================== -->
+<div id="view-tunggakan-daftar" class="spa-view">
+  <div class="bnd-topbar">
+    <div class="bnd-subnav">
+      <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-daftar', event)">Daftar</button>
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
+    </div>
+    <button type="button" class="bnd-wa-btn" onclick="window.tdft_kirimPesanWA()">📲 Ingatkan Lagi</button>
+  </div>
+  <div class="bnd-wide-card">
+    <h1 class="bnd-page-title">DATA TUNGGAKAN DAFTAR SANTRI | IZY</h1>
+    <div class="bnd-ctrl-bar" style="justify-content:flex-end;">
+      <select id="tdft_filterSantri" class="bnd-ctrl-select" onchange="window.tdft_tampilkanData()">
+        <option value="">🔎 Semua Santri</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="bnd-tbl">
+        <thead>
+          <tr><th style="width:42px;text-align:center;">No</th><th style="text-align:left;">Nama Santri</th><th style="text-align:center;width:120px;">Sisa Daftar</th></tr>
+        </thead>
+        <tbody id="tdft_tabel">
+          <tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data tunggakan daftar...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: KAS MASUK ==================== -->
+<div id="view-kas-masuk" class="spa-view">
+  <div class="kas-card">
+    <h1 class="kas-title">💰 Laporan Pemasukan Pondok</h1>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+      <input type="text" id="km_inputCari" class="kas-input" placeholder="🔍 Cari nama / no transaksi / keterangan...">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select id="km_filterBulan" class="kas-select"></select>
+        <select id="km_filterJenis" class="kas-select"></select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="kas-tbl">
+        <thead>
+          <tr><th style="width:36px;">No</th><th>Sumber Pemasukan</th><th style="text-align:right;width:115px;">Jumlah</th></tr>
+        </thead>
+        <tbody id="km_tabelLaporan">
+          <tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data kas masuk...</td></tr>
+        </tbody>
+        <tfoot>
+          <tr style="background:#f8fafc;font-weight:800;">
+            <td colspan="2" style="text-align:center;">TOTAL</td>
+            <td style="text-align:right;color:#0f766e;" id="km_grandTotal">Rp. 0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: KAS KELUAR ==================== -->
+<div id="view-kas-keluar" class="spa-view">
+  <div class="kas-card" style="border-top-color:#059669;">
+    <h1 class="kas-title" style="color:#047857;">📊 Laporan Pengeluaran Pondok</h1>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <select id="kk_filterBulan" class="kas-select"></select>
+      <select id="kk_filterJenis" class="kas-select"></select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="kas-tbl">
+        <thead>
+          <tr><th style="width:36px;">No</th><th>Pengeluaran</th><th style="text-align:right;width:115px;">Jumlah</th></tr>
+        </thead>
+        <tbody id="kk_tabelLaporan">
+          <tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data kas keluar...</td></tr>
+        </tbody>
+        <tfoot>
+          <tr style="background:#f1f5f9;font-weight:800;">
+            <td colspan="2" style="text-align:center;">TOTAL</td>
+            <td style="text-align:right;" id="kk_grandTotal">Rp. 0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: GAJI STAF ==================== -->
+<div id="view-gaji-staf" class="spa-view">
+  <div class="gs-wrap">
+    <div class="gs-head">
+      <div style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.6px;">Rekap Gaji Staf Ibnul Jauzy</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <select id="gs_bulanSelect" style="font-size:11.5px;border:none;border-radius:6px;padding:5px 8px;background:#ecfdf5;color:#064e3b;font-weight:700;outline:none;"></select>
+        <button type="button" onclick="window.gs_kirimRekapWA()" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">📲 WA Rekap</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="gs-tbl">
+        <thead>
+          <tr><th style="width:36px;">No</th><th>Nama Staf</th><th style="width:120px;text-align:right;">Gaji Diterima</th></tr>
+        </thead>
+        <tbody id="gs_mainTable">
+          <tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data gaji staf...</td></tr>
+        </tbody>
+        <tfoot id="gs_footTable"></tfoot>
+      </table>
+    </div>
+    <div style="padding:8px 10px;background:#f8fafc;font-size:10px;color:#64748b;display:flex;justify-content:space-between;border-top:1px solid #e2e8f0;font-style:italic;">
+      <span>* Klik baris untuk rincian transaksi</span><span>Update 2026</span>
+    </div>
+  </div>
+</div>
+
+<div id="gs_modalDetail" onclick="if(event.target===this) this.classList.remove('open')">
+  <div style="background:#fff;border-radius:12px;width:100%;max-width:390px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.25);">
+    <div style="background:#065f46;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+      <strong id="gs_detailTitle" style="font-size:13px;">Detail</strong>
+      <button type="button" onclick="document.getElementById('gs_modalDetail').classList.remove('open')" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <div style="padding:12px 14px;">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4px;font-weight:800;font-size:11px;color:#475569;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:6px;">
+        <span>Tanggal</span><span>No. Transaksi</span><span style="text-align:right;">Jumlah</span>
+      </div>
+      <div id="gs_detailContent" style="max-height:220px;overflow-y:auto;"></div>
+      <div style="margin-top:10px;padding-top:8px;border-top:2px solid #065f46;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <button type="button" id="gs_btnKirimSlipWA" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">📲 Kirim WA</button>
+        <div id="gs_detailTotal" style="font-weight:800;color:#064e3b;font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: INPUT KEUANGAN ==================== -->
+<div id="view-bendahara-input" class="spa-view">
+  <div class="bi-wrap">
+    <div class="bi-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="padding:6px 8px;background:#d1fae5;border-radius:10px;font-size:18px;">💸</span>
+        <strong style="font-size:18px;color:#059669;">KEUANGAN IZY</strong>
+      </div>
+      <span style="font-size:11px;font-weight:800;color:#94a3b8;letter-spacing:1px;">IZY 2026</span>
+    </div>
+
+    <div class="bi-tabs">
+      <button type="button" id="bi_btnPemasukan" class="bi-tab-btn" style="background:#059669;color:#fff;" onclick="window.bi_showForm('pemasukan')">📥 Pemasukan</button>
+      <button type="button" id="bi_btnPengeluaran" class="bi-tab-btn" style="background:transparent;color:#64748b;" onclick="window.bi_showForm('pengeluaran')">📤 Pengeluaran</button>
+    </div>
+
+    <div id="bi_formPemasukan">
+      <div class="bi-grid2 bi-field">
+        <div><label class="bi-lbl">No Transaksi</label><input id="bi_noPemasukan" readonly class="bi-inp" style="background:#f1f5f9;font-family:monospace;"></div>
+        <div><label class="bi-lbl">Tanggal</label><input id="bi_tanggalPemasukan" type="date" class="bi-inp"></div>
+      </div>
+      <div class="bi-field">
+        <label class="bi-lbl">Sumber / Jenis Pemasukan</label>
+        <select id="bi_uraianPemasukan" class="bi-inp">
+          <option value="">-- Pilih Jenis Pemasukan --</option>
+          <option>Daftar</option><option>Pangkal</option><option>SPP</option>
+          <option>BOS</option><option>PIP</option><option>Donasi Kelas</option>
+          <option>Donasi Pondok</option><option>Tabungan Santri</option>
+          <option>Kantin</option><option>Tabungan Qurban</option><option>Buffer</option>
+          <option>Sewa Kaplingan</option>
+        </select>
+      </div>
+      <div id="bi_wrapKategoriPemasukan" class="bi-field bi-hidden">
+        <label class="bi-lbl">Kategori</label>
+        <select id="bi_kategoriPemasukan" class="bi-inp">
+          <option value="">-- Pilih Kategori --</option>
+          <option value="Wajib">Pemasukan Iuran</option>
+          <option value="Uang Buku">Uang Buku</option>
+          <option value="Lainnya">Pemasukan Lainnya</option>
+        </select>
+      </div>
+      <div id="bi_wrapKeteranganLainnya" class="bi-field bi-hidden">
+        <label class="bi-lbl">Keterangan Pemasukan</label>
+        <input id="bi_keteranganLainnya" type="text" placeholder="Ketikkan keterangan..." class="bi-inp">
+      </div>
+      <div id="bi_wrapNamaSantri" class="bi-field bi-hidden">
+        <label class="bi-lbl">Nama Santri</label>
+        <select id="bi_namaSantri" class="bi-inp"><option value="">⏳ Mengambil data santri...</option></select>
+      </div>
+      <div id="bi_wrapKelasSantri" class="bi-field bi-hidden">
+        <label class="bi-lbl">Kelas</label>
+        <select id="bi_kelasSantri" class="bi-inp">
+          <option value="">-- Pilih Kelas --</option>
+          <option>7</option><option>8</option><option>9</option>
+          <option>10</option><option>11</option><option>12</option>
+        </select>
+      </div>
+      <div class="bi-grid2">
+        <div id="bi_wrapBulanSPP" class="bi-field bi-hidden">
+          <label class="bi-lbl">Bulan SPP</label>
+          <select id="bi_bulanSPP" class="bi-inp">
+            <option value="">-- Pilih Bulan --</option>
+            <option>Jan 2026</option><option>Feb 2026</option><option>Mar 2026</option>
+            <option>Apr 2026</option><option>May 2026</option><option>Jun 2026</option>
+            <option>Jul 2026</option><option>Aug 2026</option><option>Sep 2026</option>
+            <option>Oct 2026</option><option>Nov 2026</option><option>Dec 2026</option>
+          </select>
+        </div>
+        <div id="bi_wrapStatusSubsidi" class="bi-field bi-hidden">
+          <label class="bi-lbl">Status Subsidi</label>
+          <select id="bi_statusSubsidi" class="bi-inp">
+            <option value="">-- Pilih Status --</option>
+            <option>Subsidi</option><option>Non Subsidi</option>
+          </select>
+        </div>
+      </div>
+      <div class="bi-field">
+        <label class="bi-lbl">Jumlah Pemasukan</label>
+        <input id="bi_jumlahPemasukan" type="text" placeholder="Rp. 0,-" class="bi-inp" style="font-weight:800;color:#059669;font-size:15px;">
+      </div>
+      <button type="button" class="bi-btn-save" style="background:linear-gradient(90deg,#10b981,#059669);" onclick="window.bi_simpanPemasukan()">💾 Simpan Pemasukan</button>
+      <p id="bi_notifPemasukan" class="bi-hidden" style="text-align:center;color:#059669;font-weight:700;font-size:12px;margin:8px 0 0;">✅ Data Pemasukan Berhasil Disimpan</p>
+    </div>
+
+    <div id="bi_formPengeluaran" class="bi-hidden">
+      <div class="bi-grid2 bi-field">
+        <div><label class="bi-lbl">No Transaksi</label><input id="bi_noPengeluaran" readonly class="bi-inp" style="background:#f1f5f9;font-family:monospace;"></div>
+        <div><label class="bi-lbl">Tanggal</label><input id="bi_tanggalPengeluaran" type="date" class="bi-inp"></div>
+      </div>
+      <div class="bi-field">
+        <label class="bi-lbl">Sumber Dana</label>
+        <select id="bi_sumberSaldo" class="bi-inp">
+          <option value="">-- Pilih Sumber Dana --</option>
+          <option>Daftar</option><option>Pangkal</option><option>SPP</option><option>BOS</option>
+          <option>PIP</option><option>Donasi Kelas</option><option>Donasi Pondok</option>
+          <option>Tabungan Santri</option><option>Kantin</option><option>Tabungan Qurban</option><option>Buffer</option>
+          <option>Sewa Kaplingan</option>
+        </select>
+      </div>
+      <div id="bi_wrapKategoriPengeluaran" class="bi-field bi-hidden">
+        <label class="bi-lbl">Kategori Pengeluaran</label>
+        <select id="bi_kategoriPengeluaran" class="bi-inp"><option value="">-- Pilih Kategori --</option></select>
+      </div>
+      <div class="bi-field">
+        <label class="bi-lbl">Uraian Pengeluaran</label>
+        <input id="bi_uraianPengeluaran" type="text" placeholder="Ketikkan uraian pengeluaran..." class="bi-inp">
+      </div>
+      <div id="bi_wrapNamaSantriKeluar" class="bi-field bi-hidden">
+        <label class="bi-lbl">Nama Santri (Khusus Tabungan)</label>
+        <select id="bi_namaSantriKeluar" class="bi-inp"><option value="">⏳ Mengambil data santri...</option></select>
+      </div>
+      <div class="bi-grid2 bi-field">
+        <div><label class="bi-lbl">Jumlah Satuan</label><input id="bi_jumlahSatuan" type="number" placeholder="0" class="bi-inp"></div>
+        <div>
+          <label class="bi-lbl">Satuan</label>
+          <select id="bi_kodePengeluaran" class="bi-inp">
+            <option value="">-- Pilih Satuan --</option>
+            <option>Pcs</option><option>Tabung</option><option>Bayar</option><option>Isi</option><option>Botol</option>
+            <option>Rim</option><option>Pack</option><option>Hari</option><option>Bungkus</option><option>Paket</option>
+            <option>Lusin</option><option>Kotak</option><option>Org</option><option>Unit</option>
+            <option>Kodi</option><option>Lembar</option><option>Buah</option><option>Liter</option>
+            <option>Kilo</option><option>Kali</option><option>Karung</option><option>Ikat</option><option>Pasang</option>
+          </select>
+        </div>
+      </div>
+      <div class="bi-grid2 bi-field">
+        <div><label class="bi-lbl">Harga Satuan</label><input id="bi_hargaPengeluaran" type="text" placeholder="Rp. 0,-" class="bi-inp" style="font-weight:700;"></div>
+        <div><label class="bi-lbl">Total Otomatis</label><input id="bi_totalPengeluaran" readonly placeholder="Rp. 0,-" class="bi-inp" style="background:#f1f5f9;font-weight:800;color:#e11d48;"></div>
+      </div>
+      <button type="button" class="bi-btn-save" style="background:linear-gradient(90deg,#f43f5e,#e11d48);" onclick="window.bi_simpanPengeluaran()">💾 Simpan Pengeluaran</button>
+      <p id="bi_notifPengeluaran" class="bi-hidden" style="text-align:center;color:#e11d48;font-weight:700;font-size:12px;margin:8px 0 0;">✅ Data Pengeluaran Berhasil Disimpan</p>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: TUNGGAKAN SPP ==================== -->
 <div id="view-tunggakan-spp" class="spa-view">
-  <div class="tspp-topbar">
+  <div class="tspp-topbar" style="justify-content:space-between;flex-wrap:wrap;">
+    <div class="bnd-subnav">
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-daftar', event)">Daftar</button>
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
+      <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
+    </div>
     <button type="button" class="tspp-rekap-btn" onclick="window.tspp_kirimRekapWA()">
       <i class="fa-solid fa-file-lines"></i> Rekap
     </button>
@@ -20859,7 +21345,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -21035,6 +21521,20 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initKhotibView();
         } else if (viewName === 'tunggakan-spp') {
             initTunggakanSppView();
+        } else if (viewName === 'tunggakan-pangkal') {
+            initTunggakanPangkalView();
+        } else if (viewName === 'tunggakan-daftar') {
+            initTunggakanDaftarView();
+        } else if (viewName === 'saldo-pondok') {
+            initSaldoPondokView();
+        } else if (viewName === 'kas-masuk') {
+            initKasMasukView();
+        } else if (viewName === 'kas-keluar') {
+            initKasKeluarView();
+        } else if (viewName === 'gaji-staf') {
+            initGajiStafView();
+        } else if (viewName === 'bendahara-input') {
+            initBendaharaInputView();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -27791,16 +28291,25 @@ Ustadz/ah, saya mau tanya tentang :
             'cek_pkl': 'https://6af1dd6b1c4e03aaed3a50cb--leafy-florentine-9d707c.netlify.app/',
             'cek_spp': 'https://6ae1d1119ac4fbd6b6d17d0a--incandescent-cheesecake-287ac2.netlify.app/'
         };
+        const viewMap = {
+            'masuk': 'kas-masuk',
+            'keluar': 'kas-keluar',
+            'saldo': 'saldo-pondok',
+            'gaji': 'gaji-staf',
+            'cek_dft': 'tunggakan-daftar',
+            'cek_pkl': 'tunggakan-pangkal',
+            'cek_spp': 'tunggakan-spp'
+        };
         if (target === 'input') {
-            targetUrlBendaharaInput = links[target];
+            targetUrlBendaharaInput = 'INTERNAL:bendahara-input';
             const inp = document.getElementById('inputPassBendaharaInput');
             const err = document.getElementById('bendaharaInputPassError');
             if (inp) inp.value = '';
             if (err) err.style.display = 'none';
             document.getElementById('bendaharaInputPassModal').classList.add('active');
             if (inp) setTimeout(() => inp.focus(), 80);
-        } else if (target === 'cek_spp') {
-            switchMainView('tunggakan-spp');
+        } else if (viewMap[target]) {
+            switchMainView(viewMap[target]);
         } else if (links[target]) {
             window.open(links[target], '_blank');
         }
@@ -27816,7 +28325,11 @@ Ustadz/ah, saya mau tanya tentang :
         const err = document.getElementById('bendaharaInputPassError');
         const pass = inp ? inp.value : '';
         if (pass === 'w88') {
-            window.open(targetUrlBendaharaInput, '_blank');
+            if (targetUrlBendaharaInput === 'INTERNAL:bendahara-input') {
+                switchMainView('bendahara-input');
+            } else {
+                window.open(targetUrlBendaharaInput, '_blank');
+            }
             closeBendaharaInputPassModal();
             if (inp) inp.value = '';
             if (err) err.style.display = 'none';
@@ -45971,6 +46484,865 @@ TTD,
     }
   }
   if (selectBulan.value) window.tspp_filterData();
+};
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getDatabase, ref, get, push, child } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const BND_CFG = {
+  apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM",
+  authDomain: "bendahara-f505e.firebaseapp.com",
+  databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bendahara-f505e",
+  storageBucket: "bendahara-f505e.firebasestorage.app",
+  messagingSenderId: "624648718476",
+  appId: "1:624648718476:web:03801f93a45eb2d11493a9"
+};
+const BIO_CFG = {
+  databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+
+let _bndDb = null;
+let _bioDb = null;
+function getBndDb() {
+  if (!_bndDb) _bndDb = getDatabase(initializeApp(BND_CFG, "bendaharaSuiteApp"));
+  return _bndDb;
+}
+function getBioDb() {
+  if (!_bioDb) _bioDb = getDatabase(initializeApp(BIO_CFG, "biodataSuiteApp"));
+  return _bioDb;
+}
+
+/* ---- 1. SALDO PONDOK ---- */
+let spInitDone = false;
+window.initSaldoPondokView = async function() {
+  if (spInitDone) return;
+  spInitDone = true;
+  const db = getBndDb();
+  const JENIS_LIST = ["Daftar","Pangkal","SPP","BOS","PIP","Donasi Kelas","Donasi Pondok","Tabungan Santri","Kantin","Qurban","Buffer","Sewa Kaplingan"];
+  const SALDO_AWAL = { 
+  "Daftar": 0, 
+  "Pangkal": 54269765, 
+  "SPP": -4875493, 
+  "BOS": 40433070, 
+  "PIP": 3431198, 
+  "Donasi Kelas": 12924000, 
+  "Donasi Pondok": 0,
+  "Tabungan Santri": 0,
+  "Kantin": 1934420, 
+  "Qurban": 1600000,
+  "Buffer": 0,
+  "Sewa Kaplingan": 0
+};
+  let dataFinal = {};
+
+  function ambilJenis(item) {
+    const txt = (item.sumber || item.uraian || "").toLowerCase();
+    if (txt.includes("pondok") || txt.includes("ramadan")) return "Donasi Pondok";
+    if (txt.includes("qurban")) return "Qurban";
+    if (txt.includes("tabungan")) return "Tabungan Santri";
+    if (txt.includes("donasi")) return "Donasi Kelas";
+    if (txt.includes("buffer")) return "Buffer";
+    if (txt.includes("daftar")) return "Daftar";
+    if (txt.includes("pangkal")) return "Pangkal";
+    if (txt.includes("spp")) return "SPP";
+    if (txt.includes("bos")) return "BOS";
+    if (txt.includes("pip")) return "PIP";
+    if (txt.includes("kantin")) return "Kantin";
+    if (txt.includes("kapling")) return "Sewa Kaplingan";
+    return "Lainnya";
+  }
+  function fmtRp(n) {
+    const s = n < 0;
+    const v = Math.abs(n).toLocaleString('id-ID');
+    return s ? `-(Rp ${v})` : `Rp ${v}`;
+  }
+  function updateTampilan() {
+    const cbs = document.querySelectorAll('#sp_filterContainer .sp-cb');
+    const tbody = document.getElementById("sp_tabelLaporan");
+    const box = document.getElementById("sp_boxNasehat");
+    tbody.innerHTML = "";
+    let total = 0, count = 0, adaMinus = false;
+    cbs.forEach(cb => {
+      if (cb.checked) {
+        const jenis = cb.value;
+        const saldo = dataFinal[jenis] || 0;
+        total += saldo; count++;
+        if (saldo < 0) adaMinus = true;
+        let nama = jenis;
+        if (jenis === "Qurban") nama = "Tabungan Qurban";
+        if (jenis === "Sewa Kaplingan") nama = "Kapling";
+        tbody.innerHTML += `<tr>
+          <td style="font-weight:700;color:#334155;">${nama}</td>
+          <td style="text-align:right;font-weight:900;color:${saldo < 0 ? '#dc2626' : '#0f766e'};">${fmtRp(saldo)}</td>
+        </tr>`;
+      }
+    });
+    document.getElementById("sp_grandTotal").innerText = fmtRp(total);
+    document.getElementById("sp_countSelected").innerText = `${count} / ${JENIS_LIST.length}`;
+    if (box) box.classList.toggle('show', adaMinus);
+  }
+  window.sp_toggleAll = (status) => {
+    document.querySelectorAll('#sp_filterContainer .sp-cb').forEach(cb => cb.checked = status);
+    updateTampilan();
+  };
+
+  const masuk = {}, keluar = {};
+  const [snapM, snapK] = await Promise.all([get(ref(db, "pemasukan")), get(ref(db, "pengeluaran"))]);
+  if (snapM.exists()) Object.values(snapM.val()).forEach(item => {
+    const j = ambilJenis(item);
+    masuk[j] = (masuk[j] || 0) + (parseInt(String(item.jumlah || item.total || 0).replace(/\D/g, '')) || 0);
+  });
+  if (snapK.exists()) Object.values(snapK.val()).forEach(item => {
+    const j = ambilJenis(item);
+    keluar[j] = (keluar[j] || 0) + (parseInt(String(item.total || item.jumlah || 0).replace(/\D/g, '')) || 0);
+  });
+  JENIS_LIST.forEach(j => dataFinal[j] = (SALDO_AWAL[j] || 0) + (masuk[j] || 0) - (keluar[j] || 0));
+
+  const cont = document.getElementById("sp_filterContainer");
+  cont.innerHTML = "";
+  JENIS_LIST.forEach(jenis => {
+    let lbl = jenis;
+    if (jenis === "Donasi Pondok") lbl = "Pondok";
+    if (jenis === "Donasi Kelas") lbl = "Kelas";
+    if (jenis === "Tabungan Santri") lbl = "Tabungan";
+    if (jenis === "Sewa Kaplingan") lbl = "Kapling";
+    const el = document.createElement("label");
+    el.className = "sp-filter-item";
+    el.innerHTML = `<input type="checkbox" value="${jenis}" checked class="sp-cb"><span style="font-weight:700;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${lbl}</span>`;
+    el.querySelector('input').addEventListener('change', updateTampilan);
+    cont.appendChild(el);
+  });
+  updateTampilan();
+};
+
+/* ---- 2. TUNGGAKAN PANGKAL ---- */
+let tpklInitDone = false;
+window.initTunggakanPangkalView = async function() {
+  if (tpklInitDone) return;
+  tpklInitDone = true;
+  const db = getBndDb();
+  const DATA_SANTRI = [
+  // TP 2024/2025
+  { nama: "Abdul Halim", tp: "TP.2024/2025" },
+  
+  // TP 2025/2026
+  { nama: "Aghistna Kaila Alfaza", tp: "TP.2025/2026" },
+  { nama: "Aqila Humairah", tp: "TP.2025/2026" },
+  { nama: "Athaya Uqailah", tp: "TP.2025/2026" },
+  { nama: "Bunga Lestari Helmi", tp: "TP.2025/2026" },
+  { nama: "Ghoziya Hafiza", tp: "TP.2025/2026" },
+  { nama: "Hafizh Mujahidur Rohman", tp: "TP.2025/2026" },
+  { nama: "Hanisa", tp: "TP.2025/2026" },
+  { nama: "Hilyah Qanitah", tp: "TP.2025/2026" },
+  { nama: "M Athar Al-Faqih Tanjung", tp: "TP.2025/2026" },
+  { nama: "Mhd. Althaf Awraq Saragih", tp: "TP.2025/2026" },
+  { nama: "Mhd Rayhan Aditya", tp: "TP.2025/2026" },
+  { nama: "Nuha Adilah", tp: "TP.2025/2026" },
+  { nama: "Reza Fah Lepi", tp: "TP.2025/2026" },
+  { nama: "Riandi Al Predo Sembiring", tp: "TP.2025/2026" },
+  { nama: "Ririn Sabrina", tp: "TP.2025/2026" },
+  { nama: "Rizki Adil", tp: "TP.2025/2026" },
+  { nama: "Rumaisoh", tp: "TP.2025/2026" },
+  { nama: "Suci Gustia Ramadhani", tp: "TP.2025/2026" },
+  { nama: "Zahra Humairah", tp: "TP.2025/2026" },
+
+  // TP 2026/2027
+  { nama: "Anas Mahfudz", tp: "TP.2026/2027" },//Masuk ke Kls.10
+  { nama: "Arisqa Fitri Aulia", tp: "TP.2026/2027" },
+  { nama: "As Shidiq", tp: "TP.2026/2027" },
+  { nama: "Asyifa Khanzania Azzahra", tp: "TP.2026/2027" },
+  { nama: "Dika Faqihuddin Alysha", tp: "TP.2026/2027" },
+  { nama: "Evan Bayu Prasetya", tp: "TP.2026/2027" },
+  { nama: "Faqih Abdurrahman", tp: "TP.2026/2027" },
+  { nama: "Haris Kurniawan", tp: "TP.2026/2027" },
+  { nama: "Jihan Munayya Syahidah", tp: "TP.2026/2027" },//Masuk ke Kls.11 (kakak dari Aghistna)
+  { nama: "Karen Marsha Stann", tp: "TP.2026/2027" },
+  { nama: "Khodijah", tp: "TP.2026/2027" },//Masuk ke Kls.10
+  { nama: "Kurnia Lestari", tp: "TP.2026/2027" },//Masuk ke Kls.10
+  { nama: "Luthfiyah Khairunnisa", tp: "TP.2026/2027" },
+  { nama: "M. Habil Hazizil Haq", tp: "TP.2026/2027" },
+  { nama: "M. Febriansyah", tp: "TP.2026/2027" },
+  { nama: "M.Kurnia Hafiz", tp: "TP.2026/2027" },
+  { nama: "Maulana Alamsyah Marpaung", tp: "TP.2026/2027" },
+  { nama: "Muhammad Akramul Fikri", tp: "TP.2026/2027" },//Masuk ke Kls.10
+  { nama: "Muhammad Al Fatih", tp: "TP.2026/2027" },
+  { nama: "Muhammad Arif Tsaqif", tp: "TP.2026/2027" },
+  { nama: "Muhammad Fahri Adinata", tp: "TP.2026/2027" },
+  { nama: "Muhammad Sulaiman Dawood", tp: "TP.2026/2027" },
+  { nama: "Najla Mumtazah", tp: "TP.2026/2027" },
+  { nama: "Naila Najma Majidah", tp: "TP.2026/2027" },
+  { nama: "Nazla Rahma Afika", tp: "TP.2026/2027" },
+  { nama: "Nur Alayya Adzana Shidqia", tp: "TP.2026/2027" },
+  { nama: "Nurmaijar Apriani", tp: "TP.2026/2027" },
+  { nama: "Rafa Aqila Rangkuti", tp: "TP.2026/2027" },
+  { nama: "Rafa Gusti Aulia", tp: "TP.2026/2027" },
+  { nama: "Raihana Yasmina Faiha Nasution", tp: "TP.2026/2027" },
+  { nama: "Rajjwa Ameera Roito Siregar", tp: "TP.2026/2027" },
+  { nama: "Refa Aulia Ananda", tp: "TP.2026/2027" },
+  { nama: "Rizky Ramadhan", tp: "TP.2026/2027" },
+  { nama: "Safira Aini", tp: "TP.2026/2027" },
+  { nama: "Tasnim Bukhari Muslim", tp: "TP.2026/2027" },
+  { nama: "Thalita Retri Syafiqoh", tp: "TP.2026/2027" },
+  { nama: "Ulayya Afifah", tp: "TP.2026/2027" },
+  { nama: "Zaid Ajrul Amilin", tp: "TP.2026/2027" },
+];
+  const pangkalDefault = 7500000;
+  const khususPangkal = {
+  "Agung Kurniawan": 7000000,//Kekurangannya
+  "Faqih Abdurrahman": 3500000,//Keringanan : 4.000.000
+  "Hanisa": 1500000,//Keringanan : 2.000.000
+  "Kurnia Lestari": 5500000,//Keringanan : 2.000.000
+  "Rafa Gusti Aulia": 6500000,//Keringanan : 1.000.000
+  "Refa Aulia Ananda": 6500000,//Keringanan : 1.000.000
+  "Reza Fah Lepi": 1500000,//Kekurangannya
+  "Ririn Sabrina": 1500000,//Kekurangannya
+  "Syaddad Shofil Amam": 2500000,//Kekurangannya
+  "Tasnim Bukhari Muslim": 3500000,//Keringanan : 4.000.000
+  "Zaid Ajrul Amilin": 5500000,//Keringanan : 4.000.000
+};
+  const getPangkal = nama => khususPangkal[nama] ?? pangkalDefault;
+  let sudahBayar = {
+  "Abdul Halim": 3500000,
+  "Aghistna Kaila Alfaza": 5600000,
+  "Agung Kurniawan": 5250000,
+  "Alif Hamzah": 4500000,
+  "Aqila Humairah": 5000000,
+  "Athaya Uqailah": 4000000,
+  "Bunga Lestari Helmi": 1000000,
+  "Ghoziya Hafiza": 2000000,
+  "Hafidz Mahfudz Al-Muqorrobin": 5500000,
+  "Hafizh Mujahidur Rohman":4500000,
+  "Hanisa": 6000000,
+  "Hilyah Qanitah": 3700000,
+  "Khairu Azzam Az-Zaki": 4500000,
+  "M Athar Al-Faqih Tanjung": 3000000,
+  "Mhd. Althaf Awraq Saragih": 4000000,
+  "Mhd. Faris Al Faeyza": 4500000,
+  "Muhammad Azzam Alhisyam": 4500000,
+  "Mhd Rayhan Aditya": 2700000,
+  "Nuha Adilah": 2000000,
+  "Nurhidayah": 5500000,
+  "Reza Fah Lepi": 6000000,
+  "Riandi Al Predo Sembiring":2000000,
+  "Ririn Sabrina": 6000000,
+  "Rizki Adil": 4500000,
+  "Suci Gustia Ramadhani": 3000000,
+  "Syaddad Shofil Amam": 1000000,
+  "Zahra Humairah": 0,
+};
+
+  window.tpkl_tampilkanData = function() {
+    const filterTP = document.getElementById("tpkl_filterTP").value;
+    const tbody = document.getElementById("tpkl_tabel");
+    tbody.innerHTML = "";
+    let no = 1, totalSisa = 0;
+    DATA_SANTRI.filter(s => !filterTP || s.tp === filterTP).forEach(s => {
+      const sisa = getPangkal(s.nama) - (sudahBayar[s.nama] || 0);
+      totalSisa += Math.max(0, sisa);
+      tbody.innerHTML += `<tr>
+        <td style="text-align:center;">${no++}</td>
+        <td style="font-weight:600;">${s.nama}</td>
+        <td style="text-align:center;font-weight:700;">${sisa <= 0 ? "<span style='color:#059669;'>✅ LUNAS</span>" : "Rp " + sisa.toLocaleString("id-ID")}</td>
+      </tr>`;
+    });
+    tbody.innerHTML += `<tr style="background:#d1fae5;font-weight:800;">
+      <td colspan="2" style="text-align:center;">TOTAL TUNGGAKAN</td>
+      <td style="text-align:center;color:#dc2626;">Rp ${totalSisa.toLocaleString("id-ID")}</td>
+    </tr>`;
+  };
+  window.tpkl_kirimPesanWA = function() {
+    const pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh_,,\n\nBpk/Ibu wali santri Pondok Pesantren Ibnul Jauzy yang dimuliakan Allah Ta'ala.\n\nMohon kiranya dapat melakukan pengecekan kembali untuk sisa tunggakan *Uang Pangkal* Ananda. Informasi detail pembayaran dapat ditanyakan langsung kepada Bendahara IZY.\n\n_Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
+  };
+
+  const snap = await get(ref(db, "pemasukan"));
+  if (snap.exists()) Object.values(snap.val()).forEach(item => {
+    if ((item.uraian || "").toLowerCase().includes("pangkal")) {
+      const nama = (item.namaSantri || "").trim();
+      sudahBayar[nama] = (sudahBayar[nama] || 0) + Number(item.jumlah || item.total || 0);
+    }
+  });
+  window.tpkl_tampilkanData();
+};
+
+/* ---- 3. TUNGGAKAN DAFTAR ---- */
+let tdftInitDone = false;
+window.initTunggakanDaftarView = async function() {
+  if (tdftInitDone) return;
+  tdftInitDone = true;
+  const db = getBndDb();
+  const NAMA_SANTRI = [
+    "Anas Mahfudz",
+    "As Shidiq",
+    "Asyifa Khanzania Azzahra",
+    "Dika Faqihuddin Alysha",
+    "Evan Bayu Prasetya",
+    "Faqih Abdurrahman",
+    "Fatir Al-Fachri",
+    "Feby Merida Adzaniyah Nasution",
+    "Haris Kurniawan",
+    "Jihan Munayya Syahidah",
+    "Karen Marsha Stann",
+    "Khodijah",
+    "Kurnia Lestari",
+    "Luthfiyah Khairunnisa",
+    "M Habib Hazizil Haq",
+    "M. Febriansyah",
+    "M. Kurnia Hafiz",
+    "Maulana Alamsyah Marpaung",
+    "Muhammad Akramul Fikri",
+    "Muhammad Al Fatih",
+    "Muhammad Alfa Fansyuri",
+    "Muhammad Arif Tsaqif",
+    "Muhammad Fahri Adinata",
+    "Muhammad Sulaiman Dawood",
+    "Muhammad Yusuf Habib",
+    "Najla Mumtazah",
+    "Nayla Najma Majidah",
+    "Nazla Rahma Afika",
+    "Nur Alayya Adzana Shidqia",
+    "Nurmaijar Apriani",
+    "Rafa Aqila Rangkuti",
+    "Rafa Gusti Aulia",
+    "Raihana Yasmina Faiha Nasution",
+    "Rajjwa Ameera Roito Siregar",
+    "Refa Aulia Ananda",
+    "Rizky Ramadhan",
+    "Tasnim Bukhari Muslim",
+    "Thalita Retri Syafiqoh",
+    "Ulayya Afifah"
+];
+  const daftarDefault = 250000;
+  const khususDaftar = {
+  "Agung Kurniawan": 0,
+  "Nailah Khairiyah": 0,
+  "Syaddad Shofil Amam": 0,
+  "Alif Hamzah": 0
+};
+  const getDaftar = nama => khususDaftar[nama] ?? daftarDefault;
+  let sudahBayar = {
+  "Abdul Halim": 0,
+  "Aghistna Kaila Alfaza": 0,
+  "Agung Kurniawan": 0,
+  "Alif Hamzah": 0,
+};
+
+  const sel = document.getElementById("tdft_filterSantri");
+  if (sel) NAMA_SANTRI.forEach(n => sel.innerHTML += `<option>${n}</option>`);
+
+  window.tdft_tampilkanData = function() {
+    const filter = document.getElementById("tdft_filterSantri").value;
+    const tbody = document.getElementById("tdft_tabel");
+    tbody.innerHTML = "";
+    let no = 1, totalSisa = 0;
+    NAMA_SANTRI.filter(n => !filter || n === filter).forEach(nama => {
+      const sisa = getDaftar(nama) - (sudahBayar[nama] || 0);
+      totalSisa += Math.max(0, sisa);
+      tbody.innerHTML += `<tr>
+        <td style="text-align:center;">${no++}</td>
+        <td style="font-weight:600;">${nama}</td>
+        <td style="text-align:center;font-weight:700;">${sisa <= 0 ? "✅ LUNAS" : "Rp " + sisa.toLocaleString("id-ID")}</td>
+      </tr>`;
+    });
+    tbody.innerHTML += `<tr style="background:#d1fae5;font-weight:800;">
+      <td colspan="2" style="text-align:center;">TOTAL</td>
+      <td style="text-align:center;">Rp ${totalSisa.toLocaleString("id-ID")}</td>
+    </tr>`;
+  };
+  window.tdft_kirimPesanWA = function() {
+    const nama = document.getElementById("tdft_filterSantri").value || "Ananda";
+    const sisa = getDaftar(nama) - (sudahBayar[nama] || 0);
+    const pesan = `Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,\n\nBpk/Ibu yang dimuliakan Allah _Ta'ala_. Kami mengingatkan kembali tunggakan pembayaran Uang Daftar a/n *${nama}*\n\nAdapun jumlah tunggakannya sebesar *Rp ${sisa.toLocaleString("id-ID")}*. _Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
+  };
+
+  const snap = await get(ref(db, "pemasukan"));
+  if (snap.exists()) Object.values(snap.val()).forEach(item => {
+    if ((item.uraian || "").toLowerCase().includes("daftar")) {
+      const nama = (item.namaSantri || "").trim();
+      sudahBayar[nama] = (sudahBayar[nama] || 0) + Number(item.jumlah || item.total || 0);
+    }
+  });
+  window.tdft_tampilkanData();
+};
+
+/* ---- 4. KAS MASUK ---- */
+let kmInitDone = false;
+window.initKasMasukView = async function() {
+  if (kmInitDone) return;
+  kmInitDone = true;
+  const db = getBndDb();
+  const BULAN_LIST = [
+    { label: "Bulan", value: "Bulan" }, { label: "OKT 2025", value: "2025-10" },
+    { label: "NOV 2025", value: "2025-11" }, { label: "DES 2025", value: "2025-12" },
+    { label: "JAN 2026", value: "2026-01" }, { label: "FEB 2026", value: "2026-02" },
+    { label: "MAR 2026", value: "2026-03" }, { label: "APR 2026", value: "2026-04" },
+    { label: "MEI 2026", value: "2026-05" }, { label: "JUN 2026", value: "2026-06" },
+    { label: "JUL 2026", value: "2026-07" }, { label: "AGU 2026", value: "2026-08" },
+    { label: "SEP 2026", value: "2026-09" }, { label: "OKT 2026", value: "2026-10" },
+    { label: "NOV 2026", value: "2026-11" }, { label: "DES 2026", value: "2026-12" }
+  ];
+  const JENIS_LIST = ["Kategori","Daftar","Pangkal","SPP","BOS","PIP","Donasi Ramadhan","Donasi Kelas","Donasi Pondok","Buffer","Tabungan Qurban","Tabungan Santri","Sewa Kaplingan"];
+  const sB = document.getElementById("km_filterBulan");
+  const sJ = document.getElementById("km_filterJenis");
+  const inpC = document.getElementById("km_inputCari");
+  BULAN_LIST.forEach(b => sB.add(new Option(b.label, b.value)));
+  JENIS_LIST.forEach(j => sJ.add(new Option(j, j)));
+  const snap = await get(ref(db, "pemasukan"));
+  const cacheData = snap.exists() ? snap.val() : {};
+  const fmt = a => "Rp. " + String(a).replace(/[^0-9]/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  function render() {
+    const fm = sB.value, fj = sJ.value, kw = (inpC.value || "").toLowerCase().trim();
+    const tbody = document.getElementById("km_tabelLaporan");
+    tbody.innerHTML = "";
+    let grand = 0;
+    const filtered = Object.entries(cacheData || {}).map(([k, v]) => ({ ...v, _key: k })).filter(item => {
+      if (fm !== "Bulan" && !(item.tanggal || item.tgl || item.date || "").startsWith(fm)) return false;
+      const jd = item.uraian || item.keterangan || item.sumber || item.jenis || "Lainnya";
+      if (fj !== "Kategori" && !jd.toLowerCase().includes(fj.toLowerCase())) return false;
+      if (kw) {
+        const hay = `${item.namaSantri || ""} ${item.noTransaksi || item._key || ""} ${item.keteranganTambahan || ""} ${item.uraian || ""}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+    const rekap = {}, detail = {};
+    filtered.forEach(item => {
+      const jenis = item.uraian || item.keterangan || item.sumber || "Lainnya";
+      const jumlah = parseInt(item.jumlah || 0) || 0;
+      const tgl = item.tanggal || "-";
+      const no = item.noTransaksi || item._key || "-";
+      let info = "";
+      if (jenis === "SPP") info = `<strong>[${item.bulanSPP || "-"}]</strong> ${item.namaSantri || "Tanpa Nama"}`;
+      else if (["BOS","Donasi Ramadhan","Donasi Kelas","Donasi Pondok","Buffer","Kantin","Tabungan Qurban"].includes(jenis)) info = item.keteranganTambahan || "Tanpa Keterangan";
+      else info = `${(item.namaSantri && item.namaSantri.trim()) ? item.namaSantri : (item.keteranganTambahan || "Umum/Anonim")}${item.kelasSantri ? " (Kls: " + item.kelasSantri + ")" : ""}${item.bulanSPP ? " - " + item.bulanSPP : ""}`;
+      rekap[jenis] = (rekap[jenis] || 0) + jumlah;
+      grand += jumlah;
+      if (!detail[jenis]) detail[jenis] = [];
+      detail[jenis].push({ tgl, no, jumlah, info });
+    });
+    let n = 1;
+    for (const jenis in rekap) {
+      const id = "km_det_" + n;
+      const hid = kw ? "" : "kas-hidden";
+      tbody.innerHTML += `<tr style="cursor:pointer;" onclick="document.getElementById('${id}').classList.toggle('kas-hidden')">
+        <td style="text-align:center;">${n}</td><td>${jenis}</td><td style="text-align:right;font-weight:700;">${fmt(rekap[jenis])}</td>
+      </tr>
+      <tr id="${id}" class="${hid}" style="background:#f0fdfa;">
+        <td colspan="3" style="padding:0;">${detail[jenis].map(d => `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #ccfbf1;padding:5px 8px;font-size:10.5px;">
+          <span style="color:#64748b;white-space:nowrap;">${d.tgl}</span>
+          <span style="flex:1;color:#334155;">${d.info}</span>
+          <strong style="color:#0f766e;white-space:nowrap;">${fmt(d.jumlah)}</strong>
+        </div>`).join("")}</td>
+      </tr>`;
+      n++;
+    }
+    document.getElementById("km_grandTotal").innerText = fmt(grand);
+  }
+  sB.onchange = render; sJ.onchange = render; inpC.oninput = render;
+  render();
+};
+
+/* ---- 5. KAS KELUAR ---- */
+let kkInitDone = false;
+window.initKasKeluarView = async function() {
+  if (kkInitDone) return;
+  kkInitDone = true;
+  const db = getBndDb();
+  const BULAN_LIST = [
+    { label: "JAN 2026", value: "2026-01" }, { label: "FEB 2026", value: "2026-02" },
+    { label: "MAR 2026", value: "2026-03" }, { label: "APR 2026", value: "2026-04" },
+    { label: "MEI 2026", value: "2026-05" }, { label: "JUN 2026", value: "2026-06" },
+    { label: "JUL 2026", value: "2026-07" }, { label: "AGU 2026", value: "2026-08" },
+    { label: "SEP 2026", value: "2026-09" }, { label: "OKT 2026", value: "2026-10" },
+    { label: "NOV 2026", value: "2026-11" }, { label: "DES 2026", value: "2026-12" }
+  ];
+  const JENIS_LIST = ["Semua","Daftar","Pangkal","SPP","BOS","PIP","Donasi Kelas","Donasi Ramadhan","Donasi Pondok","Tabungan Santri","Kantin","Tabungan Qurban","Buffer","Sewa Kaplingan"];
+  const sB = document.getElementById("kk_filterBulan");
+  const sJ = document.getElementById("kk_filterJenis");
+  BULAN_LIST.forEach(b => sB.add(new Option(b.label, b.value)));
+  JENIS_LIST.forEach(j => sJ.add(new Option(j, j)));
+  const now = new Date();
+  const cur = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  sB.value = BULAN_LIST.some(b => b.value === cur) ? cur : "2026-01";
+  const snap = await get(ref(db, "pengeluaran"));
+  const cacheData = snap.exists() ? snap.val() : {};
+  const fmt = a => "Rp. " + String(a).replace(/[^0-9]/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  function render() {
+    const fm = sB.value, fj = sJ.value;
+    const tbody = document.getElementById("kk_tabelLaporan");
+    tbody.innerHTML = "";
+    let grand = 0;
+    const filtered = Object.entries(cacheData || {}).map(([k, v]) => ({ ...v, _key: k })).filter(item => {
+      if (!(item.tanggal || item.tgl || item.date || "").startsWith(fm)) return false;
+      const jd = item.sumber || item.uraian || item.keterangan || item.jenis || "Lainnya";
+      if (fj !== "Semua" && !jd.toLowerCase().includes(fj.toLowerCase())) return false;
+      return true;
+    });
+    const rekap = {}, detail = {};
+    filtered.forEach(item => {
+      const jenis = item.uraian || item.keterangan || item.jenis || item.sumber || "Lainnya";
+      const jumlah = parseInt(item.jumlah || item.nominal || item.total || item.harga || 0) || 0;
+      const tgl = item.tanggal || item.tgl || item.date || "-";
+      const no = item.no || item.noTransaksi || item.id || item._key || "-";
+      rekap[jenis] = (rekap[jenis] || 0) + jumlah;
+      grand += jumlah;
+      if (!detail[jenis]) detail[jenis] = [];
+      detail[jenis].push({ tgl, no, jumlah });
+    });
+    let n = 1;
+    for (const jenis in rekap) {
+      const id = "kk_det_" + n;
+      detail[jenis].sort((a, b) => a.tgl.localeCompare(b.tgl));
+      tbody.innerHTML += `<tr style="cursor:pointer;" onclick="document.getElementById('${id}').classList.toggle('kas-hidden')">
+        <td style="text-align:center;">${n}</td><td>${jenis}</td><td style="text-align:right;font-weight:700;">${fmt(rekap[jenis])}</td>
+      </tr>
+      <tr id="${id}" class="kas-hidden" style="background:#f8fafc;">
+        <td colspan="3" style="padding:2px 6px;">${detail[jenis].map(d => `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e2e8f0;padding:3px 0;font-size:10.5px;">
+          <span>${d.tgl}</span><span style="text-align:center;">${d.no}</span><span style="text-align:right;">${fmt(d.jumlah)}</span>
+        </div>`).join("")}</td>
+      </tr>`;
+      n++;
+    }
+    document.getElementById("kk_grandTotal").innerText = fmt(grand);
+  }
+  sB.onchange = render; sJ.onchange = render;
+  render();
+};
+
+/* ---- 6. GAJI STAF ---- */
+let gsInitDone = false;
+window.initGajiStafView = async function() {
+  if (gsInitDone) return;
+  gsInitDone = true;
+  const db = getBndDb();
+  const STAFF_DATA = {
+            "SH": { n: "Ust. Suharman, A.Md." },
+            "NW": { n: "Ust. Nur Walad, S.Pd.I., C.PQI., C.EQL." },
+            "SB": { n: "Ust. Sabta Bukhari Muslim, S.Pd.I." },
+            "VK": { n: "Ust. Vikki Sahputra, S.Pd." },
+            "KR": { n: "Ust. Krishna Ardian Fachroni" },
+            "AL": { n: "Ust. Alfi Fauzan" },
+            "AZ": { n: "Ust. Abdullah 'Azzam" },
+            "AB": { n: "Ust. Abdurrahman" },
+            "RS": { n: "Ust. Rahmat Saleh Siregar, S.Sos." },
+            "AR": { n: "Ust. Arbi Nur Jaka Lestari, S.Pd." },
+            "SY": { n: "Ust. Syamsul Rahman Siregar" },
+            "JS": { n: "Ust. Jaisyur Rahman" },
+            "WS": { n: "Wak Sabar" },
+            "UD": { n: "Bang Udin" },
+            "YS": { n: "Usth. Yusmiati" },
+            "AY": { n: "Usth. Rizky Alya Putri" },
+            "SK": { n: "Usth. Nursakynah" },
+            "AS": { n: "Usth. Nur Aisyah" },
+            "RD": { n: "Usth. Rodhiyah" },
+            "RM": { n: "Usth. Rakhmah Muta'aali Syahni Harahap" },
+            "LR": { n: "Usth. Laila Rahma Agustina Siregar, S.Pd.I." },
+            "YF": { n: "Ust. Yusuf, S.Pd." },
+            "AM": { n: "Ust. Moh Afik Mirza" },
+            "AF": { n: "Ust. Ahmad Afi Abdul Aziz" },
+            "AN": { n: "Ust. Muhammad Anas ZA" },
+            "MH": { n: "Usth. Junita Muharani Nst., S.Pd." },
+            "MT": { n: "Usth. Masitah, S.Pd." },
+            "NS": { n: "Usth. Naisyakila Ridhani, S.Pd." },
+            "SM": { n: "Usth. Siti Masitoh Marpaung" },
+            "WA": { n: "Usth. Willy Andriani, S.Pd." },
+            "LT": { n: "Usth. Luthfiyyah Kariimah" }
+        };
+  const BULAN = ["Jul 2026", "Agu 2026", "Sep 2026", "Okt 2026", "Nov 2026", "Des 2026"];
+  let rawData = {};
+  const cekKode = (ur, kode) => ur ? new RegExp('\\b' + kode + '\\b').test(ur.toUpperCase()) : false;
+  const fmtRp = v => v.toLocaleString('id-ID');
+
+  const snap = await get(ref(db, "pengeluaran"));
+  rawData = snap.exists() ? snap.val() : {};
+  const sel = document.getElementById("gs_bulanSelect");
+  BULAN.forEach(b => sel.add(new Option(b, b)));
+  const skrg = new Date();
+  const nm = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  const cur = `${nm[skrg.getMonth()]} ${skrg.getFullYear()}`;
+  sel.value = BULAN.includes(cur) ? cur : BULAN[0];
+
+  function showDetail(kode, nama) {
+    const bln = sel.value.toUpperCase();
+    let html = "", tot = 0;
+    for (const k in rawData) {
+      const it = rawData[k], ur = (it.uraian || "").toUpperCase();
+      if (ur.includes("GAJI") && ur.includes(bln) && cekKode(ur, kode)) {
+        const nom = parseInt(it.total || 0) || 0;
+        tot += nom;
+        html += `<div style="display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4px;border-bottom:1px solid #d1fae5;padding:5px 0;font-size:11px;">
+          <span style="color:#64748b;">${it.tanggal || "-"}</span>
+          <span style="font-family:monospace;color:#065f46;overflow:hidden;text-overflow:ellipsis;">${it.noTransaksi || "N/A"}</span>
+          <span style="font-weight:700;color:#065f46;text-align:right;">Rp${fmtRp(nom)}</span>
+        </div>`;
+      }
+    }
+    document.getElementById("gs_detailTitle").innerText = nama;
+    document.getElementById("gs_detailContent").innerHTML = html || '<p style="text-align:center;color:#94a3b8;padding:12px;">Belum ada pengambilan</p>';
+    document.getElementById("gs_detailTotal").innerText = `Total Diambil: Rp${fmtRp(tot)}`;
+    document.getElementById("gs_btnKirimSlipWA").onclick = () => {
+      let p = `*SLIP GAJI STAF - IBNUL JAUZY*\n\n*Nama:* ${nama}\n*Bulan:* ${sel.value}\n-----------------------------------------------\n`;
+      let t = 0, r = "";
+      for (const k in rawData) {
+        const it = rawData[k], ur = (it.uraian || "").toUpperCase();
+        if (ur.includes("GAJI") && ur.includes(bln) && cekKode(ur, kode)) {
+          const nom = parseInt(it.total || 0) || 0; t += nom;
+          r += `- ${it.tanggal || '-'} | Rp ${fmtRp(nom)} (${it.noTransaksi || 'N/A'})\n`;
+        }
+      }
+      p += `*Riwayat Pengambilan Gaji:*\n${r || '- Belum ada riwayat pengambilan -\n'}\n-----------------------------------------------\n*Total Diambil:* Rp ${fmtRp(t)}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(p)}`, '_blank');
+    };
+    document.getElementById("gs_modalDetail").classList.add("open");
+  }
+
+  window.gs_kirimRekapWA = function() {
+    const blnText = sel.value, bln = blnText.toUpperCase();
+    let p = `*REKAP GAJI STAF IBNUL JAUZY*\n*Periode:* ${blnText}\n\nNo | Nama Staf | Gaji Yang Diterima\n-----------------------------------------------\n`;
+    let i = 1, tot = 0;
+    for (const kode in STAFF_DATA) {
+      let tarik = 0;
+      for (const k in rawData) {
+        const it = rawData[k], ur = (it.uraian || "").toUpperCase();
+        if (ur.includes("GAJI") && ur.includes(bln) && cekKode(ur, kode)) tarik += parseInt(it.total || 0) || 0;
+      }
+      tot += tarik;
+      p += `${i++}. ${STAFF_DATA[kode].n}\n    Diterima: Rp ${fmtRp(tarik)}\n`;
+    }
+    p += `-----------------------------------------------\n*GRAND TOTAL REKAP*\nTotal Diterima: Rp ${fmtRp(tot)}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(p)}`, '_blank');
+  };
+
+  function render() {
+    const bln = sel.value.toUpperCase();
+    const tbody = document.getElementById("gs_mainTable");
+    tbody.innerHTML = "";
+    let i = 1, grand = 0;
+    for (const kode in STAFF_DATA) {
+      let tarik = 0;
+      for (const k in rawData) {
+        const it = rawData[k], ur = (it.uraian || "").toUpperCase();
+        if (ur.includes("GAJI") && ur.includes(bln) && cekKode(ur, kode)) tarik += parseInt(it.total || 0) || 0;
+      }
+      grand += tarik;
+      const tr = document.createElement("tr");
+      tr.style.cursor = "pointer";
+      tr.innerHTML = `<td style="text-align:center;color:#64748b;">${i++}</td><td style="font-weight:600;">${STAFF_DATA[kode].n}</td><td style="text-align:right;font-family:monospace;font-weight:700;color:#047857;">Rp${fmtRp(tarik)}</td>`;
+      tr.addEventListener("click", () => showDetail(kode, STAFF_DATA[kode].n));
+      tbody.appendChild(tr);
+    }
+    document.getElementById("gs_footTable").innerHTML = `<tr style="background:#065f46;color:#fff;font-weight:800;"><td colspan="2" style="text-align:center;padding:8px;">TOTAL REKAP</td><td style="text-align:right;font-family:monospace;padding:8px;">Rp${fmtRp(grand)}</td></tr>`;
+  }
+  sel.onchange = render;
+  render();
+};
+
+/* ---- 7. INPUT KEUANGAN ---- */
+let biInitDone = false;
+window.initBendaharaInputView = async function() {
+  if (biInitDone) return;
+  biInitDone = true;
+  const db = getBndDb();
+  const dbBio = getBioDb();
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+  document.getElementById('bi_tanggalPemasukan').value = today;
+  document.getElementById('bi_tanggalPengeluaran').value = today;
+
+  function fmtRp(angka) {
+    const s = String(angka || "").replace(/[^0-9]/g, "");
+    if (!s) return "";
+    const sisa = s.length % 3;
+    let r = s.substr(0, sisa);
+    const rib = s.substr(sisa).match(/\d{3}/g);
+    if (rib) r += (sisa ? "." : "") + rib.join(".");
+    return "Rp. " + r + ",-";
+  }
+
+  window.bi_showForm = function(t) {
+    const fm = document.getElementById('bi_formPemasukan');
+    const fk = document.getElementById('bi_formPengeluaran');
+    const bm = document.getElementById('bi_btnPemasukan');
+    const bk = document.getElementById('bi_btnPengeluaran');
+    if (t === 'pemasukan') {
+      fm.classList.remove('bi-hidden'); fk.classList.add('bi-hidden');
+      bm.style.background = '#059669'; bm.style.color = '#fff';
+      bk.style.background = 'transparent'; bk.style.color = '#64748b';
+    } else {
+      fm.classList.add('bi-hidden'); fk.classList.remove('bi-hidden');
+      bk.style.background = '#e11d48'; bk.style.color = '#fff';
+      bm.style.background = 'transparent'; bm.style.color = '#64748b';
+    }
+  };
+
+  const uraianMasuk = document.getElementById("bi_uraianPemasukan");
+  const katMasuk = document.getElementById("bi_kategoriPemasukan");
+  function toggleMasuk(kat) {
+    const j = uraianMasuk.value;
+    if (kat === "Wajib" || kat === "Uang Buku") {
+      document.getElementById("bi_wrapKeteranganLainnya").classList.add("bi-hidden");
+      document.getElementById("bi_wrapNamaSantri").classList.remove("bi-hidden");
+      document.getElementById("bi_wrapKelasSantri").classList.remove("bi-hidden");
+      document.getElementById("bi_wrapBulanSPP").classList.toggle("bi-hidden", j !== "SPP");
+      document.getElementById("bi_wrapStatusSubsidi").classList.toggle("bi-hidden", j !== "SPP");
+    } else if (kat === "Lainnya") {
+      document.getElementById("bi_wrapKeteranganLainnya").classList.remove("bi-hidden");
+      ["bi_wrapNamaSantri","bi_wrapKelasSantri","bi_wrapBulanSPP","bi_wrapStatusSubsidi"].forEach(id => document.getElementById(id).classList.add("bi-hidden"));
+    } else {
+      ["bi_wrapKeteranganLainnya","bi_wrapNamaSantri","bi_wrapKelasSantri","bi_wrapBulanSPP","bi_wrapStatusSubsidi"].forEach(id => document.getElementById(id).classList.add("bi-hidden"));
+    }
+  }
+  uraianMasuk.onchange = function() {
+    const j = this.value;
+    katMasuk.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+    if (j === "BOS") katMasuk.add(new Option("Uang Buku", "Uang Buku"));
+    katMasuk.add(new Option("Pemasukan Iuran", "Wajib"));
+    katMasuk.add(new Option("Pemasukan Lainnya", "Lainnya"));
+    if (["Daftar","Pangkal","SPP","BOS","PIP"].includes(j)) {
+      document.getElementById("bi_wrapKategoriPemasukan").classList.remove("bi-hidden");
+    } else {
+      document.getElementById("bi_wrapKategoriPemasukan").classList.add("bi-hidden");
+      katMasuk.value = ""; toggleMasuk("Lainnya");
+    }
+    if (["Tabungan Santri","PIP"].includes(j)) {
+      document.getElementById("bi_wrapNamaSantri").classList.remove("bi-hidden");
+      document.getElementById("bi_wrapKelasSantri").classList.remove("bi-hidden");
+    }
+  };
+  katMasuk.onchange = function() { toggleMasuk(this.value); };
+
+  const hitungTot = () => {
+    const qty = parseFloat(document.getElementById("bi_jumlahSatuan").value) || 0;
+    const hrg = parseFloat((document.getElementById("bi_hargaPengeluaran").value || "").replace(/[^0-9]/g, "")) || 0;
+    document.getElementById("bi_totalPengeluaran").value = qty * hrg > 0 ? fmtRp(qty * hrg) : "";
+  };
+  document.getElementById("bi_jumlahPemasukan").oninput = function() { this.value = fmtRp(this.value); };
+  document.getElementById("bi_hargaPengeluaran").oninput = function() { this.value = fmtRp(this.value); hitungTot(); };
+  document.getElementById("bi_jumlahSatuan").oninput = hitungTot;
+
+  const sSaldo = document.getElementById("bi_sumberSaldo");
+  const wKatK = document.getElementById("bi_wrapKategoriPengeluaran");
+  const katK = document.getElementById("bi_kategoriPengeluaran");
+  const wNamaK = document.getElementById("bi_wrapNamaSantriKeluar");
+  sSaldo.onchange = function() {
+    const s = this.value;
+    if (s === "Tabungan Santri") {
+      wNamaK.classList.remove("bi-hidden");
+      document.getElementById("bi_uraianPengeluaran").value = "Tarik Tunai ";
+      document.getElementById("bi_jumlahSatuan").value = "1";
+      document.getElementById("bi_kodePengeluaran").value = "Org";
+      hitungTot();
+    } else {
+      wNamaK.classList.add("bi-hidden");
+      document.getElementById("bi_namaSantriKeluar").value = "";
+    }
+    katK.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+    if (s === "Pangkal") {
+      wKatK.classList.remove("bi-hidden");
+      ["Ranjang","Kasur","Seprei","Bantal","Sarung Bantal","Lemari","MCK","Seragam","Lab. Komputer","Ekstrakurikuler","Sarpras","Kependidikan","Kepengasuhan","Perawatan","Transport","Lain-lain"].forEach(o => katK.add(new Option(o, o)));
+    } else if (s === "SPP") {
+      wKatK.classList.remove("bi-hidden");
+      ["Dapur","Beras","Gas","Tahu & Tempe","Gaji Karyawan","Kesehatan","Sarpras","Kependidikan","Kepengasuhan","Perawatan","Transport","Lain-lain"].forEach(o => katK.add(new Option(o, o)));
+    } else {
+      wKatK.classList.add("bi-hidden"); katK.value = "";
+    }
+  };
+
+  async function genNo() {
+    let maxM = 181, maxK = 158;
+    try {
+      const sm = await get(child(ref(db), "pemasukan"));
+      if (sm.exists()) Object.values(sm.val()).forEach(i => { const n = parseInt(i.noTransaksi?.replace("M","")); if (n > maxM) maxM = n; });
+      const sk = await get(child(ref(db), "pengeluaran"));
+      if (sk.exists()) Object.values(sk.val()).forEach(i => { const n = parseInt(i.noTransaksi?.replace("K","")); if (n > maxK) maxK = n; });
+    } catch(e) {}
+    document.getElementById("bi_noPemasukan").value = "M" + String(maxM + 1).padStart(10, "0");
+    document.getElementById("bi_noPengeluaran").value = "K" + String(maxK + 1).padStart(10, "0");
+  }
+
+  async function loadSantri() {
+    const sm = document.getElementById("bi_namaSantri");
+    const sk = document.getElementById("bi_namaSantriKeluar");
+    try {
+      const snap = await get(child(ref(dbBio), "identitas_santri"));
+      const arr = [];
+      if (snap.exists()) Object.values(snap.val()).forEach(it => {
+        if (it.namaSantri) {
+          let nm = it.namaSantri.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+          if (nm.includes("Ja'Far")) nm = nm.replace("Ja'Far", "Ja'far");
+          arr.push(nm);
+        }
+      });
+      arr.sort();
+      sm.innerHTML = '<option value="">-- Pilih Nama Santri --</option>';
+      sk.innerHTML = '<option value="">-- Pilih Nama Santri --</option>';
+      arr.forEach(n => { sm.add(new Option(n, n)); sk.add(new Option(n, n)); });
+    } catch(e) {
+      sm.innerHTML = '<option value="">Gagal mengambil data</option>';
+      sk.innerHTML = '<option value="">Gagal mengambil data</option>';
+    }
+  }
+
+  window.bi_simpanPemasukan = async function() {
+    const tgl = document.getElementById("bi_tanggalPemasukan");
+    const ura = document.getElementById("bi_uraianPemasukan");
+    const kat = document.getElementById("bi_kategoriPemasukan");
+    const ket = document.getElementById("bi_keteranganLainnya");
+    const jml = document.getElementById("bi_jumlahPemasukan");
+    const nam = document.getElementById("bi_namaSantri");
+    const kls = document.getElementById("bi_kelasSantri");
+    const bln = document.getElementById("bi_bulanSPP");
+    const sub = document.getElementById("bi_statusSubsidi");
+    if (!tgl.value || !ura.value || !jml.value) return alert("Harap lengkapi data yang wajib diisi!");
+    await push(ref(db, "pemasukan"), {
+      noTransaksi: document.getElementById("bi_noPemasukan").value,
+      tanggal: tgl.value, uraian: ura.value, kategori: kat.value || "Umum",
+      keteranganTambahan: ket.value || "", namaSantri: nam.value || "",
+      kelasSantri: kls.value || "", bulanSPP: bln.value || "", statusSubsidi: sub.value || "",
+      jumlah: (jml.value || "").replace(/[^0-9]/g, "") || "0", waktu: new Date().toISOString()
+    });
+    await genNo();
+    const n = document.getElementById("bi_notifPemasukan");
+    n.classList.remove("bi-hidden"); setTimeout(() => n.classList.add("bi-hidden"), 2500);
+    [ura, kat, ket, nam, kls, bln, sub, jml].forEach(el => el.value = "");
+    ["bi_wrapKategoriPemasukan","bi_wrapKeteranganLainnya","bi_wrapNamaSantri","bi_wrapKelasSantri","bi_wrapBulanSPP","bi_wrapStatusSubsidi"].forEach(id => document.getElementById(id).classList.add("bi-hidden"));
+  };
+
+  window.bi_simpanPengeluaran = async function() {
+    const tgl = document.getElementById("bi_tanggalPengeluaran");
+    const sbr = document.getElementById("bi_sumberSaldo");
+    const kat = document.getElementById("bi_kategoriPengeluaran");
+    const ura = document.getElementById("bi_uraianPengeluaran");
+    const qty = document.getElementById("bi_jumlahSatuan");
+    const kde = document.getElementById("bi_kodePengeluaran");
+    const hrg = document.getElementById("bi_hargaPengeluaran");
+    const tot = document.getElementById("bi_totalPengeluaran");
+    const req = [tgl, sbr, ura, qty, kde, hrg];
+    if (!wKatK.classList.contains("bi-hidden")) req.push(kat);
+    if (req.some(el => !el.value)) return alert("Harap lengkapi semua data pengeluaran yang wajib diisi!");
+    await push(ref(db, "pengeluaran"), {
+      noTransaksi: document.getElementById("bi_noPengeluaran").value,
+      tanggal: tgl.value, sumber: sbr.value,
+      kategori: wKatK.classList.contains("bi-hidden") ? "" : kat.value,
+      uraian: ura.value, namaSantri: document.getElementById("bi_namaSantriKeluar").value || "",
+      jumlahSatuan: qty.value, kode: kde.value,
+      harga: (hrg.value || "").replace(/[^0-9]/g, "") || "0",
+      total: (tot.value || "").replace(/[^0-9]/g, "") || "0",
+      waktu: new Date().toISOString()
+    });
+    await genNo();
+    const n = document.getElementById("bi_notifPengeluaran");
+    n.classList.remove("bi-hidden"); setTimeout(() => n.classList.add("bi-hidden"), 2500);
+    [sbr, kat, ura, qty, kde, hrg, tot].forEach(el => el.value = "");
+    wKatK.classList.add("bi-hidden"); wNamaK.classList.add("bi-hidden");
+  };
+
+  await genNo();
+  await loadSantri();
 };
 </script>
 <script>
