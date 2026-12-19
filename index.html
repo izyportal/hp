@@ -9166,6 +9166,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
   padding: 6px 12px; border-radius: 999px; cursor: pointer;
 }
 .ht-top-btn.active { background: #fff; color: #0f766e; border-color: #fff; }
+.ht-top-btn.wa { background: #16a34a; border-color: #4ade80; color: #fff; display: inline-flex; align-items: center; gap: 5px; }
 .ht-wrap { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 .ht-card {
   background: #fff; border: 1px solid #ccfbf1; border-radius: 14px;
@@ -17193,6 +17194,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
   <div class="ht-topbar">
     <div class="ht-topbar-title">Laporan Hutang</div>
     <div class="ht-topbar-actions">
+      <button type="button" class="ht-top-btn wa" onclick="window.ht_kirimWA()"><i class="fa-brands fa-whatsapp"></i> Kirim ke WA</button>
       <button type="button" class="ht-top-btn" onclick="switchMainView('hutang-input', event)">Input</button>
     </div>
   </div>
@@ -47841,6 +47843,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   let _filterMode = 'semua';
   let _pendingAction = null;
   let _daftarMode = 'uang';
+  let _santriPhoneMap = new Map();
 
   function htDb() {
     if (window.dbChat) return window.dbChat;
@@ -47911,8 +47914,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
           if (!v) return;
           const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
           const n = toTitleCase(raw);
-          if (n && !santriMap.has(n.toLowerCase())) {
-            santriMap.set(n.toLowerCase(), n);
+          if (n) {
+            const kLow = n.toLowerCase();
+            if (!santriMap.has(kLow)) santriMap.set(kLow, n);
+            const rawHp = String(v.hpAyah || v.hpIbu || v.hpWali || v.noHp || v.wa || '').replace(/\D/g, '');
+            if (rawHp.length >= 9) {
+              const norm = rawHp.startsWith('0') ? '62' + rawHp.slice(1) : (rawHp.startsWith('62') ? rawHp : '62' + rawHp);
+              _santriPhoneMap.set(kLow, norm);
+            }
           }
         });
       }
@@ -48334,6 +48343,72 @@ window.akbmIn_tutupInfoAbsensi = function() {
         </div>
       `).join('');
     }
+  };
+
+  window.ht_kirimWA = function() {
+    const nama = ((document.getElementById('ht_lapNama') || {}).value || '').trim();
+    if (!nama) {
+      alert('Pilih nama santri terlebih dahulu.');
+      return;
+    }
+    const namaLow = nama.toLowerCase();
+    const arrU = Object.values(_uangMap)
+      .filter(x => x && !x.lunas && String(x.berhutang || '').trim().toLowerCase() === namaLow)
+      .sort((a, b) => String(a.tanggal || '').localeCompare(String(b.tanggal || '')));
+    const arrB = Object.values(_barangMap)
+      .filter(x => x && !x.dikembalikan && String(x.peminjam || '').trim().toLowerCase() === namaLow)
+      .sort((a, b) => String(a.tanggal || '').localeCompare(String(b.tanggal || '')));
+
+    if (!arrU.length && !arrB.length) {
+      alert('Alhamdulillah, ' + nama + ' tidak memiliki hutang atau pinjaman barang yang belum diselesaikan.');
+      return;
+    }
+
+    const now = new Date();
+    const hari = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()];
+    const bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()];
+    const tglTagih = `${hari}, ${now.getDate()} ${bln} ${now.getFullYear()}`;
+    const jamTagih = `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB`;
+
+    const lines = [];
+    lines.push('*TAGIHAN HUTANG & PINJAMAN SANTRI*');
+    lines.push('');
+    lines.push("Assalamu'alaikum warahmatullahi wabarakatuh,");
+    lines.push(`Yth. Wali dari ananda *${nama}*,`);
+    lines.push('Berikut kami sampaikan rincian hutang dan/atau pinjaman yang belum diselesaikan:');
+
+    if (arrU.length) {
+      let totalUang = 0;
+      lines.push('');
+      lines.push('*Rincian Hutang Uang (Belum Dibayar):*');
+      arrU.forEach((x, idx) => {
+        const jml = Number(x.jumlah || 0);
+        totalUang += jml;
+        lines.push(`${idx + 1}. Kepada: *${x.kepada}* — *${fmtRp(jml)}* (${fmtTgl(x.tanggal)})`);
+      });
+      lines.push(`*Total Hutang Uang: ${fmtRp(totalUang)}*`);
+    }
+
+    if (arrB.length) {
+      lines.push('');
+      lines.push('*Rincian Pinjaman Barang (Belum Kembali):*');
+      arrB.forEach((x, idx) => {
+        lines.push(`${idx + 1}. *${x.keterangan}* — Milik: ${x.pemilik} (${fmtTgl(x.tanggal)})`);
+      });
+    }
+
+    lines.push('');
+    lines.push('Mohon kerja samanya untuk segera melunasi/mengembalikan kepada yang bersangkutan. Jika sudah dilunasi/dikembalikan, mohon konfirmasi agar status dapat kami perbarui.');
+    lines.push("Jazakumullahu khairan.");
+    lines.push('');
+    lines.push(`_Tanggal Tagihan: ${tglTagih}_`);
+    lines.push(`_Waktu Tagihan: ${jamTagih}_`);
+    lines.push('_Dikirim dari Apk. IZY — PP. Ibnul Jauzy_');
+
+    const msg = encodeURIComponent(lines.join('\n'));
+    const phone = _santriPhoneMap.get(namaLow) || '';
+    const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    window.open(url, '_blank');
   };
 
   window.ht_openToggle = function(type, id, currentState) {
