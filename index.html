@@ -8793,8 +8793,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-setoran-harian * { box-sizing: border-box; }
 #view-setoran-harian .sh-card { width: 100%; max-width: 100%; background: #fff; padding: 12px 10px 18px; }
-#view-setoran-harian .sh-filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-@media (min-width: 768px) { #view-setoran-harian .sh-filters { grid-template-columns: repeat(4, 1fr); } }
+#view-setoran-harian .sh-filters { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
 #view-setoran-harian .sh-filters select, #view-setoran-harian .sh-filters input {
   padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; background: #fff; width: 100%; outline: none;
 }
@@ -8823,7 +8822,10 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-tasmi * { box-sizing: border-box; }
 #view-tasmi .card { max-width: 100%; margin: 0; background: #ffffff; padding: 12px 10px 18px; }
 #view-tasmi .filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-@media (min-width: 768px) { #view-tasmi .filters { grid-template-columns: repeat(4, 1fr); } }
+#view-tasmi .filters input[type="text"] {
+  padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px;
+  font-size: 13px; background: #fff; color: #1e293b; width: 100%; box-sizing: border-box;
+}
 #view-tasmi select {
   padding: 8px; border: 1px solid var(--tosca-border); border-radius: 6px; font-size: 12px;
   outline: none; background: #fff; color: #334155; font-weight: 500; width: 100%;
@@ -19670,29 +19672,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
   <div class="sh-card">
     <div class="sh-filters">
-      <select id="sh_filterJenis">
-        <option value="">Semua Jenis</option>
-        <option>Ziyadah</option>
-        <option>Muroja'ah</option>
-        <option>Qiro`ah</option>
-        <option>Tahsin</option>
-        <option>Iqro`-1</option>
-        <option>Iqro`-2</option>
-        <option>Iqro`-3</option>
-        <option>Iqro`-4</option>
-        <option>Iqro`-5</option>
-        <option>Iqro`-6</option>
-      </select>
-      <select id="sh_filterBulan">
-        <option value="">Semua Bulan</option>
-        <option>Jul</option><option>Agu</option><option>Sep</option>
-        <option>Okt</option><option>Nov</option><option>Des</option>
-      </select>
-      <select id="sh_filterTahun">
-        <option value="">Tahun</option>
-        <option>2026</option><option>2027</option>
-      </select>
-      <input type="text" id="sh_searchSantri" placeholder="Cari Nama Santri...">
+      <input type="text" id="sh_searchSantri" placeholder="Cari Nama Santri..." style="width:100%;">
     </div>
     <div class="sh-table-wrap">
       <table id="sh_laporanTable">
@@ -19729,34 +19709,10 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
   <div class="card">
     <div class="filters">
-      <select id="ts_filterNama">
-        <option value="">-- Semua Santri --</option>
-      </select>
-      <select id="ts_filterBulan">
-        <option value="">-- Semua Bulan --</option>
-        <option>Jul 2026</option><option>Agu 2026</option><option>Sep 2026</option>
-        <option>Okt 2026</option><option>Nov 2026</option><option>Des 2026</option>
-      </select>
       <select id="ts_filterUstadz">
         <option value="">-- Semua Halaqoh --</option>
       </select>
-      <select id="ts_filterNilai">
-        <option value="">-- Semua Nilai --</option>
-        <option>100.A+</option><option>99.A+</option><option>98.A+</option><option>97.A+</option><option>96.A+</option>
-        <option>95.A</option><option>94.A</option><option>93.A</option><option>92.A</option><option>91.A</option><option>90.A</option>
-        <option>89.B+</option><option>88.B+</option><option>87.B+</option><option>86.B+</option><option>85.B+</option>
-        <option>84.B+</option><option>83.B+</option><option>82.B+</option><option>81.B+</option><option>80.B+</option>
-        <option>79.B</option><option>78.B</option><option>77.B</option><option>76.B</option><option>75.B</option>
-        <option>74.B</option><option>73.B</option><option>72.B</option><option>71.B</option><option>70.B</option>
-        <option>69.C</option><option>68.C</option><option>67.C</option><option>66.C</option><option>65.C</option>
-        <option>64.C</option><option>63.C</option><option>62.C</option><option>61.C</option><option>60.C</option>
-        <option>59.C</option><option>58.C</option><option>57.C</option><option>56.C</option><option>55.C</option>
-        <option>54.C</option><option>53.C</option><option>52.C</option><option>51.C</option><option>50.C</option>
-        <option>49.C</option><option>48.C</option><option>47.C</option><option>46.C</option><option>45.C</option>
-        <option>44.C</option><option>43.C</option><option>42.C</option><option>41.C</option><option>40.C</option>
-        <option>39.C</option><option>38.C</option><option>37.C</option><option>36.C</option><option>35.C</option>
-        <option>34.C</option><option>33.C</option><option>32.C</option><option>31.C</option><option>30.C</option>
-      </select>
+      <input type="text" id="ts_searchSantri" placeholder="Cari Nama Santri...">
     </div>
     <div style="overflow-x:auto;">
       <table id="ts_hasilTable">
@@ -32031,15 +31987,9 @@ async function initSetoranHarianView() {
   }
 
   function applyFilter() {
-    const fJenis = document.getElementById("sh_filterJenis").value;
-    const fBulan = document.getElementById("sh_filterBulan").value;
-    const fTahun = document.getElementById("sh_filterTahun").value;
-    const sNama = document.getElementById("sh_searchSantri").value.toLowerCase();
+    const sNama = (document.getElementById("sh_searchSantri").value || "").toLowerCase();
     filteredData = dataSetoran.filter(d =>
-      (!fJenis || d.jenisSetoran === fJenis) &&
-      (!fBulan || d.bulan === fBulan) &&
-      (!fTahun || d.tahun == fTahun) &&
-      (!sNama || (d.namaSantri || "").toLowerCase().includes(sNama))
+      !sNama || (d.namaSantri || "").toLowerCase().includes(sNama)
     );
     currentPage = 1;
     renderTable(filteredData);
@@ -32064,9 +32014,8 @@ async function initSetoranHarianView() {
     XLSX.writeFile(wb, "Laporan_Hafalan.xlsx");
   };
 
-  ["sh_filterJenis", "sh_filterBulan", "sh_filterTahun", "sh_searchSantri"].forEach(id => {
-    document.getElementById(id).addEventListener("input", applyFilter);
-  });
+  const shSearchEl = document.getElementById("sh_searchSantri");
+  if (shSearchEl) shSearchEl.addEventListener("input", applyFilter);
   document.getElementById("sh_prevBtn").onclick = () => { if (currentPage > 1) { currentPage--; renderTable(filteredData); } };
   document.getElementById("sh_nextBtn").onclick = () => { if (currentPage < Math.ceil(filteredData.length / rowsPerPage)) { currentPage++; renderTable(filteredData); } };
 
@@ -35109,10 +35058,8 @@ async function initTasmiView() {
   const hasilTable = document.querySelector('#ts_hasilTable tbody');
   const prevPageBtn = document.getElementById('ts_prevPage');
   const nextPageBtn = document.getElementById('ts_nextPage');
-  const filterNama = document.getElementById('ts_filterNama');
-  const filterBulan = document.getElementById('ts_filterBulan');
   const filterUstadz = document.getElementById('ts_filterUstadz');
-  const filterNilai = document.getElementById('ts_filterNilai');
+  const searchSantri = document.getElementById('ts_searchSantri');
 
   let allData = [];
   let currentPage = 1;
@@ -35128,22 +35075,15 @@ async function initTasmiView() {
         if (data.halaqoh && data.halaqoh !== "-") ustadzSet.add(data.halaqoh.trim());
       });
     }
-    [...santriSet].sort().forEach(nama => filterNama.appendChild(new Option(nama, nama)));
     [...ustadzSet].sort().forEach(ustadz => filterUstadz.appendChild(new Option(ustadz, ustadz)));
   }).catch(err => console.error("Gagal sinkronisasi biodata:", err));
 
   function applyFilters() {
+    const q = (searchSantri ? searchSantri.value : "").trim().toLowerCase();
     return allData.filter(d => {
-      let matchBulan = true;
-      if (filterBulan.value) {
-        const dDate = new Date(d.tanggal);
-        const bulanNama = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-        matchBulan = (bulanNama[dDate.getMonth()] + " " + dDate.getFullYear()) === filterBulan.value;
-      }
-      return (!filterNama.value || d.namaSantri === filterNama.value) &&
-             matchBulan &&
-             (!filterUstadz.value || (d.ustadz && d.ustadz === filterUstadz.value)) &&
-             (!filterNilai.value || d.nilai === filterNilai.value);
+      const matchNama = !q || (d.namaSantri || "").toLowerCase().includes(q);
+      const matchHalaqoh = !filterUstadz.value || (d.ustadz && d.ustadz === filterUstadz.value);
+      return matchNama && matchHalaqoh;
     });
   }
 
@@ -35203,7 +35143,8 @@ async function initTasmiView() {
     renderTable();
   });
 
-  filterNama.onchange = filterBulan.onchange = filterUstadz.onchange = filterNilai.onchange = () => { currentPage = 1; renderTable(); };
+  if (filterUstadz) filterUstadz.onchange = () => { currentPage = 1; renderTable(); };
+  if (searchSantri) searchSantri.oninput = () => { currentPage = 1; renderTable(); };
   nextPageBtn.onclick = () => { currentPage++; renderTable(); };
   prevPageBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
 }
