@@ -9113,6 +9113,38 @@ body.full-page-view #view-monitoring-ujian .wrap {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #1e293b;
 }
+#view-hutang-input { padding-bottom: 340px; }
+.ht-sum-box.clickable { cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.ht-sum-box.clickable:active { transform: scale(0.97); }
+.ht-sum-hint { font-size: 10px; color: #b91c1c; opacity: 0.85; margin-top: 3px; font-weight: 700; }
+#ht_modalDaftar {
+  display: none; position: fixed; inset: 0; z-index: 9998;
+  background: #f0fdfa; align-items: stretch; justify-content: flex-start; padding: 0;
+}
+#ht_modalDaftar.show { display: flex; }
+.ht-daftar-box {
+  width: 100%; max-width: 100%; height: 100vh; max-height: 100vh; display: flex; flex-direction: column;
+  background: #f0fdfa; border-radius: 0; overflow: hidden; box-shadow: none;
+}
+.ht-daftar-head {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+}
+.ht-daftar-head-title { font-size: 15px; font-weight: 800; }
+.ht-daftar-close {
+  background: rgba(255,255,255,0.22); border: none; color: #fff;
+  width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 900; cursor: pointer;
+}
+.ht-daftar-body { padding: 12px 12px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ht-daftar-item {
+  border: 1px solid #fecaca; background: #fef2f2; border-radius: 11px;
+  padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  cursor: pointer;
+}
+.ht-daftar-item:active { background: #fee2e2; }
+.ht-daftar-nama { font-size: 14px; font-weight: 800; color: #0f172a; }
+.ht-daftar-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+.ht-daftar-val { font-size: 13.5px; font-weight: 900; color: #dc2626; white-space: nowrap; }
 #view-hutang *, #view-hutang-input *, #view-hutang-laporan *, #ht_modalPass * { box-sizing: border-box; }
 .ht-topbar {
   position: sticky; top: 0; z-index: 40;
@@ -17038,13 +17070,15 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
   <div class="ht-wrap">
     <div class="ht-summary-row">
-      <div class="ht-sum-box">
+      <div class="ht-sum-box clickable" onclick="window.ht_openDaftar('uang')">
         <div class="ht-sum-lbl">Belum Dibayar</div>
         <div id="ht_hubTotalUang" class="ht-sum-val">Rp 0</div>
+        <div class="ht-sum-hint">Lihat nama ›</div>
       </div>
-      <div class="ht-sum-box">
+      <div class="ht-sum-box clickable" onclick="window.ht_openDaftar('barang')">
         <div class="ht-sum-lbl">Barang Belum Kembali</div>
         <div id="ht_hubTotalBrg" class="ht-sum-val">0</div>
+        <div class="ht-sum-hint">Lihat nama ›</div>
       </div>
     </div>
 
@@ -17052,12 +17086,12 @@ body.full-page-view #view-monitoring-ujian .wrap {
       <button type="button" class="ht-hub-btn" onclick="switchMainView('hutang-input', event)">
         <div class="ht-hub-icon"><i class="fa-solid fa-pen-to-square"></i></div>
         <div class="ht-hub-btn-title">Input</div>
-        <div class="ht-hub-btn-sub">Catat hutang uang &amp; pinjam barang</div>
+        <div class="ht-hub-btn-sub">Catatan Hutang &amp; Pinjaman</div>
       </button>
       <button type="button" class="ht-hub-btn lap" onclick="switchMainView('hutang-laporan', event)">
         <div class="ht-hub-icon"><i class="fa-solid fa-clipboard-list"></i></div>
         <div class="ht-hub-btn-title">Laporan</div>
-        <div class="ht-hub-btn-sub">Rekap per nama &amp; status lunas</div>
+        <div class="ht-hub-btn-sub">Rekap Hutang &amp; Pinjaman</div>
       </button>
     </div>
 
@@ -17102,7 +17136,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
       </div>
       <div class="ht-field">
         <label for="ht_u_jumlah">Jumlah (Rp)</label>
-        <input type="number" id="ht_u_jumlah" min="1" inputmode="numeric" placeholder="Contoh: 20000" required oninput="window.ht_updateRpPreview()">
+        <input type="text" id="ht_u_jumlah" inputmode="numeric" autocomplete="off" placeholder="Contoh: 20.000" required oninput="window.ht_formatJumlah(this)" onfocus="window.ht_scrollToField(this)">
         <div id="ht_u_rpPreview" class="ht-rp-preview">Rp 0</div>
       </div>
       <div class="ht-auth-note">
@@ -17110,7 +17144,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
       </div>
       <div class="ht-field">
         <label for="ht_u_pass">Password Yang Dihutangi</label>
-        <input type="password" id="ht_u_pass" placeholder="Masukkan password..." autocomplete="off" required>
+        <input type="password" id="ht_u_pass" placeholder="Masukkan password..." autocomplete="off" required onfocus="window.ht_scrollToField(this)">
       </div>
       <button type="submit" id="ht_u_btnSimpan" class="ht-submit-btn">Simpan Hutang</button>
     </form>
@@ -17135,14 +17169,14 @@ body.full-page-view #view-monitoring-ujian .wrap {
       </div>
       <div class="ht-field">
         <label for="ht_b_ket">Keterangan Barang</label>
-        <textarea id="ht_b_ket" rows="2" placeholder="Contoh: Sajadah hijau, Buku Fiqih, dll." required></textarea>
+        <textarea id="ht_b_ket" rows="2" placeholder="Contoh: Sajadah hijau, Buku Fiqih, dll." required onfocus="window.ht_scrollToField(this)"></textarea>
       </div>
       <div class="ht-auth-note">
         <i class="fa-solid fa-lock"></i> Wajib masukkan password milik <strong>Yang Dipinjam</strong> (Pemilik Barang) untuk menyimpan.
       </div>
       <div class="ht-field">
         <label for="ht_b_pass">Password Yang Dipinjam</label>
-        <input type="password" id="ht_b_pass" placeholder="Masukkan password..." autocomplete="off" required>
+        <input type="password" id="ht_b_pass" placeholder="Masukkan password..." autocomplete="off" required onfocus="window.ht_scrollToField(this)">
       </div>
       <button type="submit" id="ht_b_btnSimpan" class="ht-submit-btn">Simpan Pinjaman</button>
     </form>
@@ -17194,6 +17228,17 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <div id="ht_listBarang" class="ht-empty">Silakan pilih nama santri di atas.</div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Modal Daftar Nama Belum Bayar / Belum Kembali -->
+<div id="ht_modalDaftar" onclick="if(event.target===this) window.ht_closeDaftar()">
+  <div class="ht-daftar-box">
+    <div class="ht-daftar-head">
+      <div id="ht_daftarTitle" class="ht-daftar-head-title">Daftar Belum Bayar</div>
+      <button type="button" class="ht-daftar-close" onclick="window.ht_closeDaftar()">×</button>
+    </div>
+    <div id="ht_daftarBody" class="ht-daftar-body"></div>
   </div>
 </div>
 
@@ -47993,9 +48038,107 @@ window.akbmIn_tutupInfoAbsensi = function() {
     document.getElementById('ht_formBarang').style.display = isUang ? 'none' : 'block';
   };
 
+  window.ht_formatJumlah = function(el) {
+    const raw = String(el.value || '').replace(/\D/g, '');
+    if (!raw) {
+      el.value = '';
+      document.getElementById('ht_u_rpPreview').textContent = 'Rp 0';
+      return;
+    }
+    const num = Number(raw);
+    el.value = num.toLocaleString('id-ID');
+    document.getElementById('ht_u_rpPreview').textContent = fmtRp(num);
+  };
+
   window.ht_updateRpPreview = function() {
-    const v = Number(document.getElementById('ht_u_jumlah').value || 0);
-    document.getElementById('ht_u_rpPreview').textContent = fmtRp(v);
+    const el = document.getElementById('ht_u_jumlah');
+    if (!el) return;
+    window.ht_formatJumlah(el);
+  };
+
+  window.ht_scrollToField = function(el) {
+    if (!el) return;
+    setTimeout(() => {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (_) { el.scrollIntoView(true); }
+    }, 280);
+  };
+
+  window.ht_openDaftar = function(type) {
+    const titleEl = document.getElementById('ht_daftarTitle');
+    const bodyEl = document.getElementById('ht_daftarBody');
+    const modalEl = document.getElementById('ht_modalDaftar');
+    if (!titleEl || !bodyEl || !modalEl) return;
+
+    if (type === 'uang') {
+      titleEl.textContent = 'Belum Bayar Hutang';
+      const byName = {};
+      Object.values(_uangMap).forEach(x => {
+        if (!x || x.lunas) return;
+        const nama = String(x.berhutang || '').trim();
+        if (!nama) return;
+        if (!byName[nama]) byName[nama] = { total: 0, count: 0 };
+        byName[nama].total += Number(x.jumlah || 0);
+        byName[nama].count += 1;
+      });
+      const rows = Object.entries(byName).sort((a, b) => b[1].total - a[1].total);
+      if (!rows.length) {
+        bodyEl.innerHTML = '<div class="ht-empty">Alhamdulillah, tidak ada hutang uang yang belum dibayar.</div>';
+      } else {
+        bodyEl.innerHTML = rows.map(([nama, info]) => `
+          <div class="ht-daftar-item" data-nama="${escHtml(nama)}" onclick="window.ht_pilihDariDaftar(this.getAttribute('data-nama'))">
+            <div>
+              <div class="ht-daftar-nama">${escHtml(nama)}</div>
+              <div class="ht-daftar-sub">${info.count} transaksi • Ketuk untuk lihat rincian</div>
+            </div>
+            <div class="ht-daftar-val">${fmtRp(info.total)}</div>
+          </div>
+        `).join('');
+      }
+    } else {
+      titleEl.textContent = 'Barang Belum Kembali';
+      const byName = {};
+      Object.values(_barangMap).forEach(x => {
+        if (!x || x.dikembalikan) return;
+        const nama = String(x.peminjam || '').trim();
+        if (!nama) return;
+        if (!byName[nama]) byName[nama] = { items: [] };
+        byName[nama].items.push(String(x.keterangan || 'Barang'));
+      });
+      const rows = Object.entries(byName).sort((a, b) => a[0].localeCompare(b[0], 'id'));
+      if (!rows.length) {
+        bodyEl.innerHTML = '<div class="ht-empty">Alhamdulillah, semua barang pinjaman sudah dikembalikan.</div>';
+      } else {
+        bodyEl.innerHTML = rows.map(([nama, info]) => `
+          <div class="ht-daftar-item" data-nama="${escHtml(nama)}" onclick="window.ht_pilihDariDaftar(this.getAttribute('data-nama'))">
+            <div style="min-width:0;flex:1;">
+              <div class="ht-daftar-nama">${escHtml(nama)}</div>
+              <div class="ht-daftar-sub">${escHtml(info.items.join(', '))}</div>
+            </div>
+            <div class="ht-daftar-val">${info.items.length} item</div>
+          </div>
+        `).join('');
+      }
+    }
+    modalEl.classList.add('show');
+  };
+
+  window.ht_closeDaftar = function() {
+    const modalEl = document.getElementById('ht_modalDaftar');
+    if (modalEl) modalEl.classList.remove('show');
+  };
+
+  window.ht_pilihDariDaftar = function(nama) {
+    window.ht_closeDaftar();
+    if (typeof switchMainView === 'function') switchMainView('hutang-laporan');
+    setTimeout(() => {
+      populateLaporanDropdown();
+      const sel = document.getElementById('ht_lapNama');
+      if (sel) {
+        sel.value = nama;
+        window.ht_setFilter('belum');
+      }
+    }, 80);
   };
 
   window.ht_simpanUang = async function(e) {
@@ -48005,7 +48148,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const tanggal = document.getElementById('ht_u_tgl').value;
     const berhutang = document.getElementById('ht_u_berhutang').value;
     const kepada = document.getElementById('ht_u_kepada').value;
-    const jumlah = Number(document.getElementById('ht_u_jumlah').value || 0);
+    const jumlah = Number(String(document.getElementById('ht_u_jumlah').value || '').replace(/\D/g, '') || 0);
     const pass = document.getElementById('ht_u_pass').value;
     if (!tanggal || !berhutang || !kepada || jumlah <= 0) { alert('Lengkapi semua kolom.'); return; }
     if (berhutang === kepada) { alert('Yang berhutang dan yang dihutangi tidak boleh sama.'); return; }
