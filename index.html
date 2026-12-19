@@ -854,6 +854,7 @@
        GAME HOST ARCHITECTURE (RINGAN, TANPA BLUR BERAT, ZERO JANK)
        ===================================================================== */
     html, body { overscroll-behavior: none !important; overscroll-behavior-y: none !important; }
+    .spa-view { overscroll-behavior: none !important; overscroll-behavior-y: none !important; }
     .game-host-overlay {
       overscroll-behavior-y: none;
       display: none;
@@ -9081,6 +9082,107 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 
 
+/* === VIEW: ABSENSI KBM (INPUT) === */
+#view-absensi-kbm {
+  background: #f4f7f6; font-size: 13px; font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh; padding-bottom: 90px;
+}
+#view-absensi-kbm * { box-sizing: border-box; }
+#view-absensi-kbm .akbmIn-wrap { max-width: 560px; margin: 0 auto; padding: 8px; }
+#view-absensi-kbm .akbmIn-titlebar {
+  background: #008080; color: #fff; text-align: center; font-weight: 800;
+  font-size: 13.5px; padding: 9px 10px; border-radius: 10px; margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+#view-absensi-kbm .akbmIn-card {
+  background: #fff; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom: 10px; overflow: hidden;
+}
+#view-absensi-kbm .akbmIn-card-body { padding: 10px; }
+#view-absensi-kbm .akbmIn-row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+#view-absensi-kbm .akbmIn-row:last-child { margin-bottom: 0; }
+#view-absensi-kbm .akbmIn-input {
+  width: 100%; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-size: 12px; background: #fff; color: #1e293b; outline: none;
+}
+#view-absensi-kbm .akbmIn-input:focus { border-color: #008080; box-shadow: 0 0 0 2px rgba(0,128,128,0.14); }
+#view-absensi-kbm .akbmIn-tgl { flex: 2; }
+#view-absensi-kbm .akbmIn-kls { flex: 1; }
+#view-absensi-kbm .akbmIn-jk { flex: 1; }
+#view-absensi-kbm .akbmIn-full { flex: 1; font-size: 11px; text-align: center; text-align-last: center; }
+#view-absensi-kbm .akbmIn-full option { font-size: 11px; text-align: left; }
+#view-absensi-kbm .akbmIn-info-btn {
+  border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 8px;
+  padding: 6px 10px; font-size: 13px; cursor: pointer; flex-shrink: 0;
+}
+#view-absensi-kbm .akbmIn-tbl-wrap { overflow-x: auto; }
+#view-absensi-kbm table { width: 100%; border-collapse: collapse; }
+#view-absensi-kbm th {
+  font-size: 10px; text-align: center; background: #f8f9fa; padding: 8px 2px;
+  border-bottom: 2px solid #dee2e6; color: #334155; font-weight: 800;
+}
+#view-absensi-kbm td {
+  vertical-align: middle; padding: 9px 4px; border-bottom: 1px solid #eee; text-align: center;
+}
+#view-absensi-kbm td.akbmIn-nama { text-align: left; font-size: 12px; font-weight: 600; color: #333; padding-left: 6px; }
+#view-absensi-kbm .akbmIn-no { font-size: 12px; font-weight: 600; color: #333; }
+#view-absensi-kbm input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: #008080; }
+#view-absensi-kbm .akbmIn-save-wrap { padding: 12px; }
+#view-absensi-kbm .akbmIn-btn-save {
+  width: 100%; background: #008080; color: #fff; border: none; border-radius: 8px;
+  padding: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+#view-absensi-kbm .akbmIn-btn-save:hover { background: #006666; }
+#akbmIn_modalInfo {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 10065; align-items: center; justify-content: center; padding: 16px;
+}
+#akbmIn_modalInfo.open { display: flex; }
+#akbmIn_modalInfoBox {
+  background: #fff; width: 100%; max-width: 320px; border-radius: 14px;
+  overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+}
+#akbmIn_modalInfoHead {
+  background: #008080; color: #fff; padding: 10px 14px; display: flex;
+  align-items: center; justify-content: space-between; font-weight: 800; font-size: 13.5px;
+}
+#akbmIn_modalInfoBody { padding: 12px 14px; }
+#akbmIn_modalInfoFoot { padding: 0 14px 12px; text-align: right; }
+#akbmIn_modalInfoCloseBtn {
+  background: #008080; color: #fff; border: none; border-radius: 8px;
+  padding: 7px 16px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+#akbmIn_modalAuth {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 10060; align-items: center; justify-content: center; padding: 16px;
+}
+#akbmIn_modalAuth.open { display: flex; }
+#akbmIn_modalBox {
+  background: #fff; width: 100%; max-width: 310px; border-radius: 15px;
+  overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.22); text-align: center;
+}
+#akbmIn_modalHead {
+  background: #008080; color: #fff; padding: 10px 14px; display: flex;
+  align-items: center; justify-content: space-between; font-weight: 700; font-size: 13.5px;
+}
+#akbmIn_modalBody { padding: 14px 16px; }
+#akbmIn_passWrap { position: relative; margin: 10px 0 12px; }
+#akbmIn_inputPass {
+  width: 100%; padding: 8px 34px 8px 10px; border: 1px solid #cbd5e1;
+  border-radius: 8px; text-align: center; font-size: 13px; outline: none;
+}
+#akbmIn_toggleEye {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  cursor: pointer; color: #64748b;
+}
+#akbmIn_btnAuthSubmit {
+  width: 100%; background: #008080; color: #fff; border: none; border-radius: 8px;
+  padding: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.akbmIn-badge-kode { background: #008080; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+.akbmIn-info-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.akbmIn-info-tbl td { padding: 6px; border-bottom: 1px solid #eee; text-align: left; }
+
 /* === VIEW: ABSENSI KBM HARI INI === */
 #view-absensi-kbm-hari-ini {
   background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
@@ -13406,7 +13508,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <div id="view-kbm" class="spa-view">
     <div class="kbm-wrapper">
 <div class="menu-grid">
-    <div class="menu-item" onclick="window.open('https://6b0ef397c7ed26cf2bb2b3ac--gregarious-kelpie-33b3d7.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('absensi-kbm', event)">
       <i class="fa-solid fa-user-check" style="color: #ff9800;"></i>
       <span>Absen KBM</span>
     </div>
@@ -13493,7 +13595,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: INPUT JURNAL KBM ==================== -->
 <div id="view-input-jurnal" class="spa-view">
 <div class="jurnal-nav-topbar">
-  <button type="button" class="jurnal-nav-back" onclick="switchMainView('kbm', event)">← KBM</button>
+  
   <div class="jurnal-nav-pills">
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('cek-jurnal', event)">Cek Jurnal</button>
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('rekap-jurnal', event)">Rekap Jurnal</button>
@@ -13638,7 +13740,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: INPUT NILAI KBM ==================== -->
 <div id="view-input-nilai" class="spa-view">
 <nav class="navbar navbar-dark sticky-top mb-2 pt-3 pb-3 flex-column position-relative">
-    <button type="button" class="in-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+    
     <div class="container d-flex justify-content-center">
         <a class="navbar-brand text-center mb-2" href="#"><i class="bi bi-mortarboard-fill me-1"></i>INPUT NILAI MAPEL KBM | IZY</a>
     </div>
@@ -13744,7 +13846,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <div class="mobile-frame">
     <header>
       <div class="header-top">
-        <button type="button" class="bs-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+        
         <h1>BANK SOAL GURU MAPEL | IZY</h1>
       </div>
       <div class="nav-menu">
@@ -14262,7 +14364,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: AMAL YAUMI ==================== -->
 <div id="view-amal-yaumi" class="spa-view">
-<div class="ay-topbar"><button type="button" class="ay-back-btn" onclick="switchMainView('png', event)">← PNG</button><span style="font-weight:700;font-size:14px;">Amal Yaumi Santri</span><span style="width:52px;"></span></div>
+<div class="ay-topbar"><span style="font-weight:700;font-size:14px;">Amal Yaumi Santri</span><span style="width:52px;"></span></div>
 <div class="overlay" id="overlay"></div>
     <div class="toast-msg" id="toastMsg"></div>
     <div class="success-modal" id="successModal">
@@ -14551,7 +14653,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: ADAB ==================== -->
 <div id="view-adab" class="spa-view">
 <div class="jurnal-nav-topbar">
-  <button type="button" class="jurnal-nav-back" onclick="switchMainView('png', event)">← PNG</button>
+  
   <div class="jurnal-nav-pills">
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('catatan-adab', event)">Catatan Adab</button>
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('klasemen-adab', event)">Klasemen Adab</button>
@@ -14665,7 +14767,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
         
         <!-- Header -->
         <div class="bg-tosca-600 text-white pt-5 pb-3 px-5 shadow-sm relative">
-            <button type="button" class="rab-back-btn" onclick="switchMainView('png', event)">← PNG</button>
+            
             <h1 class="text-xl font-semibold text-center tracking-wide">Pengajuan RAB</h1>
             <p class="text-tosca-100 text-xs text-center mt-1">Sistem Rencana Anggaran Biaya</p>
         </div>
@@ -14944,7 +15046,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: CATATAN ADAB ==================== -->
 <div id="view-catatan-adab" class="spa-view">
 <div class="jurnal-nav-topbar">
-  <button type="button" class="jurnal-nav-back" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
+  
   <div class="jurnal-nav-pills">
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('adab', event)">Input Adab</button>
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('klasemen-adab', event)">Klasemen Adab</button>
@@ -14982,7 +15084,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: KLASEMEN ADAB ==================== -->
 <div id="view-klasemen-adab" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
+    
     <span style="font-weight:800;font-size:12.5px;white-space:nowrap;letter-spacing:0.3px;">KLASEMEN ADAB</span>
     <div class="jurnal-nav-pills">
       <button type="button" class="jurnal-nav-pill" style="padding:5px 8px;font-size:10.5px;" onclick="switchMainView('adab', event)">Input Adab</button>
@@ -15000,7 +15102,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <div id="view-tabungan" class="spa-view">
 <div class="tab-topbar" style="gap:8px;">
-  <button type="button" class="tab-back-btn" onclick="switchMainView('pengasuh', event)">← Pengasuh</button>
+  
   <span style="font-weight:700;font-size:13.5px;white-space:nowrap;">Tabungan Santri</span>
   <button type="button" onclick="tab_kirimWA()" style="background:#ffffff;color:#00695c;border:none;padding:5px 9px;border-radius:8px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.12);">
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/></svg>
@@ -15103,7 +15205,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: AKUN GURU ==================== -->
 <div id="view-akun-guru" class="spa-view">
-<button type="button" class="ag-back-btn print-hide" onclick="switchMainView('akun', event)">← Akun</button>
+
 <div  id="ag_bodyRoot" class="antialiased bg-[#036c6c] transition-colors duration-300 text-slate-800">
 <div id="ag_toast-container" class="fixed top-6 left-0 right-0 flex flex-col items-center z-[2000] pointer-events-none px-6 space-y-3"></div>
 
@@ -15506,7 +15608,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: AKUN WALI SANTRI ==================== -->
 <div id="view-akun-wali" class="spa-view">
-<button type="button" class="aws-back-btn" onclick="switchMainView('akun', event)">← Akun</button>
+
 <div  id="aws_bodyRoot" class="antialiased bg-[#036c6c] transition-colors duration-300">
 <div id="aws_toast-container" class="fixed top-6 left-0 right-0 flex flex-col items-center z-[2000] pointer-events-none px-6 space-y-3"></div>
 
@@ -15980,7 +16082,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     <div class="container">
         <a class="navbar-brand" href="#" style="font-size: 16px;"><i class="bi bi-file-earmark-bar-graph-fill me-2"></i>REKAP NILAI MAPEL KBM</a>
         <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-sm btn-outline-light" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+            
             <button type="button" id="btnRefreshData" class="btn btn-sm btn-outline-light" onclick="refreshData()" title="Refresh data nilai">
                 <i class="bi bi-arrow-clockwise"></i>
             </button>
@@ -16099,7 +16201,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW 21: CEK JURNAL KBM ==================== -->
 <div id="view-cek-jurnal" class="spa-view">
 <div class="jurnal-nav-topbar">
-  <button type="button" class="jurnal-nav-back" onclick="switchMainView('kbm', event)">← KBM</button>
+  
   <div class="jurnal-nav-pills">
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('input-jurnal', event)">Input Jurnal</button>
     <button type="button" class="jurnal-nav-pill" onclick="switchMainView('rekap-jurnal', event)">Rekap Jurnal</button>
@@ -16144,7 +16246,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: REKAP JURNAL KBM ==================== -->
 <div id="view-rekap-jurnal" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kbm', event)">← KBM</button>
+    
     <div class="jurnal-nav-pills">
       <button type="button" class="jurnal-nav-pill" onclick="switchMainView('input-jurnal', event)">Input Jurnal</button>
       <button type="button" class="jurnal-nav-pill" onclick="switchMainView('cek-jurnal', event)">Cek Jurnal</button>
@@ -16217,9 +16319,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: BEBAN TAHFIZH ==================== -->
 <div id="view-beban-tahfizh" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12px;white-space:nowrap;">CAPAIAN TAHFIZH SANTRI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12px;white-space:nowrap;;margin:0 auto;">CAPAIAN TAHFIZH SANTRI</span>
   </div>
   <div class="bt-wrap">
     <div class="bt-sub">SEMESTER 1 - TAHUN AJARAN : 2026/2027</div>
@@ -16304,9 +16405,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: BELUM SETORAN TAHFIZH ==================== -->
 <div id="view-belum-setoran" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">BELUM SETORAN TAHFIZH</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">BELUM SETORAN TAHFIZH</span>
   </div>
   <div class="blm-wrap">
     <div class="blm-info-card">
@@ -16332,9 +16432,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: CEK KEAKTIFAN TAHFIZH ==================== -->
 <div id="view-cek-keaktifan-tahfizh" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA KEAKTIFAN TAHFIZH</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA KEAKTIFAN TAHFIZH</span>
   </div>
   <div style="padding:0 8px;">
     <div class="thf-ringan-card">
@@ -16371,9 +16470,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: NILAI TAHFIZH TERBAIK ==================== -->
 <div id="view-tahfizh-terbaik" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">NILAI TAHFIZH TERBAIK</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">NILAI TAHFIZH TERBAIK</span>
   </div>
   <div style="padding:0 8px;">
     <div class="thf-ringan-card">
@@ -16408,9 +16506,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: REKAP ABSEN HALAQOH ==================== -->
 <div id="view-rekap-absen-halaqoh" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">REKAP ABSENSI HALAQOH</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">REKAP ABSENSI HALAQOH</span>
   </div>
   <div class="rah-wrap">
     <div class="rah-card">
@@ -16438,9 +16535,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: ABSENSI HALAQOH HARI INI ==================== -->
 <div id="view-absensi-halaqoh-hari-ini" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;">ABSENSI HALAQOH HARI INI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;;margin:0 auto;">ABSENSI HALAQOH HARI INI</span>
   </div>
   <div class="ahh-wrap">
     <div style="overflow-x:auto;">
@@ -16468,9 +16564,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: REKAP HADIR HALAQOH ==================== -->
 <div id="view-rekap-hadir-halaqoh" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;">SELALU HADIR HALAQOH</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;;margin:0 auto;">SELALU HADIR HALAQOH</span>
   </div>
   <div class="rhh-wrap">
     <table>
@@ -16491,9 +16586,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: TILAWAH RAMADHAN ==================== -->
 <div id="view-tilawah-ramadhan" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">MONITORING TILAWAH</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">MONITORING TILAWAH</span>
   </div>
   <div class="trm-card">
     <div class="trm-head">
@@ -16528,12 +16622,114 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 
+<!-- ==================== VIEW: ABSENSI KBM (INPUT) ==================== -->
+<div id="view-absensi-kbm" class="spa-view">
+  <div class="jurnal-nav-topbar" style="gap:6px;">
+    
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;">ABSEN KBM</span>
+    <button type="button" class="jurnal-nav-back" style="background:rgba(255,255,255,0.25);white-space:nowrap;" onclick="switchMainView('absensi-kbm-hari-ini', event)"><i class="fa-solid fa-clipboard-list"></i> Hasil Absensi Hari Ini</button>
+  </div>
+  <div class="akbmIn-wrap">
+    <div class="akbmIn-titlebar"><i class="fa-solid fa-user-check" style="margin-right:6px;"></i>ABSENSI KETIDAKHADIRAN KBM SANTRI</div>
+    <div class="akbmIn-card">
+      <div class="akbmIn-card-body">
+        <div class="akbmIn-row">
+          <input type="date" id="akbmIn_inputTanggal" class="akbmIn-input akbmIn-tgl">
+          <select id="akbmIn_filterKelas" class="akbmIn-input akbmIn-kls" onchange="window.akbmIn_updateJKOptions(); window.akbmIn_loadDaftarSantri();">
+            <option value="" disabled selected>KLS</option>
+            <option value="Kelas 7">7</option><option value="Kelas 8">8</option><option value="Kelas 9">9</option><option value="Kelas 10">10</option><option value="Kelas 11">11</option><option value="Kelas 12">12</option>
+          </select>
+          <select id="akbmIn_filterJK" class="akbmIn-input akbmIn-jk" onchange="window.akbmIn_loadDaftarSantri();">
+            <option value="" disabled selected>JK</option>
+            <option value="L">L</option>
+            <option value="P">P</option>
+          </select>
+        </div>
+        <div class="akbmIn-row">
+          <select id="akbmIn_headerMapel" class="akbmIn-input akbmIn-full">
+            <option value="" disabled selected>Memuat Mapel...</option>
+          </select>
+          <select id="akbmIn_headerGuru" class="akbmIn-input akbmIn-full">
+            <option value="" disabled selected>Memuat Guru...</option>
+          </select>
+          <button type="button" class="akbmIn-info-btn" onclick="window.akbmIn_showInfoAbsensi()" title="Info Kode">
+            <i class="fa-solid fa-circle-info"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="akbmIn-card">
+      <div class="akbmIn-tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:34px;">NO</th>
+              <th style="text-align:left;padding-left:6px;">NAMA SANTRI</th>
+              <th style="width:34px;">S1</th>
+              <th style="width:34px;">S2</th>
+              <th style="width:34px;">I1</th>
+              <th style="width:34px;">I2</th>
+              <th style="width:34px;">A</th>
+            </tr>
+          </thead>
+          <tbody id="akbmIn_tabelBody">
+            <tr><td colspan="7" style="padding:20px;color:#64748b;">Sinkronisasi data santri...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="akbmIn-save-wrap">
+        <button type="button" class="akbmIn-btn-save" onclick="window.akbmIn_mintaPasswordGuru()">SIMPAN KEHADIRAN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="akbmIn_modalInfo" onclick="if(event.target===this) window.akbmIn_tutupInfoAbsensi()">
+  <div id="akbmIn_modalInfoBox">
+    <div id="akbmIn_modalInfoHead">
+      <span><i class="fa-solid fa-circle-info" style="margin-right:6px;"></i>Info Kode Absensi</span>
+      <button type="button" onclick="window.akbmIn_tutupInfoAbsensi()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;">&times;</button>
+    </div>
+    <div id="akbmIn_modalInfoBody">
+      <table class="akbmIn-info-tbl">
+        <tr><td style="width:42px;"><span class="akbmIn-badge-kode">S1</span></td><td>Sakit, berobat di pondok</td></tr>
+        <tr><td><span class="akbmIn-badge-kode">S2</span></td><td>Sakit, berobat di rumah</td></tr>
+        <tr><td><span class="akbmIn-badge-kode">I1</span></td><td>Izin, masih berada di pondok</td></tr>
+        <tr><td><span class="akbmIn-badge-kode">I2</span></td><td>Izin, pulang ada keperluan</td></tr>
+        <tr><td><span class="akbmIn-badge-kode">A</span></td><td>Tanpa Keterangan / Bolos</td></tr>
+      </table>
+    </div>
+    <div id="akbmIn_modalInfoFoot">
+      <button type="button" id="akbmIn_modalInfoCloseBtn" onclick="window.akbmIn_tutupInfoAbsensi()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="akbmIn_modalAuth" onclick="if(event.target===this) window.akbmIn_tutupModalAuth()">
+  <div id="akbmIn_modalBox">
+    <div id="akbmIn_modalHead">
+      <span><i class="fa-solid fa-shield-halved" style="margin-right:6px;"></i>Verifikasi Guru</span>
+      <button type="button" onclick="window.akbmIn_tutupModalAuth()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;">&times;</button>
+    </div>
+    <div id="akbmIn_modalBody">
+      <p style="margin:0 0 4px;font-size:11.5px;color:#64748b;">Verifikasi Akun:</p>
+      <div id="akbmIn_displayNamaGuru" style="font-weight:800;font-size:13.5px;color:#0f172a;">Nama Guru</div>
+      <div id="akbmIn_passWrap">
+        <input type="password" id="akbmIn_inputPass" placeholder="Password Anda" autocomplete="off">
+        <i class="fa-solid fa-eye" id="akbmIn_toggleEye" onclick="window.akbmIn_togglePass()"></i>
+      </div>
+      <button type="button" id="akbmIn_btnAuthSubmit" onclick="window.akbmIn_checkAuth()">Verifikasi &amp; Simpan</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: ABSENSI KBM HARI INI ==================== -->
 <div id="view-absensi-kbm-hari-ini" class="spa-view">
-  <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ABSENSI KBM HARI INI</span>
-    <span style="width:68px;"></span>
+  <div class="jurnal-nav-topbar" style="gap:6px;">
+    
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ABSENSI KBM HARI INI</span>
+    <button type="button" class="jurnal-nav-back" style="background:rgba(255,255,255,0.25);white-space:nowrap;" onclick="switchMainView('absensi-kbm', event)"><i class="fa-solid fa-plus"></i> Input Absensi KBM</button>
   </div>
   <div class="akbm-wrap">
     <div class="akbm-header">
@@ -16558,9 +16754,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: RAPOR ABSENSI KBM ==================== -->
 <div id="view-rapor-absensi-kbm" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">RAPOR ABSENSI KBM</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">RAPOR ABSENSI KBM</span>
   </div>
   <div class="rak-wrap">
     <div class="rak-header">
@@ -16627,9 +16822,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: DATA LEMBAGA ==================== -->
 <div id="view-data-lembaga" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA LEMBAGA</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA LEMBAGA</span>
   </div>
   <div class="dl-header">
     <h1>PONDOK PESANTREN IBNUL JAUZY</h1>
@@ -16730,9 +16924,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: DATA ALUMNI ==================== -->
 <div id="view-data-alumni" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA ALUMNI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA ALUMNI</span>
   </div>
   <div class="da-card">
     <div class="da-header">
@@ -16775,9 +16968,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: BUKU PANDUAN ==================== -->
 <div id="view-buku-panduan" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">BUKU PANDUAN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">BUKU PANDUAN</span>
   </div>
   <div class="bp-header">
     <h1>BUKU PANDUAN AJAR IZY</h1>
@@ -16936,9 +17128,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: CEK BANK SOAL ==================== -->
 <div id="view-cek-bank-soal" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">REKAP BANK SOAL</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">REKAP BANK SOAL</span>
   </div>
   <div class="cbs-header">
     <h1>REKAP BANK SOAL</h1>
@@ -16963,9 +17154,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: KALENDER PENDIDIKAN ==================== -->
 <div id="view-kalender-pendidikan" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">KALENDER PENDIDIKAN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">KALENDER PENDIDIKAN</span>
   </div>
   <div class="kp-wrap">
     <div class="kp-topbar">
@@ -17022,9 +17212,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: JUMLAH INPUT NILAI ==================== -->
 <div id="view-jumlah-input-nilai" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">JUMLAH INPUT NILAI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">JUMLAH INPUT NILAI</span>
   </div>
   <div class="jin-wrap">
     <div class="jin-nav">
@@ -17056,9 +17245,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: CEK INPUT NILAI GURU MAPEL ==================== -->
 <div id="view-cek-input-nilai" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('sekolah', event)">← Sekolah</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">CEK INPUT NILAI GURU MAPEL</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">CEK INPUT NILAI GURU MAPEL</span>
   </div>
   <div class="cin-wrap">
     <div class="cin-navbar">
@@ -17115,9 +17303,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SYARAT PENDAFTARAN ==================== -->
 <div id="view-syarat-pendaftaran" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SYARAT PENDAFTARAN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">SYARAT PENDAFTARAN</span>
   </div>
   <div class="sp-wrap">
     <div class="sp-card">
@@ -17169,9 +17356,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: PERLENGKAPAN PUTRA ==================== -->
 <div id="view-perlengkapan-putra" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">PERLENGKAPAN PUTRA</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">PERLENGKAPAN PUTRA</span>
   </div>
   <div class="ppu-wrap">
     <div class="ppu-card">
@@ -17215,9 +17401,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: PERLENGKAPAN PUTRI ==================== -->
 <div id="view-perlengkapan-putri" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('daftar', event)">← Daftar</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">PERLENGKAPAN PUTRI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">PERLENGKAPAN PUTRI</span>
   </div>
   <div class="ppi-wrap">
     <div class="ppi-card">
@@ -17404,9 +17589,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: ASESMEN SANTRI BARU ==================== -->
 <div id="view-asesmen-santri-baru" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ASESMEN SANTRI BARU</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">ASESMEN SANTRI BARU</span>
   </div>
   <div class="asb-wrap">
     <div class="asb-card">
@@ -17434,9 +17618,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: ASESMEN WALI SANTRI ==================== -->
 <div id="view-asesmen-wali-santri" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ASESMEN WALI SANTRI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">ASESMEN WALI SANTRI</span>
   </div>
   <div class="aws-wrap">
     <div class="aws-head-card">
@@ -17460,9 +17643,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: HASIL SANTRI BARU ==================== -->
 <div id="view-hasil-santri-baru" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">HASIL SANTRI BARU</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">HASIL SANTRI BARU</span>
   </div>
   <div class="hsa-container">
     <div class="hsa-header">
@@ -17505,9 +17687,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: HASIL WALI SANTRI ==================== -->
 <div id="view-hasil-wali-santri" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">HASIL WALI SANTRI</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">HASIL WALI SANTRI</span>
   </div>
   <div class="hsa-container">
     <div class="hsa-header">
@@ -17550,9 +17731,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: PASSWORD ASESMEN ==================== -->
 <div id="view-password-asesmen" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('menu-asesmen', event)">← Asesmen</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">PASSWORD ASESMEN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">PASSWORD ASESMEN</span>
   </div>
   <div class="pa-wrap">
     <div class="pa-card">
@@ -17780,7 +17960,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SETTING PASSWORD SOAL DASAR (PER JENJANG) ==================== -->
 <div id="view-password-soal-dasar" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="sd_goBackOrigin(event)">← Kembali</button>
+    
     <span id="psd_topbarTitle" style="font-weight:800;font-size:12px;white-space:nowrap;">SETTING PASSWORD</span>
     <span style="width:68px;"></span>
   </div>
@@ -17824,9 +18004,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SOAL DASAR ISLAM (SMP & SMA) ==================== -->
 <div id="view-soal-dasar-islam" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="sd_goBackOrigin(event)">← Kembali</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DASAR AGAMA ISLAM</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DASAR AGAMA ISLAM</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -17848,9 +18027,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SOAL MATEMATIKA DASAR SMP ==================== -->
 <div id="view-soal-mtk-smp" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('soal-dasar-smp', event)">← Soal SMP</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">MATEMATIKA SMP</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">MATEMATIKA SMP</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -17872,9 +18050,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SOAL MATEMATIKA DASAR SMA ==================== -->
 <div id="view-soal-mtk-sma" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('soal-dasar-sma', event)">← Soal SMA</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">MATEMATIKA SMA</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">MATEMATIKA SMA</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -17896,9 +18073,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SOAL BAHASA ARAB SMA ==================== -->
 <div id="view-soal-arab-sma" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('soal-dasar-sma', event)">← Soal SMA</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">BAHASA ARAB SMA</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">BAHASA ARAB SMA</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -17920,7 +18096,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: HASIL SOAL DASAR (REUSABLE) ==================== -->
 <div id="view-hasil-soal-dasar" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="sd_goBackOrigin(event)">← Kembali</button>
+    
     <span id="hsd_title" style="font-weight:800;font-size:12px;white-space:nowrap;">HASIL SOAL DASAR</span>
     <span style="width:68px;"></span>
   </div>
@@ -17953,9 +18129,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: ABSENSI KST ==================== -->
 <div id="view-absensi-kst" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">ABSENSI KST</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">ABSENSI KST</span>
   </div>
   <div class="kstf-wrap">
     <div class="kstf-card">
@@ -17999,9 +18174,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SETORAN HARIAN ==================== -->
 <div id="view-input-setoran-harian" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN HARIAN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">SETORAN HARIAN</span>
   </div>
   <div class="kstf-wrap" style="max-width:540px;">
     <div class="kstf-card kstf-card-teal">
@@ -18132,9 +18306,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SETORAN TASMI' ==================== -->
 <div id="view-input-setoran-tasmi" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN TASMI'</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">SETORAN TASMI'</span>
   </div>
   <div class="kstf-wrap" style="max-width:580px;">
     <div class="kstf-card kstf-card-teal">
@@ -18186,9 +18359,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: TILAWAH RAMADHAN ==================== -->
 <div id="view-input-tilawah-ramadhan" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">TILAWAH RAMADHAN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">TILAWAH RAMADHAN</span>
   </div>
   <div class="kstf-wrap" style="max-width:540px;">
     <div class="kstf-card kstf-card-gold">
@@ -18228,9 +18400,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: NILAI UJIAN TAHFIZH ==================== -->
 <div id="view-nilai-ujian-tahfizh" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('kst', event)">← KST</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">NILAI UJIAN TAHFIZH</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">NILAI UJIAN TAHFIZH</span>
   </div>
   <div class="kstf-wrap" style="max-width:600px;">
     <div class="kstf-card kstf-card-teal">
@@ -18315,9 +18486,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: CEK UMUR ==================== -->
 <div id="view-cek-umur" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('eksplorer', event)">← Eksplorer</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">KALKULATOR UMUR</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">KALKULATOR UMUR</span>
   </div>
   <div class="cu-card">
     <div class="cu-inner">
@@ -18356,7 +18526,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: IDENTITAS SANTRI & GURU ==================== -->
 <div id="view-identitas" class="spa-view">
   <div class="id-topbar">
-    <button type="button" class="id-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    
     <div class="id-tab-group">
       <button type="button" id="id_btnSantri" class="id-tab-btn active" onclick="id_switchTab('santri')">Santri</button>
       <button type="button" id="id_btnGuru" class="id-tab-btn" onclick="id_switchTab('guru')">Guru</button>
@@ -18419,7 +18589,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: NILAI RATA-RATA AKADEMIK ==================== -->
 <div id="view-nilai-rata-akademik" class="spa-view">
   <div class="header">
-    <button type="button" class="nra-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    
     <h1>NILAI RATA" AKADEMIK SANTRI IZY</h1>
     <p>PONDOK PESANTREN IBNUL JAUZY - LANGKAT</p>
     <div class="badge-tp">SEMESTER GANJIL - TP. 2026/2027</div>
@@ -18448,7 +18618,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: JADWAL MAPEL ==================== -->
 <div id="view-mapel" class="spa-view">
   <div class="nav-container">
-    <button type="button" class="mp-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    
     <div class="mp-btn-group">
       <button type="button" class="nav-btn active" onclick="mp_switchTab('mp_putra', this)">PUTRA</button>
       <button type="button" class="nav-btn" onclick="mp_switchTab('mp_putri', this)">PUTRI</button>
@@ -18471,7 +18641,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: SETORAN HARIAN TAHFIZH ==================== -->
 <div id="view-setoran-harian" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
+    
     <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">SETORAN TAHFIZH</span>
     <button type="button" id="sh_btnExport" class="jurnal-nav-pill" style="padding:5px 10px;font-size:11px;">Excel</button>
   </div>
@@ -18531,9 +18701,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
 <!-- ==================== VIEW: TASMI' QUR'AN ==================== -->
 <div id="view-tasmi" class="spa-view">
   <div class="jurnal-nav-topbar">
-    <button type="button" class="jurnal-nav-back" onclick="switchMainView('tahfizh', event)">← Tahfizh</button>
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;">DATA TASMI' QUR'AN</span>
-    <span style="width:68px;"></span>
+    
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA TASMI' QUR'AN</span>
   </div>
   <div class="card">
     <div class="filters">
@@ -18589,7 +18758,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <div id="view-ranking-kelas" class="spa-view">
 <div class="header">
-    <button type="button" class="rk-back-btn" onclick="switchMainView('sekolah', event)">← Sekolah</button>
+    
     <h1>PERINGKAT KELAS SANTRI</h1>
     <p>PONDOK PESANTREN IBNUL JAUZY - LANGKAT</p>
     <div class="badge-tp">SEMESTER GANJIL - TP. 2026/2027</div>
@@ -20535,7 +20704,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -20637,6 +20806,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             initRekapHadirHalaqohView();
         } else if (viewName === 'tilawah-ramadhan') {
             initTilawahRamadhanView();
+        } else if (viewName === 'absensi-kbm') {
+            initAbsensiKbmView();
         } else if (viewName === 'absensi-kbm-hari-ini') {
             initAbsensiKbmHariIniView();
         } else if (viewName === 'rapor-absensi-kbm') {
@@ -28902,7 +29073,7 @@ Ustadz/ah, saya mau tanya tentang :
     let masterData = [];
     let filteredData = [];
     let currentPage = 1;
-    const rowsPerPage = 25;
+    const rowsPerPage = 16;
 
     const fixName = (name) => String(name ?? "")
         .toUpperCase()
@@ -43684,7 +43855,7 @@ async function initNilaiUjianTahfizhView() {
 <!-- ==================== VIEW: PENGEMBANGAN DIRI (PNG) ==================== -->
 <div id="view-pengembangan-diri" class="spa-view izymod-view">
   <div class="izymod-topbar">
-    <button type="button" class="izymod-back-btn" onclick="switchMainView('png', event)">← PNG</button>
+    
     <div class="izymod-title">PENGEMBANGAN DIRI<span class="izymod-subtitle">Pidato Arab, Indo, Ing &amp; IST</span></div>
     <button type="button" class="izymod-report-btn" onclick="window.izymodOpenReport('pd')"><i class="fa-solid fa-table-list"></i> Laporan</button>
   </div>
@@ -43752,7 +43923,7 @@ async function initNilaiUjianTahfizhView() {
 <!-- ==================== VIEW: LINTAS MINAT (PNG) ==================== -->
 <div id="view-lintas-minat" class="spa-view izymod-view">
   <div class="izymod-topbar">
-    <button type="button" class="izymod-back-btn" onclick="switchMainView('png', event)">← PNG</button>
+    
     <div class="izymod-title">LINTAS MINAT<span class="izymod-subtitle">Bahasa Arab Kelas 10 – 12</span></div>
     <button type="button" class="izymod-report-btn" onclick="window.izymodOpenReport('lm')"><i class="fa-solid fa-table-list"></i> Laporan</button>
   </div>
@@ -43826,7 +43997,7 @@ async function initNilaiUjianTahfizhView() {
 <!-- ==================== VIEW: NILAI LISAN SEMESTER (KBM) ==================== -->
 <div id="view-nilai-lisan" class="spa-view izymod-view">
   <div class="izymod-topbar">
-    <button type="button" class="izymod-back-btn" onclick="switchMainView('kbm', event)">← KBM</button>
+    
     <div class="izymod-title">NILAI LISAN SEMESTER<span class="izymod-subtitle">Bahasa Arab, Inggris &amp; Fiqih</span></div>
     <button type="button" class="izymod-report-btn" onclick="window.izymodOpenReport('nl')"><i class="fa-solid fa-table-list"></i> Laporan</button>
   </div>
@@ -44715,7 +44886,321 @@ window.izymodRenderReport = function() {
 </script>
 
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getDatabase, ref, push, get } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+let akbmInInitialized = false;
+window.initAbsensiKbmView = function() {
+  if (akbmInInitialized) return;
+  akbmInInitialized = true;
+
+  const firebaseConfigKBM = {
+    apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw",
+    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
+    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nilai-absensi-kbm-01",
+    appId: "1:180568073226:web:5be378e01d94c2ca07abf3"
+  };
+  const appKBM = initializeApp(firebaseConfigKBM, "absenKbmApp");
+  const dbKBM = getDatabase(appKBM);
+
+  const firebaseConfigBiodata = {
+    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
+    authDomain: "data-guru-santri.firebaseapp.com",
+    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "data-guru-santri",
+    storageBucket: "data-guru-santri.firebasestorage.app",
+    messagingSenderId: "35617025202",
+    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
+  };
+  const appBiodata = initializeApp(firebaseConfigBiodata, "absenKbmBiodataApp");
+  const dbBiodata = getDatabase(appBiodata);
+
+  window.akbmIn_globalSantri = [];
+  window.akbmIn_globalAuthGuru = [];
+
+  const toTitleCase = (str) => {
+    if (!str) return "";
+    let text = String(str).toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+    if (text.includes("Ja'Far")) text = text.replace("Ja'Far", "Ja'far");
+    if (text === "Ppkn") return "PPKn";
+    if (text === "Pkwu") return "PKWU";
+    if (text === "Ipa") return "IPA";
+    if (text === "Ilmu Faro`Idh") return "Ilmu Faro`idh";
+    return text;
+  };
+
+  const inputTgl = document.getElementById('akbmIn_inputTanggal');
+  if (inputTgl) inputTgl.value = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+
+  window.akbmIn_togglePass = function() {
+    const inp = document.getElementById('akbmIn_inputPass');
+    const icon = document.getElementById('akbmIn_toggleEye');
+    if (!inp || !icon) return;
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+      inp.type = 'password';
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+  };
+
+  window.akbmIn_tutupModalAuth = function() {
+    const m = document.getElementById('akbmIn_modalAuth');
+    if (m) m.classList.remove('open');
+  };
+
+  window.akbmIn_updateJKOptions = function() {
+    const klsRaw = document.getElementById('akbmIn_filterKelas').value;
+    const jkSelect = document.getElementById('akbmIn_filterJK');
+    const currentVal = jkSelect.value;
+    let targetKelas = 0;
+    if (klsRaw) targetKelas = parseInt(klsRaw.replace('Kelas ', ''));
+
+    let optionsHTML = `<option value="" disabled ${currentVal === "" ? "selected" : ""}>JK</option>
+                       <option value="L" ${currentVal === "L" ? "selected" : ""}>L</option>
+                       <option value="P" ${currentVal === "P" ? "selected" : ""}>P</option>`;
+    if (targetKelas >= 10 && targetKelas <= 12) {
+      optionsHTML += `<option value="Bergabung" ${currentVal === "Bergabung" ? "selected" : ""}>Bergabung</option>`;
+    } else if (currentVal === "Bergabung") {
+      optionsHTML = `<option value="" disabled selected>JK</option>
+                     <option value="L">L</option>
+                     <option value="P">P</option>`;
+    }
+    jkSelect.innerHTML = optionsHTML;
+  };
+
+  const headerGuru = document.getElementById('akbmIn_headerGuru');
+  const headerMapel = document.getElementById('akbmIn_headerMapel');
+
+  get(ref(dbBiodata, "/")).then((snap) => {
+    const data = snap.val() || {};
+    let daftarSantri = [];
+    let daftarMapelMentah = [];
+    let daftarGuruAuth = [];
+
+    function scanDB(obj) {
+      if (typeof obj === 'object' && obj !== null) {
+        if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri') && obj.namaSantri) {
+          let namaAsli = String(obj.namaSantri).trim();
+          let namaFormat = toTitleCase(namaAsli);
+          let kelas = obj.sekarangKelas ? String(obj.sekarangKelas).trim() : "";
+          let gender = obj.kelamin ? String(obj.kelamin).trim() : "";
+          if (namaAsli.toLowerCase() === "h. nauli ara" || namaFormat === "H. Nauli Ara") {
+            kelas = "11";
+          }
+          daftarSantri.push({ nama: namaFormat, kelas, gender });
+        }
+        for (let key in obj) {
+          if (typeof obj[key] === 'object' && obj[key] !== null) scanDB(obj[key]);
+        }
+      }
+    }
+    scanDB(data);
+
+    if (data.mapel) {
+      for (let uid in data.mapel) {
+        if (data.mapel[uid] && data.mapel[uid].namaMapel) {
+          daftarMapelMentah.push(toTitleCase(String(data.mapel[uid].namaMapel).trim()));
+        }
+      }
+    }
+
+    if (data.password_staf) {
+      for (let key in data.password_staf) {
+        const s = data.password_staf[key];
+        if (s && s.namaAsli) {
+          daftarGuruAuth.push({ id: key, namaAsli: s.namaAsli, password: s.password });
+        }
+      }
+    }
+    window.akbmIn_globalAuthGuru = daftarGuruAuth;
+
+    headerGuru.innerHTML = '<option value="" disabled selected>Pilih Guru</option>';
+    daftarGuruAuth.sort((a, b) => a.namaAsli.localeCompare(b.namaAsli)).forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = g.namaAsli;
+      headerGuru.appendChild(opt);
+    });
+    if (daftarGuruAuth.length === 0) headerGuru.innerHTML = '<option value="" disabled selected>Data Kosong</option>';
+
+    const uniqueMapel = [...new Set(daftarMapelMentah)].sort((a, b) => a.localeCompare(b));
+    headerMapel.innerHTML = '<option value="" disabled selected>Pilih Mapel</option>';
+    uniqueMapel.forEach(m => headerMapel.appendChild(new Option(m, m)));
+    if (uniqueMapel.length === 0) headerMapel.innerHTML = '<option value="" disabled selected>Tidak ada mapel</option>';
+
+    const uniqueSantri = [];
+    const seen = new Set();
+    daftarSantri.forEach(s => {
+      if (!seen.has(s.nama)) {
+        seen.add(s.nama);
+        uniqueSantri.push(s);
+      }
+    });
+    uniqueSantri.sort((a, b) => a.nama.localeCompare(b.nama));
+    window.akbmIn_globalSantri = uniqueSantri;
+    window.akbmIn_loadDaftarSantri();
+  }).catch(err => {
+    console.error("Gagal memuat Biodata:", err);
+    headerGuru.innerHTML = '<option value="">Gagal memuat</option>';
+    headerMapel.innerHTML = '<option value="">Gagal memuat</option>';
+    document.getElementById('akbmIn_tabelBody').innerHTML = '<tr><td colspan="7" style="padding:18px;color:#dc2626;">Gagal sinkronisasi data santri</td></tr>';
+  });
+
+  window.akbmIn_loadDaftarSantri = function() {
+    const kls = document.getElementById('akbmIn_filterKelas').value;
+    const gen = document.getElementById('akbmIn_filterJK').value;
+    const tbody = document.getElementById('akbmIn_tabelBody');
+    if (!kls || !gen) {
+      tbody.innerHTML = '<tr><td colspan="7" style="padding:20px;color:#64748b;">Pilih KLS &amp; JK untuk memuat data</td></tr>';
+      return;
+    }
+    if (window.akbmIn_globalSantri.length === 0) return;
+
+    const targetKelas = parseInt(kls.replace('Kelas ', ''));
+    if (gen === 'Bergabung' && targetKelas < 10) {
+      tbody.innerHTML = '<tr><td colspan="7" style="padding:20px;color:#dc2626;font-weight:700;">Opsi &apos;Bergabung&apos; khusus untuk Kelas 10, 11, dan 12</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = '';
+    let i = 1;
+    window.akbmIn_globalSantri.forEach(s => {
+      const isMatchKls = s.kelas === String(targetKelas) || s.kelas.startsWith(String(targetKelas) + " ");
+      const genderLower = s.gender.toLowerCase();
+      let isMatchGen = false;
+      if (gen === 'L' && (genderLower.startsWith('l') || genderLower === 'putra')) isMatchGen = true;
+      if (gen === 'P' && (genderLower.startsWith('p') || genderLower === 'putri')) isMatchGen = true;
+      if (gen === 'Bergabung') isMatchGen = true;
+
+      if (isMatchKls && isMatchGen) {
+        const safeNama = s.nama.replace(/"/g, '&quot;');
+        tbody.innerHTML += `
+          <tr class="akbmIn-row-santri" data-nama="${safeNama}">
+            <td><span class="akbmIn-no">${i++}</span></td>
+            <td class="akbmIn-nama">${s.nama}</td>
+            <td><input type="checkbox" class="cb-s1" onclick="window.akbmIn_handleCheck(this)"></td>
+            <td><input type="checkbox" class="cb-s2" onclick="window.akbmIn_handleCheck(this)"></td>
+            <td><input type="checkbox" class="cb-i1" onclick="window.akbmIn_handleCheck(this)"></td>
+            <td><input type="checkbox" class="cb-i2" onclick="window.akbmIn_handleCheck(this)"></td>
+            <td><input type="checkbox" class="cb-a" onclick="window.akbmIn_handleCheck(this)"></td>
+          </tr>`;
+      }
+    });
+    if (i === 1) tbody.innerHTML = '<tr><td colspan="7" style="padding:20px;color:#64748b;">Tidak ada santri di kelas ini</td></tr>';
+  };
+
+  window.akbmIn_handleCheck = function(cb) {
+    cb.closest('tr').querySelectorAll('input[type="checkbox"]').forEach(item => {
+      if (item !== cb) item.checked = false;
+    });
+  };
+
+  window.akbmIn_mintaPasswordGuru = function() {
+    const tgl = document.getElementById('akbmIn_inputTanggal').value;
+    const mapel = document.getElementById('akbmIn_headerMapel').value;
+    const guruId = document.getElementById('akbmIn_headerGuru').value;
+    const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+
+    if (tgl > hariIni) {
+      if (window.Swal) Swal.fire('Gagal', 'Tidak boleh menyimpan tanggal masa depan.', 'error');
+      else alert('Tidak boleh menyimpan tanggal masa depan.');
+      return;
+    }
+    if (!mapel || !guruId) {
+      if (window.Swal) Swal.fire('Perhatian', 'Mapel & Guru harus dipilih terlebih dahulu!', 'warning');
+      else alert('Mapel & Guru harus dipilih terlebih dahulu!');
+      return;
+    }
+
+    let adaDataAbsen = false;
+    document.querySelectorAll('#akbmIn_tabelBody .akbmIn-row-santri').forEach(row => {
+      if (row.querySelectorAll('input[type="checkbox"]:checked').length > 0) adaDataAbsen = true;
+    });
+    if (!adaDataAbsen) {
+      if (window.Swal) Swal.fire('Info', 'Tidak ada santri yang diabsen', 'info');
+      else alert('Tidak ada santri yang diabsen');
+      return;
+    }
+
+    const guruData = window.akbmIn_globalAuthGuru.find(g => g.id === guruId);
+    document.getElementById('akbmIn_displayNamaGuru').innerText = guruData ? guruData.namaAsli : "";
+    const passInp = document.getElementById('akbmIn_inputPass');
+    passInp.value = '';
+    passInp.type = 'password';
+    const icon = document.getElementById('akbmIn_toggleEye');
+    if (icon) { icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); }
+    document.getElementById('akbmIn_modalAuth').classList.add('open');
+    setTimeout(() => passInp.focus(), 80);
+  };
+
+  window.akbmIn_checkAuth = function() {
+    const passInput = document.getElementById('akbmIn_inputPass').value;
+    const guruId = document.getElementById('akbmIn_headerGuru').value;
+    if (!passInput) { alert("Password tidak boleh kosong!"); return; }
+    const guruData = window.akbmIn_globalAuthGuru.find(g => g.id === guruId);
+    if (guruData && String(passInput) === String(guruData.password)) {
+      window.akbmIn_tutupModalAuth();
+      simpanAbsensiMasal(guruData.namaAsli);
+    } else {
+      alert("Password yang Anda masukkan salah!");
+    }
+  };
+
+  function simpanAbsensiMasal(namaGuruAsli) {
+    const tgl = document.getElementById('akbmIn_inputTanggal').value;
+    const mapel = document.getElementById('akbmIn_headerMapel').value;
+    const rows = document.querySelectorAll('#akbmIn_tabelBody .akbmIn-row-santri');
+    const dbRef = ref(dbKBM, `absensi_kbm/${tgl}/${mapel}`);
+
+    rows.forEach(row => {
+      const nama = row.getAttribute('data-nama');
+      const dataAb = {
+        s1: row.querySelector('.cb-s1').checked,
+        s2: row.querySelector('.cb-s2').checked,
+        i1: row.querySelector('.cb-i1').checked,
+        i2: row.querySelector('.cb-i2').checked,
+        a: row.querySelector('.cb-a').checked
+      };
+      if (Object.values(dataAb).some(v => v)) {
+        push(dbRef, {
+          ...dataAb,
+          nama,
+          guru: namaGuruAsli,
+          mapel,
+          timestamp: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+          ts: false
+        });
+        row.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+      }
+    });
+
+    if (window.Swal) Swal.fire('Syukron', 'Data kehadiran berhasil disimpan!', 'success');
+    else alert('Data kehadiran berhasil disimpan!');
+  }
+
+  window.akbmIn_showInfoAbsensi = function() {
+    const m = document.getElementById('akbmIn_modalInfo');
+    if (m) m.classList.add('open');
+  };
+  window.akbmIn_tutupInfoAbsensi = function() {
+    const m = document.getElementById('akbmIn_modalInfo');
+    if (m) m.classList.remove('open');
+  };
+};
+</script>
 <script>
+window.akbmIn_showInfoAbsensi = function() {
+  var m = document.getElementById('akbmIn_modalInfo');
+  if (m) m.classList.add('open');
+};
+window.akbmIn_tutupInfoAbsensi = function() {
+  var m = document.getElementById('akbmIn_modalInfo');
+  if (m) m.classList.remove('open');
+};
 /* === GLOBAL PULL-TO-REFRESH LOCK (SELURUH HALAMAN) === */
 (function initGlobalPullToRefreshLock() {
   if (window.__izyGlobalPtrLocked) return;
@@ -44737,6 +45222,13 @@ window.izymodRenderReport = function() {
     return null;
   }
 
+  function keepOnePxBuffer(el) {
+    if (!el) return;
+    if (el.scrollTop === 0 && el.scrollHeight > el.clientHeight + 2) {
+      el.scrollTop = 1;
+    }
+  }
+
   window.addEventListener('touchstart', function (e) {
     if (!e.touches || e.touches.length !== 1) {
       scrollEl = null;
@@ -44744,28 +45236,39 @@ window.izymodRenderReport = function() {
     }
     startY = e.touches[0].clientY;
     scrollEl = findScrollableY(e.target);
+    if (scrollEl) {
+      keepOnePxBuffer(scrollEl);
+    } else if ((window.scrollY || document.documentElement.scrollTop || 0) === 0 &&
+               document.documentElement.scrollHeight > window.innerHeight + 2) {
+      window.scrollTo(0, 1);
+    }
   }, { passive: true, capture: true });
 
   window.addEventListener('touchmove', function (e) {
     if (!e.touches || e.touches.length !== 1) return;
     const curY = e.touches[0].clientY;
     const deltaY = curY - startY;
-    // Hanya blokir tarikan ke bawah (deltaY > 0) saat sudah di posisi paling atas
     if (deltaY <= 0) return;
 
     if (scrollEl) {
-      if (scrollEl.scrollTop <= 0) {
+      if (scrollEl.scrollTop <= 1) {
         e.preventDefault();
         e.stopPropagation();
       }
     } else {
       const winTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      if (winTop <= 0) {
+      if (winTop <= 1) {
         e.preventDefault();
         e.stopPropagation();
       }
     }
   }, { passive: false, capture: true });
+
+  window.addEventListener('scroll', function () {
+    if ((window.scrollY || 0) === 0 && document.documentElement.scrollHeight > window.innerHeight + 2) {
+      window.scrollTo(0, 1);
+    }
+  }, { passive: true });
 })();
 </script>
 </body>
