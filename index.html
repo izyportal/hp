@@ -48371,17 +48371,16 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const jamTagih = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
     const lines = [];
-    lines.push('*TAGIHAN HUTANG & PINJAMAN SANTRI*');
+    lines.push('*TAGIHAN HUTANG & PINJAMAN*');
     lines.push('');
-    lines.push("Assalamu'alaikum warahmatullahi wabarakatuh,");
+    lines.push("_Assalamu'alaikum warahmatullahi wabarakatuh,_");
     lines.push('');
-    lines.push(`Yth. Wali dari ananda *${nama}*,`);
-    lines.push('Berikut kami sampaikan rincian hutang dan/atau pinjaman yang belum diselesaikan:');
+    lines.push(`Yth. Wali dari ananda *${nama}*. Berikut kami sampaikan rincian hutang dan/atau pinjaman yang belum diselesaikan:`);
 
     if (arrU.length) {
       let totalUang = 0;
       lines.push('');
-      lines.push('*Rincian Hutang Uang (Belum Dibayar):*');
+      lines.push('*Rincian Hutang (Belum Dibayar):*');
       arrU.forEach((x, idx) => {
         const jml = Number(x.jumlah || 0);
         totalUang += jml;
@@ -48393,7 +48392,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
     if (arrB.length) {
       lines.push('');
-      lines.push('*Rincian Pinjaman Barang (Belum Kembali):*');
+      lines.push('*Rincian Barang (Belum Kembali):*');
       arrB.forEach((x, idx) => {
         lines.push(`${idx + 1}. *${x.keterangan}* — Milik: ${x.pemilik}`);
       });
