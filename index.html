@@ -48366,14 +48366,15 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
     const now = new Date();
     const hari = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()];
-    const bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()];
+    const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][now.getMonth()];
     const tglTagih = `${hari}, ${now.getDate()} ${bln} ${now.getFullYear()}`;
-    const jamTagih = `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB`;
+    const jamTagih = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
     const lines = [];
     lines.push('*TAGIHAN HUTANG & PINJAMAN SANTRI*');
     lines.push('');
     lines.push("Assalamu'alaikum warahmatullahi wabarakatuh,");
+    lines.push('');
     lines.push(`Yth. Wali dari ananda *${nama}*,`);
     lines.push('Berikut kami sampaikan rincian hutang dan/atau pinjaman yang belum diselesaikan:');
 
@@ -48384,8 +48385,9 @@ window.akbmIn_tutupInfoAbsensi = function() {
       arrU.forEach((x, idx) => {
         const jml = Number(x.jumlah || 0);
         totalUang += jml;
-        lines.push(`${idx + 1}. Kepada: *${x.kepada}* — *${fmtRp(jml)}* (${fmtTgl(x.tanggal)})`);
+        lines.push(`${idx + 1}. Kepada: *${x.kepada}* — *${fmtRp(jml)}*`);
       });
+      lines.push('');
       lines.push(`*Total Hutang Uang: ${fmtRp(totalUang)}*`);
     }
 
@@ -48393,17 +48395,15 @@ window.akbmIn_tutupInfoAbsensi = function() {
       lines.push('');
       lines.push('*Rincian Pinjaman Barang (Belum Kembali):*');
       arrB.forEach((x, idx) => {
-        lines.push(`${idx + 1}. *${x.keterangan}* — Milik: ${x.pemilik} (${fmtTgl(x.tanggal)})`);
+        lines.push(`${idx + 1}. *${x.keterangan}* — Milik: ${x.pemilik}`);
       });
     }
 
     lines.push('');
-    lines.push('Mohon kerja samanya untuk segera melunasi/mengembalikan kepada yang bersangkutan. Jika sudah dilunasi/dikembalikan, mohon konfirmasi agar status dapat kami perbarui.');
-    lines.push("Jazakumullahu khairan.");
+    lines.push('Mohon bpk/ibu wali santri agar melunasinya. Terima kasih.');
     lines.push('');
-    lines.push(`_Tanggal Tagihan: ${tglTagih}_`);
-    lines.push(`_Waktu Tagihan: ${jamTagih}_`);
-    lines.push('_Dikirim dari Apk. IZY — PP. Ibnul Jauzy_');
+    lines.push('Dari Laporan Aplikasi IZY:');
+    lines.push(`${tglTagih} | ${jamTagih}`);
 
     const msg = encodeURIComponent(lines.join('\n'));
     const phone = _santriPhoneMap.get(namaLow) || '';
