@@ -9154,6 +9154,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
 .ht-daftar-nama { font-size: 14px; font-weight: 800; color: #0f172a; }
 .ht-daftar-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
 .ht-daftar-val { font-size: 13.5px; font-weight: 900; color: #dc2626; white-space: nowrap; }
+.ht-daftar-item.done { border-color: #bbf7d0; background: #f0fdf4; }
+.ht-daftar-item.done:active { background: #dcfce7; }
+.ht-daftar-item.done .ht-daftar-val { color: #15803d; }
+.ht-daftar-badge {
+  display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px;
+  border-radius: 999px; margin-top: 3px; background: #16a34a; color: #fff;
+}
 #view-hutang *, #view-hutang-input *, #view-hutang-laporan *, #ht_modalPass * { box-sizing: border-box; }
 .ht-topbar {
   position: sticky; top: 0; z-index: 40;
@@ -48029,53 +48036,86 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (!titleEl || !bodyEl) return;
 
     if (_daftarMode === 'uang') {
-      titleEl.textContent = 'Belum Bayar Hutang';
+      titleEl.textContent = 'Daftar Hutang Santri';
       const byName = {};
       Object.values(_uangMap).forEach(x => {
-        if (!x || x.lunas) return;
+        if (!x) return;
         const nama = String(x.berhutang || '').trim();
         if (!nama) return;
-        if (!byName[nama]) byName[nama] = { total: 0, count: 0 };
-        byName[nama].total += Number(x.jumlah || 0);
-        byName[nama].count += 1;
+        if (!byName[nama]) byName[nama] = { unpaid: 0, paid: 0, unpaidCnt: 0, totalCnt: 0 };
+        byName[nama].totalCnt += 1;
+        if (x.lunas) {
+          byName[nama].paid += Number(x.jumlah || 0);
+        } else {
+          byName[nama].unpaid += Number(x.jumlah || 0);
+          byName[nama].unpaidCnt += 1;
+        }
       });
-      const rows = Object.entries(byName).sort((a, b) => b[1].total - a[1].total);
+      const rows = Object.entries(byName).sort((a, b) => {
+        const aDone = a[1].unpaid <= 0 ? 1 : 0;
+        const bDone = b[1].unpaid <= 0 ? 1 : 0;
+        if (aDone !== bDone) return aDone - bDone;
+        if (!aDone) return b[1].unpaid - a[1].unpaid;
+        return a[0].localeCompare(b[0], 'id');
+      });
       if (!rows.length) {
-        bodyEl.innerHTML = '<div class="ht-empty">Alhamdulillah, tidak ada hutang uang yang belum dibayar.</div>';
+        bodyEl.innerHTML = '<div class="ht-empty">Belum ada data hutang uang.</div>';
       } else {
-        bodyEl.innerHTML = rows.map(([nama, info]) => `
-          <div class="ht-daftar-item" data-nama="${escHtml(nama)}" onclick="window.ht_pilihDariDaftar(this.getAttribute('data-nama'))">
-            <div>
-              <div class="ht-daftar-nama">${escHtml(nama)}</div>
-              <div class="ht-daftar-sub">${info.count} transaksi • Ketuk untuk lihat rincian</div>
+        bodyEl.innerHTML = rows.map(([nama, info]) => {
+          const isDone = info.unpaid <= 0;
+          const valText = isDone ? fmtRp(info.paid) : fmtRp(info.unpaid);
+          const subText = isDone
+            ? `${info.totalCnt} transaksi • Ketuk untuk lihat rincian`
+            : `${info.unpaidCnt} belum bayar • Ketuk untuk lihat rincian`;
+          const badge = isDone ? '<div class="ht-daftar-badge">✓ Lunas</div>' : '';
+          return `
+            <div class="ht-daftar-item ${isDone ? 'done' : ''}" data-nama="${escHtml(nama)}" data-done="${isDone ? '1' : '0'}" onclick="window.ht_pilihDariDaftar(this.getAttribute('data-nama'), this.getAttribute('data-done') === '1')">
+              <div>
+                <div class="ht-daftar-nama">${escHtml(nama)}</div>
+                <div class="ht-daftar-sub">${subText}</div>
+                ${badge}
+              </div>
+              <div class="ht-daftar-val">${valText}</div>
             </div>
-            <div class="ht-daftar-val">${fmtRp(info.total)}</div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
     } else {
-      titleEl.textContent = 'Barang Belum Kembali';
+      titleEl.textContent = 'Daftar Pinjaman Barang';
       const byName = {};
       Object.values(_barangMap).forEach(x => {
-        if (!x || x.dikembalikan) return;
+        if (!x) return;
         const nama = String(x.peminjam || '').trim();
         if (!nama) return;
-        if (!byName[nama]) byName[nama] = { items: [] };
-        byName[nama].items.push(String(x.keterangan || 'Barang'));
+        if (!byName[nama]) byName[nama] = { unpaidItems: [], allItems: [] };
+        const label = String(x.keterangan || 'Barang');
+        byName[nama].allItems.push(label);
+        if (!x.dikembalikan) byName[nama].unpaidItems.push(label);
       });
-      const rows = Object.entries(byName).sort((a, b) => a[0].localeCompare(b[0], 'id'));
+      const rows = Object.entries(byName).sort((a, b) => {
+        const aDone = a[1].unpaidItems.length === 0 ? 1 : 0;
+        const bDone = b[1].unpaidItems.length === 0 ? 1 : 0;
+        if (aDone !== bDone) return aDone - bDone;
+        return a[0].localeCompare(b[0], 'id');
+      });
       if (!rows.length) {
-        bodyEl.innerHTML = '<div class="ht-empty">Alhamdulillah, semua barang pinjaman sudah dikembalikan.</div>';
+        bodyEl.innerHTML = '<div class="ht-empty">Belum ada data pinjaman barang.</div>';
       } else {
-        bodyEl.innerHTML = rows.map(([nama, info]) => `
-          <div class="ht-daftar-item" data-nama="${escHtml(nama)}" onclick="window.ht_pilihDariDaftar(this.getAttribute('data-nama'))">
-            <div style="min-width:0;flex:1;">
-              <div class="ht-daftar-nama">${escHtml(nama)}</div>
-              <div class="ht-daftar-sub">${escHtml(info.items.join(', '))}</div>
+        bodyEl.innerHTML = rows.map(([nama, info]) => {
+          const isDone = info.unpaidItems.length === 0;
+          const shownItems = isDone ? info.allItems : info.unpaidItems;
+          const badge = isDone ? '<div class="ht-daftar-badge">✓ Sudah Kembali</div>' : '';
+          return `
+            <div class="ht-daftar-item ${isDone ? 'done' : ''}" data-nama="${escHtml(nama)}" data-done="${isDone ? '1' : '0'}" onclick="window.ht_pilihDariDaftar(this.getAttribute('data-nama'), this.getAttribute('data-done') === '1')">
+              <div style="min-width:0;flex:1;">
+                <div class="ht-daftar-nama">${escHtml(nama)}</div>
+                <div class="ht-daftar-sub">${escHtml(shownItems.join(', '))}</div>
+                ${badge}
+              </div>
+              <div class="ht-daftar-val">${shownItems.length} item</div>
             </div>
-            <div class="ht-daftar-val">${info.items.length} item</div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
     }
   };
@@ -48098,14 +48138,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (typeof switchMainView === 'function') switchMainView('hutang');
   };
 
-  window.ht_pilihDariDaftar = function(nama) {
+  window.ht_pilihDariDaftar = function(nama, isDone) {
     if (typeof switchMainView === 'function') switchMainView('hutang-laporan');
     setTimeout(() => {
       populateLaporanDropdown();
       const sel = document.getElementById('ht_lapNama');
       if (sel) {
         sel.value = nama;
-        window.ht_setFilter('belum');
+        window.ht_setFilter(isDone ? 'semua' : 'belum');
       }
     }, 80);
   };
