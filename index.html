@@ -9310,6 +9310,90 @@ body.full-page-view #view-monitoring-ujian .wrap {
   box-shadow: 0 4px 12px rgba(0,0,0,0.25); white-space: nowrap;
 }
 
+
+/* === VIEW: REKAP AMAL YAUMI (MOBILE DASHBOARD) === */
+#view-rekap-amal-yaumi {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+}
+#view-rekap-amal-yaumi * { box-sizing: border-box; }
+.ray-header {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; padding: 14px 12px; position: sticky; top: 0; z-index: 40;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+}
+.ray-head-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ray-title { font-size: 14.5px; font-weight: 800; letter-spacing: 0.2px; }
+.ray-sub { font-size: 11px; opacity: 0.88; margin-top: 2px; }
+.ray-refresh {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+  color: #fff; font-size: 11.5px; font-weight: 700; padding: 6px 10px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.ray-period {
+  width: 100%; margin-top: 10px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16);
+  color: #fff; font-size: 12.5px; font-weight: 700; outline: none;
+}
+.ray-period option { color: #0f172a; background: #fff; }
+.ray-wrap { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.ray-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.ray-kpi {
+  background: #fff; border: 1px solid #ccfbf1; border-radius: 14px;
+  padding: 12px 11px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.ray-kpi-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; }
+.ray-kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin: 4px 0 2px; line-height: 1.1; }
+.ray-kpi-val.green { color: #059669; }
+.ray-kpi-val.blue { color: #0284c7; }
+.ray-kpi-val.sm { font-size: 13.5px; color: #0f172a; }
+.ray-kpi-sub { font-size: 10.5px; color: #64748b; }
+.ray-card {
+  background: #fff; border: 1px solid #ccfbf1; border-radius: 14px;
+  padding: 13px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.ray-card-title { font-size: 12.5px; font-weight: 800; color: #0f766e; text-transform: uppercase; letter-spacing: 0.2px; }
+.ray-card-sub { font-size: 11px; color: #64748b; margin-top: 2px; margin-bottom: 10px; }
+.ray-donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ray-donut-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100%; }
+.ray-dbox { border-radius: 11px; padding: 10px; text-align: center; }
+.ray-dbox.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
+.ray-dbox.no { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+.ray-dbox-num { font-size: 20px; font-weight: 900; }
+.ray-dbox-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.ray-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+.ray-pill {
+  padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; white-space: nowrap;
+}
+.ray-pill.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+.ray-bar-row { margin-bottom: 10px; }
+.ray-bar-row:last-child { margin-bottom: 0; }
+.ray-bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+.ray-bar-bg { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; }
+.ray-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
+.ray-top-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; font-weight: 700; color: #334155;
+}
+.ray-top-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ray-top-badge { background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.ray-select {
+  width: 100%; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #99f6e4;
+  background: #fff; color: #0f172a; font-size: 14px; font-weight: 600; outline: none; margin-bottom: 12px;
+}
+.ray-ind-sum {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
+  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.ray-ind-val { font-size: 20px; font-weight: 900; }
+.ray-ind-lbl { font-size: 10.5px; color: #64748b; font-weight: 700; }
+.ray-loading { text-align: center; padding: 20px 10px; font-size: 13px; color: #64748b; }
+
 /* === VIEW: SALDO PONDOK === */
 #view-saldo-pondok {
   background: #f0fdfa; min-height: 100vh; padding-bottom: 86px;
@@ -13230,7 +13314,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
     </div>
 
     <!-- 8. Laporan Amal Yaumi Santri -->
-    <div class="menu-item" onclick="window.open('https://6a3bf3e3092806661567f6e1--keen-sfogliatella-c188b6.netlify.app/', '_blank')">
+    <div class="menu-item" onclick="switchMainView('rekap-amal-yaumi', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -17259,6 +17343,95 @@ body.full-page-view #view-monitoring-ujian .wrap {
   </div>
 </div>
 <div id="ht_toast" class="ht-toast"></div>
+
+<!-- ==================== VIEW: REKAP AMAL YAUMI ==================== -->
+<div id="view-rekap-amal-yaumi" class="spa-view">
+  <div class="ray-header">
+    <div class="ray-head-top">
+      <div>
+        <div class="ray-title">Rekap Amal Yaumi Santri</div>
+        <div id="ray_subLabel" class="ray-sub">Semua Data Masuk (Live)</div>
+      </div>
+      <button type="button" class="ray-refresh" onclick="window.ray_reload()">↻ Refresh</button>
+    </div>
+  </div>
+
+  <div class="ray-wrap">
+    <div id="ray_loading" class="ray-card ray-loading">Memuat data partisipasi &amp; nama santri...</div>
+
+    <!-- KPI 2x2 -->
+    <div id="ray_kpiWrap" class="ray-kpi-grid" style="display:none;">
+      <div class="ray-kpi">
+        <div class="ray-kpi-lbl">Total Santri</div>
+        <div id="ray_totalSantri" class="ray-kpi-val">0</div>
+        <div class="ray-kpi-sub">Terdaftar di database</div>
+      </div>
+      <div class="ray-kpi">
+        <div class="ray-kpi-lbl">Partisipasi Mengisi</div>
+        <div id="ray_partPct" class="ray-kpi-val green">0%</div>
+        <div id="ray_partSub" class="ray-kpi-sub">0 sudah / 0 belum</div>
+      </div>
+      <div class="ray-kpi">
+        <div class="ray-kpi-lbl">Rata-rata Pelaksanaan</div>
+        <div id="ray_avgPct" class="ray-kpi-val blue">0%</div>
+        <div id="ray_avgSub" class="ray-kpi-sub">0 laporan harian masuk</div>
+      </div>
+      <div class="ray-kpi">
+        <div class="ray-kpi-lbl">Amalan Tertinggi</div>
+        <div id="ray_bestName" class="ray-kpi-val sm">-</div>
+        <div id="ray_worstSub" class="ray-kpi-sub" style="color:#dc2626;">Terendah: -</div>
+      </div>
+    </div>
+
+    <!-- Proporsi Partisipasi -->
+    <div id="ray_donutCard" class="ray-card" style="display:none;">
+      <div class="ray-card-title">Proporsi Partisipasi Santri</div>
+      <div class="ray-card-sub">Perbandingan santri yang sudah &amp; belum mengisi jurnal</div>
+      <div class="ray-donut-wrap">
+        <svg id="ray_donutSvg" width="168" height="168" viewBox="0 0 168 168"></svg>
+        <div class="ray-donut-boxes">
+          <div class="ray-dbox ok">
+            <div id="ray_cntSudah" class="ray-dbox-num">0</div>
+            <div class="ray-dbox-lbl">Sudah Mengisi</div>
+          </div>
+          <div class="ray-dbox no">
+            <div id="ray_cntBelum" class="ray-dbox-num">0</div>
+            <div class="ray-dbox-lbl">Belum Mengisi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik Persentase 27 Amalan -->
+    <div id="ray_barsCard" class="ray-card" style="display:none;">
+      <div class="ray-card-title">Persentase Pelaksanaan Amalan</div>
+      <div class="ray-card-sub">Dari seluruh laporan yang masuk (Hijau ≥75%, Kuning 50–74%, Merah &lt;50%)</div>
+      <div class="ray-pills">
+        <button type="button" id="ray_pill_all" class="ray-pill active" onclick="window.ray_setCat('all')">Semua (27)</button>
+        <button type="button" id="ray_pill_wajib" class="ray-pill" onclick="window.ray_setCat('wajib')">Shalat Wajib</button>
+        <button type="button" id="ray_pill_sunnah" class="ray-pill" onclick="window.ray_setCat('sunnah')">Sunnah &amp; Dzikir</button>
+        <button type="button" id="ray_pill_adab" class="ray-pill" onclick="window.ray_setCat('adab')">Adab &amp; Aktivitas</button>
+      </div>
+      <div id="ray_barsList"></div>
+    </div>
+
+    <!-- 5 Amalan Capaian Tertinggi -->
+    <div id="ray_topCard" class="ray-card" style="display:none;">
+      <div class="ray-card-title">5 Amalan Capaian Tertinggi</div>
+      <div id="ray_topList" style="margin-top:6px;"></div>
+    </div>
+
+    <!-- Rincian Per Santri -->
+    <div id="ray_indCard" class="ray-card" style="display:none;">
+      <div class="ray-card-title">Rincian Per Santri</div>
+      <div class="ray-card-sub">Pilih nama santri untuk melihat kedisiplinan individu</div>
+      <select id="ray_santriSelect" class="ray-select" onchange="window.ray_renderIndividu()">
+        <option value="">-- Pilih Nama Santri --</option>
+      </select>
+      <div id="ray_indResult"></div>
+    </div>
+  </div>
+</div>
 
 <!-- ==================== VIEW: SALDO PONDOK ==================== -->
 <div id="view-saldo-pondok" class="spa-view">
@@ -21689,7 +21862,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -21887,6 +22060,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             if (window.initHutangLaporan) window.initHutangLaporan();
         } else if (viewName === 'hutang-daftar') {
             if (window.initHutangDaftar) window.initHutangDaftar();
+        } else if (viewName === 'rekap-amal-yaumi') {
+            if (window.initRekapAmalYaumi) window.initRekapAmalYaumi();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -48431,6 +48606,330 @@ window.akbmIn_tutupInfoAbsensi = function() {
     } finally {
       btn.disabled = false; btn.textContent = 'Konfirmasi';
     }
+  };
+})();
+</script>
+
+<script>
+(function() {
+  const AMALAN_META = [
+    { key: "qiyamullail", label: "Qiyamullail", cat: "sunnah" },
+    { key: "dua_rokaat_qobliyah_shubuh", label: "Qobliyah Shubuh", cat: "sunnah" },
+    { key: "shalat_shubuh_sendirian", label: "Shubuh Sendirian", cat: "wajib" },
+    { key: "shalat_shubuh_berjamaah", label: "Shubuh Berjama'ah", cat: "wajib" },
+    { key: "dzikir_pagi", label: "Dzikir Pagi", cat: "sunnah" },
+    { key: "shalat_dhuha", label: "Shalat Dhuha", cat: "sunnah" },
+    { key: "dua_rokaat_qobliyah_dzuhur", label: "Qobliyah Dzuhur", cat: "sunnah" },
+    { key: "shalat_dzuhur_sendirian", label: "Dzuhur Sendirian", cat: "wajib" },
+    { key: "shalat_dzuhur_berjamaah", label: "Dzuhur Berjama'ah", cat: "wajib" },
+    { key: "dua_rokaat_badiyah_dzuhur", label: "Ba'diyah Dzuhur", cat: "sunnah" },
+    { key: "shalat_ashar_sendirian", label: "Ashar Sendirian", cat: "wajib" },
+    { key: "shalat_ashar_berjamaah", label: "Ashar Berjama'ah", cat: "wajib" },
+    { key: "dzikir_sore", label: "Dzikir Sore", cat: "sunnah" },
+    { key: "olah_raga_sore", label: "Olahraga Sore", cat: "adab" },
+    { key: "shalat_maghrib_sendirian", label: "Maghrib Sendirian", cat: "wajib" },
+    { key: "shalat_maghrib_berjamaah", label: "Maghrib Berjama'ah", cat: "wajib" },
+    { key: "dua_rokaat_badiyah_maghrib", label: "Ba'diyah Maghrib", cat: "sunnah" },
+    { key: "shalat_isya_sendirian", label: "Isya Sendirian", cat: "wajib" },
+    { key: "shalat_isya_berjamaah", label: "Isya Berjama'ah", cat: "wajib" },
+    { key: "dua_rokaat_badiyah_isya", label: "Ba'diyah Isya", cat: "sunnah" },
+    { key: "olah_raga_pagi", label: "Olahraga Pagi", cat: "adab" },
+    { key: "membantu_orang_tua", label: "Membantu Orang Tua", cat: "adab" },
+    { key: "membaca_buku", label: "Membaca Buku", cat: "adab" },
+    { key: "main_hp", label: "Main HP", cat: "adab" },
+    { key: "silaturahmi", label: "Silaturahmi", cat: "adab" },
+    { key: "tilawah_al_quran", label: "Tilawah Al-Qur'an", cat: "adab" },
+    { key: "murojaah_hafalan", label: "Murojaah Hafalan", cat: "adab" }
+  ];
+
+  let _loaded = false;
+  let _santriList = [];
+  let _allAmalan = {};
+  let _amalanNormMap = new Map();
+  let _activeCat = 'all';
+  let _globalStats = [];
+
+  function normKey(s) {
+    return String(s || '').trim().toLowerCase().replace(/[\.#\$\[\]]/g, '-').replace(/\s+/g, ' ');
+  }
+  function toTitle(s) {
+    const str = String(s || '').trim().replace(/\s+/g, ' ');
+    if (!str) return '';
+    return str === str.toUpperCase() ? str.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : str;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function barColor(pct) {
+    return pct >= 75 ? '#10b981' : (pct >= 50 ? '#f59e0b' : '#ef4444');
+  }
+  function getPeriodRange() {
+    const val = (document.getElementById('ray_period') || {}).value || 'all';
+    if (val === 'all') return null;
+    const parts = val.split('_');
+    if (parts.length !== 2) return null;
+    const s = new Date(parts[0]);
+    const e = new Date(parts[1]);
+    const days = Math.round((e - s) / 86400000) + 1;
+    return { start: s, end: e, days: days > 0 ? days : 1 };
+  }
+  function inRange(tglStr, range) {
+    if (!range) return true;
+    const d = new Date(tglStr);
+    if (isNaN(d.getTime())) return false;
+    return d >= range.start && d <= range.end;
+  }
+
+  async function fetchAllData() {
+    const loadEl = document.getElementById('ray_loading');
+    if (loadEl) { loadEl.style.display = 'block'; loadEl.textContent = 'Memuat data partisipasi & nama santri...'; }
+    const bdb = window.dbBiodata;
+    const cdb = window.dbChat;
+    if (!bdb || !cdb) {
+      if (loadEl) loadEl.textContent = 'Database belum siap. Silakan tekan Refresh.';
+      return;
+    }
+    try {
+      const [idSnap, psSnap, amSnap] = await Promise.all([
+        bdb.ref('identitas_santri').once('value'),
+        bdb.ref('password_santri').once('value'),
+        cdb.ref('amalan_santri').once('value')
+      ]);
+
+      const santriMap = new Map();
+      if (psSnap.exists()) {
+        Object.values(psSnap.val()).forEach(v => {
+          const n = String((v && v.namaAsli) || '').trim().replace(/\s+/g, ' ');
+          if (n) santriMap.set(n.toLowerCase(), n);
+        });
+      }
+      if (idSnap.exists()) {
+        Object.values(idSnap.val()).forEach(v => {
+          if (!v) return;
+          const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+          const n = toTitle(raw);
+          if (n && !santriMap.has(n.toLowerCase())) santriMap.set(n.toLowerCase(), n);
+        });
+      }
+      _santriList = Array.from(santriMap.values()).sort((a, b) => a.localeCompare(b, 'id'));
+
+      _allAmalan = amSnap.exists() ? amSnap.val() : {};
+      _amalanNormMap = new Map();
+      Object.entries(_allAmalan).forEach(([k, val]) => {
+        _amalanNormMap.set(normKey(k), val);
+      });
+
+      const sel = document.getElementById('ray_santriSelect');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>' +
+          _santriList.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+        if (prev && _santriList.includes(prev)) sel.value = prev;
+      }
+
+      _loaded = true;
+      if (loadEl) loadEl.style.display = 'none';
+      ['ray_kpiWrap','ray_donutCard','ray_barsCard','ray_topCard','ray_indCard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = id === 'ray_kpiWrap' ? 'grid' : 'block';
+      });
+      renderDashboard();
+    } catch (err) {
+      console.error('Rekap Amal Yaumi error:', err);
+      if (loadEl) loadEl.textContent = 'Gagal memuat data. Periksa koneksi lalu tekan Refresh.';
+    }
+  }
+
+  function renderDonut(sudah, belum) {
+    const svg = document.getElementById('ray_donutSvg');
+    if (!svg) return;
+    const total = Math.max(1, sudah + belum);
+    const r = 64, c = 2 * Math.PI * r;
+    const lenOk = (sudah / total) * c;
+    const lenNo = c - lenOk;
+    const pct = Math.round((sudah / total) * 100);
+    svg.innerHTML = `
+      <circle cx="84" cy="84" r="${r}" fill="none" stroke="#e11d48" stroke-width="24"/>
+      <circle cx="84" cy="84" r="${r}" fill="none" stroke="#10b981" stroke-width="24"
+        stroke-dasharray="${lenOk} ${lenNo}" transform="rotate(-90 84 84)"/>
+      <text x="84" y="80" text-anchor="middle" font-size="24" font-weight="900" fill="#0f172a">${pct}%</text>
+      <text x="84" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${sudah}/${sudah+belum}</text>
+    `;
+  }
+
+  function renderDashboard() {
+    const range = getPeriodRange();
+    const selPeriod = document.getElementById('ray_period');
+    const subLabel = document.getElementById('ray_subLabel');
+    if (selPeriod && subLabel) {
+      subLabel.textContent = selPeriod.options[selPeriod.selectedIndex].text;
+    }
+
+    const totalSantri = _santriList.length;
+    let sudahMengisi = 0;
+    let totalLaporanHarian = 0;
+    const amalanCounts = {};
+    AMALAN_META.forEach(a => amalanCounts[a.key] = 0);
+
+    _santriList.forEach(nama => {
+      const rec = _amalanNormMap.get(normKey(nama));
+      if (!rec || typeof rec !== 'object') return;
+      const validDates = Object.keys(rec).filter(tgl => inRange(tgl, range));
+      if (validDates.length > 0) {
+        sudahMengisi++;
+        totalLaporanHarian += validDates.length;
+        validDates.forEach(tgl => {
+          const dayObj = rec[tgl];
+          if (!dayObj || typeof dayObj !== 'object') return;
+          AMALAN_META.forEach(a => {
+            if (Number(dayObj[a.key]) === 1) amalanCounts[a.key]++;
+          });
+        });
+      }
+    });
+
+    const belumMengisi = Math.max(0, totalSantri - sudahMengisi);
+    const partPct = totalSantri > 0 ? Math.round((sudahMengisi / totalSantri) * 100) : 0;
+
+    _globalStats = AMALAN_META.map(a => {
+      const pct = totalLaporanHarian > 0 ? Math.round((amalanCounts[a.key] / totalLaporanHarian) * 100) : 0;
+      return { key: a.key, label: a.label, cat: a.cat, pct, count: amalanCounts[a.key] };
+    });
+
+    const avgPct = _globalStats.length
+      ? (_globalStats.reduce((s, x) => s + x.pct, 0) / _globalStats.length).toFixed(1)
+      : '0.0';
+
+    const sorted = [..._globalStats].sort((a, b) => b.pct - a.pct);
+    const best = sorted[0] || { label: '-', pct: 0 };
+    const worst = sorted[sorted.length - 1] || { label: '-', pct: 0 };
+
+    document.getElementById('ray_totalSantri').textContent = totalSantri;
+    document.getElementById('ray_partPct').textContent = partPct + '%';
+    document.getElementById('ray_partSub').textContent = `${sudahMengisi} sudah / ${belumMengisi} belum`;
+    document.getElementById('ray_avgPct').textContent = avgPct + '%';
+    document.getElementById('ray_avgSub').textContent = `${totalLaporanHarian} laporan harian masuk`;
+    document.getElementById('ray_bestName').textContent = `${best.label} (${best.pct}%)`;
+    document.getElementById('ray_worstSub').textContent = `Terendah: ${worst.label} (${worst.pct}%)`;
+    document.getElementById('ray_cntSudah').textContent = sudahMengisi;
+    document.getElementById('ray_cntBelum').textContent = belumMengisi;
+
+    renderDonut(sudahMengisi, belumMengisi);
+    renderBars();
+
+    const topEl = document.getElementById('ray_topList');
+    if (topEl) {
+      topEl.innerHTML = sorted.slice(0, 5).map(item => `
+        <div class="ray-top-row">
+          <span>${escHtml(item.label)}</span>
+          <span class="ray-top-badge">${item.pct}%</span>
+        </div>
+      `).join('');
+    }
+    window.ray_renderIndividu();
+  }
+
+  function renderBars() {
+    const listEl = document.getElementById('ray_barsList');
+    if (!listEl) return;
+    const filtered = _activeCat === 'all' ? _globalStats : _globalStats.filter(x => x.cat === _activeCat);
+    listEl.innerHTML = filtered.map(item => `
+      <div class="ray-bar-row">
+        <div class="ray-bar-meta">
+          <span>${escHtml(item.label)}</span>
+          <span style="color:${barColor(item.pct)};">${item.pct}%</span>
+        </div>
+        <div class="ray-bar-bg">
+          <div class="ray-bar-fill" style="width:${item.pct}%;background:${barColor(item.pct)};"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.ray_setCat = function(cat) {
+    _activeCat = cat;
+    ['all','wajib','sunnah','adab'].forEach(c => {
+      const btn = document.getElementById('ray_pill_' + c);
+      if (btn) btn.classList.toggle('active', c === cat);
+    });
+    renderBars();
+  };
+
+  window.ray_changePeriod = function() {
+    if (_loaded) renderDashboard();
+  };
+
+  window.ray_reload = function() {
+    _loaded = false;
+    fetchAllData();
+  };
+
+  window.ray_renderIndividu = function() {
+    const nama = ((document.getElementById('ray_santriSelect') || {}).value || '').trim();
+    const out = document.getElementById('ray_indResult');
+    if (!out) return;
+    if (!nama) { out.innerHTML = ''; return; }
+
+    const range = getPeriodRange();
+    const rec = _amalanNormMap.get(normKey(nama));
+    let totalHariMengisi = 0;
+    const counts = {};
+    if (rec && typeof rec === 'object') {
+      Object.keys(rec).forEach(tgl => {
+        if (!inRange(tgl, range)) return;
+        totalHariMengisi++;
+        const dayObj = rec[tgl];
+        if (dayObj && typeof dayObj === 'object') {
+          Object.keys(dayObj).forEach(k => {
+            if (Number(dayObj[k]) === 1) counts[k] = (counts[k] || 0) + 1;
+          });
+        }
+      });
+    }
+
+    const totalHari = range ? range.days : Math.max(1, totalHariMengisi);
+    const tidakMengisi = range ? Math.max(0, range.days - totalHariMengisi) : 0;
+    const pctIsi = range ? Math.round((totalHariMengisi / range.days) * 100) : (totalHariMengisi > 0 ? 100 : 0);
+
+    let html = `
+      <div class="ray-ind-sum">
+        <div>
+          <div class="ray-ind-val" style="color:#475569;">${range ? range.days : totalHariMengisi}</div>
+          <div class="ray-ind-lbl">${range ? 'Total Hari' : 'Hari Masuk'}</div>
+        </div>
+        <div>
+          <div class="ray-ind-val" style="color:#059669;">${totalHariMengisi}</div>
+          <div class="ray-ind-lbl">Mengisi (${pctIsi}%)</div>
+        </div>
+        <div>
+          <div class="ray-ind-val" style="color:#dc2626;">${tidakMengisi}</div>
+          <div class="ray-ind-lbl">Tidak Mengisi</div>
+        </div>
+      </div>
+    `;
+    if (totalHariMengisi === 0) {
+      html += '<div style="text-align:center;color:#dc2626;font-weight:700;font-size:13px;padding:10px 0;">Data amalan kosong (santri belum mengisi jurnal pada periode ini).</div>';
+    } else {
+      AMALAN_META.forEach(a => {
+        const pct = Math.round(((counts[a.key] || 0) / totalHari) * 100);
+        html += `
+          <div class="ray-bar-row">
+            <div class="ray-bar-meta">
+              <span>${escHtml(a.label)}</span>
+              <span style="color:${barColor(pct)};">${pct}%</span>
+            </div>
+            <div class="ray-bar-bg">
+              <div class="ray-bar-fill" style="width:${pct}%;background:${barColor(pct)};"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+    out.innerHTML = html;
+  };
+
+  window.initRekapAmalYaumi = function() {
+    if (!_loaded) fetchAllData();
   };
 })();
 </script>
