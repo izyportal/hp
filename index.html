@@ -39091,6 +39091,24 @@ function initAmalYaumiView() {
             const pwd = document.getElementById('loginPassword').value;
 
             if (userData[nama] && userData[nama] === pwd) {
+                // Cek otomatis apakah sudah mengisi Amal Yaumi hari ini
+                try {
+                    const _nowChk = new Date();
+                    const _tglChk = `${_nowChk.getFullYear()}-${String(_nowChk.getMonth() + 1).padStart(2, '0')}-${String(_nowChk.getDate()).padStart(2, '0')}`;
+                    const _safeChk = nama.replace(/[\.\#\$\[\]]/g, "-");
+                    const _chkRes = await fetch(`${AMAL_DB_URL}/amalan_santri/${encodeURIComponent(_safeChk)}/${_tglChk}.json`);
+                    if (_chkRes.ok) {
+                        const _chkData = await _chkRes.json();
+                        if (_chkData && typeof _chkData === 'object') {
+                            showToast("Anda Sudah Mengisi Amal Yaumi");
+                            alert("Anda Sudah Mengisi Amal Yaumi");
+                            return;
+                        }
+                    }
+                } catch (_errChk) {
+                    console.warn("Cek duplikat Amal Yaumi gagal:", _errChk);
+                }
+
                 if (totalIdentitasDitemukan === 0) {
                     await identitasPromise;
                 }
@@ -39212,11 +39230,22 @@ function initAmalYaumiView() {
             const safeCleanName = currentSantriName.replace(/[\.\#\$\[\]]/g, "-");
             const pushUrl = `${AMAL_DB_URL}/amalan_santri/${encodeURIComponent(safeCleanName)}/${tanggalValue}.json`;
 
-            fetch(pushUrl, {
+            fetch(pushUrl)
+                .then((res) => res.ok ? res.json() : null)
+                .then((existing) => {
+                    if (existing && typeof existing === 'object') {
+                        showToast("Anda Sudah Mengisi Amal Yaumi");
+                        alert("Anda Sudah Mengisi Amal Yaumi");
+                        saveBtn.style.display = 'block';
+                        loadingText.style.display = 'none';
+                        return Promise.reject({ __alreadyFilled: true });
+                    }
+                    return fetch(pushUrl, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(dataAmalan)
-            })
+                    });
+                })
                 .then((res) => {
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     return res.json();
@@ -39235,6 +39264,7 @@ function initAmalYaumiView() {
                     }, 3000);
                 })
                 .catch((error) => {
+                    if (error && error.__alreadyFilled) return;
                     showToast("Gagal mengirim data. Error: " + error.message);
                     saveBtn.style.display = 'block';
                     loadingText.style.display = 'none';
