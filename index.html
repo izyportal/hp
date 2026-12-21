@@ -10,6 +10,281 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="IZY Portal">
     <link rel="manifest" href="./manifest.json">
+<script>
+(function () {
+  const WORKER_URL = "https://proxy-biodata-jurnal.nurwalad88.workers.dev/";
+  const PROXY_ORIGIN = "https://__izy_proxy__/";
+  const origFetch = window.fetch.bind(window);
+
+  function normPath(p) {
+    return String(p || "").replace(/^\/+|\/+$/g, "");
+  }
+
+  function joinPath(a, b) {
+    const p1 = normPath(a), p2 = normPath(b);
+    if (!p1) return p2;
+    if (!p2) return p1;
+    return p1 + "/" + p2;
+  }
+
+  function lastKey(p) {
+    const np = normPath(p);
+    if (!np) return null;
+    const parts = np.split("/");
+    return parts[parts.length - 1];
+  }
+
+  function extractAlias(urlOrDb) {
+    const s = String(urlOrDb || "");
+    const m = s.match(/^https:\/\/__izy_proxy__\/([a-z0-9_]+)\/?/i);
+    if (m) return m[1];
+    return s || "biodata";
+  }
+
+  async function callWorker(dbAlias, action, path, data, query, signal) {
+    const payload = { db: dbAlias, action, path: normPath(path) };
+    if (data !== undefined) payload.data = data;
+    if (query && Object.keys(query).length) payload.query = query;
+
+    const res = await origFetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.status === "gagal") {
+      throw new Error(json.pesan || ("Worker HTTP " + res.status));
+    }
+    return json;
+  }
+
+  function makeSnapshot(val, key) {
+    const safeVal = (val === undefined) ? null : val;
+    return {
+      key: key || null,
+      exists() { return safeVal !== null && safeVal !== undefined; },
+      val() { return safeVal; },
+      forEach(cb) {
+        if (safeVal && typeof safeVal === "object") {
+          for (const k of Object.keys(safeVal)) {
+            if (cb(makeSnapshot(safeVal[k], k)) === true) return true;
+          }
+        }
+        return false;
+      }
+    };
+  }
+
+  function makeRef(db, path) {
+    const r = {
+      _db: db,
+      _path: normPath(path),
+      key: lastKey(path),
+      child(sub) { return makeRef(db, joinPath(path, sub)); },
+      async get() { return getFn(r); },
+      async once(evt) { return getFn(r); },
+      async set(val) { return setFn(r, val); },
+      async update(val) { return updateFn(r, val); },
+      async remove() { return removeFn(r); },
+      push(val) { return pushFn(r, val); },
+      orderByChild(k) { return makeQuery(r, { orderBy: k }); },
+      equalTo(v) { return makeQuery(r, { equalTo: v }); },
+      limitToLast(n) { return makeQuery(r, { limitToLast: n }); },
+      on(evt, cb, errCb) {
+        let stopped = false;
+        const run = async () => {
+          if (stopped) return;
+          try {
+            const snap = await getFn(r);
+            if (!stopped && typeof cb === "function") cb(snap);
+          } catch (e) {
+            if (!stopped && typeof errCb === "function") errCb(e);
+          }
+        };
+        run();
+        const tid = setInterval(() => {
+          if (stopped) return;
+          if (document.hidden) return;
+          run();
+        }, 30000);
+        r._unsub = () => { stopped = true; clearInterval(tid); };
+        return cb;
+      },
+      off() {
+        if (r._unsub) { r._unsub(); r._unsub = null; }
+      }
+    };
+    return r;
+  }
+
+  function makeQuery(baseRef, query) {
+    const q = {
+      _db: baseRef._db,
+      _path: baseRef._path,
+      _query: Object.assign({}, baseRef._query || {}, query || {}),
+      orderByChild(k) { return makeQuery(q, { orderBy: k }); },
+      equalTo(v) { return makeQuery(q, { equalTo: v }); },
+      limitToLast(n) { return makeQuery(q, { limitToLast: n }); },
+      async once() {
+        const res = await callWorker(q._db._alias, "get", q._path, undefined, q._query);
+        return makeSnapshot(res.data, lastKey(q._path));
+      },
+      on(evt, cb, errCb) {
+        q.once().then(cb).catch(e => { if (errCb) errCb(e); });
+        return cb;
+      },
+      off() {}
+    };
+    return q;
+  }
+
+  function initializeAppFn(cfg, name) {
+    const appName = name || "[DEFAULT]";
+    const alias = extractAlias((cfg && (cfg.proxyDb || cfg.databaseURL)) || "biodata");
+    const app = { name: appName, options: { proxyDb: alias }, _alias: alias, database() { return getDatabaseFn(app); } };
+    if (!apps.find(a => a.name === appName)) apps.push(app);
+    return app;
+  }
+
+  function getDatabaseFn(app) {
+    const targetApp = app || apps[0] || { _alias: "biodata" };
+    return {
+      _alias: targetApp._alias || extractAlias(targetApp.options && targetApp.options.databaseURL),
+      ref(p) { return makeRef(this, p || ""); }
+    };
+  }
+
+  function refFn(db, path) {
+    return makeRef(db, path || "");
+  }
+
+  function childFn(parentRef, sub) {
+    return makeRef(parentRef._db, joinPath(parentRef._path, sub));
+  }
+
+  async function getFn(refObj) {
+    const res = await callWorker(refObj._db._alias, "get", refObj._path, undefined, refObj._query);
+    return makeSnapshot(res.data, lastKey(refObj._path));
+  }
+
+  async function setFn(refObj, val) {
+    await callWorker(refObj._db._alias, "set", refObj._path, val);
+  }
+
+  async function updateFn(refObj, val) {
+    await callWorker(refObj._db._alias, "update", refObj._path, val);
+  }
+
+  async function removeFn(refObj) {
+    await callWorker(refObj._db._alias, "remove", refObj._path);
+  }
+
+  function pushFn(refObj, val) {
+    const prom = callWorker(refObj._db._alias, "push", refObj._path, val === undefined ? {} : val)
+      .then(res => {
+        const newKey = res.name || ("p_" + Date.now());
+        const childRef = makeRef(refObj._db, joinPath(refObj._path, newKey));
+        childRef.key = newKey;
+        return childRef;
+      });
+    // Minimal thenable ref compatibility
+    prom.key = null;
+    prom.then(r => { prom.key = r.key; });
+    return prom;
+  }
+
+  // Intercept direct fetch() to https://__izy_proxy__/<alias>/<path>.json
+  window.fetch = function (input, init) {
+    const rawUrl = (typeof input === "string") ? input : (input && input.url) || "";
+    if (!rawUrl.startsWith(PROXY_ORIGIN)) {
+      return origFetch(input, init);
+    }
+    try {
+      const u = new URL(rawUrl);
+      const parts = u.pathname.replace(/^\/+/, "").split("/");
+      const alias = parts.shift() || "biodata";
+      let fbPath = parts.join("/");
+      fbPath = fbPath.replace(/\.json$/i, "");
+      try { fbPath = decodeURIComponent(fbPath); } catch (_) {}
+
+      const query = {};
+      u.searchParams.forEach((v, k) => {
+        try { query[k] = JSON.parse(v); } catch (_) { query[k] = v; }
+      });
+
+      const method = String((init && init.method) || "GET").toUpperCase();
+      let action = "get";
+      if (method === "POST") action = "push";
+      else if (method === "PUT") action = "set";
+      else if (method === "PATCH") action = "update";
+      else if (method === "DELETE") action = "remove";
+
+      let data = undefined;
+      if (init && init.body !== undefined && init.body !== null) {
+        data = (typeof init.body === "string") ? JSON.parse(init.body) : init.body;
+      }
+
+      return callWorker(alias, action, fbPath, data, query, init && init.signal).then(res => {
+        const bodyObj = (action === "push") ? { name: res.name } : (action === "remove" ? null : res.data);
+        return new Response(JSON.stringify(bodyObj), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        });
+      }).catch(err => {
+        return new Response(JSON.stringify({ error: err.message }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" }
+        });
+      });
+    } catch (e) {
+      return origFetch(input, init);
+    }
+  };
+
+  const apps = [];
+  window.__izyProxy = {
+    WORKER_URL,
+    initializeApp: initializeAppFn,
+    getDatabase: getDatabaseFn,
+    ref: refFn,
+    child: childFn,
+    get: getFn,
+    set: setFn,
+    update: updateFn,
+    remove: removeFn,
+    push: pushFn,
+    getApps: () => apps,
+    getApp: (name) => apps.find(a => a.name === (name || "[DEFAULT]")) || apps[0],
+    serverTimestamp: () => Date.now(),
+    orderByChild: (k) => ({ _type: "orderBy", k }),
+    equalTo: (v) => ({ _type: "equalTo", v }),
+    limitToLast: (n) => ({ _type: "limitToLast", n }),
+    query(refObj, ...constraints) {
+      let q = {};
+      for (const c of constraints) {
+        if (c && c._type === "orderBy") q.orderBy = c.k;
+        if (c && c._type === "equalTo") q.equalTo = c.v;
+        if (c && c._type === "limitToLast") q.limitToLast = c.n;
+      }
+      return makeQuery(refObj, q);
+    },
+    off(refObj) { if (refObj && refObj.off) refObj.off(); },
+    onValue(refObj, cb, errCb) {
+      refObj.on("value", cb, errCb);
+      return () => { if (refObj && refObj.off) refObj.off(); };
+    }
+  };
+
+  // Compat shim replacing firebase-app-compat.js & firebase-database-compat.js
+  window.firebase = {
+    apps,
+    initializeApp: initializeAppFn,
+    database(app) { return getDatabaseFn(app); }
+  };
+  window.firebase.database.ServerValue = { TIMESTAMP: Date.now() };
+})();
+</script>
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -22054,39 +22329,28 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     <a href="#" id="navKstBtn" onclick="switchMainView('kst', event)"><i class="fa-solid fa-book-open-reader"></i><span>KST</span></a>
     <a href="#" id="navPngBtn" onclick="switchMainView('png', event)"><i class="fa-solid fa-hands-holding-child"></i><span>PNG</span></a>
 </nav>
-
-<script src="https://www.gstatic.com/firebasejs/10.1.0/firebase-app-compat.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.1.0/firebase-database-compat.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0" defer></script>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const biodataConfig = {
-            apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-            authDomain: "data-guru-santri.firebaseapp.com",
-            databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "data-guru-santri",
-            storageBucket: "data-guru-santri.firebasestorage.app",
-            messagingSenderId: "35617025202",
-            appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-        };
+            databaseURL: "https://__izy_proxy__/biodata",
+            projectId: "data-guru-santri"};
         firebase.initializeApp(biodataConfig);
         window.dbBiodata = firebase.database();
 
-        const quotesizyConfig = { databaseURL: "https://quotesizy-default-rtdb.asia-southeast1.firebasedatabase.app" };
+        const quotesizyConfig = { databaseURL: "https://__izy_proxy__/quotes" };
         const quotesizyApp = firebase.initializeApp(quotesizyConfig, "QuotesizyApp");
         window.dbQuotesizy = quotesizyApp.database();
 
         // --- TAMBAHKAN KONEKSI DATABASE CHAT DISINI ---
-        const chatConfig = { databaseURL: "https://amal-yaumi-2f3f8-default-rtdb.asia-southeast1.firebasedatabase.app" };
+        const chatConfig = { databaseURL: "https://__izy_proxy__/amal_yaumi" };
         const chatApp = firebase.initializeApp(chatConfig, "chatApp");
         window.dbChat = chatApp.database();
 
         const laporanConfig = {
-            apiKey: "AIzaSyAyS-_wNH22NeqVdvHr2sYAmZ_cfwZmRbg",
-            authDomain: "laporan-musyrif.firebaseapp.com",
-            databaseURL: "https://laporan-musyrif-default-rtdb.asia-southeast1.firebasedatabase.app",
+            databaseURL: "https://__izy_proxy__/laporan_musyrif",
             projectId: "laporan-musyrif"
         };
         const laporanApp = firebase.initializeApp(laporanConfig, "laporanApp");
@@ -22540,7 +22804,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     }
 
     async function updateCounter() {
-        const firebaseUrl = "https://laporan-musyrif-default-rtdb.asia-southeast1.firebasedatabase.app/akses%20beranda.json";
+        const firebaseUrl = "https://__izy_proxy__/laporan_musyrif/akses%20beranda.json";
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
@@ -22632,7 +22896,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
         document.getElementById('calendarMonth').textContent = `${monthNames[month]} ${year}`;
         
-        try { window.globalNotes = await (await fetch("https://kalender-31f6c-default-rtdb.asia-southeast1.firebasedatabase.app/notes.json")).json() || {}; } catch (e) {}
+        try { window.globalNotes = await (await fetch("https://__izy_proxy__/kalender/notes.json")).json() || {}; } catch (e) {}
         
         grid.innerHTML = '';
         ["Ahd", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].forEach(d => { const div = document.createElement('div'); div.className = 'day-name'; div.textContent = d; grid.appendChild(div); });
@@ -23496,7 +23760,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
     async function cekPasswordStafInfo(inputPwd) {
         try {
-            const response = await fetch("https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json");
+            const response = await fetch("https://__izy_proxy__/biodata/password_staf.json");
             const staffData = await response.json();
             if (staffData) {
                 for (let key in staffData) {
@@ -24024,36 +24288,23 @@ Ustadz/ah, saya mau tanya tentang :
        MODULAR GAME HOST ENGINE (PRE-WARM FIREBASE, ZERO JANK, CLEAN LIFECYCLE)
        ===================================================================== */
     const IZY_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCIuWR3xhO8bXpxJ31wHxppn8UTkv26q98",
-      authDomain: "quizizy-f5f68.firebaseapp.com",
-      databaseURL: "https://quizizy-f5f68-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "quizizy-f5f68",
-      storageBucket: "quizizy-f5f68.firebasestorage.app",
-      messagingSenderId: "201894177729",
-      appId: "1:201894177729:web:c5c30a05c00153d9f85d40",
-      measurementId: "G-SN2104T5XT"
-    };
+      databaseURL: "https://__izy_proxy__/quiz",
+      projectId: "quizizy-f5f68"};
 
     const MAPEL_SOAL_CONFIG = {
-      apiKey: "AIzaSyChmL34vnVGBIOLAmrWqBEnVmo59dNxPOk",
-      authDomain: "qurban-59d3d.firebaseapp.com",
-      databaseURL: "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "qurban-59d3d",
-      storageBucket: "qurban-59d3d.firebasestorage.app",
-      messagingSenderId: "232162742112",
-      appId: "1:232162742112:web:90d98c22d3dfc6a1d15805"
-    };
+      databaseURL: "https://__izy_proxy__/qurban",
+      projectId: "qurban-59d3d"};
 
     const MAPEL_BIODATA_CONFIG = {
-      databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+      databaseURL: "https://__izy_proxy__/biodata"
     };
 
     let firebaseModulesPromise = null;
     function getFirebaseModules() {
       if (!firebaseModulesPromise) {
         firebaseModulesPromise = Promise.all([
-          import("https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js")
+          Promise.resolve(window.__izyProxy),
+          Promise.resolve(window.__izyProxy)
         ]).then(([appMod, dbMod]) => ({ appMod, dbMod }));
       }
       return firebaseModulesPromise;
@@ -29976,8 +30227,8 @@ Ustadz/ah, saya mau tanya tentang :
         ujianOnlineInitialized = true;
         ensureSwalLoaded();
 
-    const DB_SOAL_URL = "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const DB_BIODATA_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_SOAL_URL = "https://__izy_proxy__/qurban";
+    const DB_BIODATA_URL = "https://__izy_proxy__/biodata";
     const CACHE_SANTRI_KEY = "izy_ujian_santri_v2";
     const CACHE_SANTRI_TTL = 6 * 60 * 60 * 1000; // 6 jam
 
@@ -30949,7 +31200,7 @@ Ustadz/ah, saya mau tanya tentang :
       if (monitoringUjianInitialized) { if (window.refreshMonitoringUjian) window.refreshMonitoringUjian(); return; }
       monitoringUjianInitialized = true;
       'use strict';
-      const RTDB = 'https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const RTDB = 'https://__izy_proxy__/qurban';
       let rawData = [];
       let filtered = [];
       let shownLimit = 40;
@@ -31264,21 +31515,15 @@ Ustadz/ah, saya mau tanya tentang :
         if (santriBerprestasiInitialized) return;
         santriBerprestasiInitialized = true;
         const [{ initializeApp }, { getDatabase, ref, get }] = await Promise.all([
-            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
-            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js")
+            Promise.resolve(window.__izyProxy),
+            Promise.resolve(window.__izyProxy)
         ]);
-    const config = { databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app" };
+    const config = { databaseURL: "https://__izy_proxy__/nilai_kbm" };
     const appAka = initializeApp(config, "appAka");
-    const appAdab = initializeApp({ databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app" }, "appAdab");
+    const appAdab = initializeApp({ databaseURL: "https://__izy_proxy__/adab" }, "appAdab");
     const firebaseConfigKst = {
-        apiKey: "AIzaSyD3pXFc-Ex6h6AqEuVbPlpENkRAO0qLUac",
-        authDomain: "nilai-ujian-tahfizh.firebaseapp.com",
-        databaseURL: "https://nilai-ujian-tahfizh-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "nilai-ujian-tahfizh",
-        storageBucket: "nilai-ujian-tahfizh.firebasestorage.app",
-        messagingSenderId: "343003245549",
-        appId: "1:343003245549:web:a4d4c32d15c13363cd95e4"
-    };
+        databaseURL: "https://__izy_proxy__/ujian_tahfizh",
+        projectId: "nilai-ujian-tahfizh"};
     const appKst = initializeApp(firebaseConfigKst, "appKst");
     const dbAka = getDatabase(appAka);
     const dbAdab = getDatabase(appAdab);
@@ -31327,7 +31572,7 @@ Ustadz/ah, saya mau tanya tentang :
         }
         if (!data || (typeof data === "object" && Object.keys(data).length === 0)) {
             try {
-                const res = await fetch("https://nilai-ujian-tahfizh-default-rtdb.asia-southeast1.firebasedatabase.app/nilai_ujian_tahfizh.json");
+                const res = await fetch("https://__izy_proxy__/ujian_tahfizh/nilai_ujian_tahfizh.json");
                 if (res.ok) {
                     const json = await res.json();
                     if (json && typeof json === "object") data = json;
@@ -31620,18 +31865,17 @@ Ustadz/ah, saya mau tanya tentang :
             document.head.appendChild(l);
         }
         const [{ initializeApp }, { getDatabase, ref, get, update }] = await Promise.all([
-            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
-            import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js")
+            Promise.resolve(window.__izyProxy),
+            Promise.resolve(window.__izyProxy)
         ]);
     const firebaseConfig = {
-        authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-        databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+        databaseURL: "https://__izy_proxy__/nilai_kbm",
         projectId: "nilai-absensi-kbm-01"
     };
 
     const app = initializeApp(firebaseConfig, "appRekapNilai");
     const db = getDatabase(app);
-    const mapelDatabaseUrl = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/mapel.json";
+    const mapelDatabaseUrl = "https://__izy_proxy__/biodata/mapel.json";
     
     let loadMapelRequestId = 0;
     let fetchRequestId = 0;
@@ -31848,7 +32092,7 @@ Ustadz/ah, saya mau tanya tentang :
         btnSimpan.innerText = "Memverifikasi...";
 
         try {
-            const passUrl = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json";
+            const passUrl = "https://__izy_proxy__/biodata/password_staf.json";
             const passResponse = await fetch(passUrl);
             const passData = await passResponse.json();
 
@@ -32314,8 +32558,8 @@ Ustadz/ah, saya mau tanya tentang :
       syncBulanDropdownCek(true);
     })();
 
-    const JURNAL_DB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const JADWAL_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const JURNAL_DB_URL = "https://__izy_proxy__/jurnal";
+    const JADWAL_DB_URL = "https://__izy_proxy__/biodata";
 
     let jadwalData = {};
     let jurnalArray = [];
@@ -32718,8 +32962,8 @@ Ustadz/ah, saya mau tanya tentang :
         rankingKelasInitialized = true;
 
     // Gunakan REST API langsung (tanpa memuat SDK Firebase & tanpa tunggu handshake WebSocket)
-    const DB_KBM_URL = "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const DB_BIO_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_KBM_URL = "https://__izy_proxy__/nilai_kbm";
+    const DB_BIO_URL = "https://__izy_proxy__/biodata";
     const CACHE_KEY_PREFIX = "izy_rank_kelas_v3_";
 
     let masterData = {};
@@ -33136,18 +33380,12 @@ let setoranHarianInitialized = false;
 async function initSetoranHarianView() {
   if (setoranHarianInitialized) return;
   setoranHarianInitialized = true;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get } = await Promise.resolve(window.__izyProxy);
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
-    authDomain: "data-setoran-hafalan-quran.firebaseapp.com",
-    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "data-setoran-hafalan-quran",
-    storageBucket: "data-setoran-hafalan-quran.firebasestorage.app",
-    messagingSenderId: "695576793081",
-    appId: "1:695576793081:web:9aaf6212fc1cdad3f2f728"
-  };
+    databaseURL: "https://__izy_proxy__/hafalan",
+    projectId: "data-setoran-hafalan-quran"};
   const app = initializeApp(firebaseConfig, "setoranHarianApp");
   const db = getDatabase(app);
 
@@ -33270,13 +33508,11 @@ async function initBebanTahfizhView() {
     }
   })();
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
-    authDomain: "data-setoran-hafalan-quran.firebaseapp.com",
-    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/hafalan",
     projectId: "data-setoran-hafalan-quran"
   }, "bebanTahfizhApp");
   const db = getDatabase(app);
@@ -33594,17 +33830,15 @@ async function initBelumSetoranView() {
   badge.innerText = "Jadwal Aktif: Semua Halaqoh";
   badge.className = "blm-badge blm-badge-active";
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, get, query } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get, query } = await Promise.resolve(window.__izyProxy);
 
   const appSetoran = initializeApp({
-    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
-    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/hafalan",
     projectId: "data-setoran-hafalan-quran"
   }, "belumSetoranApp");
   const appBiodata = initializeApp({
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/biodata",
     projectId: "data-guru-santri"
   }, "belumSetoranBiodataApp");
 
@@ -33671,12 +33905,11 @@ async function initCekKeaktifanTahfizhView() {
   if (cekKeaktifanTahfizhInitialized) return;
   cekKeaktifanTahfizhInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
-    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/hafalan",
     projectId: "data-setoran-hafalan-quran"
   }, "cekKeaktifanTahfizhApp");
   const db = getDatabase(app);
@@ -33735,12 +33968,11 @@ async function initTahfizhTerbaikView() {
   if (tahfizhTerbaikInitialized) return;
   tahfizhTerbaikInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
-    databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/hafalan",
     projectId: "data-setoran-hafalan-quran"
   }, "tahfizhTerbaikApp");
   const db = getDatabase(app);
@@ -33792,14 +34024,12 @@ async function initRekapAbsenHalaqohView() {
   if (rekapAbsenHalaqohInitialized) return;
   rekapAbsenHalaqohInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
-    authDomain: "absensihalaqoh.firebaseapp.com",
     projectId: "absensihalaqoh",
-    databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app"
+    databaseURL: "https://__izy_proxy__/absen_halaqoh"
   }, "rekapAbsenHalaqohApp");
   const db = getDatabase(app);
 
@@ -33849,20 +34079,16 @@ async function initAbsensiHalaqohHariIniView() {
   if (absensiHalaqohHariIniInitialized) return;
   absensiHalaqohHariIniInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, get, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get, onValue } = await Promise.resolve(window.__izyProxy);
 
   const appAbsensi = initializeApp({
-    apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
-    authDomain: "absensihalaqoh.firebaseapp.com",
     projectId: "absensihalaqoh",
-    databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app"
+    databaseURL: "https://__izy_proxy__/absen_halaqoh"
   }, "absensiHalaqohHariIniApp");
   const appBiodata = initializeApp({
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
     projectId: "data-guru-santri",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+    databaseURL: "https://__izy_proxy__/biodata"
   }, "absensiHalaqohBiodataApp");
 
   const dbAbsensi = getDatabase(appAbsensi);
@@ -33937,19 +34163,15 @@ async function initRekapHadirHalaqohView() {
   if (rekapHadirHalaqohInitialized) return;
   rekapHadirHalaqohInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get } = await Promise.resolve(window.__izyProxy);
 
   const appAbsensi = initializeApp({
-    apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
-    authDomain: "absensihalaqoh.firebaseapp.com",
-    databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/absen_halaqoh",
     projectId: "absensihalaqoh"
   }, "rekapHadirAbsensiApp");
   const appBiodata = initializeApp({
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/biodata",
     projectId: "data-guru-santri"
   }, "rekapHadirBiodataApp");
 
@@ -34010,16 +34232,12 @@ async function initAbsensiKbmHariIniView() {
     pickerTanggal.valueAsDate = new Date();
   }
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw",
-    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "nilai-absensi-kbm-01",
-    appId: "1:180568073226:web:5be378e01d94c2ca07abf3"
-  }, "absensiKbmHariIniApp");
+    databaseURL: "https://__izy_proxy__/nilai_kbm",
+    projectId: "nilai-absensi-kbm-01"}, "absensiKbmHariIniApp");
   const db = getDatabase(app);
 
   let akbmUnsub = null;
@@ -34082,21 +34300,17 @@ async function initRaporAbsensiKbmView() {
   if (raporAbsensiKbmInitialized) return;
   raporAbsensiKbmInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue, get } = await Promise.resolve(window.__izyProxy);
 
   const appBiodata = initializeApp({
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/biodata",
     projectId: "data-guru-santri"
   }, "raporAbsenBiodataApp");
   const dbBiodata = getDatabase(appBiodata);
 
   const appNilai = initializeApp({
-    apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw",
-    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/nilai_kbm",
     projectId: "nilai-absensi-kbm-01"
   }, "raporAbsenNilaiApp");
   const dbNilai = getDatabase(appNilai);
@@ -34256,11 +34470,11 @@ async function initDataLembagaView() {
   if (dataLembagaInitialized) return;
   dataLembagaInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+    databaseURL: "https://__izy_proxy__/biodata"
   }, "dataLembagaApp");
   const db = getDatabase(app);
 
@@ -34461,18 +34675,12 @@ async function initCekBankSoalView() {
   if (cekBankSoalInitialized) return;
   cekBankSoalInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyChmL34vnVGBIOLAmrWqBEnVmo59dNxPOk",
-    authDomain: "qurban-59d3d.firebaseapp.com",
-    databaseURL: "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "qurban-59d3d",
-    storageBucket: "qurban-59d3d.firebasestorage.app",
-    messagingSenderId: "232162742112",
-    appId: "1:232162742112:web:90d98c22d3dfc6a1d15805"
-  }, "cekBankSoalApp");
+    databaseURL: "https://__izy_proxy__/qurban",
+    projectId: "qurban-59d3d"}, "cekBankSoalApp");
   const db = getDatabase(app);
 
   let allSoalData = [];
@@ -34635,13 +34843,11 @@ async function initKalenderPendidikanView() {
   if (kalenderPendidikanInitialized) return;
   kalenderPendidikanInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, set, get, remove } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, set, get, remove } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyAPNqswXfeeW_DMZ6awdlsAEXd_tKIgEb4",
-    authDomain: "kalender-31f6c.firebaseapp.com",
-    databaseURL: "https://kalender-31f6c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/kalender",
     projectId: "kalender-31f6c"
   }, "kalenderPendidikanApp");
   const db = getDatabase(app);
@@ -34748,7 +34954,7 @@ async function initKalenderPendidikanView() {
     }
   };
 
-  const STAFF_PASSWORD_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json";
+  const STAFF_PASSWORD_URL = "https://__izy_proxy__/biodata/password_staf.json";
   function showLoginError(msg) {
     const errEl = document.getElementById("kp_loginError");
     errEl.textContent = msg;
@@ -34833,12 +35039,11 @@ async function initJumlahInputNilaiView() {
   if (jumlahInputNilaiInitialized) return;
   jumlahInputNilaiInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/nilai_kbm",
     projectId: "nilai-absensi-kbm-01"
   }, "jumlahInputNilaiApp");
   const db = getDatabase(app);
@@ -35054,16 +35259,15 @@ async function initCekInputNilaiView() {
   if (cekInputNilaiInitialized) return;
   cekInputNilaiInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/nilai_kbm",
     projectId: "nilai-absensi-kbm-01"
   }, "cekInputNilaiApp");
   const db = getDatabase(app);
-  const urlJamMapel = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/jam_mapel.json";
+  const urlJamMapel = "https://__izy_proxy__/biodata/jam_mapel.json";
 
   let masterDataGuruMapel = [];
   const cachePerTipe = {};
@@ -35322,7 +35526,7 @@ async function ma_checkPassword() {
 
   try {
     if (selected.isGuruAuth) {
-      const resp = await fetch("https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json");
+      const resp = await fetch("https://__izy_proxy__/biodata/password_staf.json");
       if (!resp.ok) throw new Error('Gagal cek password guru');
       const staffData = await resp.json();
       let guruNama = '';
@@ -35345,7 +35549,7 @@ async function ma_checkPassword() {
         inp.focus();
       }
     } else {
-      const resp = await fetch(`https://asesmenpsb-default-rtdb.asia-southeast1.firebasedatabase.app/pengaturan_password/${selected.fbKey}.json`);
+      const resp = await fetch(`https://__izy_proxy__/asesmen_psb/pengaturan_password/${selected.fbKey}.json`);
       if (!resp.ok) throw new Error('Gagal membaca password dari Firebase');
       const savedPass = await resp.json();
       if (!savedPass) {
@@ -35388,7 +35592,7 @@ async function initPasswordAsesmenView() {
   statusEl.innerText = '';
 
   try {
-    const { ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, get } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     const snap = await get(ref(db, 'pengaturan_password'));
     const data = snap.exists() ? snap.val() : {};
@@ -35418,7 +35622,7 @@ async function pa_savePasswords() {
   statusEl.innerText = '';
 
   try {
-    const { ref, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, set } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     await set(ref(db, 'pengaturan_password'), {
       asesmensantri: passSantri,
@@ -35441,17 +35645,11 @@ let asesmenPsbDbPromise = null;
 async function getAsesmenPsbDb() {
   if (!asesmenPsbDbPromise) {
     asesmenPsbDbPromise = (async () => {
-      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-      const { getDatabase } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { initializeApp } = await Promise.resolve(window.__izyProxy);
+      const { getDatabase } = await Promise.resolve(window.__izyProxy);
       const app = initializeApp({
-        apiKey: "AIzaSyDKapmJoy50Ua7sJHMhlKqyVXjYGnj5xPk",
-        authDomain: "asesmenpsb.firebaseapp.com",
-        databaseURL: "https://asesmenpsb-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "asesmenpsb",
-        storageBucket: "asesmenpsb.firebasestorage.app",
-        messagingSenderId: "115038784346",
-        appId: "1:115038784346:web:9d41e94efd0f3b2a39c163"
-      }, "asesmenPsbApp");
+        databaseURL: "https://__izy_proxy__/asesmen_psb",
+        projectId: "asesmenpsb"}, "asesmenPsbApp");
       return getDatabase(app);
     })();
   }
@@ -35463,7 +35661,7 @@ async function initAsesmenSantriBaruView() {
   if (asbInitialized) return;
   asbInitialized = true;
 
-  const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { ref, push } = await Promise.resolve(window.__izyProxy);
   const db = await getAsesmenPsbDb();
 
   const soal = [
@@ -35598,7 +35796,7 @@ async function initAsesmenWaliSantriView() {
   if (awsAsesmenInitialized) return;
   awsAsesmenInitialized = true;
 
-  const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { ref, push, set } = await Promise.resolve(window.__izyProxy);
   const db = await getAsesmenPsbDb();
 
   const soal = [
@@ -35687,7 +35885,7 @@ async function initHasilSantriBaruView() {
   if (hsbInitialized) return;
   hsbInitialized = true;
 
-  const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { ref, onValue } = await Promise.resolve(window.__izyProxy);
   const db = await getAsesmenPsbDb();
 
   function getColorStatus(skor) {
@@ -35738,7 +35936,7 @@ async function initHasilWaliSantriView() {
   if (hwsInitialized) return;
   hwsInitialized = true;
 
-  const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { ref, onValue } = await Promise.resolve(window.__izyProxy);
   const db = await getAsesmenPsbDb();
 
   function getColorStatus(skor) {
@@ -35785,8 +35983,8 @@ const psb_state = {
   editMode: false,
   staffUnlocked: false
 };
-const PSB_RTDB_BASE = "https://asesmenpsb-default-rtdb.asia-southeast1.firebasedatabase.app/perlengkapan_psb";
-const PSB_STAFF_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json";
+const PSB_RTDB_BASE = "https://__izy_proxy__/asesmen_psb/perlengkapan_psb";
+const PSB_STAFF_URL = "https://__izy_proxy__/biodata/password_staf.json";
 
 function psb_escape(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -36002,7 +36200,7 @@ async function psb_saveItem() {
   btn.disabled = true;
   btn.innerText = 'Menyimpan...';
   try {
-    const { ref, push, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, push, update } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     if (key) {
       await update(ref(db, `perlengkapan_psb/${jenis}/${key}`), { nama, keterangan });
@@ -36056,7 +36254,7 @@ async function psb_confirmDelete() {
   btn.disabled = true;
   btn.innerText = 'Menghapus...';
   try {
-    const { ref, remove, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, remove, update } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     await remove(ref(db, `perlengkapan_psb/${jenis}/${key}`));
 
@@ -36152,13 +36350,11 @@ async function initTilawahRamadhanView() {
   if (tilawahRamadhanInitialized) return;
   tilawahRamadhanInitialized = true;
 
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const app = initializeApp({
-    apiKey: "AIzaSyBmUsSz8I2cJA_gGDLSNxc-QkkaxpS-n2c",
-    authDomain: "inputramadhan.firebaseapp.com",
-    databaseURL: "https://inputramadhan-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/ramadhan",
     projectId: "inputramadhan"
   }, "tilawahRamadhanApp");
   const db = getDatabase(app);
@@ -36228,19 +36424,17 @@ let tasmiInitialized = false;
 async function initTasmiView() {
   if (tasmiInitialized) return;
   tasmiInitialized = true;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js");
-  const { getDatabase, ref, onValue, get } = await import("https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue, get } = await Promise.resolve(window.__izyProxy);
 
   const appTasmi = initializeApp({
-    apiKey: "AIzaSyDmUnpTU5FpgMRoHIpeD4zTMJ-xV7Aop74",
-    databaseURL: "https://tasmi-78b21-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/tasmi",
     projectId: "tasmi-78b21"
   }, "tasmiDataApp");
   const dbTasmi = getDatabase(appTasmi);
 
   const appBiodata = initializeApp({
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/biodata",
     projectId: "data-guru-santri"
   }, "tasmiBiodataApp");
   const dbBiodata = getDatabase(appBiodata);
@@ -36351,18 +36545,12 @@ let identitasInitialized = false;
 async function initIdentitasView() {
   if (identitasInitialized) return;
   identitasInitialized = true;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "data-guru-santri",
-    storageBucket: "data-guru-santri.firebasestorage.app",
-    messagingSenderId: "35617025202",
-    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-  };
+    databaseURL: "https://__izy_proxy__/biodata",
+    projectId: "data-guru-santri"};
   const app = initializeApp(firebaseConfig, "identitasGabunganApp");
   const db = getDatabase(app);
 
@@ -36615,12 +36803,11 @@ let nilaiRataAkademikInitialized = false;
 async function initNilaiRataAkademikView() {
   if (nilaiRataAkademikInitialized) return;
   nilaiRataAkademikInitialized = true;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js");
-  const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, get } = await Promise.resolve(window.__izyProxy);
 
   const firebaseConfig = {
-    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
+    databaseURL: "https://__izy_proxy__/nilai_kbm",
     projectId: "nilai-absensi-kbm-01"
   };
   const app = initializeApp(firebaseConfig, "nilaiRataAkademikApp");
@@ -36786,18 +36973,12 @@ let mapelInitialized = false;
 async function initMapelView() {
   if (mapelInitialized) return;
   mapelInitialized = true;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js");
-  const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue } = await Promise.resolve(window.__izyProxy);
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "data-guru-santri",
-    storageBucket: "data-guru-santri.firebasestorage.app",
-    messagingSenderId: "35617025202",
-    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-  };
+    databaseURL: "https://__izy_proxy__/biodata",
+    projectId: "data-guru-santri"};
   const app = initializeApp(firebaseConfig, "mapelJadwalApp");
   const db = getDatabase(app);
   const urutanHari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Ahad"];
@@ -36899,8 +37080,8 @@ function initRekapJurnalView() {
   if (rekapJurnalInitialized) return;
   rekapJurnalInitialized = true;
   (function() {
-    const JURNAL_DB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const BIODATA_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const JURNAL_DB_URL = "https://__izy_proxy__/jurnal";
+    const BIODATA_DB_URL = "https://__izy_proxy__/biodata";
 
     let stafPasswords = {};
     let daftarNamaStaf = [];
@@ -37400,12 +37581,12 @@ function initInputJurnalView() {
     // =========================================================================
     // 1. KONFIGURASI FIREBASE BARU KHUSUS JURNAL KBM (REST API - SUPER CEPAT)
     // =========================================================================
-    const JURNAL_DB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const JURNAL_DB_URL = "https://__izy_proxy__/jurnal";
 
     // =========================================================================
     // 2. KONFIGURASI DATABASE BIODATA / JADWAL / PASSWORD
     // =========================================================================
-    const BIODATA_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const BIODATA_DB_URL = "https://__izy_proxy__/biodata";
 
     const MASTER_CACHE_KEY = "izy_hp_master_kbm_cache_v2";
     const MASTER_CACHE_TTL = 12 * 60 * 60 * 1000; // 12 jam
@@ -38291,8 +38472,8 @@ async function initInputNilaiView() {
   (function() {
 
     // Gunakan REST API langsung (tanpa WebSocket SDK) + Cache Lokal agar hemat kuota & cepat
-    const DB_KBM_URL = "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const DB_BIO_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_KBM_URL = "https://__izy_proxy__/nilai_kbm";
+    const DB_BIO_URL = "https://__izy_proxy__/biodata";
     const BIO_CACHE_KEY = "izy_input_kbm_master_v2";
     const BIO_CACHE_TTL_MS = 30 * 60 * 1000; // Cache 30 menit di localStorage
 
@@ -38856,25 +39037,19 @@ async function initBankSoalView() {
   bankSoalInitialized = true;
   (async function() {
 
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getDatabase, ref, push, onValue, update, remove } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { initializeApp } = await Promise.resolve(window.__izyProxy);
+    const { getDatabase, ref, push, onValue, update, remove } = await Promise.resolve(window.__izyProxy);
 
     const firebaseBankSoalConfig = {
-      apiKey: "AIzaSyChmL34vnVGBIOLAmrWqBEnVmo59dNxPOk",
-      authDomain: "qurban-59d3d.firebaseapp.com",
-      databaseURL: "https://qurban-59d3d-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "qurban-59d3d",
-      storageBucket: "qurban-59d3d.firebasestorage.app",
-      messagingSenderId: "232162742112",
-      appId: "1:232162742112:web:90d98c22d3dfc6a1d15805"
-    };
+      databaseURL: "https://__izy_proxy__/qurban",
+      projectId: "qurban-59d3d"};
     const appBankSoal = initializeApp(firebaseBankSoalConfig, "bankSoalApp");
     const dbBankSoal = getDatabase(appBankSoal);
     const dbRefBankSoal = ref(dbBankSoal, 'bank_soal');
     const dbRefSetting = ref(dbBankSoal, 'setting_password');
 
     const appBiodata = initializeApp({
-      databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+      databaseURL: "https://__izy_proxy__/biodata"
     }, "biodataBankSoalApp");
     const dbBiodata = getDatabase(appBiodata);
     
@@ -39939,8 +40114,8 @@ function initAmalYaumiView() {
   amalYaumiInitialized = true;
   (function() {
 
-        const BIODATA_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
-        const AMAL_DB_URL = "https://amal-yaumi-2f3f8-default-rtdb.asia-southeast1.firebasedatabase.app";
+        const BIODATA_DB_URL = "https://__izy_proxy__/biodata";
+        const AMAL_DB_URL = "https://__izy_proxy__/amal_yaumi";
         const CACHE_PASS_KEY = "ay_password_santri_v1";
         const CACHE_ID_KEY = "ay_identitas_santri_v1";
 
@@ -40034,7 +40209,7 @@ function initAmalYaumiView() {
             }
         } catch (err) {}
 
-        const identitasPromise = fetch("https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/identitas_santri.json")
+        const identitasPromise = fetch("https://__izy_proxy__/biodata/identitas_santri.json")
             .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
             .then(dataId => {
                 prosesDataIdentitas(dataId);
@@ -40042,7 +40217,7 @@ function initAmalYaumiView() {
             })
             .catch(err => console.error("Gagal memuat identitas:", err));
 
-        fetch("https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_santri.json")
+        fetch("https://__izy_proxy__/biodata/password_santri.json")
             .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
             .then(dataPass => {
                 prosesDataPassword(dataPass);
@@ -40317,30 +40492,18 @@ async function initAdabView() {
   adabInitialized = true;
   (async function() {
 
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getDatabase, ref, push, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { initializeApp } = await Promise.resolve(window.__izyProxy);
+    const { getDatabase, ref, push, get } = await Promise.resolve(window.__izyProxy);
 
     const firebaseConfigAdab = {
-        apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM",
-        authDomain: "nilaiadabsantri.firebaseapp.com",
-        databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "nilaiadabsantri",
-        storageBucket: "nilaiadabsantri.firebasestorage.app",
-        messagingSenderId: "955510125946",
-        appId: "1:955510125946:web:50e5a8dca81e02245752c3"
-    };
+        databaseURL: "https://__izy_proxy__/adab",
+        projectId: "nilaiadabsantri"};
     const appAdab = initializeApp(firebaseConfigAdab, "adabApp");
     const dbAdab = getDatabase(appAdab);
 
     const firebaseConfigBiodata = {
-        apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-        authDomain: "data-guru-santri.firebaseapp.com",
-        databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "data-guru-santri",
-        storageBucket: "data-guru-santri.firebasestorage.app",
-        messagingSenderId: "35617025202",
-        appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-    };
+        databaseURL: "https://__izy_proxy__/biodata",
+        projectId: "data-guru-santri"};
     const appBiodata = initializeApp(firebaseConfigBiodata, "biodataAdabApp");
     const dbBiodata = getDatabase(appBiodata);
 
@@ -40564,8 +40727,8 @@ function initRabView() {
   rabInitialized = true;
   (function() {
 
-        const FIREBASE_BASE_URL = 'https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app/rab';
-        const STAFF_PASSWORD_URL = 'https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json';
+        const FIREBASE_BASE_URL = 'https://__izy_proxy__/bendahara/rab';
+        const STAFF_PASSWORD_URL = 'https://__izy_proxy__/biodata/password_staf.json';
         const APPROVER_NAME = 'Ust. Suharman, A.Md.';
 
         let items = JSON.parse(localStorage.getItem('rabItems')) || [];
@@ -41416,30 +41579,18 @@ let klasemenAdabInitialized = false;
 async function initKlasemenAdabView() {
   if (klasemenAdabInitialized) return;
   klasemenAdabInitialized = true;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js");
-  const { getDatabase, ref, onValue, get } = await import("https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js");
+  const { initializeApp } = await Promise.resolve(window.__izyProxy);
+  const { getDatabase, ref, onValue, get } = await Promise.resolve(window.__izyProxy);
 
   const firebaseConfigAdab = {
-    apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM",
-    authDomain: "nilaiadabsantri.firebaseapp.com",
-    databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "nilaiadabsantri",
-    storageBucket: "nilaiadabsantri.firebasestorage.app",
-    messagingSenderId: "955510125946",
-    appId: "1:955510125946:web:50e5a8dca81e02245752c3"
-  };
+    databaseURL: "https://__izy_proxy__/adab",
+    projectId: "nilaiadabsantri"};
   const appAdab = initializeApp(firebaseConfigAdab, "klasemenAdabApp");
   const dbAdab = getDatabase(appAdab);
 
   const firebaseConfigBiodata = {
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "data-guru-santri",
-    storageBucket: "data-guru-santri.firebasestorage.app",
-    messagingSenderId: "35617025202",
-    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-  };
+    databaseURL: "https://__izy_proxy__/biodata",
+    projectId: "data-guru-santri"};
   const appBiodata = initializeApp(firebaseConfigBiodata, "klasemenBiodataApp");
   const dbBiodata = getDatabase(appBiodata);
 
@@ -41523,14 +41674,8 @@ function initCatatanAdabView() {
   (function() {
 
     const firebaseConfig = {
-        apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM",
-        authDomain: "nilaiadabsantri.firebaseapp.com",
-        databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "nilaiadabsantri",
-        storageBucket: "nilaiadabsantri.firebasestorage.app",
-        messagingSenderId: "955510125946",
-        appId: "1:955510125946:web:50e5a8dca81e02245752c3"
-    };
+        databaseURL: "https://__izy_proxy__/adab",
+        projectId: "nilaiadabsantri"};
 
     const caApp = firebase.apps.find(a => a.name === "catatanAdabApp") || firebase.initializeApp(firebaseConfig, "catatanAdabApp");
     const db = caApp.database();
@@ -41670,21 +41815,15 @@ async function initTabunganView() {
   tabunganInitialized = true;
   (async function() {
 
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { initializeApp } = await Promise.resolve(window.__izyProxy);
+    const { getDatabase, ref, get } = await Promise.resolve(window.__izyProxy);
 
     // ==========================================
     // 1. Konfigurasi Database Utama (Bendahara)
     // ==========================================
     const firebaseConfigBendahara = {
-      apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM",
-      authDomain: "bendahara-f505e.firebaseapp.com",
-      databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "bendahara-f505e",
-      storageBucket: "bendahara-f505e.firebasestorage.app",
-      messagingSenderId: "624648718476",
-      appId: "1:624648718476:web:03801f93a45eb2d11493a9"
-    };
+      databaseURL: "https://__izy_proxy__/bendahara",
+      projectId: "bendahara-f505e"};
 
     const appBendahara = initializeApp(firebaseConfigBendahara, "bendaharaTabunganApp");
     const db = getDatabase(appBendahara);
@@ -41693,14 +41832,8 @@ async function initTabunganView() {
     // 2. Konfigurasi Database Kedua (Biodata)
     // ==========================================
     const firebaseConfigBiodata = {
-      apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-      authDomain: "data-guru-santri.firebaseapp.com",
-      databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "data-guru-santri",
-      storageBucket: "data-guru-santri.firebasestorage.app",
-      messagingSenderId: "35617025202",
-      appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-    };
+      databaseURL: "https://__izy_proxy__/biodata",
+      projectId: "data-guru-santri"};
 
     const appBiodata = initializeApp(firebaseConfigBiodata, "biodataTabunganApp");
     const dbBiodata = getDatabase(appBiodata);
@@ -42005,7 +42138,7 @@ function initKhotibView() {
   if (khotibInitialized) return;
   khotibInitialized = true;
   (function() {
-    const ROOT_DB_URL = "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const ROOT_DB_URL = "https://__izy_proxy__/biodata";
     const BASE_URL = `${ROOT_DB_URL}/jadwal_khotib`;
     const STAFF_URL = `${ROOT_DB_URL}/password_staf.json`;
     const SANTRI_URL = `${ROOT_DB_URL}/identitas_santri.json`;
@@ -42378,22 +42511,22 @@ async function initAkunGuruView() {
   ensureAkunGuruIcons();
   (async function() {
 
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getDatabase, ref, get, set, update, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { initializeApp } = await Promise.resolve(window.__izyProxy);
+    const { getDatabase, ref, get, set, update, onValue } = await Promise.resolve(window.__izyProxy);
 
     // ==========================================
     // INISIALISASI & KONFIGURASI
     // ==========================================
-    const appGaji = initializeApp({ apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM", authDomain: "bendahara-f505e.firebaseapp.com", databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "bendahara-f505e" }, "appGajiGuru");
-    const appNilai = initializeApp({ apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw", authDomain: "nilai-absensi-kbm-01.firebaseapp.com", databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "nilai-absensi-kbm-01" }, "appNilaiGuru");
-    const appBiodata = initializeApp({ apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk", authDomain: "data-guru-santri.firebaseapp.com", databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "data-guru-santri" }, "appBiodataGuru");
+    const appGaji = initializeApp({ databaseURL: "https://__izy_proxy__/bendahara", projectId: "bendahara-f505e" }, "appGajiGuru");
+    const appNilai = initializeApp({ databaseURL: "https://__izy_proxy__/nilai_kbm", projectId: "nilai-absensi-kbm-01" }, "appNilaiGuru");
+    const appBiodata = initializeApp({ databaseURL: "https://__izy_proxy__/biodata", projectId: "data-guru-santri" }, "appBiodataGuru");
 
     const dbGaji = getDatabase(appGaji);
     const dbNilai = getDatabase(appNilai);
     const dbBiodata = getDatabase(appBiodata);
 
     // Konfigurasi Firebase RTDB langsung untuk Jurnal KBM (data003-4f4f9)
-    const JURNAL_RTDB_URL = "https://data003-4f4f9-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const JURNAL_RTDB_URL = "https://__izy_proxy__/jurnal";
 
     const MAPEL_DATA = {
         "Kelas 7": {
@@ -44000,8 +44133,8 @@ async function initAkunWaliView() {
   await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2');
   (async function() {
 
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getDatabase, ref, get, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { initializeApp } = await Promise.resolve(window.__izyProxy);
+    const { getDatabase, ref, get, update } = await Promise.resolve(window.__izyProxy);
 
     // Mendaftarkan Plugin DataLabels secara aman
     let chartPluginRegistered = false;
@@ -44012,11 +44145,11 @@ async function initAkunWaliView() {
         }
     }
 
-    const configP = { apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM", authDomain: "bendahara-f505e.firebaseapp.com", databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "bendahara-f505e" };
-    const configH = { apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk", authDomain: "data-setoran-hafalan-quran.firebaseapp.com", databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "data-setoran-hafalan-quran" };
-    const configR = { apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw", authDomain: "nilai-absensi-kbm-01.firebaseapp.com", databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "nilai-absensi-kbm-01" };
-    const configA = { apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM", authDomain: "nilaiadabsantri.firebaseapp.com", databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "nilaiadabsantri" };
-    const configBiodata = { apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk", authDomain: "data-guru-santri.firebaseapp.com", databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "data-guru-santri" };
+    const configP = { databaseURL: "https://__izy_proxy__/bendahara", projectId: "bendahara-f505e" };
+    const configH = { databaseURL: "https://__izy_proxy__/hafalan", projectId: "data-setoran-hafalan-quran" };
+    const configR = { databaseURL: "https://__izy_proxy__/nilai_kbm", projectId: "nilai-absensi-kbm-01" };
+    const configA = { databaseURL: "https://__izy_proxy__/adab", projectId: "nilaiadabsantri" };
+    const configBiodata = { databaseURL: "https://__izy_proxy__/biodata", projectId: "data-guru-santri" };
 
     const appP = initializeApp(configP, "pembayaranWali");
     const appH = initializeApp(configH, "hafalanWali");
@@ -45072,7 +45205,7 @@ window.hsd_currentTitle = 'HASIL DASAR ISLAM';
 window.hsd_allRows = [];
 window.hsd_unsub = null;
 
-const SD_STAFF_URL = 'https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app/password_staf.json';
+const SD_STAFF_URL = 'https://__izy_proxy__/biodata/password_staf.json';
 window.psd_currentJenjang = 'smp';
 window.psd_guruNama = '';
 window.psd_cache = {
@@ -45107,7 +45240,7 @@ const PSD_FIELD_DEFS = {
 
 async function sd_loadPasswordsFromDb() {
   try {
-    const { ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, get } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     const snap = await get(ref(db, 'pengaturan_password_soal'));
     if (snap.exists()) {
@@ -45263,7 +45396,7 @@ async function psd_savePasswords() {
   statusEl.innerText = 'Menyimpan ke Firebase...';
 
   try {
-    const { ref, update } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, update } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     updates[`${jenjang}_updated_by`] = window.psd_guruNama || 'Guru';
     updates[`${jenjang}_updated_at`] = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
@@ -45384,7 +45517,7 @@ function initSoalDasarIslamView() {
     btn.disabled = true;
     btn.innerText = 'MENYIMPAN...';
     try {
-      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { ref, push, set } = await Promise.resolve(window.__izyProxy);
       const db = await getAsesmenPsbDb();
       let skorBenar = 0;
       const rincianJawaban = {};
@@ -45452,7 +45585,7 @@ function initSoalMtkSmpView() {
     btn.disabled = true;
     btn.innerText = 'MENGIRIM...';
     try {
-      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { ref, push, set } = await Promise.resolve(window.__izyProxy);
       const db = await getAsesmenPsbDb();
       let skorBenar = 0;
       soalMatematika.forEach(s => {
@@ -45517,7 +45650,7 @@ function initSoalMtkSmaView() {
     btn.disabled = true;
     btn.innerText = 'PROSES...';
     try {
-      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { ref, push, set } = await Promise.resolve(window.__izyProxy);
       const db = await getAsesmenPsbDb();
       let skorBenar = 0;
       soalUlya.forEach(s => {
@@ -45596,7 +45729,7 @@ function initSoalArabSmaView() {
     btn.disabled = true;
     btn.innerText = 'SEDANG MENGIRIM...';
     try {
-      const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { ref, push, set } = await Promise.resolve(window.__izyProxy);
       const db = await getAsesmenPsbDb();
       let skorBenar = 0;
       soalArab.forEach(s => {
@@ -45633,7 +45766,7 @@ async function initHasilSoalDasarView() {
   }
 
   try {
-    const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { ref, onValue } = await Promise.resolve(window.__izyProxy);
     const db = await getAsesmenPsbDb();
     const dbRef = ref(db, window.hsd_currentNode || 'penilaian_agama');
     window.hsd_unsub = onValue(dbRef, (snap) => {
@@ -45718,8 +45851,8 @@ function hsd_render() {
 const kstf_fbApps = {};
 async function kstf_getDb(name, config) {
   if (!kstf_fbApps[name]) {
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getDatabase } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+    const { initializeApp } = await Promise.resolve(window.__izyProxy);
+    const { getDatabase } = await Promise.resolve(window.__izyProxy);
     const app = initializeApp(config, "kstf_" + name);
     kstf_fbApps[name] = getDatabase(app);
   }
@@ -45727,52 +45860,23 @@ async function kstf_getDb(name, config) {
 }
 
 const KSTF_CFG_BIODATA = {
-  apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-  authDomain: "data-guru-santri.firebaseapp.com",
-  databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "data-guru-santri",
-  storageBucket: "data-guru-santri.firebasestorage.app",
-  messagingSenderId: "35617025202",
-  appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-};
+  databaseURL: "https://__izy_proxy__/biodata",
+  projectId: "data-guru-santri"};
 const KSTF_CFG_ABSENSI = {
-  apiKey: "AIzaSyAYoigAy-KhXy7Wynt0envOJdcLtwBiWno",
-  authDomain: "absensihalaqoh.firebaseapp.com",
   projectId: "absensihalaqoh",
-  storageBucket: "absensihalaqoh.firebasestorage.app",
-  messagingSenderId: "998204047007",
-  appId: "1:998204047007:web:242659d6213eac8983ecaa",
-  databaseURL: "https://absensihalaqoh-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "https://__izy_proxy__/absen_halaqoh"
 };
 const KSTF_CFG_SETORAN = {
-  apiKey: "AIzaSyDfpXCyG-Cn7iw3e3EdBRnkzJ5gctUHOtk",
-  authDomain: "data-setoran-hafalan-quran.firebaseapp.com",
-  databaseURL: "https://data-setoran-hafalan-quran-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "data-setoran-hafalan-quran",
-  storageBucket: "data-setoran-hafalan-quran.firebasestorage.app",
-  messagingSenderId: "695576793081",
-  appId: "1:695576793081:web:9aaf6212fc1cdad3f2f728"
-};
+  databaseURL: "https://__izy_proxy__/hafalan",
+  projectId: "data-setoran-hafalan-quran"};
 const KSTF_CFG_TASMI = {
-  apiKey: "AIzaSyDmUnpTU5FpgMRoHIpeD4zTMJ-xV7Aop74",
-  authDomain: "tasmi-78b21.firebaseapp.com",
-  databaseURL: "https://tasmi-78b21-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "tasmi-78b21",
-  storageBucket: "tasmi-78b21.appspot.com",
-  messagingSenderId: "1011281767957",
-  appId: "1:1011281767957:web:031005b185acba3fb0e81c"
-};
+  databaseURL: "https://__izy_proxy__/tasmi",
+  projectId: "tasmi-78b21"};
 const KSTF_CFG_TILAWAH = {
-  apiKey: "AIzaSyBmUsSz8I2cJA_gGDLSNxc-QkkaxpS-n2c",
-  authDomain: "inputramadhan.firebaseapp.com",
-  databaseURL: "https://inputramadhan-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "inputramadhan",
-  storageBucket: "inputramadhan.firebasestorage.app",
-  messagingSenderId: "71685908152",
-  appId: "1:71685908152:web:a8c078983e4afea479764d"
-};
+  databaseURL: "https://__izy_proxy__/ramadhan",
+  projectId: "inputramadhan"};
 const KSTF_CFG_TAHFIZH = {
-  databaseURL: "https://nilai-ujian-tahfizh-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "https://__izy_proxy__/ujian_tahfizh"
 };
 
 function kstf_norm(nama = "") {
@@ -45843,7 +45947,7 @@ let kstf_biodataCachePromise = null;
 async function kstf_loadBiodata() {
   if (!kstf_biodataCachePromise) {
     kstf_biodataCachePromise = (async () => {
-      const { ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { ref, get } = await Promise.resolve(window.__izyProxy);
       const db = await kstf_getDb("biodata", KSTF_CFG_BIODATA);
       const snap = await get(ref(db, "/"));
       const root = snap.val() || {};
@@ -45989,7 +46093,7 @@ async function initAbsensiKstView() {
       const btn = document.getElementById("akst_btnSubmit");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
-        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const { ref, push } = await Promise.resolve(window.__izyProxy);
         const db = await kstf_getDb("absensi", KSTF_CFG_ABSENSI);
         await push(ref(db, "absensi_halaqoh"), payload);
         kstf_notif("akst_notif", "✅ Data Absensi Berhasil Disimpan!");
@@ -46094,7 +46198,7 @@ async function initInputSetoranHarianView() {
       const btn = document.getElementById("ish_btnSubmit");
       btn.disabled = true; btn.innerText = "Mengirim Data...";
       try {
-        const { ref, push, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const { ref, push, set } = await Promise.resolve(window.__izyProxy);
         const db = await kstf_getDb("setoran", KSTF_CFG_SETORAN);
         await set(push(ref(db, "setoran_hafalan")), payload);
         kstf_notif("ish_notif", "✅ Alhamdulillaah, Data berhasil dikirim!");
@@ -46155,7 +46259,7 @@ async function initInputSetoranTasmiView() {
       const btn = document.getElementById("ist_btnSimpan");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
-        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const { ref, push } = await Promise.resolve(window.__izyProxy);
         const db = await kstf_getDb("tasmi", KSTF_CFG_TASMI);
         await push(ref(db, "tasmi"), payload);
         kstf_notif("ist_notif", `✅ Data tasmi' santri <b>${payload.namaSantri}</b> (Juz ${juzArray.join(", ")}) berhasil disimpan!`);
@@ -46223,7 +46327,7 @@ async function initInputTilawahRamadhanView() {
       const btn = document.getElementById("itr_btnSimpan");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
-        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const { ref, push } = await Promise.resolve(window.__izyProxy);
         const db = await kstf_getDb("tilawah", KSTF_CFG_TILAWAH);
         await push(ref(db, "laporan_qiroah"), payload);
         kstf_notif("itr_notif", "✅ Alhamdulillaah, data sudah disimpan.");
@@ -46290,7 +46394,7 @@ async function initNilaiUjianTahfizhView() {
       const btn = document.getElementById("nut_btnSimpan");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
-        const { ref, push } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+        const { ref, push } = await Promise.resolve(window.__izyProxy);
         const db = await kstf_getDb("tahfizh", KSTF_CFG_TAHFIZH);
         await push(ref(db, "nilai_ujian_tahfizh"), payload);
         kstf_notif("nut_notif", "✅ Data nilai ujian tahfizh berhasil disimpan!");
@@ -46594,29 +46698,22 @@ async function initNilaiUjianTahfizhView() {
 <div id="izyModToast" class="izymod-toast"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const { initializeApp } = window.__izyProxy;
+const { getDatabase, ref, get, update } = window.__izyProxy;
 
 const appBio = initializeApp({
-  apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-  authDomain: "data-guru-santri.firebaseapp.com",
   projectId: "data-guru-santri",
-  databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "https://__izy_proxy__/biodata"
 }, "izymodBiodataApp");
 
 const appKbm = initializeApp({
-  authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
   projectId: "nilai-absensi-kbm-01",
-  databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "https://__izy_proxy__/nilai_kbm"
 }, "izymodKbmApp");
 
 const appAdab = initializeApp({
-  apiKey: "AIzaSyBqaDw83zEIWz1WuFZObhFQ_Q3IKZeguLM",
-  authDomain: "nilaiadabsantri.firebaseapp.com",
   projectId: "nilaiadabsantri",
-  databaseURL: "https://nilaiadabsantri-default-rtdb.asia-southeast1.firebasedatabase.app",
-  appId: "1:955510125946:web:50e5a8dca81e02245752c3"
-}, "izymodAdabApp");
+  databaseURL: "https://__izy_proxy__/adab"}, "izymodAdabApp");
 
 const dbBio = getDatabase(appBio);
 const dbKbm = getDatabase(appKbm);
@@ -47344,8 +47441,8 @@ window.izymodRenderReport = function() {
 
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-import { getDatabase, ref, push, get } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+const { initializeApp } = window.__izyProxy;
+const { getDatabase, ref, push, get } = window.__izyProxy;
 
 let akbmInInitialized = false;
 window.initAbsensiKbmView = function() {
@@ -47353,24 +47450,14 @@ window.initAbsensiKbmView = function() {
   akbmInInitialized = true;
 
   const firebaseConfigKBM = {
-    apiKey: "AIzaSyBAfPvt8dcH5Wj-zzTjBS0x7Vv5jM3HhHw",
-    authDomain: "nilai-absensi-kbm-01.firebaseapp.com",
-    databaseURL: "https://nilai-absensi-kbm-01-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "nilai-absensi-kbm-01",
-    appId: "1:180568073226:web:5be378e01d94c2ca07abf3"
-  };
+    databaseURL: "https://__izy_proxy__/nilai_kbm",
+    projectId: "nilai-absensi-kbm-01"};
   const appKBM = initializeApp(firebaseConfigKBM, "absenKbmApp");
   const dbKBM = getDatabase(appKBM);
 
   const firebaseConfigBiodata = {
-    apiKey: "AIzaSyDE9FqsBtLUfxj6EJ9pAjCJqNBBQbcD9Yk",
-    authDomain: "data-guru-santri.firebaseapp.com",
-    databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "data-guru-santri",
-    storageBucket: "data-guru-santri.firebasestorage.app",
-    messagingSenderId: "35617025202",
-    appId: "1:35617025202:web:e81d4a7af282dbf125adab"
-  };
+    databaseURL: "https://__izy_proxy__/biodata",
+    projectId: "data-guru-santri"};
   const appBiodata = initializeApp(firebaseConfigBiodata, "absenKbmBiodataApp");
   const dbBiodata = getDatabase(appBiodata);
 
@@ -47650,8 +47737,8 @@ window.initAbsensiKbmView = function() {
 };
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+const { initializeApp } = window.__izyProxy;
+const { getDatabase, ref, get } = window.__izyProxy;
 
 let tsppInitialized = false;
 window.initTunggakanSppView = async function() {
@@ -47659,14 +47746,8 @@ window.initTunggakanSppView = async function() {
   tsppInitialized = true;
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM",
-    authDomain: "bendahara-f505e.firebaseapp.com",
-    databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "bendahara-f505e",
-    storageBucket: "bendahara-f505e.firebasestorage.app",
-    messagingSenderId: "624648718476",
-    appId: "1:624648718476:web:03801f93a45eb2d11493a9"
-  };
+    databaseURL: "https://__izy_proxy__/bendahara",
+    projectId: "bendahara-f505e"};
   const app = initializeApp(firebaseConfig, "tunggakanSppApp");
   const db = getDatabase(app);
 
@@ -47955,8 +48036,7 @@ window.initTunggakanSppView = async function() {
   "Yumna Thasa Khalisha": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
   "Zahra Humairah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026"],
   "Zahrotul Jannah": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
-  "Zaid Ajrul Amilin": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
-};
+  "Zaid Ajrul Amilin": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"] };
 
   let dataSPP = [];
   let lastDaftarTunggakan = [];
@@ -48025,7 +48105,7 @@ window.initTunggakanSppView = async function() {
     const bulan = document.getElementById("tspp_filterBulan").value || "(bulan belum dipilih)";
     let pesan = "";
     if (namaSantri) {
-      pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,_
+      pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,_
 
 Kami mengingatkan kembali kepada Bpk/Ibu Wali dari *${namaSantri}*. Berdasarkan pencatatan keuangan, terdapat tunggakan SPP yang belum dibayarkan, yaitu bulan:
 
@@ -48040,7 +48120,7 @@ a.n *PONDOK PRESANTREN IBNUL JAUZY*
 TTD,
 *Bendahara IZY*`;
     } else {
-      pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,_
+      pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,_
 
 Kami mengingatkan kembali kepada seluruh Bpk/Ibu Wali Santri Pondok Pesantren Ibnul Jauzy عزكم الله. Untuk pembayaran SPP Bulan *${bulan}* (serta tunggakan bulan-bulan sebelumnya jika ada), diharapkan dapat diselesaikan paling lambat Tgl. 10 ya bpk/ibu. 
 
@@ -48151,20 +48231,14 @@ TTD,
 };
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getDatabase, ref, get, set, remove, push, child } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+const { initializeApp } = window.__izyProxy;
+const { getDatabase, ref, get, set, remove, push, child } = window.__izyProxy;
 
 const BND_CFG = {
-  apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM",
-  authDomain: "bendahara-f505e.firebaseapp.com",
-  databaseURL: "https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "bendahara-f505e",
-  storageBucket: "bendahara-f505e.firebasestorage.app",
-  messagingSenderId: "624648718476",
-  appId: "1:624648718476:web:03801f93a45eb2d11493a9"
-};
+  databaseURL: "https://__izy_proxy__/bendahara",
+  projectId: "bendahara-f505e"};
 const BIO_CFG = {
-  databaseURL: "https://data-guru-santri-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "https://__izy_proxy__/biodata"
 };
 
 let _bndDb = null;
@@ -48394,8 +48468,7 @@ window.initTunggakanPangkalView = async function() {
   "Rizki Adil": 4500000,
   "Suci Gustia Ramadhani": 3000000,
   "Syaddad Shofil Amam": 1000000,
-  "Zahra Humairah": 0,
-};
+  "Zahra Humairah": 0 };
 
   window.tpkl_tampilkanData = function() {
     const filterTP = document.getElementById("tpkl_filterTP").value;
@@ -48417,7 +48490,7 @@ window.initTunggakanPangkalView = async function() {
     </tr>`;
   };
   window.tpkl_kirimPesanWA = function() {
-    const pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh_,,\n\nBpk/Ibu wali santri Pondok Pesantren Ibnul Jauzy yang dimuliakan Allah Ta'ala.\n\nMohon kiranya dapat melakukan pengecekan kembali untuk sisa tunggakan *Uang Pangkal* Ananda. Informasi detail pembayaran dapat ditanyakan langsung kepada Bendahara IZY.\n\n_Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
+    const pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh_,\n\nBpk/Ibu wali santri Pondok Pesantren Ibnul Jauzy yang dimuliakan Allah Ta'ala.\n\nMohon kiranya dapat melakukan pengecekan kembali untuk sisa tunggakan *Uang Pangkal* Ananda. Informasi detail pembayaran dapat ditanyakan langsung kepada Bendahara IZY.\n\n_Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
     window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
   };
 
@@ -48529,8 +48602,7 @@ window.initTunggakanDaftarView = async function() {
   "Abdul Halim": 0,
   "Aghistna Kaila Alfaza": 0,
   "Agung Kurniawan": 0,
-  "Alif Hamzah": 0,
-};
+  "Alif Hamzah": 0 };
 
   let liveDaftarDefault = daftarDefault;
   const getDaftarLive = nama => khususDaftar[nama] ?? liveDaftarDefault;
@@ -48598,7 +48670,7 @@ window.initTunggakanDaftarView = async function() {
   window.tdft_kirimPesanWA = function() {
     const nama = document.getElementById("tdft_filterSantri").value || "Ananda";
     const sisa = getDaftarLive(nama) - (sudahBayar[nama] || 0);
-    const pesan = `Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,\n\nBpk/Ibu yang dimuliakan Allah _Ta'ala_. Kami mengingatkan kembali tunggakan pembayaran Uang Daftar a/n *${nama}*\n\nAdapun jumlah tunggakannya sebesar *Rp ${sisa.toLocaleString("id-ID")}*. _Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
+    const pesan = `Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,\n\nBpk/Ibu yang dimuliakan Allah _Ta'ala_. Kami mengingatkan kembali tunggakan pembayaran Uang Daftar a/n *${nama}*\n\nAdapun jumlah tunggakannya sebesar *Rp ${sisa.toLocaleString("id-ID")}*. _Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
     window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
   };
 
@@ -48876,7 +48948,7 @@ window.kk_save = async function() {
   };
 
   if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
-  const restUrl = `https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app/master_santri_keuangan/santri/${encodeURIComponent(key)}.json`;
+  const restUrl = `https://__izy_proxy__/bendahara/master_santri_keuangan/santri/${encodeURIComponent(key)}.json`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 10000);
   try {
@@ -48921,7 +48993,7 @@ window.kk_delete = async function() {
   if (!confirm(`Hapus data "${nama || key}" dari master_santri_keuangan?`)) return;
   const delBtn = document.getElementById('kk_btnDelete');
   if (delBtn) { delBtn.disabled = true; delBtn.textContent = 'Menghapus...'; }
-  const restUrl = `https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app/master_santri_keuangan/santri/${encodeURIComponent(key)}.json`;
+  const restUrl = `https://__izy_proxy__/bendahara/master_santri_keuangan/santri/${encodeURIComponent(key)}.json`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 10000);
   try {
