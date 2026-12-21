@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BERANDA</title>
+    <title>IZY Portal - Ibnul Jauzy</title>
+    <meta name="theme-color" content="#036c6c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="IZY Portal">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
 
     <!-- Preconnect untuk mempercepat loading font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42506,6 +42514,7 @@ async function initAkunGuruView() {
         "Kelas 11": {
             "Gabungan": [
                 { nama: "Komputer", guru: "Ust. Nur Walad, S.Pd.I., C.PQI., C.EQL." },
+                { nama: "Ilmu Hadits", guru: "Ust. Suharman, A.Md." },
                 { nama: "Aqidah", guru: "Ust. Suharman, A.Md." },
                 { nama: "Nahwu", guru: "Ust. Arbi Nur Jaka Lestari, S.Pd." },
                 { nama: "Shorof", guru: "Ust. Arbi Nur Jaka Lestari, S.Pd." },
@@ -51268,6 +51277,13 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (!_santriLoaded) loadSantriList();
   };
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err));
+  });
+}
 </script>
 </body>
 </html>
