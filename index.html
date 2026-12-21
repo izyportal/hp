@@ -12601,9 +12601,9 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         <table class="piket-table">
             <thead>
                 <tr>
-                    <th class="text-center" style="width: 12%; background: linear-gradient(135deg, #0d9488, #0f766e);">No</th>
-                    <th style="width: 34%; background: linear-gradient(135deg, #0d9488, #0f766e);">Tanggal</th>
-                    <th style="width: 54%; background: linear-gradient(135deg, #0d9488, #0f766e);">Nama Ustadz</th>
+                    <th class="text-center" style="width: 10%; background: linear-gradient(135deg, #0d9488, #0f766e);">No</th>
+                    <th style="width: 26%; background: linear-gradient(135deg, #0d9488, #0f766e);">Tanggal</th>
+                    <th style="width: 64%; background: linear-gradient(135deg, #0d9488, #0f766e);">Nama Ustadz</th>
                 </tr>
             </thead>
             <tbody id="piketJagaTableBody">
@@ -49756,7 +49756,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 <script>
 (function() {
   const HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const BULAN = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
   let _started = false;
 
   function escHtml(s) {
@@ -49778,7 +49778,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (!m) return s || '-';
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
     if (isNaN(d.getTime())) return s;
-    return HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+    return d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
   }
 
   function renderPiketJaga(dataObj) {
@@ -49813,8 +49813,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const isToday = r.tanggal === today;
       if (isToday) hasToday = true;
       const rowStyle = isToday ? ' style="background:#ccfbf1;font-weight:700;"' : '';
-      const tglLabel = escHtml(formatTanggalIndo(r.tanggal)) +
-        (isToday ? ' <span style="display:inline-block;background:#0f766e;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;margin-left:4px;font-weight:700;">Hari Ini</span>' : '');
+      const tglLabel = escHtml(formatTanggalIndo(r.tanggal));
       return '<tr' + rowStyle + '>' +
         '<td class="text-center">' + (i + 1) + '</td>' +
         '<td style="white-space:nowrap;">' + tglLabel + '</td>' +
