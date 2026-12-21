@@ -8050,7 +8050,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 /* === AKUN WALI SANTRI === */
 
-#view-akun-wali { min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased; }
+#view-akun-wali { min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased; overflow-y: visible !important; overflow-x: clip !important; touch-action: pan-y; }
+#view-akun-wali #aws_bodyRoot { overflow-y: visible !important; overflow-x: clip !important; touch-action: pan-y; }
+#view-akun-wali #aws_mainContent { overflow-y: visible !important; overflow-x: clip !important; padding-bottom: 110px !important; touch-action: pan-y; }
 #view-akun-wali * { box-sizing: border-box; }
 #view-akun-wali button, #view-akun-wali input, #view-akun-wali select, #view-akun-wali textarea { font-family: inherit; }
 #view-akun-wali button { background: transparent; border: 0; cursor: pointer; }
@@ -9513,6 +9515,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 /* === VIEW: CONTROL HOME & OTORISASI KEAMANAN === */
 html.ch-hide-status_terbaru #statusSection,
+html.ch-hide-jadwal_khotib #khotibBox,
 html.ch-hide-jadwal_imam #imamBox,
 html.ch-hide-piket_kantor #piketKantorBox,
 html.ch-hide-jadwal_piket_ahad #piketAhadBox,
@@ -15986,6 +15989,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 <div class="kh-topbar">
   <button type="button" class="kh-action-btn" id="khBtnOpenInput" onclick="window.khOpenModal('add')"><i class="fa-solid fa-plus"></i> Input</button>
   <button type="button" class="kh-action-btn" id="khBtnToggleEdit" onclick="window.khToggleEditMode()"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+  <button type="button" class="kh-action-btn" id="khBtnRefresh" onclick="window.khRefreshData()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
 </div>
 <div class="container">
     <h1><i class="fa-solid fa-mosque"></i>Jadwal Khothib Jum'at | IZY</h1>
@@ -16502,6 +16506,10 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
                                 <a href="#" onclick="aws_bukaModalGantiPassword(); return false;" class="dropdown-item">
                                     <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
                                     Ubah Password
+                                </a>
+                                <a href="#" onclick="aws_handleLogout(); return false;" class="dropdown-item" style="color:#dc2626;border-top:1px solid #f1f5f9;">
+                                    <svg class="w-4 h-4" style="color:#dc2626;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                                    Keluar
                                 </a>
                             </div>
                         </div>
@@ -41505,6 +41513,7 @@ function initKhotibView() {
     async function verifyPasswordGuru(passInput) {
       const cleanPass = String(passInput || '').trim();
       if (!cleanPass) return null;
+      const allowedNames = ['sabta', 'suharman', 'abdurrahman', 'rahmat'];
       const resp = await fetch(`${STAFF_URL}?t=${Date.now()}`);
       if (!resp.ok) throw new Error('Gagal cek password guru');
       const staffData = await resp.json();
@@ -41512,7 +41521,11 @@ function initKhotibView() {
       for (const key in staffData) {
         const s = staffData[key];
         if (s && s.password !== undefined && String(s.password).trim() === cleanPass) {
-          return s.namaAsli || key;
+          const namaStr = String(s.namaAsli || key || '').trim();
+          const namaLow = namaStr.toLowerCase();
+          if (allowedNames.some(a => namaLow.includes(a))) {
+            return namaStr;
+          }
         }
       }
       return null;
@@ -41668,6 +41681,22 @@ function initKhotibView() {
       renderRows();
     };
 
+    window.khRefreshData = async function() {
+      const btn = document.getElementById('khBtnRefresh');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-rotate-right fa-spin"></i> Refresh';
+      }
+      try {
+        await loadFirebaseData();
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Refresh';
+        }
+      }
+    };
+
     window.khOpenModal = async function(mode, item) {
       const overlay = document.getElementById('khModalOverlay');
       const title = document.getElementById('khModalTitle');
@@ -41735,7 +41764,7 @@ function initKhotibView() {
       try {
         const guruValid = await verifyPasswordGuru(pass);
         if (!guruValid) {
-          statusEl.textContent = 'Password guru salah!';
+          statusEl.textContent = 'Password salah atau bukan petugas yang diizinkan!';
           return;
         }
 
@@ -41766,7 +41795,7 @@ function initKhotibView() {
       try {
         const guruValid = await verifyPasswordGuru(pass);
         if (!guruValid) {
-          alert('Password guru salah!');
+          alert('Password salah atau bukan petugas yang diizinkan!');
           return;
         }
         const res = await fetch(`${BASE_URL}/${encodeURIComponent(item.key)}.json`, {
@@ -43614,6 +43643,25 @@ async function initAkunWaliView() {
     window.aws_toggleMenu = function() {
         document.getElementById("aws_dropdownMenu").classList.toggle("show");
     }
+
+    window.aws_handleLogout = function() {
+        var dd = document.getElementById("aws_dropdownMenu");
+        if (dd) dd.classList.remove("show");
+        var main = document.getElementById("aws_mainContent");
+        if (main) main.classList.remove("show");
+        var form = document.getElementById("aws_loginForm");
+        if (form) form.classList.remove("hidden");
+        var root = document.getElementById("aws_bodyRoot");
+        if (root) {
+            root.classList.remove("bg-[#f8fafc]");
+            root.classList.add("bg-[#036c6c]");
+        }
+        var pass = document.getElementById("aws_password");
+        if (pass) pass.value = "";
+        var user = document.getElementById("aws_username");
+        if (user) user.value = "";
+        window.scrollTo(0, 0);
+    };
 
     document.addEventListener("click", function(event) {
         if (!event.target.closest("#aws_menuButton")) {
@@ -49498,19 +49546,21 @@ window.akbmIn_tutupInfoAbsensi = function() {
   const CACHE_KEY = 'izy_control_home_v1';
   const ITEMS = [
     { key: 'status_terbaru', label: 'Status Terbaru', sel: '#statusSection' },
+    { key: 'jadwal_khotib', label: "Jadwal Khotib Jum'at", sel: '#khotibBox' },
     { key: 'jadwal_imam', label: 'Jadwal Imam Shalat', sel: '#imamBox' },
     { key: 'piket_kantor', label: 'Petugas Piket Kantor', sel: '#piketKantorBox' },
     { key: 'jadwal_piket_ahad', label: 'Jadwal Piket Ahad', sel: '#piketAhadBox' },
     { key: 'piket_jaga_pondok', label: 'Piket Jaga Pondok', sel: '#piketJagaPondokBox' },
     { key: 'jadwal_bel', label: 'Jadwal Bel Harian Santri', sel: '#jadwalBelBox' },
-    { key: 'grafik_lingkaran', label: 'Grafik Lingkaran Santri Putra & Putri', sel: '#view-home .donut-wrapper' },
+    { key: 'grafik_lingkaran', label: 'Grafik Lingkaran Santri', sel: '#view-home .donut-wrapper' },
     { key: 'grafik_batang', label: 'Grafik Batang Tegak Berdiri', sel: '#view-home .bar-wrapper' },
-    { key: 'card_total_santri', label: '3 Card Jumlah Total Santri Putra & Putri', sel: '#view-home .stats-container' },
+    { key: 'card_total_santri', label: '3 Card Jumlah Total Santri', sel: '#view-home .stats-container' },
     { key: 'slide_gambar', label: 'Tampilan Slide Gambar', sel: '#view-home .slider-wrapper' }
   ];
 
   let _state = {
     status_terbaru: true,
+    jadwal_khotib: true,
     jadwal_imam: true,
     piket_kantor: true,
     jadwal_piket_ahad: true,
