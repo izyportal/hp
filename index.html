@@ -9333,6 +9333,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
   color: #fff; font-size: 11.5px; font-weight: 700; padding: 6px 10px;
   border-radius: 999px; cursor: pointer; white-space: nowrap;
 }
+.ray-head-actions { display: flex; gap: 6px; align-items: center; }
+.ray-report-btn {
+  background: #16a34a; border: 1px solid #4ade80;
+  color: #fff; font-size: 11.5px; font-weight: 800; padding: 6px 11px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
+}
 .ray-period {
   width: 100%; margin-top: 10px; padding: 8px 10px; border-radius: 10px;
   border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16);
@@ -9393,6 +9400,102 @@ body.full-page-view #view-monitoring-ujian .wrap {
 .ray-ind-val { font-size: 20px; font-weight: 900; }
 .ray-ind-lbl { font-size: 10.5px; color: #64748b; font-weight: 700; }
 .ray-loading { text-align: center; padding: 20px 10px; font-size: 13px; color: #64748b; }
+
+
+/* === VIEW: CONTROL HOME & OTORISASI KEAMANAN === */
+html.ch-hide-status_terbaru #statusSection,
+html.ch-hide-piket_kantor #piketKantorBox,
+html.ch-hide-jadwal_bel #jadwalBelBox,
+html.ch-hide-grafik_lingkaran #view-home .donut-wrapper,
+html.ch-hide-grafik_batang #view-home .bar-wrapper,
+html.ch-hide-card_total_santri #view-home .stats-container,
+html.ch-hide-all-charts #view-home .charts-container {
+  display: none !important;
+}
+
+#view-control-home {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+}
+#view-control-home *, #ch_modalAuth * { box-sizing: border-box; }
+.ch-topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; padding: 13px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.ch-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
+.ch-badge-admin {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45);
+  color: #fde047; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+}
+.ch-wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ch-info {
+  background: #e6fffa; border: 1px solid #99f6e4; color: #115e59;
+  border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
+}
+.ch-list { display: flex; flex-direction: column; gap: 9px; }
+.ch-row {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 13px;
+  padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+.ch-row.on { border-color: #10b981; background: #f0fdf4; }
+.ch-row.off { border-color: #fecaca; background: #fef2f2; }
+.ch-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ch-cb { width: 21px; height: 21px; accent-color: #0f766e; cursor: pointer; flex-shrink: 0; }
+.ch-row-title { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+.ch-status {
+  font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.ch-row.on .ch-status { background: #16a34a; color: #fff; }
+.ch-row.off .ch-status { background: #dc2626; color: #fff; }
+.ch-save-btn {
+  width: 100%; padding: 13px; border: none; border-radius: 12px;
+  background: #0f766e; color: #fff; font-size: 14.5px; font-weight: 800;
+  cursor: pointer; margin-top: 4px;
+  box-shadow: 0 4px 12px rgba(15,118,110,0.25);
+}
+.ch-save-btn:disabled { opacity: 0.6; cursor: wait; }
+#ch_modalAuth {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15,23,42,0.58); align-items: center; justify-content: center; padding: 16px;
+}
+#ch_modalAuth.show { display: flex; }
+.ch-auth-box {
+  width: 100%; max-width: 340px; background: #fff; border-radius: 16px;
+  overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+}
+.ch-auth-head {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; padding: 14px 16px; text-align: center;
+}
+.ch-auth-head-title { font-size: 16px; font-weight: 800; }
+.ch-auth-head-sub { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+.ch-auth-body { padding: 16px; }
+.ch-auth-input {
+  width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+  font-size: 14px; outline: none; margin-bottom: 10px;
+}
+.ch-auth-input:focus { border-color: #0d9488; }
+.ch-auth-err {
+  color: #dc2626; font-size: 12px; font-weight: 700; margin-bottom: 10px; display: none;
+  text-align: center;
+}
+.ch-auth-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ch-btn-cancel {
+  padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+  background: #f1f5f9; color: #334155; font-weight: 700; cursor: pointer;
+}
+.ch-btn-enter {
+  padding: 10px; border-radius: 10px; border: none;
+  background: #0f766e; color: #fff; font-weight: 800; cursor: pointer;
+}
 
 /* === VIEW: SALDO PONDOK === */
 #view-saldo-pondok {
@@ -13993,6 +14096,21 @@ body.full-page-view #view-monitoring-ujian .wrap {
     <span>PASSWORD SANTRI</span>
   </a>
 
+  <div class="menu-item" onclick="window.ch_openAuth()" style="cursor:pointer;">
+    <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <rect x="8" y="10" width="48" height="44" rx="12" fill="#0f766e"/>
+        <rect x="18" y="21" width="28" height="4" rx="2" fill="#99f6e4"/>
+        <circle cx="38" cy="23" r="5" fill="#fde047"/>
+        <rect x="18" y="31" width="28" height="4" rx="2" fill="#99f6e4"/>
+        <circle cx="26" cy="33" r="5" fill="#fde047"/>
+        <rect x="18" y="41" width="28" height="4" rx="2" fill="#99f6e4"/>
+        <circle cx="40" cy="43" r="5" fill="#fde047"/>
+      </svg>
+    </span>
+    <span>CONTROL HOME</span>
+  </div>
+
         </div>
     </div>
 </div>
@@ -14849,7 +14967,13 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 <!-- ==================== VIEW: AMAL YAUMI ==================== -->
 <div id="view-amal-yaumi" class="spa-view">
-<div class="ay-topbar"><span style="font-weight:700;font-size:14px;">Amal Yaumi Santri</span><span style="width:52px;"></span></div>
+<div class="ay-topbar" style="gap:8px;">
+  <span style="font-weight:700;font-size:14px;white-space:nowrap;">Amal Yaumi Santri</span>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" onclick="switchMainView('rekap-amal-yaumi', event)" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Laporan</button>
+    <button type="button" onclick="window.ay_softRefresh && window.ay_softRefresh()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">↻ Refresh</button>
+  </div>
+</div>
 <div class="overlay" id="overlay"></div>
     <div class="toast-msg" id="toastMsg"></div>
     <div class="success-modal" id="successModal">
@@ -14863,7 +14987,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <!-- BAGIAN 1: FORM LOGIN -->
         <div id="loginSection" class="login-card">
             <h2>Amal Yaumi Santri</h2>
-            <p>Silakan Input Amal Yaumi Hari ini ya.</p>
+            <p id="ay_countdownText" style="font-weight:700;color:#0f766e;">Waktu Ceklist Amal Yaumi : Menghitung...</p>
             
             <form id="loginForm">
                 <div class="input-group">
@@ -17352,7 +17476,11 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <div class="ray-title">Rekap Amal Yaumi Santri</div>
         <div id="ray_subLabel" class="ray-sub">Semua Data Masuk (Live)</div>
       </div>
-      <button type="button" class="ray-refresh" onclick="window.ray_reload()">↻ Refresh</button>
+      <div class="ray-head-actions" style="flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="ray-report-btn" onclick="window.ray_sendReportWA()"><i class="fa-brands fa-whatsapp"></i> Report</button>
+        <button type="button" class="ray-refresh" onclick="window.ray_reload()">↻ Refresh</button>
+        <button type="button" class="ray-refresh" onclick="switchMainView('amal-yaumi', event)">Input</button>
+      </div>
     </div>
   </div>
 
@@ -17429,6 +17557,41 @@ body.full-page-view #view-monitoring-ujian .wrap {
         <option value="">-- Pilih Nama Santri --</option>
       </select>
       <div id="ray_indResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: CONTROL HOME ==================== -->
+<div id="view-control-home" class="spa-view">
+  <div class="ch-topbar">
+    <div class="ch-title"><i class="fa-solid fa-sliders"></i> CONTROL HOME</div>
+    <span id="ch_adminLabel" class="ch-badge-admin">Otorisasi</span>
+  </div>
+  <div class="ch-wrap">
+    <div class="ch-info">
+      <strong>Centang = TAMPIL</strong> di halaman HOME.<br>
+      Hilangkan centang jika bagian tersebut ingin <strong>disembunyikan</strong> dari semua pengguna.
+    </div>
+    <div id="ch_list" class="ch-list"></div>
+    <button type="button" id="ch_saveBtn" class="ch-save-btn" onclick="window.ch_saveSettings()">Simpan Pengaturan</button>
+    <div id="ch_savedNote" style="text-align:center;font-size:12px;font-weight:700;color:#059669;min-height:18px;"></div>
+  </div>
+</div>
+
+<!-- Modal Otorisasi Keamanan CONTROL HOME -->
+<div id="ch_modalAuth" onclick="if(event.target===this) window.ch_closeAuth()">
+  <div class="ch-auth-box">
+    <div class="ch-auth-head">
+      <div class="ch-auth-head-title"><i class="fa-solid fa-shield-halved"></i> Otorisasi Keamanan</div>
+      <div class="ch-auth-head-sub">Khusus Ust. Sabta &amp; Ust. Nur Walad</div>
+    </div>
+    <div class="ch-auth-body">
+      <input type="password" id="ch_authPass" class="ch-auth-input" placeholder="Masukkan password..." autocomplete="off" onkeydown="if(event.key==='Enter') window.ch_verifyAuth()">
+      <div id="ch_authErr" class="ch-auth-err"></div>
+      <div class="ch-auth-btns">
+        <button type="button" class="ch-btn-cancel" onclick="window.ch_closeAuth()">Batal</button>
+        <button type="button" id="ch_authSubmit" class="ch-btn-enter" onclick="window.ch_verifyAuth()">Masuk</button>
+      </div>
     </div>
   </div>
 </div>
@@ -21862,7 +22025,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'control-home', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -22062,6 +22225,8 @@ body.full-page-view #view-monitoring-ujian .wrap {
             if (window.initHutangDaftar) window.initHutangDaftar();
         } else if (viewName === 'rekap-amal-yaumi') {
             if (window.initRekapAmalYaumi) window.initRekapAmalYaumi();
+        } else if (viewName === 'control-home') {
+            if (window.initControlHome) window.initControlHome();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -39063,20 +39228,40 @@ function initAmalYaumiView() {
             }
 
             // 2. CEK JAM PENGINPUTAN (Hanya pkl 20:00 - 23:59)
+            const countdownEl = document.getElementById('ay_countdownText');
             const jamSekarang = now.getHours();
             if (jamSekarang >= 20) {
+                if (countdownEl) {
+                    countdownEl.style.color = '#059669';
+                    countdownEl.textContent = "Waktu Ceklist Amal Yaumi : Dibuka (20:00 - 00:00)";
+                }
                 saveBtn.disabled = false;
                 saveBtn.innerText = "Simpan Amalan";
                 return true;
             } else {
+                const targetOpen = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 0, 0);
+                const diffMs = Math.max(0, targetOpen - now);
+                const diffJam = Math.floor(diffMs / 3600000);
+                const diffMenit = Math.ceil((diffMs % 3600000) / 60000);
+                const adjJam = diffMenit === 60 ? diffJam + 1 : diffJam;
+                const adjMenit = diffMenit === 60 ? 0 : diffMenit;
+                if (countdownEl) {
+                    countdownEl.style.color = '#0f766e';
+                    countdownEl.textContent = `Waktu Ceklist Amal Yaumi : ${adjJam} Jam ${adjMenit} Menit Lagi`;
+                }
                 saveBtn.disabled = true;
-                saveBtn.innerText = "Waktu Penginputan Dimulai Pkl. 20:00 - 00:00 Saja";
+                saveBtn.innerText = "Masih Tutup. Nanti Dibuka Pkl. 20:00 - 00:00";
                 return false;
             }
         }
 
         updateDate();
         cekWaktuKunci();
+        window.ay_softRefresh = function() {
+            updateDate();
+            cekWaktuKunci();
+            if (typeof showToast === 'function') showToast('Data & waktu diperbarui');
+        };
 
         setInterval(() => {
             updateDate();
@@ -48678,6 +48863,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   let _amalanNormMap = new Map();
   let _activeCat = 'all';
   let _globalStats = [];
+  let _lastReportSnap = null;
 
   function normKey(s) {
     return String(s || '').trim().toLowerCase().replace(/[\.#\$\[\]]/g, '-').replace(/\s+/g, ' ');
@@ -48844,6 +49030,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
     document.getElementById('ray_cntSudah').textContent = sudahMengisi;
     document.getElementById('ray_cntBelum').textContent = belumMengisi;
 
+    _lastReportSnap = {
+      totalSantri, sudahMengisi, belumMengisi, partPct,
+      totalLaporanHarian, avgPct, sorted: [...sorted]
+    };
     renderDonut(sudahMengisi, belumMengisi);
     renderBars();
 
@@ -48892,6 +49082,48 @@ window.akbmIn_tutupInfoAbsensi = function() {
   window.ray_reload = function() {
     _loaded = false;
     fetchAllData();
+  };
+
+  window.ray_sendReportWA = function() {
+    if (!_loaded || !_lastReportSnap) {
+      alert('Data masih dimuat. Tunggu sebentar lalu tekan Report kembali.');
+      return;
+    }
+    const s = _lastReportSnap;
+    const now = new Date();
+    const hari = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()];
+    const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][now.getMonth()];
+    const tgl = `${hari}, ${now.getDate()} ${bln} ${now.getFullYear()}`;
+    const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    const top5 = s.sorted.slice(0, 5);
+    const low5 = [...s.sorted].reverse().slice(0, 5);
+
+    const lines = [];
+    lines.push('*LAPORAN AMAL YAUMI SANTRI*');
+    lines.push('');
+    lines.push('Assalamu\'alaikum warahmatullahi wabarakatuh,');
+    lines.push('Berikut ringkasan evaluasi partisipasi & pelaksanaan Amal Yaumi Santri:');
+    lines.push('');
+    lines.push('*Ringkasan Partisipasi:*');
+    lines.push(`• Total Santri: *${s.totalSantri}* santri`);
+    lines.push(`• Sudah Mengisi: *${s.sudahMengisi}* santri (${s.partPct}%)`);
+    lines.push(`• Belum Mengisi: *${s.belumMengisi}* santri`);
+    lines.push(`• Total Laporan Masuk: *${s.totalLaporanHarian}* laporan harian`);
+    lines.push(`• Rata-rata Pelaksanaan: *${s.avgPct}%*`);
+    lines.push('');
+    lines.push('*5 Amalan Capaian Tertinggi:*');
+    top5.forEach((x, i) => lines.push(`${i + 1}. ${x.label}: *${x.pct}%*`));
+    lines.push('');
+    lines.push('*5 Amalan Perlu Evaluasi (Terendah):*');
+    low5.forEach((x, i) => lines.push(`${i + 1}. ${x.label}: *${x.pct}%*`));
+    lines.push('');
+    lines.push('Mohon perhatian para guru & musyrif untuk memantau dan mengingatkan santri yang belum mengisi.');
+    lines.push('');
+    lines.push('Update Laporan (Apk. IZY):');
+    lines.push(`${tgl} | ${jam} WIB`);
+
+    window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   };
 
   window.ray_renderIndividu = function() {
@@ -48961,6 +49193,213 @@ window.akbmIn_tutupInfoAbsensi = function() {
   window.initRekapAmalYaumi = function() {
     if (!_loaded) fetchAllData();
   };
+})();
+</script>
+
+<script>
+(function() {
+  const CACHE_KEY = 'izy_control_home_v1';
+  const ITEMS = [
+    { key: 'status_terbaru', label: 'Status Terbaru', sel: '#statusSection' },
+    { key: 'piket_kantor', label: 'Petugas Piket Kantor', sel: '#piketKantorBox' },
+    { key: 'jadwal_bel', label: 'Jadwal Bel Harian Santri', sel: '#jadwalBelBox' },
+    { key: 'grafik_lingkaran', label: 'Grafik Lingkaran Santri Putra & Putri', sel: '#view-home .donut-wrapper' },
+    { key: 'grafik_batang', label: 'Grafik Batang Tegak Berdiri', sel: '#view-home .bar-wrapper' },
+    { key: 'card_total_santri', label: '3 Card Jumlah Total Santri Putra & Putri', sel: '#view-home .stats-container' }
+  ];
+
+  let _state = {
+    status_terbaru: true,
+    piket_kantor: true,
+    jadwal_bel: true,
+    grafik_lingkaran: true,
+    grafik_batang: true,
+    card_total_santri: true
+  };
+  let _authOk = false;
+  let _authName = '';
+  let _listenerStarted = false;
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && typeof cached === 'object') {
+      ITEMS.forEach(it => { if (typeof cached[it.key] === 'boolean') _state[it.key] = cached[it.key]; });
+    }
+  } catch (_) {}
+
+  function applyHomeVisibility() {
+    const root = document.documentElement;
+    ITEMS.forEach(it => {
+      const hidden = _state[it.key] === false;
+      root.classList.toggle('ch-hide-' + it.key, hidden);
+      const el = document.querySelector(it.sel);
+      if (el) {
+        if (hidden) el.style.setProperty('display', 'none', 'important');
+        else el.style.removeProperty('display');
+      }
+    });
+    const anyChartVisible = _state.grafik_lingkaran !== false || _state.grafik_batang !== false || _state.card_total_santri !== false;
+    root.classList.toggle('ch-hide-all-charts', !anyChartVisible);
+    const chartBox = document.querySelector('#view-home .charts-container');
+    if (chartBox) {
+      if (!anyChartVisible) chartBox.style.setProperty('display', 'none', 'important');
+      else chartBox.style.removeProperty('display');
+    }
+  }
+
+  function startRealtimeListener() {
+    if (_listenerStarted || !window.dbBiodata) return;
+    _listenerStarted = true;
+    try {
+      window.dbBiodata.ref('pengaturan_home').on('value', snap => {
+        if (snap.exists() && snap.val() && typeof snap.val() === 'object') {
+          const val = snap.val();
+          ITEMS.forEach(it => {
+            if (typeof val[it.key] === 'boolean') _state[it.key] = val[it.key];
+          });
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(_state)); } catch (_) {}
+          applyHomeVisibility();
+          if (window.currentMainView === 'control-home') renderControlList();
+        }
+      });
+    } catch (e) {
+      console.warn('Control Home listener error:', e);
+    }
+  }
+
+  function renderControlList() {
+    const listEl = document.getElementById('ch_list');
+    if (!listEl) return;
+    listEl.innerHTML = ITEMS.map(it => {
+      const isOn = _state[it.key] !== false;
+      return `
+        <label class="ch-row ${isOn ? 'on' : 'off'}" id="ch_row_${it.key}">
+          <div class="ch-row-left">
+            <input type="checkbox" class="ch-cb" data-key="${it.key}" ${isOn ? 'checked' : ''} onchange="window.ch_toggleRow('${it.key}', this.checked)">
+            <span class="ch-row-title">${it.label}</span>
+          </div>
+          <span class="ch-status" id="ch_st_${it.key}">${isOn ? 'TAMPIL' : 'DISEMBUNYIKAN'}</span>
+        </label>
+      `;
+    }).join('');
+  }
+
+  window.ch_toggleRow = function(key, checked) {
+    _state[key] = !!checked;
+    const row = document.getElementById('ch_row_' + key);
+    const st = document.getElementById('ch_st_' + key);
+    if (row) { row.classList.toggle('on', !!checked); row.classList.toggle('off', !checked); }
+    if (st) st.textContent = checked ? 'TAMPIL' : 'DISEMBUNYIKAN';
+    applyHomeVisibility();
+  };
+
+  window.ch_openAuth = function() {
+    if (_authOk) {
+      if (typeof switchMainView === 'function') switchMainView('control-home');
+      return;
+    }
+    const errEl = document.getElementById('ch_authErr');
+    const inp = document.getElementById('ch_authPass');
+    if (errEl) errEl.style.display = 'none';
+    if (inp) inp.value = '';
+    document.getElementById('ch_modalAuth').classList.add('show');
+    setTimeout(() => { if (inp) inp.focus(); }, 80);
+  };
+
+  window.ch_closeAuth = function() {
+    document.getElementById('ch_modalAuth').classList.remove('show');
+  };
+
+  window.ch_verifyAuth = async function() {
+    const inp = document.getElementById('ch_authPass');
+    const errEl = document.getElementById('ch_authErr');
+    const btn = document.getElementById('ch_authSubmit');
+    const pass = inp ? inp.value : '';
+    if (!pass) {
+      errEl.textContent = 'Password wajib diisi.';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (!window.dbBiodata) {
+      errEl.textContent = 'Koneksi database belum siap.';
+      errEl.style.display = 'block';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Cek...';
+    errEl.style.display = 'none';
+    try {
+      const snap = await window.dbBiodata.ref('password_staf').once('value');
+      let allowedName = '';
+      if (snap.exists()) {
+        Object.entries(snap.val()).forEach(([key, staf]) => {
+          if (!staf) return;
+          const nama = String(staf.namaAsli || key || '');
+          const low = nama.toLowerCase();
+          const isAllowedOwner = low.includes('sabta') || low.includes('nur walad');
+          if (isAllowedOwner && String(staf.password) === String(pass)) {
+            allowedName = nama;
+          }
+        });
+      }
+      if (!allowedName) {
+        errEl.textContent = 'Akses ditolak. Hanya password Ust. Sabta atau Ust. Nur Walad.';
+        errEl.style.display = 'block';
+        return;
+      }
+      _authOk = true;
+      _authName = allowedName;
+      window.ch_closeAuth();
+      const lbl = document.getElementById('ch_adminLabel');
+      if (lbl) lbl.textContent = allowedName.toLowerCase().includes('sabta') ? 'Ust. Sabta' : 'Ust. Nur Walad';
+      if (typeof switchMainView === 'function') switchMainView('control-home');
+    } catch (e) {
+      errEl.textContent = 'Gagal memverifikasi password.';
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Masuk';
+    }
+  };
+
+  window.ch_saveSettings = async function() {
+    const btn = document.getElementById('ch_saveBtn');
+    const note = document.getElementById('ch_savedNote');
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    if (note) note.textContent = '';
+    try {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(_state)); } catch (_) {}
+      applyHomeVisibility();
+      if (window.dbBiodata) {
+        await window.dbBiodata.ref('pengaturan_home').set(Object.assign({}, _state, {
+          updated_by: _authName || 'Admin',
+          updated_at: Date.now()
+        }));
+      }
+      if (note) note.textContent = '✓ Pengaturan HOME berhasil disimpan & diterapkan!';
+    } catch (e) {
+      if (note) { note.style.color = '#dc2626'; note.textContent = 'Gagal menyimpan ke server: ' + e.message; }
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Pengaturan';
+    }
+  };
+
+  window.initControlHome = function() {
+    if (!_authOk) {
+      window.ch_openAuth();
+      return;
+    }
+    startRealtimeListener();
+    renderControlList();
+  };
+
+  // Apply immediately from cache and wait briefly for Firebase dbBiodata
+  applyHomeVisibility();
+  const waitDb = setInterval(() => {
+    if (window.dbBiodata) {
+      clearInterval(waitDb);
+      startRealtimeListener();
+    }
+  }, 300);
+  setTimeout(() => clearInterval(waitDb), 15000);
 })();
 </script>
 </body>
