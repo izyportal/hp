@@ -9692,8 +9692,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 #view-saldo-pondok .sp-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #ccfbf1; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
 #view-saldo-pondok table { width: 100%; border-collapse: collapse; font-size: 16px; }
 #view-saldo-pondok thead { background: #f0fdfa; color: #115e59; border-bottom: 2px solid #99f6e4; }
-#view-saldo-pondok th { padding: 11px 14px; font-weight: 800; font-size: 16px; }
-#view-saldo-pondok td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; font-size: 16px; }
+#view-saldo-pondok th { padding: 6px 12px; font-weight: 800; font-size: 16px; line-height: 1.2; }
+#view-saldo-pondok td { padding: 5px 12px; border-bottom: 1px solid #e2e8f0; font-size: 16px; line-height: 1.2; }
 #view-saldo-pondok .sp-minus-box {
   display: none; margin: 8px; padding: 10px 12px; background: #fee2e2;
   border-left: 5px solid #dc2626; border-radius: 0 8px 8px 0;
@@ -14224,6 +14224,20 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
       <span>Tunggakan SPP</span>
     </div>
 
+    <!-- 9. Kontrol Keringanan -->
+    <div class="menu-item" onclick="bukaMenuBendahara('keringanan')">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <path d="M32 7L51 14V29C51 42 42.5 51 32 55C21.5 51 13 42 13 29V14L32 7Z" fill="url(#gTeal)"/>
+          <path d="M32 12L46 17.5V28.8C46 39 39.5 46.2 32 49.6C24.5 46.2 18 39 18 28.8V17.5L32 12Z" fill="#ccfbf1" opacity="0.22"/>
+          <circle cx="32" cy="29" r="10" fill="url(#gGold)"/>
+          <path d="M27.5 29L30.8 32.3L36.8 25.8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Kontrol Keringanan</span>
+    </div>
+
   
         </div>
     </div>
@@ -17952,6 +17966,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
           <option value="TP.2024/2025">TP. 2024/2025</option>
           <option value="TP.2025/2026">TP. 2025/2026</option>
           <option value="TP.2026/2027">TP. 2026/2027</option>
+          <option value="TP.2027/2028">TP. 2027/2028</option>
         </select>
       </div>
     </div>
@@ -18168,6 +18183,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
             <option>Apr 2026</option><option>May 2026</option><option>Jun 2026</option>
             <option>Jul 2026</option><option>Aug 2026</option><option>Sep 2026</option>
             <option>Oct 2026</option><option>Nov 2026</option><option>Dec 2026</option>
+            <option>Jan 2027</option><option>Feb 2027</option><option>Mar 2027</option>
+            <option>Apr 2027</option><option>May 2027</option><option>Jun 2027</option>
           </select>
         </div>
         <div id="bi_wrapStatusSubsidi" class="bi-field bi-hidden">
@@ -18267,6 +18284,12 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
           <option value="Oct 2026">Oct 2026</option>
           <option value="Nov 2026">Nov 2026</option>
           <option value="Dec 2026">Dec 2026</option>
+          <option value="Jan 2027">Jan 2027</option>
+          <option value="Feb 2027">Feb 2027</option>
+          <option value="Mar 2027">Mar 2027</option>
+          <option value="Apr 2027">Apr 2027</option>
+          <option value="May 2027">May 2027</option>
+          <option value="Jun 2027">Jun 2027</option>
         </select>
         <button type="button" class="tspp-btn-all" onclick="window.tspp_kirimPesanWA('', '', '')">
           📲 Ingatkan Semua
@@ -18287,6 +18310,518 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         </table>
       </div>
       <div id="tspp_detail" style="display:none;margin-top:12px;background:#f0fdfa;padding:10px;border-radius:8px;border:1px solid #99f6e4;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: KONTROL KERINGANAN BENDAHARA ==================== -->
+<div id="view-kontrol-keringanan" class="spa-view">
+  <style>
+    #view-kontrol-keringanan {
+      min-height: 100vh;
+      background: #f1f5f9;
+      padding-bottom: 40px;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+    .kk-header {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15,118,110,0.25);
+    }
+    .kk-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .kk-btn-icon {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .kk-btn-icon:active { transform: scale(0.96); }
+    .kk-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kk-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+    .kk-body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 12px 28px;
+    }
+    .kk-notice {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .kk-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .kk-tab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .kk-tab.active {
+      background: #fff;
+      color: #0f766e;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+    }
+    .kk-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kk-kpi {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .kk-kpi-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .kk-kpi-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+    .kk-kpi-val.warn { color: #d97706; }
+    .kk-kpi-val.teal { color: #0f766e; }
+    .kk-controls {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kk-search {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .kk-search:focus { border-color: #0d9488; box-shadow: 0 0 0 2px rgba(13,148,136,0.15); }
+    .kk-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kk-chk-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .kk-chk-wrap input { width: 16px; height: 16px; accent-color: #d97706; }
+    .kk-btn-add {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .kk-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kk-card.is-keringanan {
+      border-left-color: #f59e0b;
+      background: #fffdf5;
+    }
+    .kk-card-main { min-width: 0; flex: 1; }
+    .kk-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .kk-meta {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .kk-note {
+      font-size: 11px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .kk-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .kk-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.3px;
+    }
+    .kk-badge.warn { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .kk-badge.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .kk-badge.off { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+    .kk-btn-edit {
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kk-empty {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    /* Modal */
+    .kk-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 14px 90px;
+      box-sizing: border-box;
+    }
+    .kk-modal-backdrop.active { display: flex; }
+    .kk-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      max-height: calc(100vh - 115px);
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 45px rgba(15,23,42,0.3);
+      box-sizing: border-box;
+    }
+    .kk-modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kk-field { margin-bottom: 10px; }
+    .kk-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .kk-field input[type="text"],
+    .kk-field input[type="number"],
+    .kk-field select,
+    .kk-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .kk-sec-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .kk-sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .kk-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kk-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kk-btn-save {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .kk-btn-cancel {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kk-btn-del {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+
+  <div class="kk-header">
+    <div class="kk-header-left">
+      <button type="button" class="kk-btn-icon" onclick="switchMainView('bendahara')">← Kembali</button>
+      <div>
+        <div class="kk-title">Kontrol Keringanan</div>
+        <div class="kk-sub">Uang Daftar, Pangkal &amp; SPP (Firebase)</div>
+      </div>
+    </div>
+    <button type="button" class="kk-btn-icon" onclick="window.kk_refresh()">Refresh</button>
+  </div>
+
+  <div class="kk-body">
+    <div id="kk_notice" class="kk-notice"></div>
+
+    <div class="kk-tabs">
+      <button type="button" class="kk-tab active" data-tab="daftar" onclick="window.kk_setTab('daftar')">Uang Daftar</button>
+      <button type="button" class="kk-tab" data-tab="pangkal" onclick="window.kk_setTab('pangkal')">Uang Pangkal</button>
+      <button type="button" class="kk-tab" data-tab="spp" onclick="window.kk_setTab('spp')">SPP</button>
+    </div>
+
+    <div class="kk-kpi-row">
+      <div class="kk-kpi">
+        <div class="kk-kpi-lbl">Total Santri</div>
+        <div class="kk-kpi-val teal" id="kk_kpiTotal">0</div>
+      </div>
+      <div class="kk-kpi">
+        <div class="kk-kpi-lbl">Keringanan</div>
+        <div class="kk-kpi-val warn" id="kk_kpiKeringanan">0</div>
+      </div>
+      <div class="kk-kpi">
+        <div class="kk-kpi-lbl" id="kk_kpiTarifLbl">Tarif Default</div>
+        <div class="kk-kpi-val" id="kk_kpiTarif">-</div>
+      </div>
+    </div>
+
+    <div class="kk-controls">
+      <input type="text" id="kk_search" class="kk-search" placeholder="Cari nama santri atau catatan..." oninput="window.kk_render()">
+      <div class="kk-filter-row">
+        <label class="kk-chk-wrap">
+          <input type="checkbox" id="kk_onlyKeringanan" onchange="window.kk_render()">
+          Hanya yang dapat keringanan
+        </label>
+        <button type="button" class="kk-btn-add" onclick="window.kk_openModal('')">+ Tambah Santri</button>
+      </div>
+    </div>
+
+    <div id="kk_list" class="kk-list">
+      <div class="kk-empty">Memuat data dari Firebase...</div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Santri -->
+  <div id="kk_modal" class="kk-modal-backdrop" onclick="if(event.target===this) window.kk_closeModal()">
+    <div class="kk-modal">
+      <div class="kk-modal-title">
+        <span id="kk_modalTitle">Edit Data Keringanan</span>
+        <button type="button" class="kk-btn-cancel" style="padding:4px 10px;font-size:12px;" onclick="window.kk_closeModal()">✕</button>
+      </div>
+      <input type="hidden" id="kk_editKey">
+
+      <div class="kk-field">
+        <label>Nama Santri</label>
+        <input type="text" id="kk_nama" placeholder="Nama lengkap santri">
+      </div>
+      <div class="kk-grid-2">
+        <div class="kk-field">
+          <label>No. WA Wali</label>
+          <input type="text" id="kk_wa" placeholder="628xxxxxxxxxx">
+        </div>
+        <div class="kk-field">
+          <label>TP Pangkal</label>
+          <select id="kk_tp">
+            <option value="">- Kosong -</option>
+            <option value="TP.2024/2025">TP.2024/2025</option>
+            <option value="TP.2025/2026">TP.2025/2026</option>
+            <option value="TP.2026/2027">TP.2026/2027</option>
+            <option value="TP.2027/2028">TP.2027/2028</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Uang Daftar -->
+      <div class="kk-sec-box">
+        <div class="kk-sec-title">Uang Daftar</div>
+        <div class="kk-filter-row" style="margin-bottom:8px;">
+          <label class="kk-chk-wrap"><input type="checkbox" id="kk_dftAktif"> Aktif di tunggakan</label>
+          <label class="kk-chk-wrap"><input type="checkbox" id="kk_dftKeringanan"> Dapat keringanan</label>
+        </div>
+        <div class="kk-grid-2">
+          <div class="kk-field">
+            <label>Wajib (Rp)</label>
+            <input type="number" id="kk_dftWajib" placeholder="250000">
+          </div>
+          <div class="kk-field">
+            <label>Sudah Bayar Awal (Rp)</label>
+            <input type="number" id="kk_dftSudah" placeholder="0">
+          </div>
+        </div>
+        <div class="kk-field" style="margin-bottom:0;">
+          <label>Catatan Daftar</label>
+          <input type="text" id="kk_dftCatatan" placeholder="Contoh: Bebas Uang Daftar">
+        </div>
+      </div>
+
+      <!-- Uang Pangkal -->
+      <div class="kk-sec-box">
+        <div class="kk-sec-title">Uang Pangkal</div>
+        <div class="kk-filter-row" style="margin-bottom:8px;">
+          <label class="kk-chk-wrap"><input type="checkbox" id="kk_pklAktif"> Aktif di tunggakan</label>
+          <label class="kk-chk-wrap"><input type="checkbox" id="kk_pklKeringanan"> Dapat keringanan</label>
+        </div>
+        <div class="kk-grid-2">
+          <div class="kk-field">
+            <label>Wajib (Rp)</label>
+            <input type="number" id="kk_pklWajib" placeholder="7500000">
+          </div>
+          <div class="kk-field">
+            <label>Sudah Bayar Awal (Rp)</label>
+            <input type="number" id="kk_pklSudah" placeholder="0">
+          </div>
+        </div>
+        <div class="kk-field" style="margin-bottom:0;">
+          <label>Catatan Pangkal</label>
+          <input type="text" id="kk_pklCatatan" placeholder="Contoh: Keringanan : 2.000.000">
+        </div>
+      </div>
+
+      <!-- SPP -->
+      <div class="kk-sec-box">
+        <div class="kk-sec-title">SPP</div>
+        <div class="kk-filter-row" style="margin-bottom:8px;">
+          <label class="kk-chk-wrap"><input type="checkbox" id="kk_sppAktif"> Aktif di tunggakan</label>
+          <label class="kk-chk-wrap"><input type="checkbox" id="kk_sppKeringanan"> Dapat keringanan</label>
+        </div>
+        <div class="kk-field">
+          <label>Bulan Dikecualikan (pisahkan koma)</label>
+          <textarea id="kk_sppExclude" rows="2" placeholder="Jul 2025, Aug 2025, ..."></textarea>
+        </div>
+        <div class="kk-field" style="margin-bottom:0;">
+          <label>Catatan SPP</label>
+          <input type="text" id="kk_sppCatatan" placeholder="Contoh: Beasiswa / Diskon 50%">
+        </div>
+      </div>
+
+      <div class="kk-modal-actions">
+        <button type="button" id="kk_btnDelete" class="kk-btn-del" onclick="window.kk_delete()" style="display:none;">Hapus</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button type="button" class="kk-btn-cancel" onclick="window.kk_closeModal()">Batal</button>
+          <button type="button" id="kk_btnSave" class="kk-btn-save" onclick="window.kk_save()">Simpan</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -22326,7 +22861,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'control-home', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'control-home', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -22506,6 +23041,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
             initTunggakanPangkalView();
         } else if (viewName === 'tunggakan-daftar') {
             initTunggakanDaftarView();
+        } else if (viewName === 'kontrol-keringanan') {
+            initKontrolKeringananView();
         } else if (viewName === 'saldo-pondok') {
             initSaldoPondokView();
         } else if (viewName === 'kas-masuk') {
@@ -29295,7 +29832,8 @@ Ustadz/ah, saya mau tanya tentang :
             'gaji': 'gaji-staf',
             'cek_dft': 'tunggakan-daftar',
             'cek_pkl': 'tunggakan-pangkal',
-            'cek_spp': 'tunggakan-spp'
+            'cek_spp': 'tunggakan-spp',
+            'keringanan': 'kontrol-keringanan'
         };
         if (target === 'input') {
             targetUrlBendaharaInput = 'INTERNAL:bendahara-input';
@@ -43539,9 +44077,9 @@ async function initAkunWaliView() {
         "Anas Adami": 7500000, "Anas Mahfudz": 0, "Aniesah Muthmainnah": 7500000, "Aqila Humairah": 5000000,
         "Aqyl Akhdan Hartoto": 7500000, "As Shidiq": 0, "Askar Alsabit Mukti": 7500000, "Asyifa Khanzania Azzahra": 0,
         "Athaya Uqailah": 4000000, "Barock": 7500000, "Bunga Lestari Helmi": 1000000, "Catur Herlambang": 7500000,
-        "Daffa Al Haqqi": 7500000, "Danish Filzah Bayanaka": 7500000, "Davi Rahadi": 7500000, "Dika Faqihuddin Alysha": 0,
+        "Daffa Al Haqqi": 7500000, "Davi Rahadi": 7500000, "Dika Faqihuddin Alysha": 0,
         "Dzaki Aditya Daisuke": 7500000, "Evan Bayu Prasetya": 0, "Fadhlan Hadi": 7500000, "Fadlan Saputra": 7500000,
-        "Faiz Al Faruq Ritonga": 0, "Faqih Abdurrahman": 0, "Farzan Jabbar Argani": 7500000, "Fatir Al-Fachri": 0,
+        "Faiz Al Faruq Ritonga": 0, "Faqih Abdurrahman": 0, "Farzan Jabbar Argani": 7500000,
         "Firiyal Aulia Putri Bahri": 7500000, "Ghoziya Hafiza": 2000000, "Gilang Febriansyah": 7500000, "H. Nauli Ara": 7500000,
         "Habib Al- Qorni": 7500000, "Hafidz Mahfudz Al-Muqorrobin": 5500000, "Hafizah Lubna": 7500000, "Hafizh Mujahidur Rohman": 4500000,
         "Hanisa": 6000000, "Haris Kurniawan": 0, "Herna Ramadhani": 7500000, "Hilyah Qanitah": 3700000,
@@ -43552,12 +44090,12 @@ async function initAkunWaliView() {
         "Khodijah": 0, "Lintang Fajri Rizky Abdillah": 7500000, "M Athar Al-Faqih Tanjung": 3000000, "M. Febriansyah": 0,
         "M. Fitrah Andika Nst": 7500000, "M. Ikhsan Handoko": 7500000, "M. Kurnia Hafiz": 0, "Maher Latif Ismail": 7500000,
         "Mahira Ulya": 7500000, "Maulana Alamsyah Marpaung": 0, "Maulana Khoiri Syahputra": 7500000, "Mhd Rayhan Aditya": 2700000,
-        "Mhd Zikri Rashdan": 7500000, "Mhd. Althaf Awraq Saragih": 4000000, "Mhd. Faris Alfaeyza": 4500000, "Mhd. Nashiruddin Naufal": 7500000,
+        "Mhd Zikri Rashdan": 7500000, "Mhd. Althaf Awraq Saragih": 4000000, "Mhd. Faris Alfaeyza": 4500000,
         "Mhd. Tegar Syahputra": 7500000, "Muhamad Fahri Nurhidayat": 7500000, "Muhammad Akramul Fikri": 0, "Muhammad Al Fatih": 0,
         "Muhammad Alvin Malfahim": 7500000, "Muhammad Ammar": 7500000, "Muhammad Arif Tsaqif": 0, "Muhammad Azzam Alhisyam": 4500000,
         "Muhammad Dafi": 7500000, "Muhammad Dwisani Alfaris": 7500000, "Muhammad Fahri Adinata": 0, "Muhammad Fajar Maulana": 7500000,
         "Muhammad Fakhri Kurniawan": 7500000, "Muhammad Farihan Al Khairi": 7500000, "Muhammad Irfan Dawami": 7500000,
-        "Muhammad Fadhil Maulana": 7500000, "Muhammad Ulil Albab": 7500000, "Muhammad Zaki Firja": 7500000, "Mhd. Zidane Gunawan Hrp": 7500000,
+        "Muhammad Fadhil Maulana": 7500000, "Muhammad Zaki Firja": 7500000,
         "Muhammad Zikri Kurniawan": 7500000, "Muhammad Zikri Rashdan": 7500000, "Muharram Adrian Jaya": 7500000, "Nailah Khairiyah": 3000000,
         "Naya Adelia": 7500000, "Nayla Najma Majidah": 0, "Nazla Rahma Afika": 0, "Nazril Fauza Baihaqi": 4500000,
         "Noufal Ibnu Haidir": 7500000, "Nuha Adilah": 2000000, "Nur Alayya Adzana Shidqia": 0, "Nurhalifa": 7500000,
@@ -43574,7 +44112,34 @@ async function initAkunWaliView() {
         "Yumna Thasa Khalisha": 7500000, "Zahra Humairah": 7500000, "Zahrotul Jannah": 7500000
     };
 
-    const getPangkal = nama => khususPangkal[nama] ?? pangkalDefault;
+    let livePangkalDefault = pangkalDefault;
+    try {
+        const snapMaster = await get(ref(dbP, "master_santri_keuangan"));
+        if (snapMaster.exists()) {
+            const m = snapMaster.val() || {};
+            if (m.tarif_default && typeof m.tarif_default.pangkal === "number") {
+                livePangkalDefault = m.tarif_default.pangkal;
+            }
+            if (m.santri && typeof m.santri === "object") {
+                Object.values(m.santri).forEach(s => {
+                    if (!s || !s.nama) return;
+                    const nm = s.nama.trim();
+                    if (s.pangkal) {
+                        if (typeof s.pangkal.wajib === "number" && s.pangkal.wajib !== livePangkalDefault) {
+                            khususPangkal[nm] = s.pangkal.wajib;
+                        }
+                        if (typeof s.pangkal.sudah_bayar_awal === "number") {
+                            sudahBayar[nm] = s.pangkal.sudah_bayar_awal;
+                        }
+                    }
+                });
+            }
+        }
+    } catch (errMaster) {
+        console.warn("Fallback Akun Wali master_santri_keuangan:", errMaster);
+    }
+
+    const getPangkal = nama => khususPangkal[nama] ?? livePangkalDefault;
 
     const normalizeName = (name) => name ? name.trim().toLowerCase() : "";
     const toTitleCase = (str) => {
@@ -47099,7 +47664,8 @@ window.initTunggakanSppView = async function() {
 
   const URUTAN_BULAN = [
   "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026",
-  "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"
+  "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026",
+  "Jan 2027", "Feb 2027", "Mar 2027", "Apr 2027", "May 2027", "Jun 2027"
 ];
   const DATA_SANTRI_WA = [
   { nama: "Abdul Halim", wa: "6283899744931" },
@@ -47130,7 +47696,6 @@ window.initTunggakanSppView = async function() {
   { nama: "Faiz Al Faruq Ritonga", wa: "" },
   { nama: "Faqih Abdurrahman", wa: "" },
   { nama: "Farzan Jabbar Argani", wa: "" },
-  { nama: "Fatir Al-Fachri", wa: "" },
   { nama: "Firiyal Aulia Putri Bahri", wa: "" },
   { nama: "Ghoziya Hafiza", wa: "" },
   { nama: "H. Nauli Ara", wa: "" },
@@ -47173,9 +47738,7 @@ window.initTunggakanSppView = async function() {
   { nama: "Mhd Rayhan Aditya", wa: "" },
   { nama: "Mhd. Althaf Awraq Saragih", wa: "" },
   { nama: "Mhd. Faris Alfaeyza", wa: "" },
-  { nama: "Mhd. Nashiruddin Naufal", wa: "" },
   { nama: "Mhd. Tegar Syahputra", wa: "" },
-  { nama: "Mhd. Zidane Gunawan Hrp", wa: "" },
   { nama: "Muhamad Fahri Nurhidayat", wa: "" },
   { nama: "Muhammad Akramul Fikri", wa: "" },
   { nama: "Muhammad Al Fatih", wa: "" },
@@ -47190,7 +47753,6 @@ window.initTunggakanSppView = async function() {
   { nama: "Muhammad Farihan Al Khairi", wa: "" },
   { nama: "Muhammad Irfan Dawami", wa: "" },
   { nama: "Muhammad Sulaiman Dawood", wa: "" },
-  { nama: "Muhammad Ulil Albab", wa: "" },
   { nama: "Muhammad Zaki Firja", wa: "" },
   { nama: "Muhammad Zikri Kurniawan", wa: "" },
   { nama: "Muharram Adrian Jaya", wa: "" },
@@ -47276,7 +47838,6 @@ window.initTunggakanSppView = async function() {
   "Faiz Al Faruq Ritonga": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
   "Faqih Abdurrahman": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
   "Farzan Jabbar Argani": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
-  "Fatir Al-Fachri": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026","Dec 2026"],
   "Firiyal Aulia Putri Bahri": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025"],
   "Ghoziya Hafiza": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
   "H. Nauli Ara": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
@@ -47319,9 +47880,7 @@ window.initTunggakanSppView = async function() {
   "Mhd Rayhan Aditya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
   "Mhd. Althaf Awraq Saragih": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
   "Mhd. Faris Al Faeyza": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
-  "Mhd. Nashiruddin Naufal": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
   "Mhd. Tegar Syahputra": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
-  "Mhd. Zidane Gunawan Hrp": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
   "Muhamad Fahri Nurhidayat": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
   "Muhammad Akramul Fikri": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
   "Muhammad Al Fatih": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
@@ -47336,7 +47895,6 @@ window.initTunggakanSppView = async function() {
   "Muhammad Farihan Al Khairi": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
   "Muhammad Irfan Dawami": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
   "Muhammad Sulaiman Dawood": ["Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026"],
-  "Muhammad Ulil Albab": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026"],
   "Muhammad Zaki Firja": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],
   "Muhammad Zikri Kurniawan": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
   "Muharram Adrian Jaya": ["Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],
@@ -47524,6 +48082,32 @@ TTD,
   };
 
   try {
+    const snapMaster = await get(ref(db, "master_santri_keuangan/santri"));
+    if (snapMaster.exists()) {
+      const liveList = [];
+      const liveEx = {};
+      Object.values(snapMaster.val() || {}).forEach(s => {
+        if (!s || !s.nama) return;
+        const spp = s.spp || {};
+        if (spp.aktif !== false) {
+          liveList.push({ nama: s.nama.trim(), wa: (s.wa || "").trim() });
+        }
+        if (Array.isArray(spp.exclude_bulan) && spp.exclude_bulan.length > 0) {
+          liveEx[s.nama.trim()] = spp.exclude_bulan;
+        }
+      });
+      if (liveList.length > 0) {
+        DATA_SANTRI_WA.length = 0;
+        liveList.sort((a, b) => a.nama.localeCompare(b.nama)).forEach(item => DATA_SANTRI_WA.push(item));
+        Object.keys(EXCLUDE_RULES).forEach(k => delete EXCLUDE_RULES[k]);
+        Object.assign(EXCLUDE_RULES, liveEx);
+      }
+    }
+  } catch (errMaster) {
+    console.warn("Fallback SPP master_santri_keuangan:", errMaster);
+  }
+
+  try {
     const snap = await get(ref(db, "pemasukan"));
     if (snap.exists()) {
       Object.values(snap.val()).forEach(item => {
@@ -47560,7 +48144,7 @@ TTD,
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getDatabase, ref, get, push, child } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+import { getDatabase, ref, get, set, remove, push, child } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
 
 const BND_CFG = {
   apiKey: "AIzaSyDgRidrFbA7h3Hqp0qcbIap8w_gPCgjDcM",
@@ -47774,7 +48358,7 @@ window.initTunggakanPangkalView = async function() {
   "Tasnim Bukhari Muslim": 3500000,//Keringanan : 4.000.000
   "Zaid Ajrul Amilin": 5500000,//Keringanan : 4.000.000
 };
-  const getPangkal = nama => khususPangkal[nama] ?? pangkalDefault;
+  let getPangkal = nama => khususPangkal[nama] ?? pangkalDefault;
   let sudahBayar = {
   "Abdul Halim": 3500000,
   "Aghistna Kaila Alfaza": 5600000,
@@ -47829,6 +48413,46 @@ window.initTunggakanPangkalView = async function() {
     window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
   };
 
+  let livePangkalDefault = pangkalDefault;
+  getPangkal = nama => khususPangkal[nama] ?? livePangkalDefault;
+  try {
+    const snapMaster = await get(ref(db, "master_santri_keuangan"));
+    if (snapMaster.exists()) {
+      const m = snapMaster.val() || {};
+      if (m.tarif_default && typeof m.tarif_default.pangkal === "number") {
+        livePangkalDefault = m.tarif_default.pangkal;
+      }
+      if (m.santri && typeof m.santri === "object") {
+        const liveData = [];
+        const liveKhusus = {};
+        const liveSudah = {};
+        Object.values(m.santri).forEach(s => {
+          if (!s || !s.nama) return;
+          const nm = s.nama.trim();
+          const pkl = s.pangkal || {};
+          if (pkl.aktif) {
+            liveData.push({ nama: nm, tp: (s.tp_pangkal || "").trim() });
+          }
+          if (typeof pkl.wajib === "number" && pkl.wajib !== livePangkalDefault) {
+            liveKhusus[nm] = pkl.wajib;
+          }
+          if (typeof pkl.sudah_bayar_awal === "number" && pkl.sudah_bayar_awal > 0) {
+            liveSudah[nm] = pkl.sudah_bayar_awal;
+          }
+        });
+        if (liveData.length > 0) {
+          DATA_SANTRI.length = 0;
+          liveData.sort((a, b) => a.tp.localeCompare(b.tp) || a.nama.localeCompare(b.nama)).forEach(x => DATA_SANTRI.push(x));
+          Object.keys(khususPangkal).forEach(k => delete khususPangkal[k]);
+          Object.assign(khususPangkal, liveKhusus);
+          sudahBayar = liveSudah;
+        }
+      }
+    }
+  } catch (errMaster) {
+    console.warn("Fallback Pangkal master_santri_keuangan:", errMaster);
+  }
+
   const snap = await get(ref(db, "pemasukan"));
   if (snap.exists()) Object.values(snap.val()).forEach(item => {
     if ((item.uraian || "").toLowerCase().includes("pangkal")) {
@@ -47852,7 +48476,6 @@ window.initTunggakanDaftarView = async function() {
     "Dika Faqihuddin Alysha",
     "Evan Bayu Prasetya",
     "Faqih Abdurrahman",
-    "Fatir Al-Fachri",
     "Feby Merida Adzaniyah Nasution",
     "Haris Kurniawan",
     "Jihan Munayya Syahidah",
@@ -47901,8 +48524,49 @@ window.initTunggakanDaftarView = async function() {
   "Alif Hamzah": 0,
 };
 
+  let liveDaftarDefault = daftarDefault;
+  const getDaftarLive = nama => khususDaftar[nama] ?? liveDaftarDefault;
+  try {
+    const snapMaster = await get(ref(db, "master_santri_keuangan"));
+    if (snapMaster.exists()) {
+      const m = snapMaster.val() || {};
+      if (m.tarif_default && typeof m.tarif_default.daftar === "number") {
+        liveDaftarDefault = m.tarif_default.daftar;
+      }
+      if (m.santri && typeof m.santri === "object") {
+        const liveNames = [];
+        const liveKhusus = {};
+        const liveSudah = {};
+        Object.values(m.santri).forEach(s => {
+          if (!s || !s.nama) return;
+          const nm = s.nama.trim();
+          const dft = s.daftar || {};
+          if (dft.aktif) liveNames.push(nm);
+          if (typeof dft.wajib === "number" && dft.wajib !== liveDaftarDefault) {
+            liveKhusus[nm] = dft.wajib;
+          }
+          if (typeof dft.sudah_bayar_awal === "number") {
+            liveSudah[nm] = dft.sudah_bayar_awal;
+          }
+        });
+        if (liveNames.length > 0) {
+          NAMA_SANTRI.length = 0;
+          liveNames.sort((a, b) => a.localeCompare(b)).forEach(n => NAMA_SANTRI.push(n));
+          Object.keys(khususDaftar).forEach(k => delete khususDaftar[k]);
+          Object.assign(khususDaftar, liveKhusus);
+          sudahBayar = liveSudah;
+        }
+      }
+    }
+  } catch (errMaster) {
+    console.warn("Fallback Daftar master_santri_keuangan:", errMaster);
+  }
+
   const sel = document.getElementById("tdft_filterSantri");
-  if (sel) NAMA_SANTRI.forEach(n => sel.innerHTML += `<option>${n}</option>`);
+  if (sel) {
+    sel.innerHTML = '<option value="">Semua Santri</option>';
+    NAMA_SANTRI.forEach(n => sel.innerHTML += `<option>${n}</option>`);
+  }
 
   window.tdft_tampilkanData = function() {
     const filter = document.getElementById("tdft_filterSantri").value;
@@ -47910,7 +48574,7 @@ window.initTunggakanDaftarView = async function() {
     tbody.innerHTML = "";
     let no = 1, totalSisa = 0;
     NAMA_SANTRI.filter(n => !filter || n === filter).forEach(nama => {
-      const sisa = getDaftar(nama) - (sudahBayar[nama] || 0);
+      const sisa = getDaftarLive(nama) - (sudahBayar[nama] || 0);
       totalSisa += Math.max(0, sisa);
       tbody.innerHTML += `<tr>
         <td style="text-align:center;">${no++}</td>
@@ -47925,7 +48589,7 @@ window.initTunggakanDaftarView = async function() {
   };
   window.tdft_kirimPesanWA = function() {
     const nama = document.getElementById("tdft_filterSantri").value || "Ananda";
-    const sisa = getDaftar(nama) - (sudahBayar[nama] || 0);
+    const sisa = getDaftarLive(nama) - (sudahBayar[nama] || 0);
     const pesan = `Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,,\n\nBpk/Ibu yang dimuliakan Allah _Ta'ala_. Kami mengingatkan kembali tunggakan pembayaran Uang Daftar a/n *${nama}*\n\nAdapun jumlah tunggakannya sebesar *Rp ${sisa.toLocaleString("id-ID")}*. _Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
     window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
   };
@@ -47938,6 +48602,343 @@ window.initTunggakanDaftarView = async function() {
     }
   });
   window.tdft_tampilkanData();
+};
+
+/* ---- 3B. KONTROL KERINGANAN (DAFTAR / PANGKAL / SPP) ---- */
+let kkrInitDone = false;
+let kkTab = 'daftar';
+let kkTarifDefault = { daftar: 250000, pangkal: 7500000 };
+let kkSantriMap = {};
+
+function kkEscape(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+function kkMakeKey(name) {
+  return String(name || '').trim().replace(/[.#$\[\]/]/g, '').replace(/\s+/g, '_');
+}
+function kkRp(n) {
+  return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+}
+
+window.initKontrolKeringananView = async function() {
+  if (kkrInitDone) return;
+  kkrInitDone = true;
+  await window.kk_refresh();
+};
+
+window.kk_refresh = async function() {
+  const listEl = document.getElementById('kk_list');
+  const noticeEl = document.getElementById('kk_notice');
+  if (listEl) listEl.innerHTML = '<div class="kk-empty">Memuat data dari Firebase...</div>';
+  try {
+    const db = getBndDb();
+    const snap = await get(ref(db, 'master_santri_keuangan'));
+    if (snap.exists()) {
+      const val = snap.val() || {};
+      kkTarifDefault = {
+        daftar: Number(val.tarif_default?.daftar ?? 250000),
+        pangkal: Number(val.tarif_default?.pangkal ?? 7500000)
+      };
+      kkSantriMap = (val.santri && typeof val.santri === 'object') ? val.santri : {};
+      if (noticeEl) noticeEl.style.display = 'none';
+    } else {
+      kkSantriMap = {};
+      if (noticeEl) {
+        noticeEl.style.display = 'block';
+        noticeEl.innerHTML = 'Node <b>master_santri_keuangan</b> belum ada di Firebase <b>bendahara-f505e</b>. Silakan import file <b>master_santri_keuangan.json</b> ke dalam node <b>master_santri_keuangan</b> terlebih dahulu.';
+      }
+    }
+  } catch (err) {
+    console.error('Gagal memuat Kontrol Keringanan:', err);
+    if (noticeEl) {
+      noticeEl.style.display = 'block';
+      noticeEl.textContent = 'Gagal terhubung ke Firebase bendahara-f505e. Periksa koneksi internet Anda.';
+    }
+  }
+  window.kk_render();
+};
+
+window.kk_setTab = function(tab) {
+  kkTab = tab;
+  document.querySelectorAll('#view-kontrol-keringanan .kk-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  window.kk_render();
+};
+
+window.kk_render = function() {
+  const listEl = document.getElementById('kk_list');
+  if (!listEl) return;
+  const q = (document.getElementById('kk_search')?.value || '').trim().toLowerCase();
+  const onlyK = !!document.getElementById('kk_onlyKeringanan')?.checked;
+
+  const entries = Object.entries(kkSantriMap)
+    .map(([key, s]) => ({ key, ...(s || {}) }))
+    .filter(s => s.nama)
+    .sort((a, b) => a.nama.localeCompare(b.nama));
+
+  // Hitung KPI pada tab aktif
+  let totalTab = 0;
+  let totalKeringanan = 0;
+  const filtered = [];
+
+  entries.forEach(s => {
+    const dft = s.daftar || {};
+    const pkl = s.pangkal || {};
+    const spp = s.spp || {};
+
+    let isAktif = false;
+    let isKeringanan = false;
+    let catatan = '';
+
+    if (kkTab === 'daftar') {
+      isAktif = !!dft.aktif;
+      isKeringanan = !!dft.keringanan || (typeof dft.wajib === 'number' && dft.wajib < kkTarifDefault.daftar);
+      catatan = dft.catatan || '';
+    } else if (kkTab === 'pangkal') {
+      isAktif = !!pkl.aktif || !!pkl.keringanan || (typeof pkl.wajib === 'number' && pkl.wajib < kkTarifDefault.pangkal);
+      isKeringanan = !!pkl.keringanan;
+      catatan = pkl.catatan || '';
+    } else {
+      isAktif = spp.aktif !== false;
+      isKeringanan = !!spp.keringanan;
+      catatan = spp.catatan || '';
+    }
+
+    if (isAktif || isKeringanan) {
+      totalTab++;
+      if (isKeringanan) totalKeringanan++;
+    }
+
+    if (onlyK && !isKeringanan) return;
+    if (!onlyK && !isAktif && !isKeringanan && !q) return;
+
+    if (q) {
+      const hay = `${s.nama} ${s.tp_pangkal || ''} ${s.wa || ''} ${catatan}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+
+    filtered.push({ s, isAktif, isKeringanan, catatan, dft, pkl, spp });
+  });
+
+  const elTotal = document.getElementById('kk_kpiTotal');
+  const elK = document.getElementById('kk_kpiKeringanan');
+  const elTarifLbl = document.getElementById('kk_kpiTarifLbl');
+  const elTarif = document.getElementById('kk_kpiTarif');
+  if (elTotal) elTotal.textContent = totalTab;
+  if (elK) elK.textContent = totalKeringanan;
+  if (kkTab === 'daftar') {
+    if (elTarifLbl) elTarifLbl.textContent = 'Default Daftar';
+    if (elTarif) elTarif.textContent = '250 rb';
+  } else if (kkTab === 'pangkal') {
+    if (elTarifLbl) elTarifLbl.textContent = 'Default Pangkal';
+    if (elTarif) elTarif.textContent = '7,5 jt';
+  } else {
+    if (elTarifLbl) elTarifLbl.textContent = 'Total Exclude';
+    const exCount = entries.filter(x => Array.isArray(x.spp?.exclude_bulan) && x.spp.exclude_bulan.length > 0).length;
+    if (elTarif) elTarif.textContent = exCount + ' santri';
+  }
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="kk-empty">${onlyK ? 'Belum ada santri bertanda keringanan pada kategori ini.' : 'Tidak ada data santri yang cocok.'}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(({ s, isAktif, isKeringanan, catatan, dft, pkl, spp }) => {
+    let meta = '';
+    if (kkTab === 'daftar') {
+      const w = dft.wajib ?? kkTarifDefault.daftar;
+      const sb = dft.sudah_bayar_awal ?? 0;
+      meta = `Wajib: <b>${kkRp(w)}</b> · Bayar Awal: ${kkRp(sb)}`;
+    } else if (kkTab === 'pangkal') {
+      const w = pkl.wajib ?? kkTarifDefault.pangkal;
+      const sb = pkl.sudah_bayar_awal ?? 0;
+      const tpTxt = s.tp_pangkal ? ` · ${kkEscape(s.tp_pangkal)}` : '';
+      meta = `Wajib: <b>${kkRp(w)}</b> · Bayar Awal: ${kkRp(sb)}${tpTxt}`;
+    } else {
+      const exLen = Array.isArray(spp.exclude_bulan) ? spp.exclude_bulan.length : 0;
+      const waTxt = s.wa ? `WA: ${kkEscape(s.wa)}` : 'WA: -';
+      meta = `${waTxt} · Exclude: <b>${exLen} bln</b>`;
+    }
+
+    const badge = isKeringanan
+      ? '<span class="kk-badge warn">KERINGANAN</span>'
+      : (isAktif ? '<span class="kk-badge ok">NORMAL</span>' : '<span class="kk-badge off">NONAKTIF</span>');
+
+    return `<div class="kk-card ${isKeringanan ? 'is-keringanan' : ''}">
+      <div class="kk-card-main">
+        <div class="kk-name">${kkEscape(s.nama)}</div>
+        <div class="kk-meta">${meta}</div>
+        ${catatan ? `<div class="kk-note">Catatan: ${kkEscape(catatan)}</div>` : ''}
+      </div>
+      <div class="kk-card-right">
+        ${badge}
+        <button type="button" class="kk-btn-edit" onclick="window.kk_openModal('${kkEscape(s.key)}')">Edit</button>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+window.kk_openModal = function(key) {
+  const modal = document.getElementById('kk_modal');
+  const title = document.getElementById('kk_modalTitle');
+  const delBtn = document.getElementById('kk_btnDelete');
+  const s = key ? (kkSantriMap[key] || {}) : {};
+  const dft = s.daftar || {};
+  const pkl = s.pangkal || {};
+  const spp = s.spp || {};
+
+  document.getElementById('kk_editKey').value = key || '';
+  document.getElementById('kk_nama').value = s.nama || '';
+  document.getElementById('kk_wa').value = s.wa || '';
+  document.getElementById('kk_tp').value = s.tp_pangkal || '';
+
+  document.getElementById('kk_dftAktif').checked = !!dft.aktif;
+  document.getElementById('kk_dftKeringanan').checked = !!dft.keringanan;
+  document.getElementById('kk_dftWajib').value = dft.wajib ?? kkTarifDefault.daftar;
+  document.getElementById('kk_dftSudah').value = dft.sudah_bayar_awal ?? 0;
+  document.getElementById('kk_dftCatatan').value = dft.catatan || '';
+
+  document.getElementById('kk_pklAktif').checked = !!pkl.aktif;
+  document.getElementById('kk_pklKeringanan').checked = !!pkl.keringanan;
+  document.getElementById('kk_pklWajib').value = pkl.wajib ?? kkTarifDefault.pangkal;
+  document.getElementById('kk_pklSudah').value = pkl.sudah_bayar_awal ?? 0;
+  document.getElementById('kk_pklCatatan').value = pkl.catatan || '';
+
+  document.getElementById('kk_sppAktif').checked = key ? (spp.aktif !== false) : true;
+  document.getElementById('kk_sppKeringanan').checked = !!spp.keringanan;
+  document.getElementById('kk_sppExclude').value = Array.isArray(spp.exclude_bulan) ? spp.exclude_bulan.join(', ') : '';
+  document.getElementById('kk_sppCatatan').value = spp.catatan || '';
+
+  if (title) title.textContent = key ? 'Edit Data Keringanan' : 'Tambah Santri Baru';
+  if (delBtn) delBtn.style.display = key ? 'inline-block' : 'none';
+  if (modal) modal.classList.add('active');
+};
+
+window.kk_closeModal = function() {
+  const modal = document.getElementById('kk_modal');
+  if (modal) modal.classList.remove('active');
+};
+
+window.kk_save = async function() {
+  const btn = document.getElementById('kk_btnSave');
+  const nama = (document.getElementById('kk_nama').value || '').trim();
+  if (!nama) {
+    alert('Nama santri wajib diisi.');
+    return;
+  }
+  const existingKey = (document.getElementById('kk_editKey').value || '').trim();
+  const key = existingKey || kkMakeKey(nama);
+  if (!key) {
+    alert('Nama santri tidak valid.');
+    return;
+  }
+
+  const excludeArr = (document.getElementById('kk_sppExclude').value || '')
+    .split(',')
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  const payload = {
+    nama,
+    wa: (document.getElementById('kk_wa').value || '').trim(),
+    tp_pangkal: (document.getElementById('kk_tp').value || '').trim(),
+    daftar: {
+      aktif: document.getElementById('kk_dftAktif').checked,
+      wajib: Number(document.getElementById('kk_dftWajib').value || 0),
+      sudah_bayar_awal: Number(document.getElementById('kk_dftSudah').value || 0),
+      keringanan: document.getElementById('kk_dftKeringanan').checked,
+      catatan: (document.getElementById('kk_dftCatatan').value || '').trim()
+    },
+    pangkal: {
+      aktif: document.getElementById('kk_pklAktif').checked,
+      wajib: Number(document.getElementById('kk_pklWajib').value || 0),
+      sudah_bayar_awal: Number(document.getElementById('kk_pklSudah').value || 0),
+      keringanan: document.getElementById('kk_pklKeringanan').checked,
+      catatan: (document.getElementById('kk_pklCatatan').value || '').trim()
+    },
+    spp: {
+      aktif: document.getElementById('kk_sppAktif').checked,
+      exclude_bulan: excludeArr,
+      keringanan: document.getElementById('kk_sppKeringanan').checked,
+      catatan: (document.getElementById('kk_sppCatatan').value || '').trim()
+    }
+  };
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+  const restUrl = `https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app/master_santri_keuangan/santri/${encodeURIComponent(key)}.json`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    let saved = false;
+    try {
+      const res = await fetch(restUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      saved = true;
+    } catch (restErr) {
+      const db = getBndDb();
+      await Promise.race([
+        set(ref(db, `master_santri_keuangan/santri/${key}`), payload),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi timeout (cek jaringan atau buka file langsung di browser, bukan pratinjau Canvas).')), 8000))
+      ]);
+      saved = true;
+    }
+    if (saved) {
+      kkSantriMap[key] = payload;
+      if (typeof tpklInitDone !== 'undefined') tpklInitDone = false;
+      if (typeof tdftInitDone !== 'undefined') tdftInitDone = false;
+      window.kk_closeModal();
+      window.kk_render();
+    }
+  } catch (err) {
+    console.error('Gagal menyimpan data keringanan:', err);
+    alert('Gagal menyimpan ke Firebase: ' + (err.message || err));
+  } finally {
+    clearTimeout(timer);
+    if (btn) { btn.disabled = false; btn.textContent = 'Simpan'; }
+  }
+};
+
+window.kk_delete = async function() {
+  const key = (document.getElementById('kk_editKey').value || '').trim();
+  const nama = (document.getElementById('kk_nama').value || '').trim();
+  if (!key) return;
+  if (!confirm(`Hapus data "${nama || key}" dari master_santri_keuangan?`)) return;
+  const delBtn = document.getElementById('kk_btnDelete');
+  if (delBtn) { delBtn.disabled = true; delBtn.textContent = 'Menghapus...'; }
+  const restUrl = `https://bendahara-f505e-default-rtdb.asia-southeast1.firebasedatabase.app/master_santri_keuangan/santri/${encodeURIComponent(key)}.json`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    try {
+      const res = await fetch(restUrl, { method: 'DELETE', signal: ctrl.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (restErr) {
+      const db = getBndDb();
+      await Promise.race([
+        remove(ref(db, `master_santri_keuangan/santri/${key}`)),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi timeout saat menghapus.')), 8000))
+      ]);
+    }
+    delete kkSantriMap[key];
+    if (typeof tpklInitDone !== 'undefined') tpklInitDone = false;
+    if (typeof tdftInitDone !== 'undefined') tdftInitDone = false;
+    window.kk_closeModal();
+    window.kk_render();
+  } catch (err) {
+    console.error('Gagal menghapus data:', err);
+    alert('Gagal menghapus dari Firebase: ' + (err.message || err));
+  } finally {
+    clearTimeout(timer);
+    if (delBtn) { delBtn.disabled = false; delBtn.textContent = 'Hapus'; }
+  }
 };
 
 /* ---- 4. KAS MASUK ---- */
@@ -47954,7 +48955,10 @@ window.initKasMasukView = async function() {
     { label: "MEI 2026", value: "2026-05" }, { label: "JUN 2026", value: "2026-06" },
     { label: "JUL 2026", value: "2026-07" }, { label: "AGU 2026", value: "2026-08" },
     { label: "SEP 2026", value: "2026-09" }, { label: "OKT 2026", value: "2026-10" },
-    { label: "NOV 2026", value: "2026-11" }, { label: "DES 2026", value: "2026-12" }
+    { label: "NOV 2026", value: "2026-11" }, { label: "DES 2026", value: "2026-12" },
+    { label: "JAN 2027", value: "2027-01" }, { label: "FEB 2027", value: "2027-02" },
+    { label: "MAR 2027", value: "2027-03" }, { label: "APR 2027", value: "2027-04" },
+    { label: "MEI 2027", value: "2027-05" }, { label: "JUN 2027", value: "2027-06" }
   ];
   const JENIS_LIST = ["Kategori","Daftar","Pangkal","SPP","BOS","PIP","Donasi Ramadhan","Donasi Kelas","Donasi Pondok","Buffer","Tabungan Qurban","Tabungan Santri","Sewa Kaplingan"];
   const sB = document.getElementById("km_filterBulan");
@@ -48030,7 +49034,10 @@ window.initKasKeluarView = async function() {
     { label: "MEI 2026", value: "2026-05" }, { label: "JUN 2026", value: "2026-06" },
     { label: "JUL 2026", value: "2026-07" }, { label: "AGU 2026", value: "2026-08" },
     { label: "SEP 2026", value: "2026-09" }, { label: "OKT 2026", value: "2026-10" },
-    { label: "NOV 2026", value: "2026-11" }, { label: "DES 2026", value: "2026-12" }
+    { label: "NOV 2026", value: "2026-11" }, { label: "DES 2026", value: "2026-12" },
+    { label: "JAN 2027", value: "2027-01" }, { label: "FEB 2027", value: "2027-02" },
+    { label: "MAR 2027", value: "2027-03" }, { label: "APR 2027", value: "2027-04" },
+    { label: "MEI 2027", value: "2027-05" }, { label: "JUN 2027", value: "2027-06" }
   ];
   const JENIS_LIST = ["Semua","Daftar","Pangkal","SPP","BOS","PIP","Donasi Kelas","Donasi Ramadhan","Donasi Pondok","Tabungan Santri","Kantin","Tabungan Qurban","Buffer","Sewa Kaplingan"];
   const sB = document.getElementById("kk_filterBulan");
@@ -48125,7 +49132,7 @@ window.initGajiStafView = async function() {
             "WA": { n: "Usth. Willy Andriani, S.Pd." },
             "LT": { n: "Usth. Luthfiyyah Kariimah" }
         };
-  const BULAN = ["Jul 2026", "Agu 2026", "Sep 2026", "Okt 2026", "Nov 2026", "Des 2026"];
+  const BULAN = ["Jul 2026", "Agu 2026", "Sep 2026", "Okt 2026", "Nov 2026", "Des 2026", "Jan 2027", "Feb 2027", "Mar 2027", "Apr 2027", "Mei 2027", "Jun 2027"];
   let rawData = {};
   const cekKode = (ur, kode) => ur ? new RegExp('\\b' + kode + '\\b').test(ur.toUpperCase()) : false;
   const fmtRp = v => v.toLocaleString('id-ID');
