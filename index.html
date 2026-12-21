@@ -9402,6 +9402,115 @@ body.full-page-view #view-monitoring-ujian .wrap {
 .ray-loading { text-align: center; padding: 20px 10px; font-size: 13px; color: #64748b; }
 
 
+
+/* === VIEW: PASSWORD SANTRI === */
+#view-password-santri {
+  --ps-tosca: #0f9d9a;
+  --ps-tosca-dark: #0d8a87;
+  --ps-bg: #f8fafc;
+  --ps-text: #334155;
+  background-color: var(--ps-bg);
+  color: var(--ps-text);
+  min-height: 100vh;
+  padding: 20px 16px 110px 16px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+#view-password-santri .ps-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+#view-password-santri .ps-header { text-align: center; margin-bottom: 22px; padding-top: 8px; }
+#view-password-santri .ps-header h1 { color: var(--ps-tosca); font-size: 20px; font-weight: 800; margin: 0 0 4px 0; text-transform: uppercase; }
+#view-password-santri .ps-header p { color: #94a3b8; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; margin: 0; }
+#view-password-santri .ps-form-section {
+  background: #ffffff;
+  padding: 24px 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid #e2e8f0;
+}
+#view-password-santri .ps-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ps-tosca);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 8px;
+  text-align: center;
+}
+#view-password-santri .ps-form-group { display: flex; flex-direction: column; gap: 6px; }
+#view-password-santri .ps-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+#view-password-santri input, #view-password-santri select {
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f8fafc;
+  transition: all 0.25s ease;
+  width: 100%;
+  color: var(--ps-text);
+  box-sizing: border-box;
+}
+#view-password-santri select { cursor: pointer; }
+#view-password-santri input:focus, #view-password-santri select:focus {
+  outline: none;
+  border-color: var(--ps-tosca);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(15, 157, 154, 0.1);
+}
+#view-password-santri .ps-password-container { position: relative; display: flex; align-items: center; }
+#view-password-santri .ps-password-container input { padding-right: 42px; }
+#view-password-santri .ps-toggle-password {
+  position: absolute;
+  right: 16px;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+#view-password-santri .ps-toggle-password:hover { color: var(--ps-tosca); }
+#view-password-santri .ps-btn-submit {
+  background: var(--ps-tosca);
+  color: #ffffff;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(15, 157, 154, 0.2);
+}
+#view-password-santri .ps-btn-submit:hover { background: var(--ps-tosca-dark); }
+#view-password-santri .ps-btn-submit:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
+#ps_toast {
+  visibility: hidden;
+  min-width: 250px;
+  max-width: 90vw;
+  background: #10b981;
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  padding: 13px 16px;
+  position: fixed;
+  z-index: 99999;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+}
+#ps_toast.error { background: #ef4444; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4); }
+#ps_toast.show { visibility: visible; }
+
 /* === VIEW: CONTROL HOME & OTORISASI KEAMANAN === */
 html.ch-hide-status_terbaru #statusSection,
 html.ch-hide-jadwal_imam #imamBox,
@@ -12601,13 +12710,12 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         <table class="piket-table">
             <thead>
                 <tr>
-                    <th class="text-center" style="width: 10%; background: linear-gradient(135deg, #0d9488, #0f766e);">No</th>
-                    <th style="width: 26%; background: linear-gradient(135deg, #0d9488, #0f766e);">Tanggal</th>
-                    <th style="width: 64%; background: linear-gradient(135deg, #0d9488, #0f766e);">Nama Ustadz</th>
+                    <th style="width: 30%; background: linear-gradient(135deg, #0d9488, #0f766e);">Tanggal</th>
+                    <th style="width: 70%; background: linear-gradient(135deg, #0d9488, #0f766e);">Nama Ustadz</th>
                 </tr>
             </thead>
             <tbody id="piketJagaTableBody">
-                <tr><td colspan="3" class="text-center">Memuat data piket jaga pondok...</td></tr>
+                <tr><td colspan="2" class="text-center">Memuat data piket jaga pondok...</td></tr>
             </tbody>
         </table>
     </div>
@@ -14171,7 +14279,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   </a>
 
   <!-- Menu Password Santri -->
-  <a class="menu-item" href="https://6b0effd0f0a85b10d2785db1--fabulous-kashata-0b9c53.netlify.app/">
+  <div class="menu-item" onclick="switchMainView('password-santri')" style="cursor:pointer;">
     <span class="icon-3d" aria-hidden="true">
       <svg viewBox="0 0 64 64" fill="none">
         <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -14183,7 +14291,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
       </svg>
     </span>
     <span>PASSWORD SANTRI</span>
-  </a>
+  </div>
 
   <div class="menu-item" onclick="window.ch_openAuth()" style="cursor:pointer;">
     <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
@@ -17645,6 +17753,56 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     </div>
   </div>
 </div>
+
+<!-- ==================== VIEW: PASSWORD SANTRI ==================== -->
+<div id="view-password-santri" class="spa-view">
+  <div class="ps-container">
+    <div class="ps-header">
+      <h1><i class="fas fa-user-graduate"></i> PASSWORD SANTRI</h1>
+      <p>BUAT &amp; GANTI PASSWORD SANTRI IZY</p>
+    </div>
+
+    <form id="ps_passwordForm" onsubmit="event.preventDefault();">
+      <div class="ps-form-section">
+        <div class="ps-section-title">Data Autentikasi</div>
+
+        <div class="ps-form-group">
+          <label class="ps-label" for="ps_namaSantri">Nama Santri</label>
+          <select id="ps_namaSantri" required>
+            <option value="">Memuat Daftar Santri...</option>
+          </select>
+        </div>
+
+        <div class="ps-form-group" id="ps_oldPassGroup" style="display: none;">
+          <label class="ps-label" for="ps_passOld" style="color: #ef4444;">Password Lama (Wajib)</label>
+          <div class="ps-password-container">
+            <input type="password" id="ps_passOld" placeholder="Masukkan password lama Anda" autocomplete="off">
+            <i class="fas fa-eye ps-toggle-password" onclick="window.ps_togglePasswordVisibility('ps_passOld', this)"></i>
+          </div>
+        </div>
+
+        <div class="ps-form-group">
+          <label class="ps-label" for="ps_passInput">Password Baru</label>
+          <div class="ps-password-container">
+            <input type="password" id="ps_passInput" placeholder="Masukkan password baru" autocomplete="off" required>
+            <i class="fas fa-eye ps-toggle-password" onclick="window.ps_togglePasswordVisibility('ps_passInput', this)"></i>
+          </div>
+        </div>
+
+        <div class="ps-form-group">
+          <label class="ps-label" for="ps_passConfirm">Konfirmasi Password Baru</label>
+          <div class="ps-password-container">
+            <input type="password" id="ps_passConfirm" placeholder="Ketik ulang password baru" autocomplete="off" required>
+            <i class="fas fa-eye ps-toggle-password" onclick="window.ps_togglePasswordVisibility('ps_passConfirm', this)"></i>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="ps_btnSimpan" class="ps-btn-submit" onclick="window.ps_simpanPassword()">SIMPAN PASSWORD</button>
+    </form>
+  </div>
+</div>
+<div id="ps_toast"></div>
 
 <!-- ==================== VIEW: CONTROL HOME ==================== -->
 <div id="view-control-home" class="spa-view">
@@ -22160,7 +22318,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'control-home', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'control-home', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -22364,6 +22522,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
             if (window.initBelumAmalYaumi) window.initBelumAmalYaumi();
         } else if (viewName === 'control-home') {
             if (window.initControlHome) window.initControlHome();
+        } else if (viewName === 'password-santri') {
+            if (window.initPasswordSantri) window.initPasswordSantri();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -49787,7 +49947,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (!tbody) return;
 
     if (!dataObj || typeof dataObj !== 'object') {
-      tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#64748b;">Belum ada data piket jaga pondok.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="2" class="text-center" style="color:#64748b;">Belum ada data piket jaga pondok.</td></tr>';
       if (badge) badge.textContent = '0 Jadwal';
       return;
     }
@@ -49802,7 +49962,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
 
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#64748b;">Belum ada data piket jaga pondok.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="2" class="text-center" style="color:#64748b;">Belum ada data piket jaga pondok.</td></tr>';
       if (badge) badge.textContent = '0 Jadwal';
       return;
     }
@@ -49815,7 +49975,6 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const rowStyle = isToday ? ' style="background:#ccfbf1;font-weight:700;"' : '';
       const tglLabel = escHtml(formatTanggalIndo(r.tanggal));
       return '<tr' + rowStyle + '>' +
-        '<td class="text-center">' + (i + 1) + '</td>' +
         '<td style="white-space:nowrap;">' + tglLabel + '</td>' +
         '<td>' + escHtml(r.namaUstadz) + '</td>' +
         '</tr>';
@@ -49832,7 +49991,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         renderPiketJaga(snap.exists() ? snap.val() : null);
       }, err => {
         const tbody = document.getElementById('piketJagaTableBody');
-        if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#dc2626;">Gagal memuat data piket jaga pondok.</td></tr>';
+        if (tbody) tbody.innerHTML = '<tr><td colspan="2" class="text-center" style="color:#dc2626;">Gagal memuat data piket jaga pondok.</td></tr>';
         console.warn('piket_jaga_pondok error:', err);
       });
     } catch (e) {
@@ -49847,6 +50006,211 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   }, 300);
   setTimeout(() => clearInterval(waitDb), 15000);
+})();
+</script>
+
+<script>
+(function() {
+  let _santriLoaded = false;
+
+  function getWaktuSimpan() {
+    const sekarang = new Date();
+    return sekarang.toLocaleString('id-ID', {
+      timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }).replace(/\./g, ':');
+  }
+
+  function showToast(message, isError) {
+    const toast = document.getElementById('ps_toast');
+    if (!toast) return;
+    toast.innerHTML = message;
+    toast.className = isError ? 'show error' : 'show';
+    clearTimeout(window._psToastTimer);
+    window._psToastTimer = setTimeout(() => {
+      toast.className = '';
+    }, 3500);
+  }
+
+  function sanitizeKey(name) {
+    return String(name || '').replace(/[.#$\[\]]/g, '_');
+  }
+
+  function toTitleCase(str) {
+    if (!str) return '';
+    return String(str).toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+  }
+
+  window.ps_togglePasswordVisibility = function(inputId, iconEl) {
+    const inputField = document.getElementById(inputId);
+    if (!inputField || !iconEl) return;
+    if (inputField.type === 'password') {
+      inputField.type = 'text';
+      iconEl.classList.remove('fa-eye');
+      iconEl.classList.add('fa-eye-slash');
+    } else {
+      inputField.type = 'password';
+      iconEl.classList.remove('fa-eye-slash');
+      iconEl.classList.add('fa-eye');
+    }
+  };
+
+  function collectSantriNames(obj, out) {
+    if (obj && typeof obj === 'object') {
+      if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri') && obj.namaSantri) {
+        out.push(toTitleCase(String(obj.namaSantri).trim()));
+      }
+      for (const k in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] && typeof obj[k] === 'object') {
+          collectSantriNames(obj[k], out);
+        }
+      }
+    }
+  }
+
+  async function loadSantriList() {
+    const selectEl = document.getElementById('ps_namaSantri');
+    if (!selectEl) return;
+    if (!window.dbBiodata) {
+      selectEl.innerHTML = '<option value="">Menghubungkan ke database...</option>';
+      setTimeout(loadSantriList, 400);
+      return;
+    }
+    try {
+      const snap = await window.dbBiodata.ref('identitas_santri').once('value');
+      const daftar = [];
+      collectSantriNames(snap.val() || {}, daftar);
+
+      if (daftar.length === 0) {
+        const rootSnap = await window.dbBiodata.ref('/').once('value');
+        collectSantriNames(rootSnap.val() || {}, daftar);
+      }
+
+      const unique = [...new Set(daftar)].sort((a, b) => a.localeCompare(b));
+      selectEl.innerHTML = '<option value="" disabled selected>-- Pilih Nama Santri --</option>';
+      unique.forEach(nama => {
+        const opt = document.createElement('option');
+        opt.value = nama;
+        opt.textContent = nama;
+        selectEl.appendChild(opt);
+      });
+      if (unique.length === 0) {
+        selectEl.innerHTML = '<option value="">(Data Santri Kosong)</option>';
+      }
+      _santriLoaded = true;
+    } catch (err) {
+      console.error('Gagal memuat daftar santri:', err);
+      selectEl.innerHTML = '<option value="">Gagal Memuat Data</option>';
+    }
+  }
+
+  async function handleSantriChange(e) {
+    const nama = e.target.value;
+    const oldPassGroup = document.getElementById('ps_oldPassGroup');
+    const passOldInput = document.getElementById('ps_passOld');
+    if (!oldPassGroup || !passOldInput) return;
+
+    if (!nama || !window.dbBiodata) {
+      oldPassGroup.style.display = 'none';
+      return;
+    }
+    const idAman = sanitizeKey(nama);
+    try {
+      const checkSnap = await window.dbBiodata.ref('password_santri/' + idAman).once('value');
+      if (checkSnap.exists()) {
+        oldPassGroup.style.display = 'flex';
+        passOldInput.value = '';
+      } else {
+        oldPassGroup.style.display = 'none';
+        passOldInput.value = '';
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  window.ps_simpanPassword = async function() {
+    const santriSelect = document.getElementById('ps_namaSantri');
+    const passOldInput = document.getElementById('ps_passOld');
+    const pass1El = document.getElementById('ps_passInput');
+    const pass2El = document.getElementById('ps_passConfirm');
+    const oldPassGroup = document.getElementById('ps_oldPassGroup');
+    const btn = document.getElementById('ps_btnSimpan');
+    const form = document.getElementById('ps_passwordForm');
+
+    const nama = santriSelect ? santriSelect.value : '';
+    const passOld = passOldInput ? passOldInput.value : '';
+    const pass1 = pass1El ? pass1El.value : '';
+    const pass2 = pass2El ? pass2El.value : '';
+
+    if (!nama) return showToast('<i class="fas fa-exclamation-triangle"></i> Pilih nama santri terlebih dahulu!', true);
+    if (!window.dbBiodata) return showToast('<i class="fas fa-exclamation-circle"></i> Database belum siap, coba lagi.', true);
+
+    const idAman = sanitizeKey(nama);
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memvalidasi...';
+
+    try {
+      const snap = await window.dbBiodata.ref('password_santri/' + idAman).once('value');
+
+      if (snap.exists()) {
+        const dataLama = snap.val() || {};
+        if (!passOld) {
+          passOldInput.style.borderColor = '#ef4444';
+          return showToast('<i class="fas fa-exclamation-triangle"></i> Masukkan password lama untuk mengganti!', true);
+        }
+        if (passOld !== dataLama.password) {
+          passOldInput.style.borderColor = '#ef4444';
+          return showToast('<i class="fas fa-times-circle"></i> Password lama yang Anda masukkan salah!', true);
+        }
+        passOldInput.style.borderColor = '#cbd5e1';
+      }
+
+      if (!pass1 || !pass2) {
+        return showToast('<i class="fas fa-exclamation-triangle"></i> Password baru tidak boleh kosong!', true);
+      }
+
+      if (pass1 !== pass2) {
+        pass1El.style.borderColor = '#ef4444';
+        pass2El.style.borderColor = '#ef4444';
+        return showToast('<i class="fas fa-times-circle"></i> Konfirmasi password baru tidak cocok!', true);
+      }
+      pass1El.style.borderColor = '#cbd5e1';
+      pass2El.style.borderColor = '#cbd5e1';
+
+      await window.dbBiodata.ref('password_santri/' + idAman).set({
+        namaAsli: nama,
+        password: pass1,
+        updateTerakhir: getWaktuSimpan()
+      });
+
+      if (form) form.reset();
+      if (santriSelect) santriSelect.value = '';
+      if (oldPassGroup) oldPassGroup.style.display = 'none';
+      showToast('<i class="fas fa-check-circle"></i> Password berhasil disimpan / diperbarui!');
+
+      document.querySelectorAll('#view-password-santri .ps-password-container').forEach(container => {
+        const inp = container.querySelector('input');
+        const ic = container.querySelector('.ps-toggle-password');
+        if (inp) inp.type = 'password';
+        if (ic) { ic.classList.remove('fa-eye-slash'); ic.classList.add('fa-eye'); }
+      });
+    } catch (error) {
+      showToast('<i class="fas fa-exclamation-circle"></i> Gagal: ' + error.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'SIMPAN PASSWORD';
+    }
+  };
+
+  window.initPasswordSantri = function() {
+    const santriSelect = document.getElementById('ps_namaSantri');
+    if (santriSelect && !santriSelect._psBound) {
+      santriSelect._psBound = true;
+      santriSelect.addEventListener('change', handleSantriChange);
+    }
+    if (!_santriLoaded) loadSantriList();
+  };
 })();
 </script>
 </body>
