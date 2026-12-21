@@ -9404,7 +9404,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 /* === VIEW: CONTROL HOME & OTORISASI KEAMANAN === */
 html.ch-hide-status_terbaru #statusSection,
+html.ch-hide-jadwal_imam #imamBox,
 html.ch-hide-piket_kantor #piketKantorBox,
+html.ch-hide-jadwal_piket_ahad #piketAhadBox,
 html.ch-hide-jadwal_bel #jadwalBelBox,
 html.ch-hide-grafik_lingkaran #view-home .donut-wrapper,
 html.ch-hide-grafik_batang #view-home .bar-wrapper,
@@ -12576,6 +12578,30 @@ html.ch-hide-all-charts #view-home .charts-container {
             </thead>
             <tbody id="piketAhadTableBody">
                 <tr><td colspan="2" class="text-center">Memuat data piket...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="piket-kantor-container" id="piketJagaPondokBox" style="border-top: 4px solid #0d9488;">
+    <div class="piket-header">
+        <div class="piket-header-left" style="color: #0d9488;">
+            <i class="fas fa-user-shield"></i>
+            <h3 style="color: var(--text-dark);">Piket Jaga Pondok</h3>
+        </div>
+        <span class="piket-badge-hari" id="piketJagaBadge" style="background: #f0fdfa; color: #0f766e;">Jadwal</span>
+    </div>
+    <div class="piket-table-wrapper">
+        <table class="piket-table">
+            <thead>
+                <tr>
+                    <th class="text-center" style="width: 12%; background: linear-gradient(135deg, #0d9488, #0f766e);">No</th>
+                    <th style="width: 34%; background: linear-gradient(135deg, #0d9488, #0f766e);">Tanggal</th>
+                    <th style="width: 54%; background: linear-gradient(135deg, #0d9488, #0f766e);">Nama Ustadz</th>
+                </tr>
+            </thead>
+            <tbody id="piketJagaTableBody">
+                <tr><td colspan="3" class="text-center">Memuat data piket jaga pondok...</td></tr>
             </tbody>
         </table>
     </div>
@@ -17636,7 +17662,6 @@ html.ch-hide-all-charts #view-home .charts-container {
   <div class="ch-auth-box">
     <div class="ch-auth-head">
       <div class="ch-auth-head-title"><i class="fa-solid fa-shield-halved"></i> Otorisasi Keamanan</div>
-      <div class="ch-auth-head-sub">Khusus Ust. Sabta &amp; Ust. Nur Walad</div>
     </div>
     <div class="ch-auth-body">
       <input type="password" id="ch_authPass" class="ch-auth-input" placeholder="Masukkan password..." autocomplete="off" onkeydown="if(event.key==='Enter') window.ch_verifyAuth()">
@@ -49311,7 +49336,9 @@ window.akbmIn_tutupInfoAbsensi = function() {
   const CACHE_KEY = 'izy_control_home_v1';
   const ITEMS = [
     { key: 'status_terbaru', label: 'Status Terbaru', sel: '#statusSection' },
+    { key: 'jadwal_imam', label: 'Jadwal Imam Shalat', sel: '#imamBox' },
     { key: 'piket_kantor', label: 'Petugas Piket Kantor', sel: '#piketKantorBox' },
+    { key: 'jadwal_piket_ahad', label: 'Jadwal Piket Ahad', sel: '#piketAhadBox' },
     { key: 'jadwal_bel', label: 'Jadwal Bel Harian Santri', sel: '#jadwalBelBox' },
     { key: 'grafik_lingkaran', label: 'Grafik Lingkaran Santri Putra & Putri', sel: '#view-home .donut-wrapper' },
     { key: 'grafik_batang', label: 'Grafik Batang Tegak Berdiri', sel: '#view-home .bar-wrapper' },
@@ -49320,7 +49347,9 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
   let _state = {
     status_terbaru: true,
+    jadwal_imam: true,
     piket_kantor: true,
+    jadwal_piket_ahad: true,
     jadwal_bel: true,
     grafik_lingkaran: true,
     grafik_batang: true,
@@ -49709,6 +49738,104 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (dateEl && !dateEl.value) dateEl.value = todayIso();
     loadData();
   };
+})();
+</script>
+
+<script>
+(function() {
+  const HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  let _started = false;
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function todayIso() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function formatTanggalIndo(tglStr) {
+    const s = String(tglStr || '').trim();
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return s || '-';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(d.getTime())) return s;
+    return HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function renderPiketJaga(dataObj) {
+    const tbody = document.getElementById('piketJagaTableBody');
+    const badge = document.getElementById('piketJagaBadge');
+    if (!tbody) return;
+
+    if (!dataObj || typeof dataObj !== 'object') {
+      tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#64748b;">Belum ada data piket jaga pondok.</td></tr>';
+      if (badge) badge.textContent = '0 Jadwal';
+      return;
+    }
+
+    const rows = Object.keys(dataObj)
+      .map(k => dataObj[k])
+      .filter(v => v && typeof v === 'object' && (v.namaUstadz || v.nama || v.ustadz || v.tanggal))
+      .map(v => ({
+        tanggal: String(v.tanggal || '').trim(),
+        namaUstadz: String(v.namaUstadz || v.nama || v.ustadz || '-').trim()
+      }))
+      .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#64748b;">Belum ada data piket jaga pondok.</td></tr>';
+      if (badge) badge.textContent = '0 Jadwal';
+      return;
+    }
+
+    const today = todayIso();
+    let hasToday = false;
+    tbody.innerHTML = rows.map((r, i) => {
+      const isToday = r.tanggal === today;
+      if (isToday) hasToday = true;
+      const rowStyle = isToday ? ' style="background:#ccfbf1;font-weight:700;"' : '';
+      const tglLabel = escHtml(formatTanggalIndo(r.tanggal)) +
+        (isToday ? ' <span style="display:inline-block;background:#0f766e;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;margin-left:4px;font-weight:700;">Hari Ini</span>' : '');
+      return '<tr' + rowStyle + '>' +
+        '<td class="text-center">' + (i + 1) + '</td>' +
+        '<td style="white-space:nowrap;">' + tglLabel + '</td>' +
+        '<td>' + escHtml(r.namaUstadz) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    if (badge) badge.textContent = hasToday ? 'Aktif Hari Ini' : (rows.length + ' Petugas');
+  }
+
+  function startListener() {
+    if (_started || !window.dbBiodata) return;
+    _started = true;
+    try {
+      window.dbBiodata.ref('piket_jaga_pondok').on('value', snap => {
+        renderPiketJaga(snap.exists() ? snap.val() : null);
+      }, err => {
+        const tbody = document.getElementById('piketJagaTableBody');
+        if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#dc2626;">Gagal memuat data piket jaga pondok.</td></tr>';
+        console.warn('piket_jaga_pondok error:', err);
+      });
+    } catch (e) {
+      console.warn('piket_jaga_pondok init error:', e);
+    }
+  }
+
+  const waitDb = setInterval(() => {
+    if (window.dbBiodata) {
+      clearInterval(waitDb);
+      startListener();
+    }
+  }, 300);
+  setTimeout(() => clearInterval(waitDb), 15000);
 })();
 </script>
 </body>
