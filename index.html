@@ -9407,12 +9407,18 @@ html.ch-hide-status_terbaru #statusSection,
 html.ch-hide-jadwal_imam #imamBox,
 html.ch-hide-piket_kantor #piketKantorBox,
 html.ch-hide-jadwal_piket_ahad #piketAhadBox,
+html.ch-hide-piket_jaga_pondok #piketJagaPondokBox,
 html.ch-hide-jadwal_bel #jadwalBelBox,
 html.ch-hide-grafik_lingkaran #view-home .donut-wrapper,
 html.ch-hide-grafik_batang #view-home .bar-wrapper,
 html.ch-hide-card_total_santri #view-home .stats-container,
+html.ch-hide-slide_gambar #view-home .slider-wrapper,
 html.ch-hide-all-charts #view-home .charts-container {
   display: none !important;
+}
+html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
+  display: block !important;
+  opacity: 1 !important;
 }
 
 #view-control-home {
@@ -12583,7 +12589,7 @@ html.ch-hide-all-charts #view-home .charts-container {
     </div>
 </div>
 
-<div class="piket-kantor-container" id="piketJagaPondokBox" style="border-top: 4px solid #0d9488;">
+<div class="piket-kantor-container" id="piketJagaPondokBox" style="display: block; border-top: 4px solid #0d9488;">
     <div class="piket-header">
         <div class="piket-header-left" style="color: #0d9488;">
             <i class="fas fa-user-shield"></i>
@@ -17647,10 +17653,6 @@ html.ch-hide-all-charts #view-home .charts-container {
     <span id="ch_adminLabel" class="ch-badge-admin">Otorisasi</span>
   </div>
   <div class="ch-wrap">
-    <div class="ch-info">
-      <strong>Centang = TAMPIL</strong> di halaman HOME.<br>
-      Hilangkan centang jika bagian tersebut ingin <strong>disembunyikan</strong> dari semua pengguna.
-    </div>
     <div id="ch_list" class="ch-list"></div>
     <button type="button" id="ch_saveBtn" class="ch-save-btn" onclick="window.ch_saveSettings()">Simpan Pengaturan</button>
     <div id="ch_savedNote" style="text-align:center;font-size:12px;font-weight:700;color:#059669;min-height:18px;"></div>
@@ -49339,10 +49341,12 @@ window.akbmIn_tutupInfoAbsensi = function() {
     { key: 'jadwal_imam', label: 'Jadwal Imam Shalat', sel: '#imamBox' },
     { key: 'piket_kantor', label: 'Petugas Piket Kantor', sel: '#piketKantorBox' },
     { key: 'jadwal_piket_ahad', label: 'Jadwal Piket Ahad', sel: '#piketAhadBox' },
+    { key: 'piket_jaga_pondok', label: 'Piket Jaga Pondok', sel: '#piketJagaPondokBox' },
     { key: 'jadwal_bel', label: 'Jadwal Bel Harian Santri', sel: '#jadwalBelBox' },
     { key: 'grafik_lingkaran', label: 'Grafik Lingkaran Santri Putra & Putri', sel: '#view-home .donut-wrapper' },
     { key: 'grafik_batang', label: 'Grafik Batang Tegak Berdiri', sel: '#view-home .bar-wrapper' },
-    { key: 'card_total_santri', label: '3 Card Jumlah Total Santri Putra & Putri', sel: '#view-home .stats-container' }
+    { key: 'card_total_santri', label: '3 Card Jumlah Total Santri Putra & Putri', sel: '#view-home .stats-container' },
+    { key: 'slide_gambar', label: 'Tampilan Slide Gambar', sel: '#view-home .slider-wrapper' }
   ];
 
   let _state = {
@@ -49350,10 +49354,12 @@ window.akbmIn_tutupInfoAbsensi = function() {
     jadwal_imam: true,
     piket_kantor: true,
     jadwal_piket_ahad: true,
+    piket_jaga_pondok: true,
     jadwal_bel: true,
     grafik_lingkaran: true,
     grafik_batang: true,
-    card_total_santri: true
+    card_total_santri: true,
+    slide_gambar: true
   };
   let _authOk = false;
   let _authName = '';
@@ -49373,8 +49379,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
       root.classList.toggle('ch-hide-' + it.key, hidden);
       const el = document.querySelector(it.sel);
       if (el) {
-        if (hidden) el.style.setProperty('display', 'none', 'important');
-        else el.style.removeProperty('display');
+        if (hidden) {
+          el.style.setProperty('display', 'none', 'important');
+        } else if (it.key === 'piket_jaga_pondok') {
+          el.style.setProperty('display', 'block', 'important');
+          el.style.setProperty('opacity', '1', 'important');
+        } else {
+          el.style.removeProperty('display');
+        }
       }
     });
     const anyChartVisible = _state.grafik_lingkaran !== false || _state.grafik_batang !== false || _state.card_total_santri !== false;
