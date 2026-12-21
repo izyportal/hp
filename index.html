@@ -9497,6 +9497,63 @@ html.ch-hide-all-charts #view-home .charts-container {
   background: #0f766e; color: #fff; font-weight: 800; cursor: pointer;
 }
 
+
+/* === VIEW: BELUM MENGISI AMAL YAUMI === */
+#view-belum-amal-yaumi {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+}
+#view-belum-amal-yaumi * { box-sizing: border-box; }
+.bay-topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; padding: 11px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.bay-title { font-size: 14px; font-weight: 800; white-space: nowrap; }
+.bay-actions { display: flex; gap: 5px; align-items: center; }
+.bay-btn {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45);
+  color: #fff; font-size: 11px; font-weight: 700; padding: 5px 9px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.bay-wrap { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.bay-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bay-sum-card {
+  background: #fff; border: 1px solid #ccfbf1; border-radius: 11px;
+  padding: 9px 6px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.bay-sum-card.ok { border-color: #a7f3d0; background: #ecfdf5; }
+.bay-sum-card.no { border-color: #fecaca; background: #fef2f2; }
+.bay-sum-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
+.bay-sum-val { font-size: 19px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+.bay-sum-card.ok .bay-sum-val { color: #059669; }
+.bay-sum-card.no .bay-sum-val { color: #dc2626; }
+.bay-filters { display: grid; grid-template-columns: 1.25fr 0.95fr 0.9fr; gap: 6px; }
+.bay-filters input, .bay-filters select {
+  width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+  background: #fff; color: #0f172a; font-size: 13px; outline: none;
+}
+.bay-filters input:focus, .bay-filters select:focus { border-color: #0d9488; }
+.bay-card {
+  background: #fff; border: 1px solid #ccfbf1; border-radius: 12px;
+  overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.bay-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bay-table thead { background: #dc2626; color: #fff; }
+.bay-table th { padding: 10px 8px; font-size: 11.5px; font-weight: 800; text-align: left; }
+.bay-table td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; color: #1e293b; }
+.bay-table tbody tr:nth-child(even) { background: #fef2f2; }
+.bay-table tbody tr:last-child td { border-bottom: none; }
+.bay-kelas-badge {
+  display: inline-block; background: #e2e8f0; color: #334155;
+  padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+
 /* === VIEW: SALDO PONDOK === */
 #view-saldo-pondok {
   background: #f0fdfa; min-height: 100vh; padding-bottom: 86px;
@@ -14971,6 +15028,7 @@ html.ch-hide-all-charts #view-home .charts-container {
   <span style="font-weight:700;font-size:14px;white-space:nowrap;">Amal Yaumi Santri</span>
   <div style="display:flex;gap:6px;align-items:center;">
     <button type="button" onclick="switchMainView('rekap-amal-yaumi', event)" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Laporan</button>
+    <button type="button" onclick="switchMainView('belum-amal-yaumi', event)" style="background:#dc2626;border:1px solid #fca5a5;color:#fff;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">Belum Mengisi</button>
     <button type="button" onclick="window.ay_softRefresh && window.ay_softRefresh()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">↻ Refresh</button>
   </div>
 </div>
@@ -17470,17 +17528,12 @@ html.ch-hide-all-charts #view-home .charts-container {
 
 <!-- ==================== VIEW: REKAP AMAL YAUMI ==================== -->
 <div id="view-rekap-amal-yaumi" class="spa-view">
-  <div class="ray-header">
-    <div class="ray-head-top">
-      <div>
-        <div class="ray-title">Rekap Amal Yaumi Santri</div>
-        <div id="ray_subLabel" class="ray-sub">Semua Data Masuk (Live)</div>
-      </div>
-      <div class="ray-head-actions" style="flex-wrap:wrap;justify-content:flex-end;">
-        <button type="button" class="ray-report-btn" onclick="window.ray_sendReportWA()"><i class="fa-brands fa-whatsapp"></i> Report</button>
-        <button type="button" class="ray-refresh" onclick="window.ray_reload()">↻ Refresh</button>
-        <button type="button" class="ray-refresh" onclick="switchMainView('amal-yaumi', event)">Input</button>
-      </div>
+  <div class="ray-header" style="padding:10px 10px;">
+    <div class="ray-head-actions" style="justify-content:center;flex-wrap:wrap;gap:6px;">
+      <button type="button" class="ray-report-btn" onclick="window.ray_sendReportWA()"><i class="fa-brands fa-whatsapp"></i> Report</button>
+      <button type="button" class="ray-refresh" onclick="window.ray_reload()">↻ Refresh</button>
+      <button type="button" class="ray-refresh" onclick="switchMainView('amal-yaumi', event)">Input</button>
+      <button type="button" class="ray-refresh" style="background:#dc2626;border-color:#fca5a5;" onclick="switchMainView('belum-amal-yaumi', event)">Belum Mengisi</button>
     </div>
   </div>
 
@@ -17592,6 +17645,61 @@ html.ch-hide-all-charts #view-home .charts-container {
         <button type="button" class="ch-btn-cancel" onclick="window.ch_closeAuth()">Batal</button>
         <button type="button" id="ch_authSubmit" class="ch-btn-enter" onclick="window.ch_verifyAuth()">Masuk</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: BELUM MENGISI AMAL YAUMI ==================== -->
+<div id="view-belum-amal-yaumi" class="spa-view">
+  <div class="bay-topbar">
+    <div class="bay-title">Belum Mengisi</div>
+    <div class="bay-actions">
+      <button type="button" class="bay-btn" style="background:#16a34a;border-color:#4ade80;" onclick="window.bay_kirimWA()"><i class="fa-brands fa-whatsapp"></i> Kirim WA</button>
+      <button type="button" class="bay-btn" onclick="switchMainView('rekap-amal-yaumi', event)">Laporan</button>
+      <button type="button" class="bay-btn" onclick="switchMainView('amal-yaumi', event)">Input</button>
+    </div>
+  </div>
+  <div class="bay-wrap">
+    <div class="bay-sum">
+      <div class="bay-sum-card">
+        <div class="bay-sum-lbl">Total</div>
+        <div id="bay_total" class="bay-sum-val">0</div>
+      </div>
+      <div class="bay-sum-card ok">
+        <div class="bay-sum-lbl">Sudah</div>
+        <div id="bay_sudah" class="bay-sum-val">0</div>
+      </div>
+      <div class="bay-sum-card no">
+        <div class="bay-sum-lbl">Belum</div>
+        <div id="bay_belum" class="bay-sum-val">0</div>
+      </div>
+    </div>
+
+    <div class="bay-filters">
+      <input type="date" id="bay_date" onchange="window.bay_render()" style="font-size:12px;padding:8px 6px;">
+      <select id="bay_kelas" onchange="window.bay_render()" style="font-size:12px;padding:8px 6px;">
+        <option value="">Semua Kelas</option>
+      </select>
+      <select id="bay_jk" onchange="window.bay_render()" style="font-size:12px;padding:8px 6px;">
+        <option value="">Semua JK</option>
+        <option value="Putra">Putra</option>
+        <option value="Putri">Putri</option>
+      </select>
+    </div>
+
+    <div class="bay-card">
+      <table class="bay-table">
+        <thead>
+          <tr>
+            <th style="width:42px;text-align:center;">NO</th>
+            <th>NAMA SANTRI</th>
+            <th style="width:92px;text-align:center;">KELAS</th>
+          </tr>
+        </thead>
+        <tbody id="bay_tbody">
+          <tr><td colspan="3" style="text-align:center;padding:18px;color:#64748b;">Memuat data santri...</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
@@ -22025,7 +22133,7 @@ html.ch-hide-all-charts #view-home .charts-container {
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'control-home', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'control-home', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -22225,6 +22333,8 @@ html.ch-hide-all-charts #view-home .charts-container {
             if (window.initHutangDaftar) window.initHutangDaftar();
         } else if (viewName === 'rekap-amal-yaumi') {
             if (window.initRekapAmalYaumi) window.initRekapAmalYaumi();
+        } else if (viewName === 'belum-amal-yaumi') {
+            if (window.initBelumAmalYaumi) window.initBelumAmalYaumi();
         } else if (viewName === 'control-home') {
             if (window.initControlHome) window.initControlHome();
         } else if (viewName === 'akun-guru') {
@@ -49400,6 +49510,205 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   }, 300);
   setTimeout(() => clearInterval(waitDb), 15000);
+})();
+</script>
+
+<script>
+(function() {
+  let _loaded = false;
+  let _students = []; // { nama, kelas, norm }
+  let _amalanNormMap = new Map();
+  let _lastFilteredList = [];
+
+  function normKey(s) {
+    return String(s || '').trim().toLowerCase().replace(/[\.#\$\[\]]/g, '-').replace(/\s+/g, ' ');
+  }
+  function toTitle(s) {
+    const str = String(s || '').trim().replace(/\s+/g, ' ');
+    if (!str) return '';
+    return str === str.toUpperCase() ? str.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : str;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  async function loadData() {
+    const tbody = document.getElementById('bay_tbody');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:18px;color:#64748b;">Memuat data santri...</td></tr>';
+    const bdb = window.dbBiodata;
+    const cdb = window.dbChat;
+    if (!bdb || !cdb) {
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:18px;color:#dc2626;">Database belum siap.</td></tr>';
+      return;
+    }
+    try {
+      const [idSnap, psSnap, amSnap] = await Promise.all([
+        bdb.ref('identitas_santri').once('value'),
+        bdb.ref('password_santri').once('value'),
+        cdb.ref('amalan_santri').once('value')
+      ]);
+
+      const map = new Map();
+      // Ambil dari identitas_santri dulu agar kelas terisi lengkap
+      if (idSnap.exists()) {
+        Object.values(idSnap.val()).forEach(v => {
+          if (!v) return;
+          const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+          const nama = toTitle(raw);
+          if (!nama) return;
+          const k = normKey(nama);
+          const kelas = String(v.sekarangKelas || v.kelas || v.Kelas || '-').trim().replace(/^kelas\s*/i, '') || '-';
+          const rawJk = String(v.jenisKelamin || v.jk || v.kelamin || '').trim().toLowerCase();
+          let jk = '';
+          if (rawJk.includes('putra') || rawJk.includes('laki') || rawJk === 'l' || rawJk.includes('ikhwan')) jk = 'Putra';
+          else if (rawJk.includes('putri') || rawJk.includes('perempuan') || rawJk === 'p' || rawJk.includes('akhwat')) jk = 'Putri';
+          map.set(k, { nama, kelas, jk, norm: k });
+        });
+      }
+      // Lengkapi Title Case dari password_santri jika ada
+      if (psSnap.exists()) {
+        Object.values(psSnap.val()).forEach(v => {
+          if (!v || !v.namaAsli) return;
+          const nama = String(v.namaAsli).trim().replace(/\s+/g, ' ');
+          const k = normKey(nama);
+          if (map.has(k)) {
+            map.get(k).nama = nama;
+          } else {
+            map.set(k, { nama, kelas: String(v.sekarangKelas || v.kelas || '-').trim().replace(/^kelas\s*/i, '') || '-', jk: '', norm: k });
+          }
+        });
+      }
+
+      _students = Array.from(map.values()).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      const klsSel = document.getElementById('bay_kelas');
+      if (klsSel) {
+        const prevK = klsSel.value;
+        const klsSet = Array.from(new Set(_students.map(s => s.kelas).filter(x => x && x !== '-')))
+          .sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+        klsSel.innerHTML = '<option value="">Semua Kelas</option>' +
+          klsSet.map(k => `<option value="${escHtml(k)}">${escHtml(k)}</option>`).join('');
+        if (prevK && klsSet.includes(prevK)) klsSel.value = prevK;
+      }
+      _amalanNormMap = new Map();
+      if (amSnap.exists()) {
+        Object.entries(amSnap.val()).forEach(([k, val]) => {
+          _amalanNormMap.set(normKey(k), val);
+        });
+      }
+      _loaded = true;
+      window.bay_render();
+    } catch (e) {
+      console.error('Belum Mengisi Amal Yaumi error:', e);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:18px;color:#dc2626;">Gagal memuat data.</td></tr>';
+    }
+  }
+
+  window.bay_render = function() {
+    if (!_loaded) return;
+    const dateEl = document.getElementById('bay_date');
+    const searchEl = document.getElementById('bay_search');
+    const tbody = document.getElementById('bay_tbody');
+    if (!tbody) return;
+
+    const tgl = (dateEl && dateEl.value) ? dateEl.value : todayIso();
+    const q = ((searchEl && searchEl.value) || '').trim().toLowerCase();
+
+    const total = _students.length;
+    const belumAll = [];
+    let sudahCount = 0;
+
+    _students.forEach(st => {
+      const rec = _amalanNormMap.get(st.norm);
+      const filled = !!(rec && typeof rec === 'object' && rec[tgl] && typeof rec[tgl] === 'object');
+      if (filled) sudahCount++;
+      else belumAll.push(st);
+    });
+
+    const elTot = document.getElementById('bay_total');
+    const elSdh = document.getElementById('bay_sudah');
+    const elBlm = document.getElementById('bay_belum');
+    if (elTot) elTot.textContent = total;
+    if (elSdh) elSdh.textContent = sudahCount;
+    if (elBlm) elBlm.textContent = belumAll.length;
+
+    const fKelas = (document.getElementById('bay_kelas') || {}).value || '';
+    const fJk = (document.getElementById('bay_jk') || {}).value || '';
+    const filtered = belumAll.filter(st => {
+      const mKls = !fKelas || st.kelas === fKelas;
+      const mJk = !fJk || st.jk === fJk;
+      return mKls && mJk;
+    });
+    _lastFilteredList = filtered;
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:18px;color:#059669;font-weight:700;">${q ? 'Tidak ditemukan santri yang cocok.' : 'Alhamdulillah, semua santri sudah mengisi pada tanggal ini.'}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((st, idx) => `
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#64748b;">${idx + 1}</td>
+        <td style="font-weight:700;color:#0f172a;">${escHtml(st.nama)}</td>
+        <td style="text-align:center;"><span class="bay-kelas-badge">${escHtml(st.kelas)}</span></td>
+      </tr>
+    `).join('');
+  };
+
+  window.bay_kirimWA = function() {
+    if (!_loaded) {
+      alert('Data masih dimuat. Tunggu sebentar lalu coba lagi.');
+      return;
+    }
+    if (!_lastFilteredList.length) {
+      alert('Alhamdulillah, tidak ada santri yang belum mengisi pada filter ini.');
+      return;
+    }
+    const dateVal = (document.getElementById('bay_date') || {}).value || todayIso();
+    const fKelas = (document.getElementById('bay_kelas') || {}).value || '';
+    const fJk = (document.getElementById('bay_jk') || {}).value || '';
+
+    const hariArr = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const blnArr = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const p = dateVal.split('-');
+    const dObj = p.length === 3 ? new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) : new Date();
+    const tglStr = `${hariArr[dObj.getDay()]}, ${dObj.getDate()} ${blnArr[dObj.getMonth()]} ${dObj.getFullYear()}`;
+
+    const filterParts = [];
+    if (fKelas) filterParts.push('Kelas ' + fKelas);
+    if (fJk) filterParts.push(fJk);
+    const filterLine = filterParts.length ? filterParts.join(' • ') : 'Semua Kelas & JK';
+
+    const lines = [];
+    lines.push('*DAFTAR SANTRI BELUM MENGISI AMAL YAUMI*');
+    lines.push('');
+    lines.push(`Tanggal: *${tglStr}*`);
+    lines.push(`Filter: *${filterLine}*`);
+    lines.push('');
+    _lastFilteredList.forEach((st, idx) => {
+      lines.push(`${idx + 1}. ${st.nama} (Kls ${st.kelas})`);
+    });
+    lines.push('');
+    lines.push(`Total Belum Mengisi: *${_lastFilteredList.length} santri*`);
+    lines.push('');
+
+    const now = new Date();
+    const updTgl = `${hariArr[now.getDay()]}, ${now.getDate()} ${blnArr[now.getMonth()]} ${now.getFullYear()}`;
+    const updJam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    lines.push('Update Laporan (Apk. IZY):');
+    lines.push(`${updTgl} | ${updJam} WIB`);
+
+    window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  };
+
+  window.initBelumAmalYaumi = function() {
+    const dateEl = document.getElementById('bay_date');
+    if (dateEl && !dateEl.value) dateEl.value = todayIso();
+    loadData();
+  };
 })();
 </script>
 </body>
