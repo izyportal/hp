@@ -9,7 +9,30 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="IZY-HP">
-    <link rel="manifest" href="./manifest.json">
+    <script>
+      (function () {
+        try {
+          var manifest = {
+            name: "IZY-HP",
+            short_name: "IZY-HP",
+            start_url: window.location.href,
+            display: "standalone",
+            background_color: "#036c6c",
+            theme_color: "#036c6c",
+            orientation: "portrait",
+            icons: [
+              { src: "https://i.ibb.co.com/CsVj0yKk/Home-Screen.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+              { src: "https://i.ibb.co.com/CsVj0yKk/Home-Screen.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+          var link = document.createElement("link");
+          link.rel = "manifest";
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {}
+      })();
+    </script>
 <script>
 (function () {
   const WORKER_URL = "https://proxy-biodata-jurnal.nurwalad88.workers.dev/";
@@ -76,10 +99,11 @@
     };
   }
 
-  async function callWorker(dbAlias, action, path, data, query, signal) {
+  async function callWorker(dbAlias, action, path, data, query, signal, auth) {
     const payload = { db: dbAlias, action, path: normPath(path) };
     if (data !== undefined) payload.data = data;
     if (query && Object.keys(query).length) payload.query = query;
+    if (auth !== undefined && auth !== null) payload.auth = auth;
 
     const res = await origFetch(WORKER_URL, {
       method: "POST",
@@ -89,7 +113,9 @@
     });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || json.status === "gagal") {
-      throw new Error(json.pesan || ("Worker HTTP " + res.status));
+      const err = new Error(json.pesan || ("Worker HTTP " + res.status));
+      err.httpStatus = res.status || 500;
+      throw err;
     }
     return json;
   }
@@ -383,7 +409,8 @@
         data = (typeof init.body === "string") ? JSON.parse(init.body) : init.body;
       }
 
-      return callWorker(alias, action, fbPath, data, query, init && init.signal).then(res => {
+      const auth = (init && init.izyAuth) ? init.izyAuth : null;
+      return callWorker(alias, action, fbPath, data, query, init && init.signal, auth).then(res => {
         const bodyObj = (action === "push") ? { name: res.name } : (action === "remove" ? null : res.data);
         if (action !== "get") notifyLocal(alias, fbPath);
         return new Response(JSON.stringify(bodyObj), {
@@ -391,8 +418,8 @@
           headers: { "Content-Type": "application/json" }
         });
       }).catch(err => {
-        return new Response(JSON.stringify({ error: err.message }), {
-          status: 500,
+        return new Response(JSON.stringify({ error: err.message, pesan: err.message }), {
+          status: (err && err.httpStatus && err.httpStatus >= 400 && err.httpStatus <= 599) ? err.httpStatus : 500,
           headers: { "Content-Type": "application/json" }
         });
       });
@@ -450,14 +477,15 @@
   window.firebase.database.ServerValue = { TIMESTAMP: Date.now() };
 })();
 </script>
-    <link rel="icon" type="image/png" sizes="192x192" href="./splash-screen.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./splash-screen.png">
-    <link rel="apple-touch-icon" href="./splash-screen.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="./splash-screen.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="./splash-screen.png">
-    <link rel="apple-touch-icon" sizes="167x167" href="./splash-screen.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./splash-screen.png">
-    <link rel="apple-touch-icon-precomposed" href="./splash-screen.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon-precomposed" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-startup-image" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
 
     <!-- Preconnect untuk mempercepat loading font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12835,8 +12863,67 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 }
 </style>
 
+
+<style id="izySplashStyle">
+  #izySplashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #036c6c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #izySplashScreen.izy-splash-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #izySplashScreen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+</style>
 </head>
 <body>
+<div id="izySplashScreen" aria-hidden="true">
+  <img src="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png" alt="IZY-HP Splash Screen" decoding="async">
+</div>
+<script>
+  (function () {
+    var splash = document.getElementById('izySplashScreen');
+    if (!splash) return;
+    var hidden = false;
+    var start = Date.now();
+    var minShowMs = 1100;
+    function hideSplash() {
+      if (hidden) return;
+      hidden = true;
+      splash.classList.add('izy-splash-hide');
+      setTimeout(function () {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 500);
+    }
+    function scheduleHide() {
+      var elapsed = Date.now() - start;
+      var wait = Math.max(0, minShowMs - elapsed);
+      setTimeout(hideSplash, wait);
+    }
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide, { once: true });
+    }
+    setTimeout(hideSplash, 2800);
+  })();
+</script>
+
 
 
 <div class="sticky-wrapper">
@@ -37665,12 +37752,16 @@ function initRekapJurnalView() {
               const res = await fetch(`${JURNAL_DB_URL}/.json`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
+                izyAuth: { guru: item.guru, password: inputPass },
                 body: JSON.stringify({
                   [`jurnal_kbm/${bulanItem}/${key}`]: null,
                   [`slot_jurnal/${bulanItem}/${slotKey}`]: null
                 })
               });
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.pesan || errData.error || `HTTP ${res.status}`);
+              }
 
               allData = allData.filter(d => d.key !== key);
               cachePerBulan[bulanItem] = allData;
@@ -37739,12 +37830,16 @@ function initRekapJurnalView() {
           const res = await fetch(`${JURNAL_DB_URL}/.json`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
+            izyAuth: { guru: guruName, password: inputPass },
             body: JSON.stringify({
               [`jurnal_kbm/${bulanItem}/${key}`]: updatedPayload,
               [`slot_jurnal/${bulanItem}/${slotKey}/guru`]: updatedPayload.guru
             })
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.pesan || errData.error || `HTTP ${res.status}`);
+          }
 
           const idx = allData.findIndex(d => d.key === key);
           if (idx !== -1) {
@@ -38518,14 +38613,14 @@ function initInputJurnalView() {
 
         if (dbPass && inputPass === dbPass) {
             window.ij_tutupModal();
-            eksekusiSimpanFirebase();
+            eksekusiSimpanFirebase(inputPass);
         } else {
             window.ij_tutupModal();
             tampilkanError('Password yang Anda masukkan <b>SALAH</b>!<br>Pastikan huruf besar/kecil sesuai dan tidak ada spasi tambahan.');
         }
     };
 
-    async function eksekusiSimpanFirebase() {
+    async function eksekusiSimpanFirebase(verifiedPass) {
         const btn = document.getElementById('btnSimpan');
         const toast = document.getElementById('toastSuccessOverlay');
         const toastMsg = document.getElementById('toastMsgContent');
@@ -38590,6 +38685,7 @@ function initInputJurnalView() {
                     response = await fetch(`${JURNAL_DB_URL}/.json`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
+                        izyAuth: { guru: pendingPayload.guru, password: verifiedPass },
                         body: JSON.stringify(patchPayload)
                     });
                     lastFetchErr = null;
@@ -38600,7 +38696,10 @@ function initInputJurnalView() {
                 }
             }
             if (lastFetchErr) throw lastFetchErr;
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            if (!response.ok) {
+                const errData = await response.json().catch(() => ({}));
+                throw new Error(errData.pesan || errData.error || `HTTP ${response.status}`);
+            }
 
             rekapMateriCache[rKey] = {
                 key: rKey,
