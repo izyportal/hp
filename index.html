@@ -12835,60 +12835,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     text-align: center;
 }
 </style>
-
-<style id="izySplashStyle">
-  #izySplashScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    transition: opacity 0.25s ease;
-  }
-  #izySplashScreen.izy-splash-hide {
-    opacity: 0;
-    pointer-events: none;
-  }
-  #izySplashScreen img {
-    width: 136px;
-    height: 136px;
-    max-width: 36vw;
-    max-height: 36vw;
-    object-fit: contain;
-    background: #ffffff;
-    display: block;
-  }
-</style>
 </head>
 <body>
-<div id="izySplashScreen" aria-hidden="true">
-  <img src="./splash-screen.png" alt="IZY-HP" width="136" height="136" decoding="async" fetchpriority="high">
-</div>
-<script>
-  (function () {
-    var s = document.getElementById('izySplashScreen');
-    if (!s) return;
-    var done = false;
-    function hide() {
-      if (done) return;
-      done = true;
-      s.classList.add('izy-splash-hide');
-      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 280);
-    }
-    if (document.readyState === 'interactive' || document.readyState === 'complete') {
-      setTimeout(hide, 300);
-    } else {
-      document.addEventListener('DOMContentLoaded', function () { setTimeout(hide, 300); }, { once: true });
-    }
-    setTimeout(hide, 1200);
-  })();
-</script>
-
-
 <div class="sticky-wrapper">
     <div class="header-section">
         <div class="tanggal-jam-container">
