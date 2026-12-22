@@ -485,7 +485,6 @@
     <link rel="apple-touch-icon" sizes="167x167" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
     <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
     <link rel="apple-touch-icon-precomposed" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-startup-image" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
 
     <!-- Preconnect untuk mempercepat loading font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12863,67 +12862,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 }
 </style>
 
-
-<style id="izySplashStyle">
-  #izySplashScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    background: #036c6c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0, 0);
-    transition: opacity 0.45s ease, visibility 0.45s ease;
-  }
-  #izySplashScreen.izy-splash-hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  #izySplashScreen img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-</style>
 </head>
 <body>
-<div id="izySplashScreen" aria-hidden="true">
-  <img src="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png" alt="IZY-HP Splash Screen" decoding="async">
-</div>
-<script>
-  (function () {
-    var splash = document.getElementById('izySplashScreen');
-    if (!splash) return;
-    var hidden = false;
-    var start = Date.now();
-    var minShowMs = 1100;
-    function hideSplash() {
-      if (hidden) return;
-      hidden = true;
-      splash.classList.add('izy-splash-hide');
-      setTimeout(function () {
-        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-      }, 500);
-    }
-    function scheduleHide() {
-      var elapsed = Date.now() - start;
-      var wait = Math.max(0, minShowMs - elapsed);
-      setTimeout(hideSplash, wait);
-    }
-    if (document.readyState === 'complete') {
-      scheduleHide();
-    } else {
-      window.addEventListener('load', scheduleHide, { once: true });
-    }
-    setTimeout(hideSplash, 2800);
-  })();
-</script>
-
 
 
 <div class="sticky-wrapper">
