@@ -4,35 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>IZY-HP</title>
-    <meta name="theme-color" content="#036c6c">
+    <meta name="theme-color" content="#ffffff">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="IZY-HP">
-    <script>
-      (function () {
-        try {
-          var manifest = {
-            name: "IZY-HP",
-            short_name: "IZY-HP",
-            start_url: window.location.href,
-            display: "standalone",
-            background_color: "#036c6c",
-            theme_color: "#036c6c",
-            orientation: "portrait",
-            icons: [
-              { src: "https://i.ibb.co.com/CsVj0yKk/Home-Screen.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
-              { src: "https://i.ibb.co.com/CsVj0yKk/Home-Screen.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
-            ]
-          };
-          var blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-          var link = document.createElement("link");
-          link.rel = "manifest";
-          link.href = URL.createObjectURL(blob);
-          document.head.appendChild(link);
-        } catch (e) {}
-      })();
-    </script>
+    <link rel="manifest" href="./manifest.json">
 <script>
 (function () {
   const WORKER_URL = "https://proxy-biodata-jurnal.nurwalad88.workers.dev/";
@@ -477,14 +454,11 @@
   window.firebase.database.ServerValue = { TIMESTAMP: Date.now() };
 })();
 </script>
-    <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-icon" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-icon" sizes="167x167" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
-    <link rel="apple-touch-icon-precomposed" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="icon" type="image/png" href="./icon-web.png">
+    <link rel="shortcut icon" type="image/png" href="./icon-web.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+    <link rel="apple-touch-startup-image" href="./splash-screen.png">
 
     <!-- Preconnect untuk mempercepat loading font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12862,8 +12836,57 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 }
 </style>
 
+<style id="izySplashStyle">
+  #izySplashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.25s ease;
+  }
+  #izySplashScreen.izy-splash-hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #izySplashScreen img {
+    width: 136px;
+    height: 136px;
+    max-width: 36vw;
+    max-height: 36vw;
+    object-fit: contain;
+    background: #ffffff;
+    display: block;
+  }
+</style>
 </head>
 <body>
+<div id="izySplashScreen" aria-hidden="true">
+  <img src="./splash-screen.png" alt="IZY-HP" width="136" height="136" decoding="async" fetchpriority="high">
+</div>
+<script>
+  (function () {
+    var s = document.getElementById('izySplashScreen');
+    if (!s) return;
+    var done = false;
+    function hide() {
+      if (done) return;
+      done = true;
+      s.classList.add('izy-splash-hide');
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 280);
+    }
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      setTimeout(hide, 300);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(hide, 300); }, { once: true });
+    }
+    setTimeout(hide, 1200);
+  })();
+</script>
 
 
 <div class="sticky-wrapper">
