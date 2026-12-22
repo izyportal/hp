@@ -17,7 +17,7 @@
       "purpose": "any maskable"
     },
     {
-      "src": "./Splash%20Screen.png",
+      "src": "./Home%20Screen.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
