@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>IZY-HP</title>
     <meta name="theme-color" content="#036c6c">
     <meta name="mobile-web-app-capable" content="yes">
@@ -100,6 +100,22 @@
       key: key || null,
       exists() { return safeVal !== null && safeVal !== undefined; },
       val() { return safeVal; },
+      numChildren() {
+        return (safeVal && typeof safeVal === "object") ? Object.keys(safeVal).length : 0;
+      },
+      hasChildren() {
+        return (safeVal && typeof safeVal === "object") ? Object.keys(safeVal).length > 0 : false;
+      },
+      hasChild(childPath) {
+        if (!safeVal || typeof safeVal !== "object" || !childPath) return false;
+        const parts = String(childPath).replace(/^\/+|\/+$/g, "").split("/");
+        let cur = safeVal;
+        for (const p of parts) {
+          if (cur === null || typeof cur !== "object" || !(p in cur)) return false;
+          cur = cur[p];
+        }
+        return cur !== null && cur !== undefined;
+      },
       forEach(cb) {
         if (safeVal && typeof safeVal === "object") {
           for (const k of Object.keys(safeVal)) {
@@ -434,8 +450,27 @@
   window.firebase.database.ServerValue = { TIMESTAMP: Date.now() };
 })();
 </script>
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="preload" as="image" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-icon-precomposed" href="https://i.ibb.co.com/CsVj0yKk/Home-Screen.png">
+    <link rel="apple-touch-startup-image" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png">
 
     <!-- Preconnect untuk mempercepat loading font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12812,8 +12847,73 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     text-align: center;
 }
 </style>
+
+<style id="izySplashStyle">
+  #izySplashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #izySplashScreen.izy-splash-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #izySplashScreen img {
+    width: 140px;
+    height: 140px;
+    max-width: 45vw;
+    max-height: 45vw;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+  }
+</style>
 </head>
 <body>
+<div id="izySplashScreen" aria-hidden="true">
+  <img src="https://i.ibb.co.com/W4G19hXJ/Splash-Screen.png" alt="IZY-HP Splash Screen" loading="eager" fetchpriority="high">
+</div>
+<script>
+  (function () {
+    var splash = document.getElementById('izySplashScreen');
+    if (!splash) return;
+    var hidden = false;
+    var start = Date.now();
+    var minShowMs = 1100;
+    function hideSplash() {
+      if (hidden) return;
+      hidden = true;
+      splash.classList.add('izy-splash-hide');
+      setTimeout(function () {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 500);
+    }
+    function scheduleHide() {
+      var elapsed = Date.now() - start;
+      var wait = Math.max(0, minShowMs - elapsed);
+      setTimeout(hideSplash, wait);
+    }
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide, { once: true });
+    }
+    window.addEventListener('pageshow', function (e) {
+      if (e && e.persisted) hideSplash();
+    });
+    setTimeout(hideSplash, 2800);
+  })();
+</script>
+
 
 <div class="sticky-wrapper">
     <div class="header-section">
@@ -22509,7 +22609,11 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         window.currentStatusIndex = 0;
         window.statusInterval = null;
 
-        Chart.register(ChartDataLabels);
+        try {
+            if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
+                Chart.register(ChartDataLabels);
+            }
+        } catch (e) { console.warn('ChartDataLabels belum siap:', e); }
         
         updateCounter();
         renderCalendar();
@@ -23213,7 +23317,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     // FUNGSI UNTUK MEMANTAU NOTIFIKASI INBOX CHAT
     // ==========================================
     function pantauNotifInbox() {
-        if (!window.dbChat) return;
+        if (!window.dbChat || window._inboxListenerActive) return;
+        window._inboxListenerActive = true;
 
         window.dbChat.ref('inbox_chat').on('value', (snapshot) => {
             window.lastInboxSnapshot = snapshot;
@@ -23332,7 +23437,23 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
                 inboxInitialized = true;
                 loadNamaSantriInbox();
             }
-            if (window.lastInboxSnapshot) renderDaftarInbox(window.lastInboxSnapshot);
+            pantauNotifInbox();
+            if (window.lastInboxSnapshot) {
+                renderDaftarInbox(window.lastInboxSnapshot);
+            } else {
+                const listContainer = document.getElementById('inbox-list-container');
+                const loginContainer = document.getElementById('login-container');
+                const chatContainer = document.getElementById('chat-container');
+                const emptyMsg = document.getElementById('emptyInboxMessage');
+                if (listContainer && (!chatContainer || chatContainer.style.display !== 'flex') && !isFormManualOpened) {
+                    listContainer.style.display = 'block';
+                    if (loginContainer) loginContainer.style.display = 'none';
+                    if (emptyMsg) {
+                        emptyMsg.textContent = 'Memuat pesan inbox...';
+                        emptyMsg.style.display = 'block';
+                    }
+                }
+            }
         } else if (viewName === 'info') {
             if (!infoInitialized) {
                 infoInitialized = true;
@@ -23670,6 +23791,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
             emptyMsg.style.display = 'none';
         } else {
             wrapperList.innerHTML = '';
+            emptyMsg.textContent = 'Tidak ada pesan dalam kategori ini.';
             emptyMsg.style.display = 'block';
         }
 
