@@ -11,13 +11,13 @@
   "lang": "id",
   "icons": [
     {
-      "src": "./Home Screen.png",
+      "src": "./Home%20Screen.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./Spash Screen.png",
+      "src": "./Splash%20Screen.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
