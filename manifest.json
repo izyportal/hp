@@ -1,6 +1,6 @@
 {
-  "name": "IZY Portal - Ibnul Jauzy",
-  "short_name": "IZY Portal",
+  "name": "IZY-HP",
+  "short_name": "IZY-HP",
   "description": "Aplikasi resmi Pondok Pesantren Ibnul Jauzy",
   "start_url": "./",
   "scope": "./",
