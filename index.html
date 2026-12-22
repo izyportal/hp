@@ -15,6 +15,7 @@
   const WORKER_URL = "https://proxy-biodata-jurnal.nurwalad88.workers.dev/";
   const PROXY_ORIGIN = "https://__izy_proxy__/";
   const origFetch = window.fetch.bind(window);
+  const listenersByKey = new Map(); // "alias:path" -> Set<fn>
 
   function normPath(p) {
     return String(p || "").replace(/^\/+|\/+$/g, "");
@@ -27,6 +28,12 @@
     return p1 + "/" + p2;
   }
 
+  function parentPath(p) {
+    const np = normPath(p);
+    const idx = np.lastIndexOf("/");
+    return idx === -1 ? "" : np.slice(0, idx);
+  }
+
   function lastKey(p) {
     const np = normPath(p);
     if (!np) return null;
@@ -34,11 +41,39 @@
     return parts[parts.length - 1];
   }
 
+  function genPushKey() {
+    const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    let rand = "";
+    for (let i = 0; i < 10; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+    return "-P" + Date.now().toString(36) + rand;
+  }
+
   function extractAlias(urlOrDb) {
     const s = String(urlOrDb || "");
     const m = s.match(/^https:\/\/__izy_proxy__\/([a-z0-9_]+)\/?/i);
     if (m) return m[1];
     return s || "biodata";
+  }
+
+  function notifyLocal(alias, path) {
+    const np = normPath(path);
+    const candidates = [alias + ":" + np];
+    const pp = parentPath(np);
+    if (pp !== np) candidates.push(alias + ":" + pp);
+    candidates.forEach(k => {
+      const s = listenersByKey.get(k);
+      if (s) s.forEach(fn => { try { fn(); } catch (_) {} });
+    });
+  }
+
+  function registerListener(alias, path, fn) {
+    const k = alias + ":" + normPath(path);
+    if (!listenersByKey.has(k)) listenersByKey.set(k, new Set());
+    listenersByKey.get(k).add(fn);
+    return () => {
+      const s = listenersByKey.get(k);
+      if (s) { s.delete(fn); if (s.size === 0) listenersByKey.delete(k); }
+    };
   }
 
   async function callWorker(dbAlias, action, path, data, query, signal) {
@@ -59,60 +94,148 @@
     return json;
   }
 
-  function makeSnapshot(val, key) {
+  function makeSnapshot(val, key, db, path) {
     const safeVal = (val === undefined) ? null : val;
-    return {
+    const snap = {
       key: key || null,
       exists() { return safeVal !== null && safeVal !== undefined; },
       val() { return safeVal; },
       forEach(cb) {
         if (safeVal && typeof safeVal === "object") {
           for (const k of Object.keys(safeVal)) {
-            if (cb(makeSnapshot(safeVal[k], k)) === true) return true;
+            const cPath = path ? joinPath(path, k) : k;
+            if (cb(makeSnapshot(safeVal[k], k, db, cPath)) === true) return true;
           }
         }
         return false;
       }
     };
+    if (db) {
+      Object.defineProperty(snap, "ref", {
+        get() { return makeRef(db, path || ""); }
+      });
+    }
+    return snap;
+  }
+
+  function attachOn(targetObj, evt, cb, errCb) {
+    const alias = targetObj._db._alias;
+    const path = targetObj._path;
+    const query = targetObj._query;
+    let stopped = false;
+    let prevKeys = new Set();
+    let initialized = false;
+
+    const run = async () => {
+      if (stopped) return;
+      try {
+        const res = await callWorker(alias, "get", path, undefined, query);
+        if (stopped || typeof cb !== "function") return;
+        const val = (res && res.data !== undefined) ? res.data : null;
+
+        if (evt === "child_added") {
+          if (val && typeof val === "object") {
+            const keys = Object.keys(val);
+            for (const k of keys) {
+              if (!prevKeys.has(k)) {
+                prevKeys.add(k);
+                cb(makeSnapshot(val[k], k, targetObj._db, joinPath(path, k)));
+              }
+            }
+          }
+          initialized = true;
+        } else if (evt === "child_removed") {
+          const curKeys = (val && typeof val === "object") ? new Set(Object.keys(val)) : new Set();
+          if (initialized) {
+            for (const oldK of prevKeys) {
+              if (!curKeys.has(oldK)) {
+                cb(makeSnapshot(null, oldK, targetObj._db, joinPath(path, oldK)));
+              }
+            }
+          }
+          prevKeys = curKeys;
+          initialized = true;
+        } else {
+          cb(makeSnapshot(val, lastKey(path), targetObj._db, path));
+        }
+      } catch (e) {
+        if (!stopped && typeof errCb === "function") errCb(e);
+      }
+    };
+
+    run();
+    const unreg = registerListener(alias, path, run);
+    const intervalMs = (evt === "child_added" || evt === "child_removed") ? 12000 : 30000;
+    const tid = setInterval(() => {
+      if (stopped || document.hidden) return;
+      run();
+    }, intervalMs);
+
+    const unsub = () => {
+      stopped = true;
+      clearInterval(tid);
+      unreg();
+    };
+    if (!targetObj._unsubs) targetObj._unsubs = [];
+    targetObj._unsubs.push(unsub);
+    return cb;
+  }
+
+  function runOnce(targetObj, evt, cb, errCb) {
+    const prom = callWorker(targetObj._db._alias, "get", targetObj._path, undefined, targetObj._query)
+      .then(res => {
+        const snap = makeSnapshot(res.data, lastKey(targetObj._path), targetObj._db, targetObj._path);
+        if (typeof cb === "function") cb(snap);
+        return snap;
+      })
+      .catch(e => {
+        if (typeof errCb === "function") { errCb(e); return; }
+        throw e;
+      });
+    return prom;
   }
 
   function makeRef(db, path) {
+    const np = normPath(path);
     const r = {
       _db: db,
-      _path: normPath(path),
-      key: lastKey(path),
-      child(sub) { return makeRef(db, joinPath(path, sub)); },
-      async get() { return getFn(r); },
-      async once(evt) { return getFn(r); },
-      async set(val) { return setFn(r, val); },
-      async update(val) { return updateFn(r, val); },
-      async remove() { return removeFn(r); },
+      _path: np,
+      _unsubs: [],
+      key: lastKey(np),
+      child(sub) { return makeRef(db, joinPath(np, sub)); },
+      get() { return getFn(r); },
+      once(evt, cb, errCb) { return runOnce(r, evt, cb, errCb); },
+      set(val) { return setFn(r, val); },
+      update(val) { return updateFn(r, val); },
+      remove() { return removeFn(r); },
       push(val) { return pushFn(r, val); },
+      async transaction(updateFn) {
+        const curSnap = await getFn(r);
+        const curVal = curSnap.val();
+        const nextVal = updateFn(curVal);
+        if (nextVal === undefined) {
+          return { committed: false, snapshot: curSnap };
+        }
+        await setFn(r, nextVal);
+        return { committed: true, snapshot: makeSnapshot(nextVal, r.key, db, np) };
+      },
       orderByChild(k) { return makeQuery(r, { orderBy: k }); },
+      orderByKey() { return makeQuery(r, { orderBy: "$key" }); },
+      orderByValue() { return makeQuery(r, { orderBy: "$value" }); },
+      startAt(v) { return makeQuery(r, { startAt: v }); },
+      endAt(v) { return makeQuery(r, { endAt: v }); },
       equalTo(v) { return makeQuery(r, { equalTo: v }); },
       limitToLast(n) { return makeQuery(r, { limitToLast: n }); },
-      on(evt, cb, errCb) {
-        let stopped = false;
-        const run = async () => {
-          if (stopped) return;
-          try {
-            const snap = await getFn(r);
-            if (!stopped && typeof cb === "function") cb(snap);
-          } catch (e) {
-            if (!stopped && typeof errCb === "function") errCb(e);
-          }
-        };
-        run();
-        const tid = setInterval(() => {
-          if (stopped) return;
-          if (document.hidden) return;
-          run();
-        }, 30000);
-        r._unsub = () => { stopped = true; clearInterval(tid); };
-        return cb;
-      },
+      limitToFirst(n) { return makeQuery(r, { limitToFirst: n }); },
+      on(evt, cb, errCb) { return attachOn(r, evt, cb, errCb); },
       off() {
-        if (r._unsub) { r._unsub(); r._unsub = null; }
+        if (r._unsubs && r._unsubs.length) {
+          r._unsubs.forEach(fn => fn());
+          r._unsubs = [];
+        }
+        const k = db._alias + ":" + np;
+        const s = listenersByKey.get(k);
+        if (s) { s.clear(); listenersByKey.delete(k); }
       }
     };
     return r;
@@ -123,27 +246,37 @@
       _db: baseRef._db,
       _path: baseRef._path,
       _query: Object.assign({}, baseRef._query || {}, query || {}),
+      _unsubs: [],
       orderByChild(k) { return makeQuery(q, { orderBy: k }); },
+      orderByKey() { return makeQuery(q, { orderBy: "$key" }); },
+      orderByValue() { return makeQuery(q, { orderBy: "$value" }); },
+      startAt(v) { return makeQuery(q, { startAt: v }); },
+      endAt(v) { return makeQuery(q, { endAt: v }); },
       equalTo(v) { return makeQuery(q, { equalTo: v }); },
       limitToLast(n) { return makeQuery(q, { limitToLast: n }); },
-      async once() {
-        const res = await callWorker(q._db._alias, "get", q._path, undefined, q._query);
-        return makeSnapshot(res.data, lastKey(q._path));
-      },
-      on(evt, cb, errCb) {
-        q.once().then(cb).catch(e => { if (errCb) errCb(e); });
-        return cb;
-      },
-      off() {}
+      limitToFirst(n) { return makeQuery(q, { limitToFirst: n }); },
+      once(evt, cb, errCb) { return runOnce(q, evt, cb, errCb); },
+      get() { return runOnce(q, "value"); },
+      on(evt, cb, errCb) { return attachOn(q, evt, cb, errCb); },
+      off() {
+        if (q._unsubs && q._unsubs.length) {
+          q._unsubs.forEach(fn => fn());
+          q._unsubs = [];
+        }
+      }
     };
     return q;
   }
 
+  const apps = [];
+
   function initializeAppFn(cfg, name) {
     const appName = name || "[DEFAULT]";
+    const existing = apps.find(a => a.name === appName);
+    if (existing) return existing;
     const alias = extractAlias((cfg && (cfg.proxyDb || cfg.databaseURL)) || "biodata");
     const app = { name: appName, options: { proxyDb: alias }, _alias: alias, database() { return getDatabaseFn(app); } };
-    if (!apps.find(a => a.name === appName)) apps.push(app);
+    apps.push(app);
     return app;
   }
 
@@ -165,32 +298,42 @@
 
   async function getFn(refObj) {
     const res = await callWorker(refObj._db._alias, "get", refObj._path, undefined, refObj._query);
-    return makeSnapshot(res.data, lastKey(refObj._path));
+    return makeSnapshot(res.data, lastKey(refObj._path), refObj._db, refObj._path);
   }
 
   async function setFn(refObj, val) {
     await callWorker(refObj._db._alias, "set", refObj._path, val);
+    notifyLocal(refObj._db._alias, refObj._path);
   }
 
   async function updateFn(refObj, val) {
     await callWorker(refObj._db._alias, "update", refObj._path, val);
+    notifyLocal(refObj._db._alias, refObj._path);
   }
 
   async function removeFn(refObj) {
     await callWorker(refObj._db._alias, "remove", refObj._path);
+    notifyLocal(refObj._db._alias, refObj._path);
   }
 
+  // Firebase-compatible push():
+  // - push() with NO value returns a synchronous DatabaseReference with .key and .set()/.update()/.remove()
+  // - push(val) WITH value writes immediately via Worker and returns a Promise resolving to childRef
   function pushFn(refObj, val) {
-    const prom = callWorker(refObj._db._alias, "push", refObj._path, val === undefined ? {} : val)
+    if (val === undefined) {
+      return makeRef(refObj._db, joinPath(refObj._path, genPushKey()));
+    }
+    const newKey = genPushKey();
+    const childRef = makeRef(refObj._db, joinPath(refObj._path, newKey));
+    const prom = callWorker(refObj._db._alias, "push", refObj._path, val)
       .then(res => {
-        const newKey = res.name || ("p_" + Date.now());
-        const childRef = makeRef(refObj._db, joinPath(refObj._path, newKey));
-        childRef.key = newKey;
-        return childRef;
+        const realKey = res.name || newKey;
+        const finalRef = makeRef(refObj._db, joinPath(refObj._path, realKey));
+        notifyLocal(refObj._db._alias, refObj._path);
+        return finalRef;
       });
-    // Minimal thenable ref compatibility
-    prom.key = null;
-    prom.then(r => { prom.key = r.key; });
+    prom.key = childRef.key;
+    prom.set = (v) => setFn(childRef, v);
     return prom;
   }
 
@@ -204,8 +347,7 @@
       const u = new URL(rawUrl);
       const parts = u.pathname.replace(/^\/+/, "").split("/");
       const alias = parts.shift() || "biodata";
-      let fbPath = parts.join("/");
-      fbPath = fbPath.replace(/\.json$/i, "");
+      let fbPath = parts.join("/").replace(/\.json$/i, "");
       try { fbPath = decodeURIComponent(fbPath); } catch (_) {}
 
       const query = {};
@@ -227,6 +369,7 @@
 
       return callWorker(alias, action, fbPath, data, query, init && init.signal).then(res => {
         const bodyObj = (action === "push") ? { name: res.name } : (action === "remove" ? null : res.data);
+        if (action !== "get") notifyLocal(alias, fbPath);
         return new Response(JSON.stringify(bodyObj), {
           status: 200,
           headers: { "Content-Type": "application/json" }
@@ -242,7 +385,6 @@
     }
   };
 
-  const apps = [];
   window.__izyProxy = {
     WORKER_URL,
     initializeApp: initializeAppFn,
@@ -258,14 +400,22 @@
     getApp: (name) => apps.find(a => a.name === (name || "[DEFAULT]")) || apps[0],
     serverTimestamp: () => Date.now(),
     orderByChild: (k) => ({ _type: "orderBy", k }),
+    orderByKey: () => ({ _type: "orderBy", k: "$key" }),
+    orderByValue: () => ({ _type: "orderBy", k: "$value" }),
+    startAt: (v) => ({ _type: "startAt", v }),
+    endAt: (v) => ({ _type: "endAt", v }),
     equalTo: (v) => ({ _type: "equalTo", v }),
     limitToLast: (n) => ({ _type: "limitToLast", n }),
+    limitToFirst: (n) => ({ _type: "limitToFirst", n }),
     query(refObj, ...constraints) {
       let q = {};
       for (const c of constraints) {
         if (c && c._type === "orderBy") q.orderBy = c.k;
+        if (c && c._type === "startAt") q.startAt = c.v;
+        if (c && c._type === "endAt") q.endAt = c.v;
         if (c && c._type === "equalTo") q.equalTo = c.v;
         if (c && c._type === "limitToLast") q.limitToLast = c.n;
+        if (c && c._type === "limitToFirst") q.limitToFirst = c.n;
       }
       return makeQuery(refObj, q);
     },
@@ -276,7 +426,6 @@
     }
   };
 
-  // Compat shim replacing firebase-app-compat.js & firebase-database-compat.js
   window.firebase = {
     apps,
     initializeApp: initializeAppFn,
