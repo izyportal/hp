@@ -757,7 +757,7 @@
 
     .khotib-container {
         background: white; margin: 15px auto 10px auto; padding: 14px 16px; border-radius: 18px; box-shadow: var(--shadow);
-        width: 92%; max-width: 500px; display: none; opacity: 0; animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.225s forwards;
+        width: 92%; max-width: 500px; display: block; opacity: 1; animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.225s forwards;
         border-top: 4px solid var(--primary-green); position: relative; overflow: hidden;
     }
     .khotib-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px dashed #e2e8f0; }
@@ -15665,7 +15665,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   <div style="display:flex;gap:6px;align-items:center;justify-content:flex-start;flex-wrap:wrap;">
     <button type="button" onclick="switchMainView('png', event)" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Menu</button>
     <button type="button" onclick="switchMainView('rekap-amal-yaumi', event)" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Laporan</button>
-    <button type="button" onclick="switchMainView('belum-amal-yaumi', event)" style="background:#dc2626;border:1px solid #fca5a5;color:#fff;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">Belum Mengisi</button>
+    <button type="button" onclick="switchMainView('belum-amal-yaumi', event)" style="background:#dc2626;border:1px solid #fca5a5;color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Cek</button>
     <button type="button" onclick="window.ay_softRefresh && window.ay_softRefresh()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">↻ Refresh</button>
     <button type="button" id="ay_btnLogout" onclick="window.ay_logout && window.ay_logout()" style="display:none;background:#475569;border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Keluar</button>
   </div>
@@ -22870,25 +22870,43 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         box.style.display = "block";
     }
 
+    const KHOTIB_CACHE_KEY = "izy_jadwal_khotib_cache_v1";
     let jadwalKhotibAll = [];
-    function loadDataKhotib() {
-        window.dbBiodata.ref("jadwal_khotib").on('value', (snapshot) => {
-            let tempList = [];
-            if (snapshot.exists()) {
-                Object.values(snapshot.val()).forEach(item => {
-                    if (item.tanggalKhotib && item.namaKhotib) {
-                        const parts = item.tanggalKhotib.split("-");
-                        if(parts.length === 3) {
-                            tempList.push({
-                                dateStr: item.tanggalKhotib,
-                                dateObj: new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2])),
-                                name: item.namaKhotib
-                            });
-                        }
-                    }
-                });
+    let khotibLoadedOnce = false;
+    function _parseKhotibItems(rawList) {
+        let tempList = [];
+        (rawList || []).forEach(item => {
+            if (item && item.tanggalKhotib && item.namaKhotib) {
+                const parts = String(item.tanggalKhotib).split("-");
+                if (parts.length === 3) {
+                    tempList.push({
+                        dateStr: item.tanggalKhotib,
+                        dateObj: new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])),
+                        name: item.namaKhotib
+                    });
+                }
             }
-            jadwalKhotibAll = tempList.sort((a, b) => a.dateObj - b.dateObj);
+        });
+        return tempList.sort((a, b) => a.dateObj - b.dateObj);
+    }
+    try {
+        const cachedRaw = JSON.parse(localStorage.getItem(KHOTIB_CACHE_KEY) || "null");
+        if (Array.isArray(cachedRaw) && cachedRaw.length > 0) {
+            jadwalKhotibAll = _parseKhotibItems(cachedRaw);
+        }
+    } catch (_) {}
+
+    function loadDataKhotib() {
+        updateDisplayKhotib();
+        window.dbBiodata.ref("jadwal_khotib").on('value', (snapshot) => {
+            khotibLoadedOnce = true;
+            if (snapshot.exists()) {
+                const rawArr = Object.values(snapshot.val() || {}).filter(x => x && x.tanggalKhotib && x.namaKhotib);
+                if (rawArr.length > 0) {
+                    jadwalKhotibAll = _parseKhotibItems(rawArr);
+                    try { localStorage.setItem(KHOTIB_CACHE_KEY, JSON.stringify(rawArr)); } catch (_) {}
+                }
+            }
             updateDisplayKhotib();
         });
     }
@@ -22896,6 +22914,8 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     function updateDisplayKhotib() {
         const box = document.getElementById("khotibBox");
         if (!box) return;
+        const namaEl = document.getElementById("khotibNama");
+        const badgeEl = document.getElementById("khotibBadgeHari");
         const now = new Date();
         const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 
@@ -22903,12 +22923,13 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
         if (targetKhotib) {
             const diffDays = Math.round((targetKhotib.dateObj.getTime() - todayMidnight) / (1000 * 60 * 60 * 24));
-            document.getElementById("khotibNama").textContent = targetKhotib.name;
-
+            if (namaEl) namaEl.textContent = targetKhotib.name;
             const tanggalFormat = diffDays === 0 ? "Hari ini" : (diffDays === 1 ? "Besok" : (diffDays === 2 ? "Lusa" : `${diffDays} Hari lagi`));
-            document.getElementById("khotibBadgeHari").textContent = tanggalFormat;
-            box.style.display = "block";
-        } else box.style.display = "none";
+            if (badgeEl) badgeEl.textContent = tanggalFormat;
+        } else {
+            if (namaEl) namaEl.textContent = khotibLoadedOnce ? "Jadwal belum tersedia" : "Memuat...";
+            if (badgeEl) badgeEl.textContent = "--";
+        }
     }
 
     let jadwalImamAll = {};
