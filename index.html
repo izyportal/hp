@@ -9552,31 +9552,31 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
 
 /* === SHARED BENDAHARA QUICK NAV === */
-.bnd-subnav { display: inline-flex; align-items: center; gap: 5px; }
+.bnd-subnav { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .bnd-subnav-btn {
   background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.45);
-  color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+  color: #fff; padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 800;
   cursor: pointer; white-space: nowrap;
 }
 .bnd-subnav-btn.active, .bnd-subnav-btn:hover { background: #fff; color: #00695c; }
 .bnd-topbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 10px 12px; background: #008080; color: #fff; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 10px 8px; background: #008080; color: #fff; flex-wrap: nowrap;
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 .bnd-topbar-actions {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
 }
 .bnd-rekap-btn {
   background: #ffffff; color: #00695c; border: none; border-radius: 8px;
-  padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.12); white-space: nowrap;
 }
 .bnd-rekap-btn:hover { background: #e6fffa; }
 .bnd-refresh-btn {
   background: #ffffff; color: #00695c; border: none; border-radius: 8px;
-  width: 30px; height: 30px; padding: 0; font-size: 13px; cursor: pointer;
+  width: 28px; height: 28px; padding: 0; font-size: 12px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
   box-shadow: 0 1px 3px rgba(0,0,0,0.12); flex-shrink: 0;
 }
@@ -10295,9 +10295,9 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 }
 #view-tunggakan-spp .tspp-rekap-btn {
   background: #ffffff; color: #00695c; border: none; border-radius: 8px;
-  padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12); white-space: nowrap;
 }
 #view-tunggakan-spp .tspp-rekap-btn:hover { background: #e6fffa; }
 #view-tunggakan-spp .tspp-card {
@@ -18431,15 +18431,15 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   <div class="bnd-topbar">
     <div class="bnd-subnav">
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-daftar', event)">Daftar</button>
-      <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
+      <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-pangkal', event)">PKL</button>
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
     </div>
     <div class="bnd-topbar-actions">
       <button type="button" class="bnd-rekap-btn" onclick="switchMainView('bendahara')">
-        <i class="fa-solid fa-bars"></i> Menu
+        Menu
       </button>
       <button type="button" class="bnd-rekap-btn" onclick="window.tpkl_kirimRekapWA()">
-        <i class="fa-solid fa-file-lines"></i> Rekap
+        <i class="fa-solid fa-file-lines"></i> RKP
       </button>
       <button type="button" id="tpkl_btnRefresh" class="bnd-refresh-btn" title="Refresh data Pangkal" aria-label="Refresh data Pangkal" onclick="window.tpkl_refresh()">
         <i class="fa-solid fa-rotate-right"></i>
@@ -18477,15 +18477,15 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   <div class="bnd-topbar">
     <div class="bnd-subnav">
       <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-daftar', event)">Daftar</button>
-      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">PKL</button>
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
     </div>
     <div class="bnd-topbar-actions">
       <button type="button" class="bnd-rekap-btn" onclick="switchMainView('bendahara')">
-        <i class="fa-solid fa-bars"></i> Menu
+        Menu
       </button>
       <button type="button" class="bnd-rekap-btn" onclick="window.tdft_kirimRekapWA()">
-        <i class="fa-solid fa-file-lines"></i> Rekap
+        <i class="fa-solid fa-file-lines"></i> RKP
       </button>
       <button type="button" id="tdft_btnRefresh" class="bnd-refresh-btn" title="Refresh data Daftar" aria-label="Refresh data Daftar" onclick="window.tdft_refresh()">
         <i class="fa-solid fa-rotate-right"></i>
@@ -18780,18 +18780,18 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
 <!-- ==================== VIEW: TUNGGAKAN SPP ==================== -->
 <div id="view-tunggakan-spp" class="spa-view">
-  <div class="tspp-topbar" style="justify-content:space-between;flex-wrap:wrap;">
+  <div class="tspp-topbar" style="justify-content:space-between;flex-wrap:nowrap;gap:6px;padding:10px 8px;">
     <div class="bnd-subnav">
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-daftar', event)">Daftar</button>
-      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
+      <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">PKL</button>
       <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
     </div>
     <div class="bnd-topbar-actions">
       <button type="button" class="bnd-rekap-btn" onclick="switchMainView('bendahara')">
-        <i class="fa-solid fa-bars"></i> Menu
+        Menu
       </button>
       <button type="button" class="tspp-rekap-btn" onclick="window.tspp_kirimRekapWA()">
-        <i class="fa-solid fa-file-lines"></i> Rekap
+        <i class="fa-solid fa-file-lines"></i> RKP
       </button>
       <button type="button" id="tspp_btnRefresh" class="bnd-refresh-btn" title="Refresh data SPP" aria-label="Refresh data SPP" onclick="window.tspp_refresh()">
         <i class="fa-solid fa-rotate-right"></i>
@@ -49317,6 +49317,17 @@ window.kk_save = async function() {
   const key = existingKey || kkMakeKey(nama);
   if (!key) {
     alert('Nama santri tidak valid.');
+    return;
+  }
+  const namaNorm = nama.replace(/\s+/g, ' ').toLowerCase();
+  const keyBaru = kkMakeKey(nama).toLowerCase();
+  const isDuplicate = Object.entries(kkSantriMap || {}).some(([k, v]) => {
+    if (existingKey && k === existingKey) return false;
+    const namaAda = String((v && v.nama) || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    return namaAda === namaNorm || k.toLowerCase() === keyBaru;
+  });
+  if (isDuplicate) {
+    alert('Maaf, nama tersebut sudah ada');
     return;
   }
 
