@@ -9564,6 +9564,32 @@ body.full-page-view #view-monitoring-ujian .wrap {
   padding: 10px 12px; background: #008080; color: #fff; flex-wrap: wrap;
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
+.bnd-topbar-actions {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.bnd-rekap-btn {
+  background: #ffffff; color: #00695c; border: none; border-radius: 8px;
+  padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12); white-space: nowrap;
+}
+.bnd-rekap-btn:hover { background: #e6fffa; }
+.bnd-refresh-btn {
+  background: #ffffff; color: #00695c; border: none; border-radius: 8px;
+  width: 30px; height: 30px; padding: 0; font-size: 13px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12); flex-shrink: 0;
+}
+.bnd-refresh-btn:hover { background: #e6fffa; }
+.bnd-refresh-btn:disabled { opacity: 0.7; cursor: wait; }
+.bnd-refresh-btn.is-spinning i { animation: bndSpin 0.8s linear infinite; }
+@keyframes bndSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.bnd-back-btn {
+  background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.bnd-back-btn:hover { background: rgba(255,255,255,0.28); }
 
 
 /* === VIEW: HUTANG SANTRI (HUB, INPUT, LAPORAN) === */
@@ -18408,21 +18434,29 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
       <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
     </div>
-    <button type="button" class="bnd-wa-btn" onclick="window.tpkl_kirimPesanWA()">📲 Ingatkan Lagi</button>
+    <div class="bnd-topbar-actions">
+      <button type="button" class="bnd-rekap-btn" onclick="switchMainView('bendahara')">
+        <i class="fa-solid fa-bars"></i> Menu
+      </button>
+      <button type="button" class="bnd-rekap-btn" onclick="window.tpkl_kirimRekapWA()">
+        <i class="fa-solid fa-file-lines"></i> Rekap
+      </button>
+      <button type="button" id="tpkl_btnRefresh" class="bnd-refresh-btn" title="Refresh data Pangkal" aria-label="Refresh data Pangkal" onclick="window.tpkl_refresh()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+    </div>
   </div>
   <div class="bnd-wide-card">
     <h1 class="bnd-page-title">Data Tunggakan Pangkal Santri | IZY</h1>
-    <div class="bnd-ctrl-bar">
-      <div style="display:flex;align-items:center;gap:6px;">
-        <label style="font-weight:800;color:#065f46;font-size:12px;">Filter:</label>
-        <select id="tpkl_filterTP" class="bnd-ctrl-select" onchange="window.tpkl_tampilkanData()">
-          <option value="">🔎 Pilih Tahun Ajaran</option>
-          <option value="TP.2024/2025">TP. 2024/2025</option>
-          <option value="TP.2025/2026">TP. 2025/2026</option>
-          <option value="TP.2026/2027">TP. 2026/2027</option>
-          <option value="TP.2027/2028">TP. 2027/2028</option>
-        </select>
-      </div>
+    <div class="bnd-ctrl-bar" style="justify-content:flex-end;">
+      <select id="tpkl_filterTP" class="bnd-ctrl-select" onchange="window.tpkl_tampilkanData()">
+        <option value="">🔎 Pilih Tahun Ajaran</option>
+        <option value="TP.2024/2025">TP. 2024/2025</option>
+        <option value="TP.2025/2026">TP. 2025/2026</option>
+        <option value="TP.2026/2027">TP. 2026/2027</option>
+        <option value="TP.2027/2028">TP. 2027/2028</option>
+      </select>
+      <button type="button" class="bnd-wa-btn" onclick="window.tpkl_kirimPesanWA()">📲 Ingatkan Lagi</button>
     </div>
     <div style="overflow-x:auto;">
       <table class="bnd-tbl">
@@ -18446,7 +18480,17 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
     </div>
-    <button type="button" class="bnd-wa-btn" onclick="window.tdft_kirimPesanWA()">📲 Ingatkan Lagi</button>
+    <div class="bnd-topbar-actions">
+      <button type="button" class="bnd-rekap-btn" onclick="switchMainView('bendahara')">
+        <i class="fa-solid fa-bars"></i> Menu
+      </button>
+      <button type="button" class="bnd-rekap-btn" onclick="window.tdft_kirimRekapWA()">
+        <i class="fa-solid fa-file-lines"></i> Rekap
+      </button>
+      <button type="button" id="tdft_btnRefresh" class="bnd-refresh-btn" title="Refresh data Daftar" aria-label="Refresh data Daftar" onclick="window.tdft_refresh()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+    </div>
   </div>
   <div class="bnd-wide-card">
     <h1 class="bnd-page-title">DATA TUNGGAKAN DAFTAR SANTRI | IZY</h1>
@@ -18454,6 +18498,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
       <select id="tdft_filterSantri" class="bnd-ctrl-select" onchange="window.tdft_tampilkanData()">
         <option value="">🔎 Semua Santri</option>
       </select>
+      <button type="button" class="bnd-wa-btn" onclick="window.tdft_kirimPesanWA()">📲 Ingatkan Lagi</button>
     </div>
     <div style="overflow-x:auto;">
       <table class="bnd-tbl">
@@ -18470,6 +18515,17 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
 <!-- ==================== VIEW: KAS MASUK ==================== -->
 <div id="view-kas-masuk" class="spa-view">
+  <div class="bnd-topbar" style="margin-bottom:8px;">
+    <button type="button" class="bnd-back-btn" onclick="switchMainView('bendahara', event)">← Kembali</button>
+    <div class="bnd-topbar-actions">
+      <button type="button" class="bnd-rekap-btn" onclick="switchMainView('kas-keluar', event)">
+        Pengeluaran
+      </button>
+      <button type="button" id="km_btnRefresh" class="bnd-refresh-btn" title="Refresh data Pemasukan" aria-label="Refresh data Pemasukan" onclick="window.km_refresh()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+    </div>
+  </div>
   <div class="kas-card">
     <h1 class="kas-title">💰 Laporan Pemasukan Pondok</h1>
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
@@ -18500,6 +18556,17 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
 <!-- ==================== VIEW: KAS KELUAR ==================== -->
 <div id="view-kas-keluar" class="spa-view">
+  <div class="bnd-topbar" style="margin-bottom:8px;">
+    <button type="button" class="bnd-back-btn" onclick="switchMainView('bendahara', event)">← Kembali</button>
+    <div class="bnd-topbar-actions">
+      <button type="button" class="bnd-rekap-btn" onclick="switchMainView('kas-masuk', event)">
+        Pemasukan
+      </button>
+      <button type="button" id="kk_keluarBtnRefresh" class="bnd-refresh-btn" title="Refresh data Pengeluaran" aria-label="Refresh data Pengeluaran" onclick="window.kk_keluarRefresh()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+    </div>
+  </div>
   <div class="kas-card" style="border-top-color:#059669;">
     <h1 class="kas-title" style="color:#047857;">📊 Laporan Pengeluaran Pondok</h1>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -18527,6 +18594,9 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
 <!-- ==================== VIEW: GAJI STAF ==================== -->
 <div id="view-gaji-staf" class="spa-view">
+  <div class="bnd-topbar" style="margin-bottom:8px;">
+    <button type="button" class="bnd-back-btn" onclick="switchMainView('bendahara', event)">← Kembali</button>
+  </div>
   <div class="gs-wrap">
     <div class="gs-head">
       <div style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.6px;">Rekap Gaji Staf Ibnul Jauzy</div>
@@ -18716,9 +18786,17 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
       <button type="button" class="bnd-subnav-btn" onclick="switchMainView('tunggakan-pangkal', event)">Pangkal</button>
       <button type="button" class="bnd-subnav-btn active" onclick="switchMainView('tunggakan-spp', event)">SPP</button>
     </div>
-    <button type="button" class="tspp-rekap-btn" onclick="window.tspp_kirimRekapWA()">
-      <i class="fa-solid fa-file-lines"></i> Rekap
-    </button>
+    <div class="bnd-topbar-actions">
+      <button type="button" class="bnd-rekap-btn" onclick="switchMainView('bendahara')">
+        <i class="fa-solid fa-bars"></i> Menu
+      </button>
+      <button type="button" class="tspp-rekap-btn" onclick="window.tspp_kirimRekapWA()">
+        <i class="fa-solid fa-file-lines"></i> Rekap
+      </button>
+      <button type="button" id="tspp_btnRefresh" class="bnd-refresh-btn" title="Refresh data SPP" aria-label="Refresh data SPP" onclick="window.tspp_refresh()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+    </div>
   </div>
   <div style="padding:0 8px;">
     <div class="tspp-card">
@@ -22451,7 +22529,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
 <div id="passwordModal" class="modal-overlay" onclick="closePasswordModal()">
     <div class="modal-content modal-status-light" onclick="event.stopPropagation()" style="text-align: center;">
-        <span class="pass-light-title" style="text-align: center;">Akses Bendahara</span>
+        <span class="pass-light-title" style="text-align: center;">Otorisasi Keamanan</span>
         <div class="pass-input-group">
             <input type="password" id="inputPassBendahara" placeholder="Password..." autocomplete="off">
             <button type="button" onclick="toggleViewPass()"><i class="fas fa-eye" id="iconViewPass"></i></button>
@@ -48374,65 +48452,79 @@ TTD,
     window.open(`https://wa.me/?text=${encodeURIComponent(pesan)}`, "_blank");
   };
 
-  try {
-    const snapMaster = await get(ref(db, "master_santri_keuangan/santri"));
-    if (snapMaster.exists()) {
-      const liveList = [];
-      const liveEx = {};
-      Object.values(snapMaster.val() || {}).forEach(s => {
-        if (!s || !s.nama) return;
-        const spp = s.spp || {};
-        if (spp.aktif !== false) {
-          liveList.push({ nama: s.nama.trim(), wa: (s.wa || "").trim() });
+  window.tspp_refresh = async function() {
+    const btn = document.getElementById("tspp_btnRefresh");
+    const tbody = document.getElementById("tspp_tabel");
+    if (btn) { btn.disabled = true; btn.classList.add("is-spinning"); }
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="tspp-center" style="padding:16px;color:#64748b;">Memuat data tunggakan SPP...</td></tr>';
+
+    try {
+      const snapMaster = await get(ref(db, "master_santri_keuangan/santri"));
+      if (snapMaster.exists()) {
+        const liveList = [];
+        const liveEx = {};
+        Object.values(snapMaster.val() || {}).forEach(s => {
+          if (!s || !s.nama) return;
+          const spp = s.spp || {};
+          if (spp.aktif !== false) {
+            liveList.push({ nama: s.nama.trim(), wa: (s.wa || "").trim() });
+          }
+          if (Array.isArray(spp.exclude_bulan) && spp.exclude_bulan.length > 0) {
+            liveEx[s.nama.trim()] = spp.exclude_bulan;
+          }
+        });
+        if (liveList.length > 0) {
+          DATA_SANTRI_WA.length = 0;
+          liveList.sort((a, b) => a.nama.localeCompare(b.nama)).forEach(item => DATA_SANTRI_WA.push(item));
+          Object.keys(EXCLUDE_RULES).forEach(k => delete EXCLUDE_RULES[k]);
+          Object.assign(EXCLUDE_RULES, liveEx);
         }
-        if (Array.isArray(spp.exclude_bulan) && spp.exclude_bulan.length > 0) {
-          liveEx[s.nama.trim()] = spp.exclude_bulan;
+      }
+    } catch (errMaster) {
+      console.warn("Fallback SPP master_santri_keuangan:", errMaster);
+    }
+
+    const newDataSPP = [];
+    try {
+      const snap = await get(ref(db, "pemasukan"));
+      if (snap.exists()) {
+        Object.values(snap.val()).forEach(item => {
+          if ((item.uraian || "").includes("SPP") && item.statusSubsidi === "Non Subsidi") {
+            newDataSPP.push({
+              nama: (item.namaSantri || "").trim(),
+              jumlah: parseInt(item.jumlah || item.total || 0),
+              bulan: (item.bulanSPP || "").trim(),
+              tanggal: item.tanggal || "",
+              no: item.no || ""
+            });
+          }
+        });
+      }
+      dataSPP = newDataSPP;
+    } catch (err) {
+      console.error("Gagal memuat pemasukan SPP:", err);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="tspp-center" style="padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
+      if (btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
+      return;
+    }
+
+    const selectBulan = document.getElementById("tspp_filterBulan");
+    if (selectBulan && !selectBulan.value) {
+      const now = new Date();
+      const listBulan = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const formatBulan = `${listBulan[now.getMonth()]} ${now.getFullYear()}`;
+      for (let i = 0; i < selectBulan.options.length; i++) {
+        if (selectBulan.options[i].value === formatBulan) {
+          selectBulan.selectedIndex = i;
+          break;
         }
-      });
-      if (liveList.length > 0) {
-        DATA_SANTRI_WA.length = 0;
-        liveList.sort((a, b) => a.nama.localeCompare(b.nama)).forEach(item => DATA_SANTRI_WA.push(item));
-        Object.keys(EXCLUDE_RULES).forEach(k => delete EXCLUDE_RULES[k]);
-        Object.assign(EXCLUDE_RULES, liveEx);
       }
     }
-  } catch (errMaster) {
-    console.warn("Fallback SPP master_santri_keuangan:", errMaster);
-  }
+    if (selectBulan && selectBulan.value) window.tspp_filterData();
+    if (btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
+  };
 
-  try {
-    const snap = await get(ref(db, "pemasukan"));
-    if (snap.exists()) {
-      Object.values(snap.val()).forEach(item => {
-        if ((item.uraian || "").includes("SPP") && item.statusSubsidi === "Non Subsidi") {
-          dataSPP.push({
-            nama: (item.namaSantri || "").trim(),
-            jumlah: parseInt(item.jumlah || item.total || 0),
-            bulan: (item.bulanSPP || "").trim(),
-            tanggal: item.tanggal || "",
-            no: item.no || ""
-          });
-        }
-      });
-    }
-  } catch (err) {
-    console.error("Gagal memuat pemasukan SPP:", err);
-    const tbody = document.getElementById("tspp_tabel");
-    if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="tspp-center" style="padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
-    return;
-  }
-
-  const now = new Date();
-  const listBulan = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const formatBulan = `${listBulan[now.getMonth()]} ${now.getFullYear()}`;
-  const selectBulan = document.getElementById("tspp_filterBulan");
-  for (let i = 0; i < selectBulan.options.length; i++) {
-    if (selectBulan.options[i].value === formatBulan) {
-      selectBulan.selectedIndex = i;
-      break;
-    }
-  }
-  if (selectBulan.value) window.tspp_filterData();
+  await window.tspp_refresh();
 };
 </script>
 <script type="module">
@@ -48675,14 +48767,17 @@ window.initTunggakanPangkalView = async function() {
   "Syaddad Shofil Amam": 1000000,
   "Zahra Humairah": 0 };
 
+  let lastTunggakanPangkal = [];
   window.tpkl_tampilkanData = function() {
     const filterTP = document.getElementById("tpkl_filterTP").value;
     const tbody = document.getElementById("tpkl_tabel");
     tbody.innerHTML = "";
+    lastTunggakanPangkal = [];
     let no = 1, totalSisa = 0;
     DATA_SANTRI.filter(s => !filterTP || s.tp === filterTP).forEach(s => {
       const sisa = getPangkal(s.nama) - (sudahBayar[s.nama] || 0);
       totalSisa += Math.max(0, sisa);
+      if (sisa > 0) lastTunggakanPangkal.push({ nama: s.nama, sisa });
       tbody.innerHTML += `<tr>
         <td style="text-align:center;">${no++}</td>
         <td style="font-weight:600;">${s.nama}</td>
@@ -48698,55 +48793,104 @@ window.initTunggakanPangkalView = async function() {
     const pesan = `_Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh_,\n\nBpk/Ibu wali santri Pondok Pesantren Ibnul Jauzy yang dimuliakan Allah Ta'ala.\n\nMohon kiranya dapat melakukan pengecekan kembali untuk sisa tunggakan *Uang Pangkal* Ananda. Informasi detail pembayaran dapat ditanyakan langsung kepada Bendahara IZY.\n\n_Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
     window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
   };
+  window.tpkl_kirimRekapWA = function() {
+    if (!lastTunggakanPangkal || lastTunggakanPangkal.length === 0) {
+      alert("Tidak ada data tunggakan Pangkal untuk direkap.");
+      return;
+    }
+    const filterTP = document.getElementById("tpkl_filterTP")?.value || "";
+    const now = new Date();
+    const tglStr = now.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    const jamStr = now.toLocaleTimeString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    let total = 0;
+    let pesan = `*Daftar Tunggakan Pangkal Santri${filterTP ? " (" + filterTP + ")" : ""}*\n\n`;
+    lastTunggakanPangkal.forEach((s, idx) => {
+      total += s.sisa;
+      pesan += `${idx + 1}. ${s.nama} (Rp ${s.sisa.toLocaleString("id-ID")})\n`;
+    });
+    pesan += `\n*Total: Rp ${total.toLocaleString("id-ID")}*\n_${tglStr}, pukul ${jamStr} WIB_\n_dari Apk. IZY_`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
+  };
 
   let livePangkalDefault = pangkalDefault;
+  const baseSudahBayar = { ...sudahBayar };
   getPangkal = nama => khususPangkal[nama] ?? livePangkalDefault;
-  try {
-    const snapMaster = await get(ref(db, "master_santri_keuangan"));
-    if (snapMaster.exists()) {
-      const m = snapMaster.val() || {};
-      if (m.tarif_default && typeof m.tarif_default.pangkal === "number") {
-        livePangkalDefault = m.tarif_default.pangkal;
-      }
-      if (m.santri && typeof m.santri === "object") {
-        const liveData = [];
-        const liveKhusus = {};
-        const liveSudah = {};
-        Object.values(m.santri).forEach(s => {
-          if (!s || !s.nama) return;
-          const nm = s.nama.trim();
-          const pkl = s.pangkal || {};
-          if (pkl.aktif) {
-            liveData.push({ nama: nm, tp: (s.tp_pangkal || "").trim() });
+
+  window.tpkl_refresh = async function() {
+    const btn = document.getElementById("tpkl_btnRefresh");
+    const tbody = document.getElementById("tpkl_tabel");
+    if (btn) { btn.disabled = true; btn.classList.add("is-spinning"); }
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data tunggakan pangkal...</td></tr>';
+
+    let nextSudah = { ...baseSudahBayar };
+    try {
+      const snapMaster = await get(ref(db, "master_santri_keuangan"));
+      if (snapMaster.exists()) {
+        const m = snapMaster.val() || {};
+        if (m.tarif_default && typeof m.tarif_default.pangkal === "number") {
+          livePangkalDefault = m.tarif_default.pangkal;
+        }
+        if (m.santri && typeof m.santri === "object") {
+          const liveData = [];
+          const liveKhusus = {};
+          const liveSudah = {};
+          Object.values(m.santri).forEach(s => {
+            if (!s || !s.nama) return;
+            const nm = s.nama.trim();
+            const pkl = s.pangkal || {};
+            if (pkl.aktif) {
+              liveData.push({ nama: nm, tp: (s.tp_pangkal || "").trim() });
+            }
+            if (typeof pkl.wajib === "number" && pkl.wajib !== livePangkalDefault) {
+              liveKhusus[nm] = pkl.wajib;
+            }
+            if (typeof pkl.sudah_bayar_awal === "number" && pkl.sudah_bayar_awal > 0) {
+              liveSudah[nm] = pkl.sudah_bayar_awal;
+            }
+          });
+          if (liveData.length > 0) {
+            DATA_SANTRI.length = 0;
+            liveData.sort((a, b) => a.tp.localeCompare(b.tp) || a.nama.localeCompare(b.nama)).forEach(x => DATA_SANTRI.push(x));
+            Object.keys(khususPangkal).forEach(k => delete khususPangkal[k]);
+            Object.assign(khususPangkal, liveKhusus);
+            nextSudah = liveSudah;
           }
-          if (typeof pkl.wajib === "number" && pkl.wajib !== livePangkalDefault) {
-            liveKhusus[nm] = pkl.wajib;
-          }
-          if (typeof pkl.sudah_bayar_awal === "number" && pkl.sudah_bayar_awal > 0) {
-            liveSudah[nm] = pkl.sudah_bayar_awal;
-          }
-        });
-        if (liveData.length > 0) {
-          DATA_SANTRI.length = 0;
-          liveData.sort((a, b) => a.tp.localeCompare(b.tp) || a.nama.localeCompare(b.nama)).forEach(x => DATA_SANTRI.push(x));
-          Object.keys(khususPangkal).forEach(k => delete khususPangkal[k]);
-          Object.assign(khususPangkal, liveKhusus);
-          sudahBayar = liveSudah;
         }
       }
+    } catch (errMaster) {
+      console.warn("Fallback Pangkal master_santri_keuangan:", errMaster);
     }
-  } catch (errMaster) {
-    console.warn("Fallback Pangkal master_santri_keuangan:", errMaster);
-  }
 
-  const snap = await get(ref(db, "pemasukan"));
-  if (snap.exists()) Object.values(snap.val()).forEach(item => {
-    if ((item.uraian || "").toLowerCase().includes("pangkal")) {
-      const nama = (item.namaSantri || "").trim();
-      sudahBayar[nama] = (sudahBayar[nama] || 0) + Number(item.jumlah || item.total || 0);
+    try {
+      const snap = await get(ref(db, "pemasukan"));
+      if (snap.exists()) Object.values(snap.val()).forEach(item => {
+        if ((item.uraian || "").toLowerCase().includes("pangkal")) {
+          const nama = (item.namaSantri || "").trim();
+          nextSudah[nama] = (nextSudah[nama] || 0) + Number(item.jumlah || item.total || 0);
+        }
+      });
+      sudahBayar = nextSudah;
+      window.tpkl_tampilkanData();
+    } catch (err) {
+      console.error("Gagal memuat pemasukan Pangkal:", err);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
     }
-  });
-  window.tpkl_tampilkanData();
+  };
+
+  await window.tpkl_refresh();
 };
 
 /* ---- 3. TUNGGAKAN DAFTAR ---- */
@@ -48810,57 +48954,20 @@ window.initTunggakanDaftarView = async function() {
   "Alif Hamzah": 0 };
 
   let liveDaftarDefault = daftarDefault;
+  const baseSudahBayar = { ...sudahBayar };
   const getDaftarLive = nama => khususDaftar[nama] ?? liveDaftarDefault;
-  try {
-    const snapMaster = await get(ref(db, "master_santri_keuangan"));
-    if (snapMaster.exists()) {
-      const m = snapMaster.val() || {};
-      if (m.tarif_default && typeof m.tarif_default.daftar === "number") {
-        liveDaftarDefault = m.tarif_default.daftar;
-      }
-      if (m.santri && typeof m.santri === "object") {
-        const liveNames = [];
-        const liveKhusus = {};
-        const liveSudah = {};
-        Object.values(m.santri).forEach(s => {
-          if (!s || !s.nama) return;
-          const nm = s.nama.trim();
-          const dft = s.daftar || {};
-          if (dft.aktif) liveNames.push(nm);
-          if (typeof dft.wajib === "number" && dft.wajib !== liveDaftarDefault) {
-            liveKhusus[nm] = dft.wajib;
-          }
-          if (typeof dft.sudah_bayar_awal === "number") {
-            liveSudah[nm] = dft.sudah_bayar_awal;
-          }
-        });
-        if (liveNames.length > 0) {
-          NAMA_SANTRI.length = 0;
-          liveNames.sort((a, b) => a.localeCompare(b)).forEach(n => NAMA_SANTRI.push(n));
-          Object.keys(khususDaftar).forEach(k => delete khususDaftar[k]);
-          Object.assign(khususDaftar, liveKhusus);
-          sudahBayar = liveSudah;
-        }
-      }
-    }
-  } catch (errMaster) {
-    console.warn("Fallback Daftar master_santri_keuangan:", errMaster);
-  }
-
-  const sel = document.getElementById("tdft_filterSantri");
-  if (sel) {
-    sel.innerHTML = '<option value="">Semua Santri</option>';
-    NAMA_SANTRI.forEach(n => sel.innerHTML += `<option>${n}</option>`);
-  }
+  let lastTunggakanDaftar = [];
 
   window.tdft_tampilkanData = function() {
     const filter = document.getElementById("tdft_filterSantri").value;
     const tbody = document.getElementById("tdft_tabel");
     tbody.innerHTML = "";
+    lastTunggakanDaftar = [];
     let no = 1, totalSisa = 0;
     NAMA_SANTRI.filter(n => !filter || n === filter).forEach(nama => {
       const sisa = getDaftarLive(nama) - (sudahBayar[nama] || 0);
       totalSisa += Math.max(0, sisa);
+      if (sisa > 0) lastTunggakanDaftar.push({ nama, sisa });
       tbody.innerHTML += `<tr>
         <td style="text-align:center;">${no++}</td>
         <td style="font-weight:600;">${nama}</td>
@@ -48878,15 +48985,107 @@ window.initTunggakanDaftarView = async function() {
     const pesan = `Assalaamu'alaykum wa Rohmatulloohi wa Barokaatuh,\n\nBpk/Ibu yang dimuliakan Allah _Ta'ala_. Kami mengingatkan kembali tunggakan pembayaran Uang Daftar a/n *${nama}*\n\nAdapun jumlah tunggakannya sebesar *Rp ${sisa.toLocaleString("id-ID")}*. _Jazaakumulloohu Khoiron_.\n\nTTD,\nBendahara IZY`;
     window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
   };
-
-  const snap = await get(ref(db, "pemasukan"));
-  if (snap.exists()) Object.values(snap.val()).forEach(item => {
-    if ((item.uraian || "").toLowerCase().includes("daftar")) {
-      const nama = (item.namaSantri || "").trim();
-      sudahBayar[nama] = (sudahBayar[nama] || 0) + Number(item.jumlah || item.total || 0);
+  window.tdft_kirimRekapWA = function() {
+    if (!lastTunggakanDaftar || lastTunggakanDaftar.length === 0) {
+      alert("Tidak ada data tunggakan Daftar untuk direkap.");
+      return;
     }
-  });
-  window.tdft_tampilkanData();
+    const now = new Date();
+    const tglStr = now.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    const jamStr = now.toLocaleTimeString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    let total = 0;
+    let pesan = "*Daftar Tunggakan Daftar Santri*\n\n";
+    lastTunggakanDaftar.forEach((s, idx) => {
+      total += s.sisa;
+      pesan += `${idx + 1}. ${s.nama} (Rp ${s.sisa.toLocaleString("id-ID")})\n`;
+    });
+    pesan += `\n*Total: Rp ${total.toLocaleString("id-ID")}*\n_${tglStr}, pukul ${jamStr} WIB_\n_dari Apk. IZY_`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(pesan), "_blank");
+  };
+
+  window.tdft_refresh = async function() {
+    const btn = document.getElementById("tdft_btnRefresh");
+    const tbody = document.getElementById("tdft_tabel");
+    const sel = document.getElementById("tdft_filterSantri");
+    const prevFilter = sel ? sel.value : "";
+    if (btn) { btn.disabled = true; btn.classList.add("is-spinning"); }
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data tunggakan daftar...</td></tr>';
+
+    let nextSudah = { ...baseSudahBayar };
+    try {
+      const snapMaster = await get(ref(db, "master_santri_keuangan"));
+      if (snapMaster.exists()) {
+        const m = snapMaster.val() || {};
+        if (m.tarif_default && typeof m.tarif_default.daftar === "number") {
+          liveDaftarDefault = m.tarif_default.daftar;
+        }
+        if (m.santri && typeof m.santri === "object") {
+          const liveNames = [];
+          const liveKhusus = {};
+          const liveSudah = {};
+          Object.values(m.santri).forEach(s => {
+            if (!s || !s.nama) return;
+            const nm = s.nama.trim();
+            const dft = s.daftar || {};
+            if (dft.aktif) {
+              liveNames.push(nm);
+            }
+            if (typeof dft.wajib === "number" && dft.wajib !== liveDaftarDefault) {
+              liveKhusus[nm] = dft.wajib;
+            }
+            if (typeof dft.sudah_bayar_awal === "number") {
+              liveSudah[nm] = dft.sudah_bayar_awal;
+            }
+          });
+          if (liveNames.length > 0) {
+            NAMA_SANTRI.length = 0;
+            liveNames.sort((a, b) => a.localeCompare(b)).forEach(n => NAMA_SANTRI.push(n));
+            Object.keys(khususDaftar).forEach(k => delete khususDaftar[k]);
+            Object.assign(khususDaftar, liveKhusus);
+            nextSudah = liveSudah;
+          }
+        }
+      }
+    } catch (errMaster) {
+      console.warn("Fallback Daftar master_santri_keuangan:", errMaster);
+    }
+
+    if (sel) {
+      sel.innerHTML = '<option value="">Semua Santri</option>';
+      NAMA_SANTRI.forEach(n => sel.innerHTML += `<option>${n}</option>`);
+      if (prevFilter && NAMA_SANTRI.includes(prevFilter)) sel.value = prevFilter;
+    }
+
+    try {
+      const snap = await get(ref(db, "pemasukan"));
+      if (snap.exists()) Object.values(snap.val()).forEach(item => {
+        if ((item.uraian || "").toLowerCase().includes("daftar")) {
+          const nama = (item.namaSantri || "").trim();
+          nextSudah[nama] = (nextSudah[nama] || 0) + Number(item.jumlah || item.total || 0);
+        }
+      });
+      sudahBayar = nextSudah;
+      window.tdft_tampilkanData();
+    } catch (err) {
+      console.error("Gagal memuat pemasukan Daftar:", err);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
+    }
+  };
+
+  await window.tdft_refresh();
 };
 
 /* ---- 3B. KONTROL KERINGANAN (DAFTAR / PANGKAL / SPP) ---- */
@@ -49251,8 +49450,7 @@ window.initKasMasukView = async function() {
   const inpC = document.getElementById("km_inputCari");
   BULAN_LIST.forEach(b => sB.add(new Option(b.label, b.value)));
   JENIS_LIST.forEach(j => sJ.add(new Option(j, j)));
-  const snap = await get(ref(db, "pemasukan"));
-  const cacheData = snap.exists() ? snap.val() : {};
+  let cacheData = {};
   const fmt = a => "Rp. " + String(a).replace(/[^0-9]/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
   function render() {
@@ -49304,7 +49502,25 @@ window.initKasMasukView = async function() {
     document.getElementById("km_grandTotal").innerText = fmt(grand);
   }
   sB.onchange = render; sJ.onchange = render; inpC.oninput = render;
-  render();
+
+  window.km_refresh = async function() {
+    const btn = document.getElementById("km_btnRefresh");
+    const tbody = document.getElementById("km_tabelLaporan");
+    if (btn) { btn.disabled = true; btn.classList.add("is-spinning"); }
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data kas masuk...</td></tr>';
+    try {
+      const snap = await get(ref(db, "pemasukan"));
+      cacheData = snap.exists() ? snap.val() : {};
+      render();
+    } catch (err) {
+      console.error("Gagal memuat kas masuk:", err);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
+    }
+  };
+
+  await window.km_refresh();
 };
 
 /* ---- 5. KAS KELUAR ---- */
@@ -49332,8 +49548,7 @@ window.initKasKeluarView = async function() {
   const now = new Date();
   const cur = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
   sB.value = BULAN_LIST.some(b => b.value === cur) ? cur : "2026-01";
-  const snap = await get(ref(db, "pengeluaran"));
-  const cacheData = snap.exists() ? snap.val() : {};
+  let cacheData = {};
   const fmt = a => "Rp. " + String(a).replace(/[^0-9]/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
   function render() {
@@ -49375,7 +49590,25 @@ window.initKasKeluarView = async function() {
     document.getElementById("kk_grandTotal").innerText = fmt(grand);
   }
   sB.onchange = render; sJ.onchange = render;
-  render();
+
+  window.kk_keluarRefresh = async function() {
+    const btn = document.getElementById("kk_keluarBtnRefresh");
+    const tbody = document.getElementById("kk_tabelLaporan");
+    if (btn) { btn.disabled = true; btn.classList.add("is-spinning"); }
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#64748b;">Memuat data kas keluar...</td></tr>';
+    try {
+      const snap = await get(ref(db, "pengeluaran"));
+      cacheData = snap.exists() ? snap.val() : {};
+      render();
+    } catch (err) {
+      console.error("Gagal memuat kas keluar:", err);
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:16px;color:#dc2626;">Gagal memuat data dari Firebase.</td></tr>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
+    }
+  };
+
+  await window.kk_keluarRefresh();
 };
 
 /* ---- 6. GAJI STAF ---- */
