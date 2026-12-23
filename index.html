@@ -24585,8 +24585,8 @@ Ustadz/ah, saya mau tanya tentang :
     function getFirebaseDB() {
       if (!firebaseQuizPromise) {
         firebaseQuizPromise = getFirebaseModules().then(({ appMod, dbMod }) => {
-          const existing = appMod.getApps().find(a => a.name === '[DEFAULT]');
-          const app = existing || appMod.initializeApp(IZY_FIREBASE_CONFIG);
+          const existing = appMod.getApps().find(a => a.name === 'appQuiz');
+          const app = existing || appMod.initializeApp(IZY_FIREBASE_CONFIG, 'appQuiz');
           const db = dbMod.getDatabase(app);
           return {
             db,
