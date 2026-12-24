@@ -1244,7 +1244,7 @@
     margin: 5px auto 15px;
     padding: 0 12px;
 }
-#view-sekolah .menu-grid, #view-tahfizh .menu-grid, #view-pengasuh .menu-grid, #view-daftar .menu-grid, #view-menu-asesmen .menu-grid, #view-eksplorer .menu-grid, #view-game .menu-grid, #view-bendahara .menu-grid, #view-akun .menu-grid, #view-kbm .menu-grid, #view-kst .menu-grid, #view-png .menu-grid {
+#view-sekolah .menu-grid, #view-tahfizh .menu-grid, #view-pengasuh .menu-grid, #view-daftar .menu-grid, #view-menu-asesmen .menu-grid, #view-eksplorer .menu-grid, #view-game .menu-grid, #view-bendahara .menu-grid, #view-akun .menu-grid, #view-control-home .menu-grid, #view-kbm .menu-grid, #view-kst .menu-grid, #view-png .menu-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -1253,7 +1253,7 @@
     animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     transform-origin: center center;
 }
-#view-sekolah .menu-item, #view-tahfizh .menu-item, #view-pengasuh .menu-item, #view-daftar .menu-item, #view-menu-asesmen .menu-item, #view-eksplorer .menu-item, #view-game .menu-item, #view-bendahara .menu-item, #view-akun .menu-item, #view-kbm .menu-item, #view-kst .menu-item, #view-png .menu-item {
+#view-sekolah .menu-item, #view-tahfizh .menu-item, #view-pengasuh .menu-item, #view-daftar .menu-item, #view-menu-asesmen .menu-item, #view-eksplorer .menu-item, #view-game .menu-item, #view-bendahara .menu-item, #view-akun .menu-item, #view-control-home .menu-item, #view-kbm .menu-item, #view-kst .menu-item, #view-png .menu-item {
     background-color: white;
     border-radius: 16px;
     text-align: center;
@@ -1269,13 +1269,13 @@
     -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
-    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover, #view-pengasuh .menu-item:hover, #view-daftar .menu-item:hover, #view-menu-asesmen .menu-item:hover, #view-eksplorer .menu-item:hover, #view-game .menu-item:hover, #view-bendahara .menu-item:hover, #view-akun .menu-item:hover, #view-kbm .menu-item:hover, #view-kst .menu-item:hover, #view-png .menu-item:hover {
+    #view-sekolah .menu-item:hover, #view-tahfizh .menu-item:hover, #view-pengasuh .menu-item:hover, #view-daftar .menu-item:hover, #view-menu-asesmen .menu-item:hover, #view-eksplorer .menu-item:hover, #view-game .menu-item:hover, #view-bendahara .menu-item:hover, #view-akun .menu-item:hover, #view-control-home .menu-item:hover, #view-kbm .menu-item:hover, #view-kst .menu-item:hover, #view-png .menu-item:hover {
         transform: translateY(-3px);
         box-shadow: 0 7px 14px rgba(15, 23, 42, 0.12);
         background-color: #fcfcfc;
     }
 }
-#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active, #view-pengasuh .menu-item:active, #view-daftar .menu-item:active, #view-menu-asesmen .menu-item:active, #view-eksplorer .menu-item:active, #view-game .menu-item:active, #view-bendahara .menu-item:active, #view-akun .menu-item:active, #view-kbm .menu-item:active, #view-kst .menu-item:active, #view-png .menu-item:active {
+#view-sekolah .menu-item:active, #view-tahfizh .menu-item:active, #view-pengasuh .menu-item:active, #view-daftar .menu-item:active, #view-menu-asesmen .menu-item:active, #view-eksplorer .menu-item:active, #view-game .menu-item:active, #view-bendahara .menu-item:active, #view-akun .menu-item:active, #view-control-home .menu-item:active, #view-kbm .menu-item:active, #view-kst .menu-item:active, #view-png .menu-item:active {
     transform: scale(0.94) !important;
     box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
     background-color: #f4f9f7;
@@ -1296,7 +1296,7 @@
     display: block;
     overflow: visible;
 }
-#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d), #view-pengasuh .menu-item span:not(.icon-3d), #view-daftar .menu-item span:not(.icon-3d), #view-menu-asesmen .menu-item span:not(.icon-3d), #view-eksplorer .menu-item span:not(.icon-3d), #view-game .menu-item span:not(.icon-3d), #view-bendahara .menu-item span:not(.icon-3d), #view-akun .menu-item span:not(.icon-3d), #view-kbm .menu-item span, #view-kst .menu-item span, #view-png .menu-item span {
+#view-sekolah .menu-item span:not(.icon-3d), #view-tahfizh .menu-item span:not(.icon-3d), #view-pengasuh .menu-item span:not(.icon-3d), #view-daftar .menu-item span:not(.icon-3d), #view-menu-asesmen .menu-item span:not(.icon-3d), #view-eksplorer .menu-item span:not(.icon-3d), #view-game .menu-item span:not(.icon-3d), #view-bendahara .menu-item span:not(.icon-3d), #view-akun .menu-item span:not(.icon-3d), #view-control-home .menu-item span:not(.icon-3d), #view-kbm .menu-item span, #view-kst .menu-item span, #view-png .menu-item span {
     display: block;
     font-size: 11px;
     line-height: 1.3;
@@ -9995,6 +9995,9 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #ps_toast.show { visibility: visible; }
 
 /* === VIEW: CONTROL HOME & OTORISASI KEAMANAN === */
+#view-control-home .menu-item .icon-3d {
+  margin-bottom: 6px;
+}
 html.ch-hide-status_terbaru #statusSection,
 html.ch-hide-jadwal_khotib #khotibBox,
 html.ch-hide-jadwal_imam #imamBox,
@@ -10015,7 +10018,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 }
 
 #view-control-home {
-  background: #f0fdfa;
+  background: transparent;
   min-height: 100vh;
   padding-bottom: 96px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -10112,6 +10115,113 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   padding: 10px; border-radius: 10px; border: none;
   background: #0f766e; color: #fff; font-weight: 800; cursor: pointer;
 }
+
+/* === ADMIN PANEL (TAMBAH/EDIT SANTRI & STAF) === */
+.adm-nav {
+  display: flex; gap: 6px; padding: 10px 12px 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: #e6fffa; border-bottom: 1px solid #99f6e4;
+  scrollbar-width: none;
+}
+.adm-nav::-webkit-scrollbar { display: none; }
+.adm-nav-btn {
+  flex: 0 0 auto; white-space: nowrap;
+  border: 1.5px solid #99f6e4; background: #fff; color: #0f766e;
+  border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800;
+  cursor: pointer; transition: all 0.15s ease;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.adm-nav-btn.active {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; border-color: #0f766e;
+  box-shadow: 0 2px 6px rgba(15,118,110,0.22);
+}
+.adm-pane { display: none; }
+.adm-pane.active { display: block; }
+.adm-wrap { padding: 10px 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+.adm-card {
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 13px;
+  padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.adm-sec-title {
+  font-size: 12px; font-weight: 800; color: #0f766e; text-transform: uppercase;
+  letter-spacing: 0.4px; margin: 0 0 10px; padding-bottom: 6px;
+  border-bottom: 1px solid #ccfbf1; display: flex; align-items: center; gap: 6px;
+}
+.adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.adm-col-2 { grid-column: span 2; }
+.adm-field { display: flex; flex-direction: column; gap: 3px; }
+.adm-label { font-size: 11px; font-weight: 700; color: #475569; }
+.adm-input, .adm-select {
+  width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+  font-size: 13px; color: #0f172a; background: #fff; outline: none;
+  font-family: inherit;
+}
+.adm-input:focus, .adm-select:focus { border-color: #0d9488; background: #f0fdfa; }
+.adm-checks { display: flex; gap: 14px; align-items: center; padding: 6px 2px; }
+.adm-check-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1e293b; cursor: pointer; }
+.adm-check-lbl input { width: 17px; height: 17px; accent-color: #0f766e; }
+.adm-btn {
+  width: 100%; padding: 12px; border: none; border-radius: 11px;
+  background: #0f766e; color: #fff; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; box-shadow: 0 3px 8px rgba(15,118,110,0.2);
+}
+.adm-btn:disabled { opacity: 0.6; cursor: wait; }
+.adm-btn-sec {
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+  box-shadow: none; padding: 8px 12px; width: auto; font-size: 12px;
+}
+.adm-btn-up {
+  background: #059669; color: #fff; border: none; border-radius: 10px;
+  padding: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.adm-btn-stay {
+  background: #d97706; color: #fff; border: none; border-radius: 10px;
+  padding: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.adm-btn-aktif {
+  background: #059669; color: #fff; border: 1.5px solid #059669; border-radius: 9px;
+  padding: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.adm-btn-nonaktif {
+  background: #dc2626; color: #fff; border: 1.5px solid #dc2626; border-radius: 9px;
+  padding: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.adm-btn-outline { background: #fff; color: #334155; border-color: #cbd5e1; }
+.adm-filter-bar { display: flex; gap: 6px; align-items: center; }
+.adm-filter-bar .adm-input { flex: 1; }
+.adm-filter-bar .adm-select { width: auto; min-width: 100px; flex-shrink: 0; }
+.adm-icon-btn {
+  border: 1.5px solid #99f6e4; background: #fff; color: #0f766e;
+  border-radius: 9px; width: 38px; height: 38px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px;
+}
+.adm-list { display: flex; flex-direction: column; gap: 7px; max-height: 58vh; overflow-y: auto; }
+.adm-item {
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 11px;
+  padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; cursor: pointer; transition: border-color 0.12s;
+}
+.adm-item:active { background: #f0fdfa; border-color: #0d9488; }
+.adm-item-main { min-width: 0; }
+.adm-item-name { font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adm-item-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+.adm-badge {
+  font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.adm-badge-teal { background: #ccfbf1; color: #0f766e; }
+.adm-badge-ok { background: #dcfce7; color: #166534; }
+.adm-badge-off { background: #fee2e2; color: #991b1b; }
+.adm-msg { text-align: center; font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 4px; }
+.adm-class-panel {
+  background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.adm-class-info { font-size: 12.5px; font-weight: 800; color: #115e59; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.adm-count { font-size: 11px; font-weight: 700; color: #64748b; padding: 0 2px; }
+
 
 
 /* === VIEW: BELUM MENGISI AMAL YAUMI === */
@@ -14825,7 +14935,7 @@ body,
         <circle cx="40" cy="43" r="5" fill="#fde047"/>
       </svg>
     </span>
-    <span>CONTROL HOME</span>
+    <span>ADMIN</span>
   </div>
 
         </div>
@@ -18330,30 +18440,169 @@ body,
 </div>
 <div id="ps_toast"></div>
 
-<!-- ==================== VIEW: CONTROL HOME ==================== -->
+<!-- ==================== VIEW: ADMIN (CONTROL HOME + SANTRI + STAF) ==================== -->
 <div id="view-control-home" class="spa-view">
-  <div class="ch-topbar">
-    <div class="ch-title" id="ch_topbarTitle"><i class="fa-solid fa-sliders"></i> CONTROL HOME</div>
+  <div class="ch-topbar" style="display:none;">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+      <button type="button" id="adm_backToMenuBtn" onclick="window.adm_switchMenu('menu')" style="display:none;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">
+        <i class="fa-solid fa-arrow-left"></i> Menu
+      </button>
+      <div class="ch-title" id="ch_topbarTitle"><i class="fa-solid fa-user-shield"></i> ADMIN</div>
+    </div>
     <span id="ch_adminLabel" class="ch-badge-admin">Otorisasi</span>
   </div>
-  <div class="ch-tabs">
-    <button type="button" class="ch-tab-btn active" data-chtab="home" onclick="window.ch_switchTab('home')">HOME</button>
-    <button type="button" class="ch-tab-btn" data-chtab="kbm" onclick="window.ch_switchTab('kbm')">KBM</button>
-    <button type="button" class="ch-tab-btn" data-chtab="kst" onclick="window.ch_switchTab('kst')">KST</button>
-    <button type="button" class="ch-tab-btn" data-chtab="png" onclick="window.ch_switchTab('png')">PNG</button>
+
+  <!-- MENU UTAMA ADMIN (terpisah seperti Menu Akun) -->
+  <div id="adm_pane_menu" class="adm-pane active">
+    <div class="menu-grid" style="width:100%;max-width:540px;margin:5px auto 15px;padding:4px 12px 15px;">
+      <div class="menu-item" onclick="window.adm_switchMenu('control')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#0f766e"/>
+            <rect x="18" y="21" width="28" height="4" rx="2" fill="#99f6e4"/>
+            <circle cx="38" cy="23" r="5" fill="#fde047"/>
+            <rect x="18" y="32" width="28" height="4" rx="2" fill="#99f6e4"/>
+            <circle cx="25" cy="34" r="5" fill="#ffffff"/>
+            <rect x="18" y="43" width="28" height="4" rx="2" fill="#99f6e4"/>
+            <circle cx="40" cy="45" r="5" fill="#5eead4"/>
+          </svg>
+        </span>
+        <span>CONTROL HOME</span>
+      </div>
+
+      <div class="menu-item" onclick="window.adm_switchMenu('tambah-santri')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#0284c7"/>
+            <circle cx="28" cy="26" r="8" fill="#ffffff"/>
+            <path d="M15 46c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="#bae6fd"/>
+            <circle cx="45" cy="26" r="7" fill="#fde047"/>
+            <path d="M45 22v8M41 26h8" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>TAMBAH SANTRI</span>
+      </div>
+
+      <div class="menu-item" onclick="window.adm_switchMenu('edit-santri')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#059669"/>
+            <circle cx="28" cy="26" r="8" fill="#ffffff"/>
+            <path d="M15 46c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="#a7f3d0"/>
+            <path d="M39 40l8-8 4 4-8 8-5 1 1-5z" fill="#fde047"/>
+          </svg>
+        </span>
+        <span>EDIT SANTRI</span>
+      </div>
+
+      <div class="menu-item" onclick="window.adm_switchMenu('tambah-staf')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#7c3aed"/>
+            <circle cx="28" cy="25" r="8" fill="#fde68a"/>
+            <path d="M15 46c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="#ddd6fe"/>
+            <circle cx="45" cy="26" r="7" fill="#34d399"/>
+            <path d="M45 22v8M41 26h8" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>TAMBAH STAF</span>
+      </div>
+
+      <div class="menu-item" onclick="window.adm_switchMenu('edit-staf')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#d97706"/>
+            <circle cx="28" cy="25" r="8" fill="#ffffff"/>
+            <path d="M15 46c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="#fde68a"/>
+            <path d="M39 40l8-8 4 4-8 8-5 1 1-5z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>EDIT STAF</span>
+      </div>
+    </div>
   </div>
-  <div class="ch-wrap">
-    <div id="ch_list" class="ch-list"></div>
-    <button type="button" id="ch_saveBtn" class="ch-save-btn" onclick="window.ch_saveSettings()">Simpan Pengaturan</button>
-    <div id="ch_savedNote" style="text-align:center;font-size:12px;font-weight:700;color:#059669;min-height:18px;"></div>
+
+  <!-- TAB 1: CONTROL HOME (TERPISAH) -->
+  <div id="adm_pane_control" class="adm-pane">
+    <div class="ch-tabs">
+      <button type="button" class="ch-tab-btn active" data-chtab="home" onclick="window.ch_switchTab('home')">HOME</button>
+      <button type="button" class="ch-tab-btn" data-chtab="kbm" onclick="window.ch_switchTab('kbm')">KBM</button>
+      <button type="button" class="ch-tab-btn" data-chtab="kst" onclick="window.ch_switchTab('kst')">KST</button>
+      <button type="button" class="ch-tab-btn" data-chtab="png" onclick="window.ch_switchTab('png')">PNG</button>
+    </div>
+    <div class="ch-wrap">
+      <div id="ch_list" class="ch-list"></div>
+      <button type="button" id="ch_saveBtn" class="ch-save-btn" onclick="window.ch_saveSettings()">Simpan Pengaturan</button>
+      <div id="ch_savedNote" style="text-align:center;font-size:12px;font-weight:700;color:#059669;min-height:18px;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: TAMBAH SANTRI -->
+  <div id="adm_pane_tambah-santri" class="adm-pane">
+    <div class="adm-wrap" id="adm_ts_wrap"></div>
+  </div>
+
+  <!-- TAB 3: EDIT SANTRI -->
+  <div id="adm_pane_edit-santri" class="adm-pane">
+    <div class="adm-wrap">
+      <div id="adm_es_listBox">
+        <div class="adm-card" style="padding:10px;">
+          <div class="adm-filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="adm_es_search" class="adm-input" placeholder="Cari nama / NIS / NISN..." oninput="window.adm_renderSantriList()">
+            <select id="adm_es_filterKelas" class="adm-select" onchange="window.adm_renderSantriList()">
+              <option value="">Semua Kls</option>
+              <option value="7">Kelas 7</option>
+              <option value="8">Kelas 8</option>
+              <option value="9">Kelas 9</option>
+              <option value="10">Kelas 10</option>
+              <option value="11">Kelas 11</option>
+              <option value="12">Kelas 12</option>
+              <option value="Alumni">Alumni</option>
+            </select>
+            <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadSantri(true)"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+          <div id="adm_es_count" class="adm-count" style="margin-bottom:6px;">Memuat data...</div>
+          <div id="adm_es_list" class="adm-list"></div>
+        </div>
+      </div>
+      <div id="adm_es_editBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: TAMBAH STAF -->
+  <div id="adm_pane_tambah-staf" class="adm-pane">
+    <div class="adm-wrap" id="adm_tst_wrap"></div>
+  </div>
+
+  <!-- TAB 5: EDIT STAF -->
+  <div id="adm_pane_edit-staf" class="adm-pane">
+    <div class="adm-wrap">
+      <div id="adm_est_listBox">
+        <div class="adm-card" style="padding:10px;">
+          <div class="adm-filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="adm_est_search" class="adm-input" placeholder="Cari nama ustadz/staf..." oninput="window.adm_renderStafList()">
+            <select id="adm_est_filterStatus" class="adm-select" onchange="window.adm_renderStafList()">
+              <option value="">Semua</option>
+              <option value="Aktif">Aktif</option>
+              <option value="Tidak Aktif">Tidak Aktif</option>
+            </select>
+            <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadStaf(true)"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+          <div id="adm_est_count" class="adm-count" style="margin-bottom:6px;">Memuat data...</div>
+          <div id="adm_est_list" class="adm-list"></div>
+        </div>
+      </div>
+      <div id="adm_est_editBox" style="display:none;"></div>
+    </div>
   </div>
 </div>
 
-<!-- Modal Otorisasi Keamanan CONTROL HOME -->
+<!-- Modal Otorisasi Keamanan ADMIN -->
 <div id="ch_modalAuth" onclick="if(event.target===this) window.ch_closeAuth()">
   <div class="ch-auth-box">
     <div class="ch-auth-head">
-      <div class="ch-auth-head-title"><i class="fa-solid fa-shield-halved"></i> Otorisasi Keamanan</div>
+      <div class="ch-auth-head-title"><i class="fa-solid fa-user-shield"></i> Otorisasi Admin</div>
+      <div class="ch-auth-head-sub">Khusus Ust. Nur Walad</div>
     </div>
     <div class="ch-auth-body">
       <input type="password" id="ch_authPass" class="ch-auth-input" placeholder="Masukkan password..." autocomplete="off" onkeydown="if(event.key==='Enter') window.ch_verifyAuth()">
@@ -23449,7 +23698,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'control-home', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -50822,8 +51071,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
     });
     const titleEl = document.getElementById('ch_topbarTitle');
     if (titleEl) {
-      const labelMap = { home: 'CONTROL HOME', kbm: 'CONTROL KBM', kst: 'CONTROL KST', png: 'CONTROL PNG' };
-      titleEl.innerHTML = '<i class="fa-solid fa-sliders"></i> ' + (labelMap[_activeTab] || 'CONTROL HOME');
+      const labelMap = { home: 'ADMIN • HOME', kbm: 'ADMIN • KBM', kst: 'ADMIN • KST', png: 'ADMIN • PNG' };
+      titleEl.innerHTML = '<i class="fa-solid fa-user-shield"></i> ' + (labelMap[_activeTab] || 'ADMIN');
     }
     const note = document.getElementById('ch_savedNote');
     if (note) note.textContent = '';
@@ -50904,14 +51153,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
           if (!staf) return;
           const nama = String(staf.namaAsli || key || '');
           const low = nama.toLowerCase();
-          const isAllowedOwner = low.includes('sabta') || low.includes('nur walad');
+          const isAllowedOwner = low.includes('nur walad');
           if (isAllowedOwner && String(staf.password) === String(pass)) {
             allowedName = nama;
           }
         });
       }
       if (!allowedName) {
-        errEl.textContent = 'Akses ditolak. Hanya password Ust. Sabta atau Ust. Nur Walad.';
+        errEl.textContent = 'Akses ditolak. Hanya Ust. Nur Walad yang berhak masuk menu Admin.';
         errEl.style.display = 'block';
         return;
       }
@@ -50919,7 +51168,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       _authName = allowedName;
       window.ch_closeAuth();
       const lbl = document.getElementById('ch_adminLabel');
-      if (lbl) lbl.textContent = allowedName.toLowerCase().includes('sabta') ? 'Ust. Sabta' : 'Ust. Nur Walad';
+      if (lbl) lbl.textContent = 'Ust. Nur Walad';
       if (typeof switchMainView === 'function') switchMainView('control-home');
     } catch (e) {
       errEl.textContent = 'Gagal memverifikasi password.';
@@ -50970,6 +51219,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
     startRealtimeListener();
     renderControlList();
+    if (typeof window.adm_switchMenu === 'function') window.adm_switchMenu('menu');
   };
 
   // Apply immediately from cache and wait briefly for Firebase dbBiodata
@@ -50981,6 +51231,792 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   }, 300);
   setTimeout(() => clearInterval(waitDb), 15000);
+})();
+</script>
+
+<script>
+/* === ADMIN PANEL: TAMBAH/EDIT SANTRI & STAF === */
+(function() {
+  const TP_LIST = [
+    'TP. 2021/2022',
+    'TP. 2022/2023',
+    'TP. 2023/2024',
+    'TP. 2024/2025',
+    'TP. 2025/2026',
+    'TP. 2026/2027',
+    'TP. 2027/2028'
+  ];
+  const KELAS_LIST = ['7', '8', '9', '10', '11', '12'];
+  const TAHUN_MENGAJAR_LIST = [];
+  for (let y = 2028; y >= 2010; y--) TAHUN_MENGAJAR_LIST.push(String(y));
+
+  let _activeMenu = 'control';
+  let _santriCache = [];
+  let _stafCache = [];
+  let _santriLoaded = false;
+  let _stafLoaded = false;
+  let _editingSantriKey = null;
+  let _editingStafKey = null;
+  let _editStafStatus = 'Aktif';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function nowTimestamp() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function valOf(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function setMsg(id, text, isErr) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.color = isErr ? '#dc2626' : '#059669';
+    el.textContent = text || '';
+  }
+
+  function opts(arr, selected, emptyLabel) {
+    let out = emptyLabel != null ? `<option value="">${esc(emptyLabel)}</option>` : '';
+    out += arr.map(v => `<option value="${esc(v)}"${String(selected || '') === String(v) ? ' selected' : ''}>${esc(v)}</option>`).join('');
+    return out;
+  }
+
+  function buildSantriFormHtml(prefix, d, isEdit) {
+    d = d || {};
+    const tpOpts = opts(TP_LIST, d.tahunPelajaran || 'TP. 2026/2027', '-- Pilih TP --');
+    const semOpts = opts(['Ganjil', 'Genap'], d.semester || 'Ganjil', '-- Pilih --');
+    const klsNowOpts = opts(KELAS_LIST.concat(['Alumni']), d.sekarangKelas || '7', '');
+    const klsInOpts = opts(KELAS_LIST.concat(['-']), d.kelasDiterima || '7', '');
+    const statusSantriOpts = opts(['Baru', 'Pindahan', 'Aktif'], d.statusSantri || 'Baru', '');
+    const kelOpts = opts(['Laki-laki', 'Perempuan'], d.kelamin || 'Laki-laki', '');
+    const yatimOpts = opts(['Tidak Yatim', 'Yatim', 'Piatu', 'Yatim Piatu', '-'], d.statusYatim || 'Tidak Yatim', '');
+
+    let headerPanel = '';
+    if (isEdit) {
+      const klsLabel = d.sekarangKelas ? (d.sekarangKelas === 'Alumni' ? 'Alumni / Lulus' : 'Kelas ' + d.sekarangKelas) : '-';
+      const stKls = d.statusKelas ? `<span class="adm-badge adm-badge-teal">${esc(d.statusKelas)}</span>` : '';
+      headerPanel = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <button type="button" class="adm-btn adm-btn-sec" onclick="window.adm_backSantriList()"><i class="fa-solid fa-arrow-left"></i> Daftar Santri</button>
+          <span style="font-size:11px;font-weight:700;color:#64748b;">Edit Data</span>
+        </div>
+        <div class="adm-class-panel">
+          <div class="adm-class-info">
+            <span>Status Kelas: <strong>${esc(klsLabel)}</strong></span>
+            ${stKls}
+          </div>
+          <div class="adm-grid">
+            <button type="button" class="adm-btn-up" onclick="window.adm_setKenaikan('naik')"><i class="fa-solid fa-arrow-up"></i> Naik Kelas</button>
+            <button type="button" class="adm-btn-stay" onclick="window.adm_setKenaikan('tinggal')"><i class="fa-solid fa-pause"></i> Tinggal Kelas</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return headerPanel + `
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-graduation-cap"></i> Akademik & Pendaftaran</div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label class="adm-label">Semester</label>
+            <select id="${prefix}_semester" class="adm-select">${semOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tahun Pelajaran</label>
+            <select id="${prefix}_tahunPelajaran" class="adm-select">${tpOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kelas Sekarang</label>
+            <select id="${prefix}_sekarangKelas" class="adm-select">${klsNowOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kelas Diterima</label>
+            <select id="${prefix}_kelasDiterima" class="adm-select">${klsInOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Status Santri</label>
+            <select id="${prefix}_statusSantri" class="adm-select">${statusSantriOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tgl Diterima</label>
+            <input type="date" id="${prefix}_tglDiterima" class="adm-input" value="${esc(d.tglDiterima)}">
+          </div>
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Halaqoh (Pembina)</label>
+            <input type="text" id="${prefix}_halaqoh" class="adm-input" placeholder="Nama ustadz/ustadzah halaqoh" value="${esc(d.halaqoh)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Asrama</label>
+            <input type="text" id="${prefix}_asrama" class="adm-input" value="${esc(d.asrama || '-')}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kode Barang</label>
+            <input type="text" id="${prefix}_kodeBarang" class="adm-input" value="${esc(d.kodeBarang || '-')}">
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-id-card"></i> Biodata Utama</div>
+        <div class="adm-grid">
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Nama Lengkap Santri *</label>
+            <input type="text" id="${prefix}_namaSantri" class="adm-input" placeholder="HURUF KAPITAL" value="${esc(d.namaSantri)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Jenis Kelamin</label>
+            <select id="${prefix}_kelamin" class="adm-select">${kelOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Status Yatim</label>
+            <select id="${prefix}_statusYatim" class="adm-select">${yatimOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tempat Lahir</label>
+            <input type="text" id="${prefix}_tempatLahir" class="adm-input" value="${esc(d.tempatLahir)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tanggal Lahir</label>
+            <input type="date" id="${prefix}_tglLahir" class="adm-input" value="${esc(d.tglLahir)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">NIS</label>
+            <input type="text" id="${prefix}_nis" class="adm-input" value="${esc(d.nis)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">NISN</label>
+            <input type="text" id="${prefix}_nisn" class="adm-input" value="${esc(d.nisn)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">NIK</label>
+            <input type="text" id="${prefix}_nik" class="adm-input" value="${esc(d.nik)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">No. KK</label>
+            <input type="text" id="${prefix}_kk" class="adm-input" value="${esc(d.kk)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">No. KIP</label>
+            <input type="text" id="${prefix}_kip" class="adm-input" value="${esc(d.kip || '-')}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">No. Ijazah</label>
+            <input type="text" id="${prefix}_ijazah" class="adm-input" value="${esc(d.ijazah || '-')}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Sekolah Asal</label>
+            <input type="text" id="${prefix}_sekolahAsal" class="adm-input" value="${esc(d.sekolahAsal)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">NPSN Asal</label>
+            <input type="text" id="${prefix}_npsnAsal" class="adm-input" value="${esc(d.npsnAsal || '-')}">
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-people-roof"></i> Orang Tua & Kontak</div>
+        <div class="adm-grid">
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Nama Ayah</label>
+            <input type="text" id="${prefix}_namaAyah" class="adm-input" value="${esc(d.namaAyah)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Pekerjaan Ayah</label>
+            <input type="text" id="${prefix}_kerjaAyah" class="adm-input" value="${esc(d.kerjaAyah)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">No. HP Ayah</label>
+            <input type="tel" id="${prefix}_hpAyah" class="adm-input" placeholder="628..." value="${esc(d.hpAyah)}">
+          </div>
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Nama Ibu</label>
+            <input type="text" id="${prefix}_namaIbu" class="adm-input" value="${esc(d.namaIbu)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Pekerjaan Ibu</label>
+            <input type="text" id="${prefix}_kerjaIbu" class="adm-input" value="${esc(d.kerjaIbu)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">No. HP Ibu</label>
+            <input type="tel" id="${prefix}_hpIbu" class="adm-input" placeholder="628..." value="${esc(d.hpIbu)}">
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-location-dot"></i> Alamat & Foto</div>
+        <div class="adm-grid">
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Jalan / Dusun</label>
+            <input type="text" id="${prefix}_jalan" class="adm-input" value="${esc(d.jalan)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Desa / Kel.</label>
+            <input type="text" id="${prefix}_desa" class="adm-input" value="${esc(d.desa)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kecamatan</label>
+            <input type="text" id="${prefix}_kecamatan" class="adm-input" value="${esc(d.kecamatan)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kabupaten / Kota</label>
+            <input type="text" id="${prefix}_kabupaten" class="adm-input" value="${esc(d.kabupaten)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Provinsi</label>
+            <input type="text" id="${prefix}_provinsi" class="adm-input" value="${esc(d.provinsi || 'Sumatera Utara')}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kode Pos</label>
+            <input type="text" id="${prefix}_pos" class="adm-input" value="${esc(d.pos)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">URL Foto Profil (opsional)</label>
+            <input type="text" id="${prefix}_fotoProfil" class="adm-input" value="${esc(d.fotoProfil)}">
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="${prefix}_saveBtn" class="adm-btn" onclick="window.${isEdit ? 'adm_updateSantri' : 'adm_createSantri'}()">
+        <i class="fa-solid fa-floppy-disk"></i> ${isEdit ? 'Simpan Perubahan Santri' : 'Simpan Santri Baru'}
+      </button>
+      <div id="${prefix}_msg" class="adm-msg"></div>
+    `;
+  }
+
+  function readSantriForm(prefix) {
+    return {
+      semester: valOf(prefix + '_semester'),
+      tahunPelajaran: valOf(prefix + '_tahunPelajaran'),
+      sekarangKelas: valOf(prefix + '_sekarangKelas'),
+      kelasDiterima: valOf(prefix + '_kelasDiterima'),
+      statusSantri: valOf(prefix + '_statusSantri'),
+      tglDiterima: valOf(prefix + '_tglDiterima'),
+      halaqoh: valOf(prefix + '_halaqoh'),
+      asrama: valOf(prefix + '_asrama') || '-',
+      kodeBarang: valOf(prefix + '_kodeBarang') || '-',
+      namaSantri: valOf(prefix + '_namaSantri').toUpperCase(),
+      kelamin: valOf(prefix + '_kelamin'),
+      statusYatim: valOf(prefix + '_statusYatim'),
+      tempatLahir: valOf(prefix + '_tempatLahir'),
+      tglLahir: valOf(prefix + '_tglLahir'),
+      nis: valOf(prefix + '_nis'),
+      nisn: valOf(prefix + '_nisn'),
+      nik: valOf(prefix + '_nik'),
+      kk: valOf(prefix + '_kk'),
+      kip: valOf(prefix + '_kip') || '-',
+      ijazah: valOf(prefix + '_ijazah') || '-',
+      sekolahAsal: valOf(prefix + '_sekolahAsal'),
+      npsnAsal: valOf(prefix + '_npsnAsal') || '-',
+      namaAyah: valOf(prefix + '_namaAyah'),
+      kerjaAyah: valOf(prefix + '_kerjaAyah'),
+      hpAyah: valOf(prefix + '_hpAyah'),
+      namaIbu: valOf(prefix + '_namaIbu'),
+      kerjaIbu: valOf(prefix + '_kerjaIbu'),
+      hpIbu: valOf(prefix + '_hpIbu'),
+      jalan: valOf(prefix + '_jalan'),
+      desa: valOf(prefix + '_desa'),
+      kecamatan: valOf(prefix + '_kecamatan'),
+      kabupaten: valOf(prefix + '_kabupaten'),
+      provinsi: valOf(prefix + '_provinsi'),
+      pos: valOf(prefix + '_pos'),
+      fotoProfil: valOf(prefix + '_fotoProfil'),
+      timestamp: nowTimestamp()
+    };
+  }
+
+  function buildStafFormHtml(prefix, d, isEdit) {
+    d = d || {};
+    const statusKerja = d.statusKerja || 'Aktif';
+    if (isEdit) _editStafStatus = statusKerja;
+    const isPendidik = String(d.statusJob1 || '').toLowerCase() === 'pendidik';
+    const isPengasuh = String(d.statusJob2 || '').toLowerCase() === 'pengasuh';
+    const kelOpts = opts(['Laki-laki', 'Perempuan'], d.kelamin || 'Laki-laki', '');
+    const golOpts = opts(['A', 'B', 'AB', 'O', 'Tidak Tahu'], d.golonganDarah || 'Tidak Tahu', '');
+    const kawinOpts = opts(['Sudah', 'Belum'], d.statusKawin || 'Belum', '');
+    const thnOpts = opts(TAHUN_MENGAJAR_LIST, d.tahunMulaiMengajar || '', '-- Pilih Tahun --');
+    const stOpts = opts(['Aktif', 'Tidak Aktif'], statusKerja, '');
+
+    let headerPanel = '';
+    if (isEdit) {
+      headerPanel = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <button type="button" class="adm-btn adm-btn-sec" onclick="window.adm_backStafList()"><i class="fa-solid fa-arrow-left"></i> Daftar Staf</button>
+          <span style="font-size:11px;font-weight:700;color:#64748b;">Edit Staf</span>
+        </div>
+        <div class="adm-class-panel">
+          <div class="adm-class-info">
+            <span>Status Kerja Saat Ini</span>
+            <span id="adm_est_stBadge" class="adm-badge ${statusKerja === 'Tidak Aktif' ? 'adm-badge-off' : 'adm-badge-ok'}">${esc(statusKerja)}</span>
+          </div>
+          <div class="adm-grid">
+            <button type="button" id="adm_est_btnAktif" class="adm-btn-aktif ${statusKerja === 'Tidak Aktif' ? 'adm-btn-outline' : ''}" onclick="window.adm_setStatusKerja('Aktif')"><i class="fa-solid fa-circle-check"></i> Aktif</button>
+            <button type="button" id="adm_est_btnNon" class="adm-btn-nonaktif ${statusKerja !== 'Tidak Aktif' ? 'adm-btn-outline' : ''}" onclick="window.adm_setStatusKerja('Tidak Aktif')"><i class="fa-solid fa-circle-xmark"></i> Tidak Aktif</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return headerPanel + `
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-user-tie"></i> Biodata Staf / Guru</div>
+        <div class="adm-grid">
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Nama Lengkap & Gelar *</label>
+            <input type="text" id="${prefix}_namaUstadz" class="adm-input" placeholder="Contoh: Ust. Ahmad, S.Pd." value="${esc(d.namaUstadz)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Jenis Kelamin</label>
+            <select id="${prefix}_kelamin" class="adm-select">${kelOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Status Kawin</label>
+            <select id="${prefix}_statusKawin" class="adm-select">${kawinOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tempat Lahir</label>
+            <input type="text" id="${prefix}_tempatLahir" class="adm-input" value="${esc(d.tempatLahir)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tanggal Lahir</label>
+            <input type="date" id="${prefix}_tglLahir" class="adm-input" value="${esc(d.tglLahir)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Golongan Darah</label>
+            <select id="${prefix}_golonganDarah" class="adm-select">${golOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tahun Mulai Aktif Mengajar</label>
+            <select id="${prefix}_tahunMulaiMengajar" class="adm-select">${thnOpts}</select>
+          </div>
+          ${isEdit ? '' : `
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Status Kerja</label>
+            <select id="${prefix}_statusKerja" class="adm-select">${stOpts}</select>
+          </div>`}
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Tugas / Jabatan</label>
+            <div class="adm-checks">
+              <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob1"${isPendidik || !isEdit ? ' checked' : ''}> Pendidik</label>
+              <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob2"${isPengasuh ? ' checked' : ''}> Pengasuh</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-location-dot"></i> Alamat Domisili</div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label class="adm-label">Desa / Kel.</label>
+            <input type="text" id="${prefix}_desa" class="adm-input" value="${esc(d.desa)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kecamatan</label>
+            <input type="text" id="${prefix}_kecamatan" class="adm-input" value="${esc(d.kecamatan)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Kabupaten / Kota</label>
+            <input type="text" id="${prefix}_kabupaten" class="adm-input" value="${esc(d.kabupaten)}">
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Provinsi</label>
+            <input type="text" id="${prefix}_provinsi" class="adm-input" value="${esc(d.provinsi || 'Sumatera Utara')}">
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="${prefix}_saveBtn" class="adm-btn" onclick="window.${isEdit ? 'adm_updateStaf' : 'adm_createStaf'}()">
+        <i class="fa-solid fa-floppy-disk"></i> ${isEdit ? 'Simpan Perubahan Staf' : 'Simpan Staf Baru'}
+      </button>
+      <div id="${prefix}_msg" class="adm-msg"></div>
+    `;
+  }
+
+  function readStafForm(prefix, isEdit) {
+    const j1 = document.getElementById(prefix + '_statusJob1');
+    const j2 = document.getElementById(prefix + '_statusJob2');
+    return {
+      namaUstadz: valOf(prefix + '_namaUstadz'),
+      kelamin: valOf(prefix + '_kelamin'),
+      statusKawin: valOf(prefix + '_statusKawin'),
+      tempatLahir: valOf(prefix + '_tempatLahir'),
+      tglLahir: valOf(prefix + '_tglLahir'),
+      golonganDarah: valOf(prefix + '_golonganDarah'),
+      tahunMulaiMengajar: valOf(prefix + '_tahunMulaiMengajar'),
+      statusKerja: isEdit ? _editStafStatus : (valOf(prefix + '_statusKerja') || 'Aktif'),
+      statusJob1: (j1 && j1.checked) ? 'Pendidik' : '',
+      statusJob2: (j2 && j2.checked) ? 'Pengasuh' : '',
+      desa: valOf(prefix + '_desa'),
+      kecamatan: valOf(prefix + '_kecamatan'),
+      kabupaten: valOf(prefix + '_kabupaten'),
+      provinsi: valOf(prefix + '_provinsi'),
+      timestamp: nowTimestamp()
+    };
+  }
+
+  window.adm_switchMenu = function(menu) {
+    _activeMenu = menu || 'menu';
+    document.querySelectorAll('#view-control-home .adm-pane').forEach(p => {
+      p.classList.toggle('active', p.id === 'adm_pane_' + _activeMenu);
+    });
+    const topbarEl = document.querySelector('#view-control-home .ch-topbar');
+    if (topbarEl) {
+      topbarEl.style.display = (_activeMenu === 'menu') ? 'none' : 'flex';
+    }
+    if (window.currentMainView === 'control-home') {
+      document.body.classList.toggle('full-page-view', _activeMenu !== 'menu');
+    }
+    const backBtn = document.getElementById('adm_backToMenuBtn');
+    if (backBtn) {
+      backBtn.style.display = (_activeMenu === 'menu') ? 'none' : 'inline-flex';
+      backBtn.style.alignItems = 'center';
+      backBtn.style.gap = '4px';
+    }
+    const titleEl = document.getElementById('ch_topbarTitle');
+    const tMap = {
+      'menu': 'ADMIN',
+      'control': 'CONTROL HOME',
+      'tambah-santri': 'TAMBAH SANTRI',
+      'edit-santri': 'EDIT SANTRI',
+      'tambah-staf': 'TAMBAH STAF',
+      'edit-staf': 'EDIT STAF'
+    };
+    if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-user-shield"></i> ' + (tMap[_activeMenu] || 'ADMIN');
+
+    if (_activeMenu === 'tambah-santri') {
+      const wrap = document.getElementById('adm_ts_wrap');
+      if (wrap && !wrap.innerHTML.trim()) wrap.innerHTML = buildSantriFormHtml('adm_ts', {}, false);
+    } else if (_activeMenu === 'edit-santri') {
+      window.adm_backSantriList();
+      if (!_santriLoaded) window.adm_loadSantri(false);
+    } else if (_activeMenu === 'tambah-staf') {
+      const wrap = document.getElementById('adm_tst_wrap');
+      if (wrap && !wrap.innerHTML.trim()) wrap.innerHTML = buildStafFormHtml('adm_tst', {}, false);
+    } else if (_activeMenu === 'edit-staf') {
+      window.adm_backStafList();
+      if (!_stafLoaded) window.adm_loadStaf(false);
+    }
+  };
+
+  /* --- TAMBAH SANTRI --- */
+  window.adm_createSantri = async function() {
+    const data = readSantriForm('adm_ts');
+    if (!data.namaSantri) { setMsg('adm_ts_msg', 'Nama lengkap santri wajib diisi.', true); return; }
+    if (!window.dbBiodata) { setMsg('adm_ts_msg', 'Database belum siap.', true); return; }
+    const btn = document.getElementById('adm_ts_saveBtn');
+    if (btn) btn.disabled = true;
+    setMsg('adm_ts_msg', 'Menyimpan...', false);
+    try {
+      await window.dbBiodata.ref('identitas_santri').push(data);
+      _santriLoaded = false;
+      const wrap = document.getElementById('adm_ts_wrap');
+      if (wrap) wrap.innerHTML = buildSantriFormHtml('adm_ts', { semester: data.semester, tahunPelajaran: data.tahunPelajaran, sekarangKelas: data.sekarangKelas }, false);
+      setMsg('adm_ts_msg', '✓ Santri ' + data.namaSantri + ' berhasil ditambahkan!', false);
+    } catch (e) {
+      setMsg('adm_ts_msg', 'Gagal menyimpan: ' + e.message, true);
+    } finally {
+      const b2 = document.getElementById('adm_ts_saveBtn');
+      if (b2) b2.disabled = false;
+    }
+  };
+
+  /* --- EDIT SANTRI --- */
+  window.adm_loadSantri = async function(force) {
+    const countEl = document.getElementById('adm_es_count');
+    const listEl = document.getElementById('adm_es_list');
+    if (!window.dbBiodata) {
+      if (countEl) countEl.textContent = 'Database belum siap.';
+      return;
+    }
+    if (!force && _santriLoaded) { window.adm_renderSantriList(); return; }
+    if (countEl) countEl.textContent = 'Memuat daftar santri...';
+    if (listEl) listEl.innerHTML = '';
+    try {
+      const snap = await window.dbBiodata.ref('identitas_santri').once('value');
+      const raw = snap.exists() && snap.val() ? snap.val() : {};
+      _santriCache = Object.entries(raw)
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([k, v]) => Object.assign({ _key: k }, v))
+        .sort((a, b) => String(a.namaSantri || '').localeCompare(String(b.namaSantri || ''), 'id'));
+      _santriLoaded = true;
+      window.adm_renderSantriList();
+    } catch (e) {
+      if (countEl) countEl.textContent = 'Gagal memuat: ' + e.message;
+    }
+  };
+
+  window.adm_renderSantriList = function() {
+    const q = (valOf('adm_es_search') || '').toLowerCase();
+    const fk = valOf('adm_es_filterKelas');
+    const listEl = document.getElementById('adm_es_list');
+    const countEl = document.getElementById('adm_es_count');
+    if (!listEl) return;
+    const filtered = _santriCache.filter(s => {
+      if (fk && String(s.sekarangKelas || '') !== fk) return false;
+      if (q) {
+        const hay = (String(s.namaSantri || '') + ' ' + String(s.nis || '') + ' ' + String(s.nisn || '')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (countEl) countEl.textContent = filtered.length + ' dari ' + _santriCache.length + ' santri';
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12.5px;padding:18px;">Tidak ada santri ditemukan.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(s => {
+      const kls = s.sekarangKelas ? (s.sekarangKelas === 'Alumni' ? 'Alumni' : 'Kls ' + s.sekarangKelas) : '-';
+      const semTp = [s.semester, s.tahunPelajaran].filter(Boolean).join(' • ');
+      const sub = [s.kelamin || '', s.nis ? 'NIS ' + s.nis : '', semTp].filter(Boolean).join(' | ');
+      return `<div class="adm-item" onclick="window.adm_openEditSantri('${esc(s._key)}')">
+        <div class="adm-item-main">
+          <div class="adm-item-name">${esc(s.namaSantri || '(Tanpa Nama)')}</div>
+          <div class="adm-item-sub">${esc(sub || '-')}</div>
+        </div>
+        <span class="adm-badge adm-badge-teal">${esc(kls)}</span>
+      </div>`;
+    }).join('');
+  };
+
+  window.adm_openEditSantri = function(key) {
+    const rec = _santriCache.find(s => s._key === key);
+    if (!rec) return;
+    _editingSantriKey = key;
+    const listBox = document.getElementById('adm_es_listBox');
+    const editBox = document.getElementById('adm_es_editBox');
+    if (listBox) listBox.style.display = 'none';
+    if (editBox) {
+      editBox.style.display = 'flex';
+      editBox.style.flexDirection = 'column';
+      editBox.style.gap = '10px';
+      editBox.innerHTML = buildSantriFormHtml('adm_es', rec, true);
+    }
+  };
+
+  window.adm_backSantriList = function() {
+    _editingSantriKey = null;
+    const listBox = document.getElementById('adm_es_listBox');
+    const editBox = document.getElementById('adm_es_editBox');
+    if (editBox) editBox.style.display = 'none';
+    if (listBox) listBox.style.display = 'block';
+  };
+
+  window.adm_updateSantri = async function() {
+    if (!_editingSantriKey || !window.dbBiodata) return;
+    const data = readSantriForm('adm_es');
+    if (!data.namaSantri) { setMsg('adm_es_msg', 'Nama lengkap santri wajib diisi.', true); return; }
+    const btn = document.getElementById('adm_es_saveBtn');
+    if (btn) btn.disabled = true;
+    setMsg('adm_es_msg', 'Menyimpan perubahan...', false);
+    try {
+      await window.dbBiodata.ref('identitas_santri/' + _editingSantriKey).update(data);
+      const idx = _santriCache.findIndex(s => s._key === _editingSantriKey);
+      if (idx !== -1) _santriCache[idx] = Object.assign({}, _santriCache[idx], data);
+      window.adm_renderSantriList();
+      setMsg('adm_es_msg', '✓ Perubahan data ' + data.namaSantri + ' berhasil disimpan!', false);
+    } catch (e) {
+      setMsg('adm_es_msg', 'Gagal menyimpan: ' + e.message, true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  window.adm_setKenaikan = async function(aksi) {
+    if (!_editingSantriKey || !window.dbBiodata) return;
+    const rec = _santriCache.find(s => s._key === _editingSantriKey);
+    if (!rec) return;
+    const curKls = valOf('adm_es_sekarangKelas') || String(rec.sekarangKelas || '');
+    const curNum = parseInt(curKls, 10);
+    let nextKls = curKls;
+    let statusKelas = 'Tinggal Kelas';
+    if (aksi === 'naik') {
+      if (isNaN(curNum)) {
+        setMsg('adm_es_msg', 'Kelas saat ini bukan angka (sudah Alumni/Lulus).', true);
+        return;
+      }
+      nextKls = curNum >= 12 ? 'Alumni' : String(curNum + 1);
+      statusKelas = curNum >= 12 ? 'Lulus' : 'Naik Kelas';
+    }
+    const labelAksi = aksi === 'naik'
+      ? (nextKls === 'Alumni' ? 'LULUS (Alumni)' : 'NAIK ke Kelas ' + nextKls)
+      : 'TINGGAL di Kelas ' + curKls;
+    if (!confirm('Konfirmasi ' + (rec.namaSantri || '') + ': ' + labelAksi + '?')) return;
+
+    const patch = {
+      sekarangKelas: nextKls,
+      statusKelas: statusKelas,
+      semester: valOf('adm_es_semester'),
+      tahunPelajaran: valOf('adm_es_tahunPelajaran'),
+      timestamp: nowTimestamp()
+    };
+    try {
+      await window.dbBiodata.ref('identitas_santri/' + _editingSantriKey).update(patch);
+      Object.assign(rec, patch);
+      window.adm_openEditSantri(_editingSantriKey);
+      window.adm_renderSantriList();
+      setMsg('adm_es_msg', '✓ Berhasil diperbarui: ' + labelAksi, false);
+    } catch (e) {
+      setMsg('adm_es_msg', 'Gagal memperbarui kelas: ' + e.message, true);
+    }
+  };
+
+  /* --- TAMBAH STAF --- */
+  window.adm_createStaf = async function() {
+    const data = readStafForm('adm_tst', false);
+    if (!data.namaUstadz) { setMsg('adm_tst_msg', 'Nama lengkap staf/guru wajib diisi.', true); return; }
+    if (!window.dbBiodata) { setMsg('adm_tst_msg', 'Database belum siap.', true); return; }
+    const btn = document.getElementById('adm_tst_saveBtn');
+    if (btn) btn.disabled = true;
+    setMsg('adm_tst_msg', 'Menyimpan...', false);
+    try {
+      await window.dbBiodata.ref('identitas_staf').push(data);
+      _stafLoaded = false;
+      const wrap = document.getElementById('adm_tst_wrap');
+      if (wrap) wrap.innerHTML = buildStafFormHtml('adm_tst', {}, false);
+      setMsg('adm_tst_msg', '✓ Staf ' + data.namaUstadz + ' berhasil ditambahkan!', false);
+    } catch (e) {
+      setMsg('adm_tst_msg', 'Gagal menyimpan: ' + e.message, true);
+    } finally {
+      const b2 = document.getElementById('adm_tst_saveBtn');
+      if (b2) b2.disabled = false;
+    }
+  };
+
+  /* --- EDIT STAF --- */
+  window.adm_loadStaf = async function(force) {
+    const countEl = document.getElementById('adm_est_count');
+    const listEl = document.getElementById('adm_est_list');
+    if (!window.dbBiodata) {
+      if (countEl) countEl.textContent = 'Database belum siap.';
+      return;
+    }
+    if (!force && _stafLoaded) { window.adm_renderStafList(); return; }
+    if (countEl) countEl.textContent = 'Memuat daftar staf...';
+    if (listEl) listEl.innerHTML = '';
+    try {
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value');
+      const raw = snap.exists() && snap.val() ? snap.val() : {};
+      _stafCache = Object.entries(raw)
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([k, v]) => Object.assign({ _key: k }, v))
+        .sort((a, b) => String(a.namaUstadz || '').localeCompare(String(b.namaUstadz || ''), 'id'));
+      _stafLoaded = true;
+      window.adm_renderStafList();
+    } catch (e) {
+      if (countEl) countEl.textContent = 'Gagal memuat: ' + e.message;
+    }
+  };
+
+  window.adm_renderStafList = function() {
+    const q = (valOf('adm_est_search') || '').toLowerCase();
+    const fs = valOf('adm_est_filterStatus');
+    const listEl = document.getElementById('adm_est_list');
+    const countEl = document.getElementById('adm_est_count');
+    if (!listEl) return;
+    const filtered = _stafCache.filter(s => {
+      const st = s.statusKerja || 'Aktif';
+      if (fs && st !== fs) return false;
+      if (q && !String(s.namaUstadz || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (countEl) countEl.textContent = filtered.length + ' dari ' + _stafCache.length + ' staf';
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12.5px;padding:18px;">Tidak ada staf ditemukan.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(s => {
+      const st = s.statusKerja || 'Aktif';
+      const jobs = [s.statusJob1, s.statusJob2].filter(Boolean).join(', ');
+      const thn = s.tahunMulaiMengajar ? 'Mulai ' + s.tahunMulaiMengajar : 'Tahun mulai belum diisi';
+      const sub = [jobs || '-', thn].join(' | ');
+      return `<div class="adm-item" onclick="window.adm_openEditStaf('${esc(s._key)}')">
+        <div class="adm-item-main">
+          <div class="adm-item-name">${esc(s.namaUstadz || '(Tanpa Nama)')}</div>
+          <div class="adm-item-sub">${esc(sub)}</div>
+        </div>
+        <span class="adm-badge ${st === 'Tidak Aktif' ? 'adm-badge-off' : 'adm-badge-ok'}">${esc(st)}</span>
+      </div>`;
+    }).join('');
+  };
+
+  window.adm_openEditStaf = function(key) {
+    const rec = _stafCache.find(s => s._key === key);
+    if (!rec) return;
+    _editingStafKey = key;
+    const listBox = document.getElementById('adm_est_listBox');
+    const editBox = document.getElementById('adm_est_editBox');
+    if (listBox) listBox.style.display = 'none';
+    if (editBox) {
+      editBox.style.display = 'flex';
+      editBox.style.flexDirection = 'column';
+      editBox.style.gap = '10px';
+      editBox.innerHTML = buildStafFormHtml('adm_est', rec, true);
+    }
+  };
+
+  window.adm_backStafList = function() {
+    _editingStafKey = null;
+    const listBox = document.getElementById('adm_est_listBox');
+    const editBox = document.getElementById('adm_est_editBox');
+    if (editBox) editBox.style.display = 'none';
+    if (listBox) listBox.style.display = 'block';
+  };
+
+  window.adm_setStatusKerja = async function(status) {
+    _editStafStatus = status === 'Tidak Aktif' ? 'Tidak Aktif' : 'Aktif';
+    const bA = document.getElementById('adm_est_btnAktif');
+    const bN = document.getElementById('adm_est_btnNon');
+    const badge = document.getElementById('adm_est_stBadge');
+    if (bA) bA.classList.toggle('adm-btn-outline', _editStafStatus !== 'Aktif');
+    if (bN) bN.classList.toggle('adm-btn-outline', _editStafStatus !== 'Tidak Aktif');
+    if (badge) {
+      badge.textContent = _editStafStatus;
+      badge.className = 'adm-badge ' + (_editStafStatus === 'Tidak Aktif' ? 'adm-badge-off' : 'adm-badge-ok');
+    }
+    if (_editingStafKey && window.dbBiodata) {
+      try {
+        await window.dbBiodata.ref('identitas_staf/' + _editingStafKey).update({
+          statusKerja: _editStafStatus,
+          timestamp: nowTimestamp()
+        });
+        const rec = _stafCache.find(s => s._key === _editingStafKey);
+        if (rec) rec.statusKerja = _editStafStatus;
+        window.adm_renderStafList();
+        setMsg('adm_est_msg', '✓ Status kerja diperbarui menjadi ' + _editStafStatus + '.', false);
+      } catch (e) {
+        setMsg('adm_est_msg', 'Gagal mengubah status: ' + e.message, true);
+      }
+    }
+  };
+
+  window.adm_updateStaf = async function() {
+    if (!_editingStafKey || !window.dbBiodata) return;
+    const data = readStafForm('adm_est', true);
+    if (!data.namaUstadz) { setMsg('adm_est_msg', 'Nama lengkap staf/guru wajib diisi.', true); return; }
+    const btn = document.getElementById('adm_est_saveBtn');
+    if (btn) btn.disabled = true;
+    setMsg('adm_est_msg', 'Menyimpan perubahan...', false);
+    try {
+      await window.dbBiodata.ref('identitas_staf/' + _editingStafKey).update(data);
+      const idx = _stafCache.findIndex(s => s._key === _editingStafKey);
+      if (idx !== -1) _stafCache[idx] = Object.assign({}, _stafCache[idx], data);
+      window.adm_renderStafList();
+      setMsg('adm_est_msg', '✓ Perubahan data ' + data.namaUstadz + ' berhasil disimpan!', false);
+    } catch (e) {
+      setMsg('adm_est_msg', 'Gagal menyimpan: ' + e.message, true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
 })();
 </script>
 
