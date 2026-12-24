@@ -18618,6 +18618,34 @@ body,
       <div id="adm_est_editBox" style="display:none;"></div>
     </div>
   </div>
+
+  <!-- TAB 6: PASSWORD STAF -->
+  <div id="adm_pane_password-staf" class="adm-pane">
+    <div class="adm-wrap">
+      <div class="adm-card" style="padding:10px;">
+        <div class="adm-filter-bar" style="margin-bottom:8px;">
+          <input type="text" id="adm_pst_search" class="adm-input" placeholder="Cari nama staf/guru..." oninput="window.adm_renderPasswordStaf()">
+          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordStaf(true)"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+        <div id="adm_pst_count" class="adm-count" style="margin-bottom:8px;"></div>
+        <div id="adm_pst_list" class="adm-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 7: PASSWORD SANTRI -->
+  <div id="adm_pane_password-santri" class="adm-pane">
+    <div class="adm-wrap">
+      <div class="adm-card" style="padding:10px;">
+        <div class="adm-filter-bar" style="margin-bottom:8px;">
+          <input type="text" id="adm_psn_search" class="adm-input" placeholder="Cari nama santri..." oninput="window.adm_renderPasswordSantri()">
+          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordSantri(true)"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+        <div id="adm_psn_count" class="adm-count" style="margin-bottom:8px;"></div>
+        <div id="adm_psn_list" class="adm-list"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Modal Otorisasi Keamanan ADMIN -->
@@ -47291,35 +47319,7 @@ async function initNilaiUjianTahfizhView() {
   </div>
 </div>
 
-<div id="izyModToast" class="izymod-toast">
-
-  <!-- TAB 6: PASSWORD STAF -->
-  <div id="adm_pane_password-staf" class="adm-pane">
-    <div class="adm-wrap">
-      <div class="adm-card" style="padding:10px;">
-        <div class="adm-filter-bar" style="margin-bottom:8px;">
-          <input type="text" id="adm_pst_search" class="adm-input" placeholder="Cari nama staf/guru..." oninput="window.adm_renderPasswordStaf()">
-          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordStaf(true)"><i class="fa-solid fa-rotate-right"></i></button>
-        </div>
-        <div id="adm_pst_count" class="adm-count" style="margin-bottom:8px;"></div>
-        <div id="adm_pst_list" class="adm-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 7: PASSWORD SANTRI -->
-  <div id="adm_pane_password-santri" class="adm-pane">
-    <div class="adm-wrap">
-      <div class="adm-card" style="padding:10px;">
-        <div class="adm-filter-bar" style="margin-bottom:8px;">
-          <input type="text" id="adm_psn_search" class="adm-input" placeholder="Cari nama santri..." oninput="window.adm_renderPasswordSantri()">
-          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordSantri(true)"><i class="fa-solid fa-rotate-right"></i></button>
-        </div>
-        <div id="adm_psn_count" class="adm-count" style="margin-bottom:8px;"></div>
-        <div id="adm_psn_list" class="adm-list"></div>
-      </div>
-    </div>
-  </div></div>
+<div id="izyModToast" class="izymod-toast"></div>
 
 <script type="module">
 const { initializeApp } = window.__izyProxy;
