@@ -10034,7 +10034,22 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45);
   color: #fde047; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
 }
-.ch-wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ch-tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 10px 12px 2px; background: #f0fdfa;
+}
+.ch-tab-btn {
+  border: 1.5px solid #99f6e4; background: #fff; color: #0f766e;
+  border-radius: 10px; padding: 8px 4px; font-size: 12px; font-weight: 800;
+  letter-spacing: 0.4px; cursor: pointer; transition: all 0.15s ease;
+  text-transform: uppercase;
+}
+.ch-tab-btn.active {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; border-color: #0f766e;
+  box-shadow: 0 3px 8px rgba(15,118,110,0.22);
+}
+.ch-wrap { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
 .ch-info {
   background: #e6fffa; border: 1px solid #99f6e4; color: #115e59;
   border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
@@ -14762,19 +14777,6 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
     <span>WALI SANTRI</span>
   </a>
 
-  <!-- Menu Setting -->
-  <a class="menu-item" href="https://jgjk.mobi/act/account">
-    <span class="icon-3d" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#0f172a" opacity="0.14"/>
-        <path d="M27 9H37L38.6 15.2C40.4 15.8 42.1 16.8 43.6 18L49.7 15.8L54.7 24.4L49.9 28.6C50.2 30.5 50.2 32.5 49.9 34.4L54.7 38.6L49.7 47.2L43.6 45C42.1 46.2 40.4 47.2 38.6 47.8L37 54H27L25.4 47.8C23.6 47.2 21.9 46.2 20.4 45L14.3 47.2L9.3 38.6L14.1 34.4C13.8 32.5 13.8 30.5 14.1 28.6L9.3 24.4L14.3 15.8L20.4 18C21.9 16.8 23.6 15.8 25.4 15.2L27 9Z" fill="url(#gTeal)"/>
-        <circle cx="32" cy="31.5" r="11" fill="url(#gPaper)"/>
-        <circle cx="32" cy="31.5" r="6" fill="url(#gGold)"/>
-      </svg>
-    </span>
-    <span>SETTING</span>
-  </a>
-
   <!-- Menu Password Santri -->
   <div class="menu-item" onclick="switchMainView('password-santri')" style="cursor:pointer;">
     <span class="icon-3d" aria-hidden="true">
@@ -14787,7 +14789,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
         <rect x="30" y="40" width="4" height="7" rx="2" fill="url(#gDark)"/>
       </svg>
     </span>
-    <span>PASSWORD SANTRI</span>
+    <span>SETTING PASSWORD</span>
   </div>
 
   <div class="menu-item" onclick="window.ch_openAuth()" style="cursor:pointer;">
@@ -18310,8 +18312,14 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 <!-- ==================== VIEW: CONTROL HOME ==================== -->
 <div id="view-control-home" class="spa-view">
   <div class="ch-topbar">
-    <div class="ch-title"><i class="fa-solid fa-sliders"></i> CONTROL HOME</div>
+    <div class="ch-title" id="ch_topbarTitle"><i class="fa-solid fa-sliders"></i> CONTROL HOME</div>
     <span id="ch_adminLabel" class="ch-badge-admin">Otorisasi</span>
+  </div>
+  <div class="ch-tabs">
+    <button type="button" class="ch-tab-btn active" data-chtab="home" onclick="window.ch_switchTab('home')">HOME</button>
+    <button type="button" class="ch-tab-btn" data-chtab="kbm" onclick="window.ch_switchTab('kbm')">KBM</button>
+    <button type="button" class="ch-tab-btn" data-chtab="kst" onclick="window.ch_switchTab('kst')">KST</button>
+    <button type="button" class="ch-tab-btn" data-chtab="png" onclick="window.ch_switchTab('png')">PNG</button>
   </div>
   <div class="ch-wrap">
     <div id="ch_list" class="ch-list"></div>
@@ -23404,6 +23412,14 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
     function switchMainView(viewName, event, skipHistory) {
         if (event) event.preventDefault();
+        if (typeof window.ch_isMenuClosed === 'function' && window.ch_isMenuClosed(viewName)) {
+            if (typeof showIzyModal === 'function') {
+                showIzyModal({ icon: 'warning', emoji: '🔒', title: '', html: 'Maaf, sementara ditutup', confirmText: 'OK' });
+            } else {
+                alert('Maaf, sementara ditutup');
+            }
+            return;
+        }
         const prevView = window.currentMainView || 'home';
         if (!skipHistory && viewName && viewName !== prevView) {
             const targetHash = viewName === 'home' ? '#menu-home' : '#menu-' + viewName;
@@ -24546,6 +24562,7 @@ Ustadz/ah, saya mau tanya tentang :
         iconEl.className = 'izy-modal-icon ' + icon;
         iconEl.textContent = emoji;
         titleEl.textContent = title;
+        titleEl.style.display = title ? '' : 'none';
         bodyEl.innerHTML = html;
         confirmBtn.textContent = confirmText;
         confirmBtn.className = 'izy-modal-btn ' + confirmClass;
@@ -51116,6 +51133,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 <script>
 (function() {
   const CACHE_KEY = 'izy_control_home_v1';
+  const MENU_CACHE_KEY = 'izy_control_menu_v1';
   const ITEMS = [
     { key: 'status_terbaru', label: 'Status Terbaru', sel: '#statusSection' },
     { key: 'jadwal_khotib', label: "Jadwal Khotib Jum'at", sel: '#khotibBox' },
@@ -51129,7 +51147,35 @@ window.akbmIn_tutupInfoAbsensi = function() {
     { key: 'card_total_santri', label: '3 Card Jumlah Total Santri', sel: '#view-home .stats-container' },
     { key: 'slide_gambar', label: 'Tampilan Slide Gambar', sel: '#view-home .slider-wrapper' }
   ];
+  const MENU_GROUPS = {
+    kbm: [
+      { key: 'absensi-kbm', label: 'Absen KBM' },
+      { key: 'input-jurnal', label: 'Jurnal KBM' },
+      { key: 'input-nilai', label: 'Input Nilai' },
+      { key: 'bank-soal', label: 'Bank Soal' },
+      { key: 'ujian-online', label: 'Mulai Ujian' },
+      { key: 'monitoring-ujian', label: 'Monitoring Ujian' },
+      { key: 'nilai-lisan', label: 'Nilai Lisan Semester' }
+    ],
+    kst: [
+      { key: 'absensi-kst', label: 'Absen KST' },
+      { key: 'input-setoran-harian', label: 'Setoran Tahfizh' },
+      { key: 'input-setoran-tasmi', label: "Setoran Tasmi'" },
+      { key: 'input-tilawah-ramadhan', label: 'Tilawah Ramadhan' },
+      { key: 'nilai-ujian-tahfizh', label: 'Nilai Ujian Tahfizh' }
+    ],
+    png: [
+      { key: 'adab', label: 'Input Adab' },
+      { key: 'amal-yaumi', label: 'Amal Yaumi Santri' },
+      { key: 'rab', label: 'Input RAB' },
+      { key: 'pengembangan-diri', label: 'Pengembangan Diri' },
+      { key: 'lintas-minat', label: 'Lintas Minat' },
+      { key: 'hutang', label: 'Hutang' }
+    ]
+  };
+  const ALL_MENU_ITEMS = [...MENU_GROUPS.kbm, ...MENU_GROUPS.kst, ...MENU_GROUPS.png];
 
+  let _activeTab = 'home';
   let _state = {
     status_terbaru: true,
     jadwal_khotib: true,
@@ -51143,6 +51189,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
     card_total_santri: true,
     slide_gambar: true
   };
+  let _menuState = {};
+  ALL_MENU_ITEMS.forEach(it => { _menuState[it.key] = true; });
   let _authOk = false;
   let _authName = '';
   let _listenerStarted = false;
@@ -51152,7 +51200,16 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (cached && typeof cached === 'object') {
       ITEMS.forEach(it => { if (typeof cached[it.key] === 'boolean') _state[it.key] = cached[it.key]; });
     }
+    const cachedMenu = JSON.parse(localStorage.getItem(MENU_CACHE_KEY) || 'null');
+    if (cachedMenu && typeof cachedMenu === 'object') {
+      ALL_MENU_ITEMS.forEach(it => { if (typeof cachedMenu[it.key] === 'boolean') _menuState[it.key] = cachedMenu[it.key]; });
+    }
   } catch (_) {}
+
+  window.ch_isMenuClosed = function(viewKey) {
+    if (!Object.prototype.hasOwnProperty.call(_menuState, viewKey)) return false;
+    return _menuState[viewKey] === false;
+  };
 
   function applyHomeVisibility() {
     const root = document.documentElement;
@@ -51192,7 +51249,17 @@ window.akbmIn_tutupInfoAbsensi = function() {
           });
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(_state)); } catch (_) {}
           applyHomeVisibility();
-          if (window.currentMainView === 'control-home') renderControlList();
+          if (window.currentMainView === 'control-home' && _activeTab === 'home') renderControlList();
+        }
+      });
+      window.dbBiodata.ref('pengaturan_menu_control').on('value', snap => {
+        if (snap.exists() && snap.val() && typeof snap.val() === 'object') {
+          const val = snap.val();
+          ALL_MENU_ITEMS.forEach(it => {
+            if (typeof val[it.key] === 'boolean') _menuState[it.key] = val[it.key];
+          });
+          try { localStorage.setItem(MENU_CACHE_KEY, JSON.stringify(_menuState)); } catch (_) {}
+          if (window.currentMainView === 'control-home' && _activeTab !== 'home') renderControlList();
         }
       });
     } catch (e) {
@@ -51200,30 +51267,51 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   }
 
+  window.ch_switchTab = function(tab) {
+    _activeTab = tab || 'home';
+    document.querySelectorAll('#view-control-home .ch-tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.chtab === _activeTab);
+    });
+    const titleEl = document.getElementById('ch_topbarTitle');
+    if (titleEl) {
+      const labelMap = { home: 'CONTROL HOME', kbm: 'CONTROL KBM', kst: 'CONTROL KST', png: 'CONTROL PNG' };
+      titleEl.innerHTML = '<i class="fa-solid fa-sliders"></i> ' + (labelMap[_activeTab] || 'CONTROL HOME');
+    }
+    const note = document.getElementById('ch_savedNote');
+    if (note) note.textContent = '';
+    renderControlList();
+  };
+
   function renderControlList() {
     const listEl = document.getElementById('ch_list');
     if (!listEl) return;
-    listEl.innerHTML = ITEMS.map(it => {
-      const isOn = _state[it.key] !== false;
+    const isHome = _activeTab === 'home';
+    const sourceItems = isHome ? ITEMS : (MENU_GROUPS[_activeTab] || []);
+    const onText = isHome ? 'TAMPIL' : 'DIBUKA';
+    const offText = isHome ? 'DISEMBUNYIKAN' : 'DITUTUP';
+    listEl.innerHTML = sourceItems.map(it => {
+      const isOn = isHome ? (_state[it.key] !== false) : (_menuState[it.key] !== false);
       return `
         <label class="ch-row ${isOn ? 'on' : 'off'}" id="ch_row_${it.key}">
           <div class="ch-row-left">
             <input type="checkbox" class="ch-cb" data-key="${it.key}" ${isOn ? 'checked' : ''} onchange="window.ch_toggleRow('${it.key}', this.checked)">
             <span class="ch-row-title">${it.label}</span>
           </div>
-          <span class="ch-status" id="ch_st_${it.key}">${isOn ? 'TAMPIL' : 'DISEMBUNYIKAN'}</span>
+          <span class="ch-status" id="ch_st_${it.key}">${isOn ? onText : offText}</span>
         </label>
       `;
     }).join('');
   }
 
   window.ch_toggleRow = function(key, checked) {
-    _state[key] = !!checked;
+    const isHome = _activeTab === 'home';
+    if (isHome) _state[key] = !!checked;
+    else _menuState[key] = !!checked;
     const row = document.getElementById('ch_row_' + key);
     const st = document.getElementById('ch_st_' + key);
     if (row) { row.classList.toggle('on', !!checked); row.classList.toggle('off', !checked); }
-    if (st) st.textContent = checked ? 'TAMPIL' : 'DISEMBUNYIKAN';
-    applyHomeVisibility();
+    if (st) st.textContent = checked ? (isHome ? 'TAMPIL' : 'DIBUKA') : (isHome ? 'DISEMBUNYIKAN' : 'DITUTUP');
+    if (isHome) applyHomeVisibility();
   };
 
   window.ch_openAuth = function() {
@@ -51299,15 +51387,27 @@ window.akbmIn_tutupInfoAbsensi = function() {
     btn.disabled = true; btn.textContent = 'Menyimpan...';
     if (note) note.textContent = '';
     try {
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(_state)); } catch (_) {}
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(_state));
+        localStorage.setItem(MENU_CACHE_KEY, JSON.stringify(_menuState));
+      } catch (_) {}
       applyHomeVisibility();
       if (window.dbBiodata) {
-        await window.dbBiodata.ref('pengaturan_home').set(Object.assign({}, _state, {
-          updated_by: _authName || 'Admin',
-          updated_at: Date.now()
-        }));
+        await Promise.all([
+          window.dbBiodata.ref('pengaturan_home').set(Object.assign({}, _state, {
+            updated_by: _authName || 'Admin',
+            updated_at: Date.now()
+          })),
+          window.dbBiodata.ref('pengaturan_menu_control').set(Object.assign({}, _menuState, {
+            updated_by: _authName || 'Admin',
+            updated_at: Date.now()
+          }))
+        ]);
       }
-      if (note) note.textContent = '✓ Pengaturan HOME berhasil disimpan & diterapkan!';
+      if (note) {
+        note.style.color = '#059669';
+        note.textContent = '✓ Pengaturan Control (HOME, KBM, KST, PNG) berhasil disimpan & diterapkan!';
+      }
     } catch (e) {
       if (note) { note.style.color = '#dc2626'; note.textContent = 'Gagal menyimpan ke server: ' + e.message; }
     } finally {
