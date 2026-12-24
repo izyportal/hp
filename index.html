@@ -18519,6 +18519,29 @@ body,
         </span>
         <span>EDIT STAF</span>
       </div>
+
+      <div class="menu-item" onclick="window.adm_switchMenu('password-staf')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#0d9488"/>
+            <circle cx="24" cy="30" r="8" fill="none" stroke="#fde047" stroke-width="4.5"/>
+            <path d="M31 33l16 0M41 33v6M46 33v5" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>PASSWORD STAF</span>
+      </div>
+
+      <div class="menu-item" onclick="window.adm_switchMenu('password-santri')" style="cursor:pointer;">
+        <span class="icon-3d" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <rect x="8" y="10" width="48" height="44" rx="12" fill="#2563eb"/>
+            <rect x="19" y="29" width="26" height="19" rx="5" fill="#ffffff"/>
+            <path d="M25 29v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="32" cy="38" r="2.8" fill="#1e3a8a"/>
+          </svg>
+        </span>
+        <span>PASSWORD SANTRI</span>
+      </div>
     </div>
   </div>
 
@@ -46541,9 +46564,17 @@ async function kstf_loadBiodata() {
           }
         });
       }
+      const nonAktifStafNormSet = new Set();
       if (root.identitas_staf) {
         Object.values(root.identitas_staf).forEach(st => {
-          if (st && st.namaUstadz) ustadzSet.add(String(st.namaUstadz).trim());
+          if (!st || !st.namaUstadz) return;
+          const nm = String(st.namaUstadz).trim();
+          const stKerja = String(st.statusKerja || '').trim().toLowerCase();
+          if (stKerja === 'tidak aktif') {
+            nonAktifStafNormSet.add(kstf_norm(nm));
+          } else {
+            ustadzSet.add(nm);
+          }
         });
       }
       if (root.password_staf) {
@@ -46552,7 +46583,9 @@ async function kstf_loadBiodata() {
           const namaAsli = String(st.namaAsli || k).trim();
           if (!namaAsli) return;
           passMap.set(kstf_norm(namaAsli), String(st.password));
-          ustadzSet.add(namaAsli);
+          if (!nonAktifStafNormSet.has(kstf_norm(namaAsli))) {
+            ustadzSet.add(namaAsli);
+          }
         });
       }
       Object.keys(halaqohMap).forEach(h => halaqohMap[h].sort((a, b) => a.localeCompare(b, "id")));
@@ -47258,7 +47291,35 @@ async function initNilaiUjianTahfizhView() {
   </div>
 </div>
 
-<div id="izyModToast" class="izymod-toast"></div>
+<div id="izyModToast" class="izymod-toast">
+
+  <!-- TAB 6: PASSWORD STAF -->
+  <div id="adm_pane_password-staf" class="adm-pane">
+    <div class="adm-wrap">
+      <div class="adm-card" style="padding:10px;">
+        <div class="adm-filter-bar" style="margin-bottom:8px;">
+          <input type="text" id="adm_pst_search" class="adm-input" placeholder="Cari nama staf/guru..." oninput="window.adm_renderPasswordStaf()">
+          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordStaf(true)"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+        <div id="adm_pst_count" class="adm-count" style="margin-bottom:8px;"></div>
+        <div id="adm_pst_list" class="adm-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 7: PASSWORD SANTRI -->
+  <div id="adm_pane_password-santri" class="adm-pane">
+    <div class="adm-wrap">
+      <div class="adm-card" style="padding:10px;">
+        <div class="adm-filter-bar" style="margin-bottom:8px;">
+          <input type="text" id="adm_psn_search" class="adm-input" placeholder="Cari nama santri..." oninput="window.adm_renderPasswordSantri()">
+          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordSantri(true)"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+        <div id="adm_psn_count" class="adm-count" style="margin-bottom:8px;"></div>
+        <div id="adm_psn_list" class="adm-list"></div>
+      </div>
+    </div>
+  </div></div>
 
 <script type="module">
 const { initializeApp } = window.__izyProxy;
@@ -51543,6 +51604,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const golOpts = opts(['A', 'B', 'AB', 'O', 'Tidak Tahu'], d.golonganDarah || 'Tidak Tahu', '');
     const kawinOpts = opts(['Sudah', 'Belum'], d.statusKawin || 'Belum', '');
     const thnOpts = opts(TAHUN_MENGAJAR_LIST, d.tahunMulaiMengajar || '', '-- Pilih Tahun --');
+    const thnNonOpts = opts(TAHUN_MENGAJAR_LIST, d.tahunTidakAktifBekerja || d.tahunTidakAktif || '', '-- Pilih Tahun --');
     const stOpts = opts(['Aktif', 'Tidak Aktif'], statusKerja, '');
 
     let headerPanel = '';
@@ -51551,16 +51613,6 @@ window.akbmIn_tutupInfoAbsensi = function() {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <button type="button" class="adm-btn adm-btn-sec" onclick="window.adm_backStafList()"><i class="fa-solid fa-arrow-left"></i> Daftar Staf</button>
           <span style="font-size:11px;font-weight:700;color:#64748b;">Edit Staf</span>
-        </div>
-        <div class="adm-class-panel">
-          <div class="adm-class-info">
-            <span>Status Kerja Saat Ini</span>
-            <span id="adm_est_stBadge" class="adm-badge ${statusKerja === 'Tidak Aktif' ? 'adm-badge-off' : 'adm-badge-ok'}">${esc(statusKerja)}</span>
-          </div>
-          <div class="adm-grid">
-            <button type="button" id="adm_est_btnAktif" class="adm-btn-aktif ${statusKerja === 'Tidak Aktif' ? 'adm-btn-outline' : ''}" onclick="window.adm_setStatusKerja('Aktif')"><i class="fa-solid fa-circle-check"></i> Aktif</button>
-            <button type="button" id="adm_est_btnNon" class="adm-btn-nonaktif ${statusKerja !== 'Tidak Aktif' ? 'adm-btn-outline' : ''}" onclick="window.adm_setStatusKerja('Tidak Aktif')"><i class="fa-solid fa-circle-xmark"></i> Tidak Aktif</button>
-          </div>
         </div>
       `;
     }
@@ -51593,21 +51645,30 @@ window.akbmIn_tutupInfoAbsensi = function() {
             <label class="adm-label">Golongan Darah</label>
             <select id="${prefix}_golonganDarah" class="adm-select">${golOpts}</select>
           </div>
-          <div class="adm-field">
-            <label class="adm-label">Tahun Mulai Aktif Mengajar</label>
-            <select id="${prefix}_tahunMulaiMengajar" class="adm-select">${thnOpts}</select>
-          </div>
-          ${isEdit ? '' : `
-          <div class="adm-field adm-col-2">
-            <label class="adm-label">Status Kerja</label>
-            <select id="${prefix}_statusKerja" class="adm-select">${stOpts}</select>
-          </div>`}
           <div class="adm-field adm-col-2">
             <label class="adm-label">Tugas / Jabatan</label>
             <div class="adm-checks">
               <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob1"${isPendidik || !isEdit ? ' checked' : ''}> Pendidik</label>
               <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob2"${isPengasuh ? ' checked' : ''}> Pengasuh</label>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-sec-title"><i class="fa-solid fa-briefcase"></i> Status Kerja Saat Ini</div>
+        <div class="adm-grid">
+          <div class="adm-field adm-col-2">
+            <label class="adm-label">Status Kerja Saat Ini</label>
+            <select id="${prefix}_statusKerja" class="adm-select" onchange="window.adm_toggleTahunTidakAktif('${prefix}')">${stOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Tahun Mulai Aktif Bekerja</label>
+            <select id="${prefix}_tahunMulaiMengajar" class="adm-select">${thnOpts}</select>
+          </div>
+          <div class="adm-field" id="${prefix}_wrapTahunNon" style="${statusKerja === 'Tidak Aktif' ? '' : 'opacity:0.65;'}">
+            <label class="adm-label">Tahun Tidak Aktif Bekerja</label>
+            <select id="${prefix}_tahunTidakAktifBekerja" class="adm-select">${thnNonOpts}</select>
           </div>
         </div>
       </div>
@@ -51652,7 +51713,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
       tglLahir: valOf(prefix + '_tglLahir'),
       golonganDarah: valOf(prefix + '_golonganDarah'),
       tahunMulaiMengajar: valOf(prefix + '_tahunMulaiMengajar'),
-      statusKerja: isEdit ? _editStafStatus : (valOf(prefix + '_statusKerja') || 'Aktif'),
+      tahunTidakAktifBekerja: (valOf(prefix + '_statusKerja') === 'Tidak Aktif') ? valOf(prefix + '_tahunTidakAktifBekerja') : '',
+      statusKerja: valOf(prefix + '_statusKerja') || 'Aktif',
       statusJob1: (j1 && j1.checked) ? 'Pendidik' : '',
       statusJob2: (j2 && j2.checked) ? 'Pengasuh' : '',
       desa: valOf(prefix + '_desa'),
@@ -51688,7 +51750,9 @@ window.akbmIn_tutupInfoAbsensi = function() {
       'tambah-santri': 'TAMBAH SANTRI',
       'edit-santri': 'EDIT SANTRI',
       'tambah-staf': 'TAMBAH STAF',
-      'edit-staf': 'EDIT STAF'
+      'edit-staf': 'EDIT STAF',
+      'password-staf': 'PASSWORD STAF',
+      'password-santri': 'PASSWORD SANTRI'
     };
     if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-user-shield"></i> ' + (tMap[_activeMenu] || 'ADMIN');
 
@@ -51704,6 +51768,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
     } else if (_activeMenu === 'edit-staf') {
       window.adm_backStafList();
       if (!_stafLoaded) window.adm_loadStaf(false);
+    } else if (_activeMenu === 'password-staf') {
+      window.adm_loadPasswordStaf(false);
+    } else if (_activeMenu === 'password-santri') {
+      window.adm_loadPasswordSantri(false);
     }
   };
 
@@ -52016,6 +52084,162 @@ window.akbmIn_tutupInfoAbsensi = function() {
     } finally {
       if (btn) btn.disabled = false;
     }
+  };
+
+  window.adm_toggleTahunTidakAktif = function(prefix) {
+    const st = valOf(prefix + '_statusKerja');
+    const wrap = document.getElementById(prefix + '_wrapTahunNon');
+    const sel = document.getElementById(prefix + '_tahunTidakAktifBekerja');
+    if (st === 'Tidak Aktif') {
+      if (wrap) wrap.style.opacity = '1';
+      if (sel && !sel.value) sel.value = String(new Date().getFullYear());
+    } else {
+      if (wrap) wrap.style.opacity = '0.65';
+      if (sel) sel.value = '';
+    }
+  };
+
+  /* --- PASSWORD STAF & PASSWORD SANTRI --- */
+  let _passStafCache = [];
+  let _passSantriCache = [];
+  let _passStafLoaded = false;
+  let _passSantriLoaded = false;
+
+  window.adm_copyPass = async function(val, btnEl) {
+    const text = String(val || '');
+    if (!text) return;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok = true; } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (btnEl && ok) {
+      const orig = btnEl.innerHTML;
+      btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Disalin';
+      btnEl.style.background = '#059669';
+      btnEl.style.color = '#fff';
+      setTimeout(() => {
+        btnEl.innerHTML = orig;
+        btnEl.style.background = '';
+        btnEl.style.color = '';
+      }, 1400);
+    }
+  };
+
+  window.adm_loadPasswordStaf = async function(force) {
+    const countEl = document.getElementById('adm_pst_count');
+    const listEl = document.getElementById('adm_pst_list');
+    if (!window.dbBiodata) {
+      if (countEl) countEl.textContent = 'Database belum siap.';
+      return;
+    }
+    if (!force && _passStafLoaded) { window.adm_renderPasswordStaf(); return; }
+    if (countEl) countEl.textContent = 'Memuat password staf...';
+    if (listEl) listEl.innerHTML = '';
+    try {
+      const snap = await window.dbBiodata.ref('password_staf').once('value');
+      const raw = snap.exists() && snap.val() ? snap.val() : {};
+      _passStafCache = Object.entries(raw)
+        .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined)
+        .map(([k, v]) => ({
+          key: k,
+          nama: String(v.namaAsli || k).replace(/_/g, '.').trim(),
+          password: String(v.password || '')
+        }))
+        .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+      _passStafLoaded = true;
+      window.adm_renderPasswordStaf();
+    } catch (e) {
+      if (countEl) countEl.textContent = 'Gagal memuat: ' + e.message;
+    }
+  };
+
+  window.adm_renderPasswordStaf = function() {
+    const q = valOf('adm_pst_search').toLowerCase();
+    const listEl = document.getElementById('adm_pst_list');
+    const countEl = document.getElementById('adm_pst_count');
+    const filtered = _passStafCache.filter(it => !q || it.nama.toLowerCase().includes(q) || it.password.toLowerCase().includes(q));
+    if (countEl) countEl.textContent = 'Total Akun Staf: ' + filtered.length + ' dari ' + _passStafCache.length;
+    if (!listEl) return;
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#64748b;padding:16px;">Tidak ada data password staf.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map((it, i) => `
+      <div class="adm-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i + 1}. ${esc(it.nama)}</div>
+          <div style="font-size:12px;font-weight:700;color:#0f766e;margin-top:2px;font-family:monospace;letter-spacing:0.3px;">${esc(it.password)}</div>
+        </div>
+        <button type="button" class="adm-btn adm-btn-sec" style="padding:6px 10px;font-size:11px;width:auto;flex-shrink:0;" onclick="window.adm_copyPass('${esc(it.password).replace(/'/g, "\\'")}', this)">
+          <i class="fa-solid fa-copy"></i> Salin
+        </button>
+      </div>
+    `).join('');
+  };
+
+  window.adm_loadPasswordSantri = async function(force) {
+    const countEl = document.getElementById('adm_psn_count');
+    const listEl = document.getElementById('adm_psn_list');
+    if (!window.dbBiodata) {
+      if (countEl) countEl.textContent = 'Database belum siap.';
+      return;
+    }
+    if (!force && _passSantriLoaded) { window.adm_renderPasswordSantri(); return; }
+    if (countEl) countEl.textContent = 'Memuat password santri...';
+    if (listEl) listEl.innerHTML = '';
+    try {
+      const snap = await window.dbBiodata.ref('password_santri').once('value');
+      const raw = snap.exists() && snap.val() ? snap.val() : {};
+      _passSantriCache = Object.entries(raw)
+        .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined)
+        .map(([k, v]) => ({
+          key: k,
+          nama: String(v.namaAsli || k).replace(/_/g, '.').trim(),
+          password: String(v.password || '')
+        }))
+        .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+      _passSantriLoaded = true;
+      window.adm_renderPasswordSantri();
+    } catch (e) {
+      if (countEl) countEl.textContent = 'Gagal memuat: ' + e.message;
+    }
+  };
+
+  window.adm_renderPasswordSantri = function() {
+    const q = valOf('adm_psn_search').toLowerCase();
+    const listEl = document.getElementById('adm_psn_list');
+    const countEl = document.getElementById('adm_psn_count');
+    const filtered = _passSantriCache.filter(it => !q || it.nama.toLowerCase().includes(q) || it.password.toLowerCase().includes(q));
+    if (countEl) countEl.textContent = 'Total Akun Santri: ' + filtered.length + ' dari ' + _passSantriCache.length;
+    if (!listEl) return;
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#64748b;padding:16px;">Tidak ada data password santri.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map((it, i) => `
+      <div class="adm-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i + 1}. ${esc(it.nama)}</div>
+          <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-top:2px;font-family:monospace;letter-spacing:0.3px;">${esc(it.password)}</div>
+        </div>
+        <button type="button" class="adm-btn adm-btn-sec" style="padding:6px 10px;font-size:11px;width:auto;flex-shrink:0;" onclick="window.adm_copyPass('${esc(it.password).replace(/'/g, "\\'")}', this)">
+          <i class="fa-solid fa-copy"></i> Salin
+        </button>
+      </div>
+    `).join('');
   };
 })();
 </script>
