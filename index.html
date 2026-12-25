@@ -7290,7 +7290,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 
     
 #view-amal-yaumi { background: #ffffff; min-height: 100vh; padding-bottom: 80px; }
-#view-amal-yaumi .ay-topbar { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #008080; color: #fff; }
+#view-amal-yaumi .ay-topbar { position: sticky; top: 0; z-index: 40; display: block; padding: 0; margin: 0; background: #0f766e; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.12); border-radius: 0; }
 #view-amal-yaumi .ay-back-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 #view-amal-yaumi .ay-back-btn:hover { background: rgba(255,255,255,0.3); }
 
@@ -9803,10 +9803,48 @@ body.full-page-view #view-monitoring-ujian .wrap {
   color: #1e293b;
 }
 #view-rekap-amal-yaumi * { box-sizing: border-box; }
+/* === UNIFORM FULL-WIDTH AMAL YAUMI TOPBAR === */
+.ay-uniform-topbar {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  background: #0f766e;
+  border-radius: 0;
+}
+.ay-uniform-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #0d9488;
+  color: #fff;
+  border: none;
+  border-right: 1px solid rgba(255,255,255,0.22);
+  border-radius: 0;
+  padding: 13px 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: background-color 0.16s ease;
+  box-sizing: border-box;
+}
+.ay-uniform-btn:last-child { border-right: none; }
+.ay-uniform-btn.active { background: #f97316; color: #fff; }
+.ay-uniform-btn:active { background: #ea580c; }
+
 .ray-header {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-  color: #fff; padding: 14px 12px; position: sticky; top: 0; z-index: 40;
+  background: #0f766e;
+  color: #fff; padding: 0; position: sticky; top: 0; z-index: 40;
   box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+  border-radius: 0;
 }
 .ray-head-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ray-title { font-size: 14.5px; font-weight: 800; letter-spacing: 0.2px; }
@@ -9850,9 +9888,38 @@ body.full-page-view #view-monitoring-ujian .wrap {
 .ray-card-sub { font-size: 11px; color: #64748b; margin-top: 2px; margin-bottom: 10px; }
 .ray-donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .ray-donut-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100%; }
-.ray-dbox { border-radius: 11px; padding: 10px; text-align: center; }
+.ray-dbox { border-radius: 11px; padding: 10px; text-align: center; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.15s ease, outline 0.15s ease; user-select: none; }
+.ray-dbox:active { transform: scale(0.97); }
 .ray-dbox.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
 .ray-dbox.no { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+.ray-dbox.ray-dbox-active { outline: 2.5px solid #f97316; outline-offset: -1px; box-shadow: 0 3px 10px rgba(249,115,22,0.22); }
+.ray-part-detail {
+  width: 100%; margin-top: 4px; border-radius: 11px; overflow: hidden;
+  border: 1px solid #e2e8f0; background: #fff;
+}
+.ray-part-detail-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; color: #fff; font-size: 12px; font-weight: 800;
+}
+.ray-part-detail-head.ok { background: #059669; }
+.ray-part-detail-head.no { background: #dc2626; }
+.ray-part-close {
+  background: rgba(255,255,255,0.22); border: none; color: #fff;
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; cursor: pointer;
+}
+.ray-part-list {
+  max-height: 280px; overflow-y: auto; padding: 0; margin: 0; list-style: none;
+}
+.ray-part-list li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid #f1f5f9;
+  font-size: 12.5px; color: #1e293b; font-weight: 600;
+}
+.ray-part-list li:last-child { border-bottom: none; }
+.ray-part-list li:nth-child(even) { background: #f8fafc; }
+.ray-part-idx {
+  min-width: 24px; text-align: center; font-size: 11px; font-weight: 800; color: #64748b;
+}
 .ray-dbox-num { font-size: 20px; font-weight: 900; }
 .ray-dbox-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; }
 .ray-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
@@ -10235,10 +10302,11 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 #view-belum-amal-yaumi * { box-sizing: border-box; }
 .bay-topbar {
   position: sticky; top: 0; z-index: 40;
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-  color: #fff; padding: 11px 12px;
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: #0f766e;
+  color: #fff; padding: 0;
+  display: block;
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  border-radius: 0;
 }
 .bay-title { font-size: 14px; font-weight: 800; white-space: nowrap; }
 .bay-actions { display: flex; gap: 5px; align-items: center; }
@@ -10253,8 +10321,11 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
   background: #fff; border: 1px solid #ccfbf1; border-radius: 11px;
   padding: 9px 6px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
-.bay-sum-card.ok { border-color: #a7f3d0; background: #ecfdf5; }
-.bay-sum-card.no { border-color: #fecaca; background: #fef2f2; }
+.bay-sum-card.ok { border-color: #a7f3d0; background: #ecfdf5; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.15s ease; user-select: none; }
+.bay-sum-card.no { border-color: #fecaca; background: #fef2f2; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.15s ease; user-select: none; }
+.bay-sum-card.ok:active, .bay-sum-card.no:active { transform: scale(0.97); }
+.bay-sum-card.bay-active { outline: 2.5px solid #f97316; outline-offset: -1px; box-shadow: 0 3px 10px rgba(249,115,22,0.24); }
+.bay-table.bay-mode-sudah tbody tr:nth-child(even) { background: #ecfdf5; }
 .bay-sum-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
 .bay-sum-val { font-size: 19px; font-weight: 900; color: #0f172a; margin-top: 2px; }
 .bay-sum-card.ok .bay-sum-val { color: #059669; }
@@ -15794,13 +15865,13 @@ body,
 
 <!-- ==================== VIEW: AMAL YAUMI ==================== -->
 <div id="view-amal-yaumi" class="spa-view">
-<div class="ay-topbar" style="justify-content:flex-start;flex-wrap:wrap;gap:6px;">
-  <div style="display:flex;gap:6px;align-items:center;justify-content:flex-start;flex-wrap:wrap;">
-    <button type="button" onclick="switchMainView('png', event)" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Menu</button>
-    <button type="button" onclick="switchMainView('rekap-amal-yaumi', event)" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Laporan</button>
-    <button type="button" onclick="switchMainView('belum-amal-yaumi', event)" style="background:#dc2626;border:1px solid #fca5a5;color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Cek</button>
-    <button type="button" onclick="window.ay_softRefresh && window.ay_softRefresh()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">↻ Refresh</button>
-    <button type="button" id="ay_btnLogout" onclick="window.ay_logout && window.ay_logout()" style="display:none;background:#475569;border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Keluar</button>
+<div class="ay-topbar">
+  <div class="ay-uniform-topbar">
+    <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('png', event);">Menu</button>
+    <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('rekap-amal-yaumi', event);">Laporan</button>
+    <button type="button" class="ay-uniform-btn active" onclick="window.ay_setTopActive(this);">Input</button>
+    <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('belum-amal-yaumi', event);">Belum Mengisi</button>
+    <button type="button" id="ay_btnLogout" class="ay-uniform-btn" style="display:none;background:#475569;" onclick="window.ay_logout && window.ay_logout()">Keluar</button>
   </div>
 </div>
 <div class="overlay" id="overlay"></div>
@@ -18304,12 +18375,12 @@ body,
 
 <!-- ==================== VIEW: REKAP AMAL YAUMI ==================== -->
 <div id="view-rekap-amal-yaumi" class="spa-view">
-  <div class="ray-header" style="padding:10px 10px;">
-    <div class="ray-head-actions" style="justify-content:center;flex-wrap:wrap;gap:6px;">
-      <button type="button" class="ray-report-btn" onclick="window.ray_sendReportWA()"><i class="fa-brands fa-whatsapp"></i> Report</button>
-      <button type="button" class="ray-refresh" onclick="window.ray_reload()">↻ Refresh</button>
-      <button type="button" class="ray-refresh" onclick="switchMainView('amal-yaumi', event)">Input</button>
-      <button type="button" class="ray-refresh" style="background:#dc2626;border-color:#fca5a5;" onclick="switchMainView('belum-amal-yaumi', event)">Belum Mengisi</button>
+  <div class="ray-header">
+    <div class="ay-uniform-topbar">
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); window.ray_sendReportWA();">Report</button>
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); window.ray_reload();">Refresh</button>
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('amal-yaumi', event);">Input</button>
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('belum-amal-yaumi', event);">Belum Mengisi</button>
     </div>
   </div>
 
@@ -18347,15 +18418,16 @@ body,
       <div class="ray-donut-wrap">
         <svg id="ray_donutSvg" width="168" height="168" viewBox="0 0 168 168"></svg>
         <div class="ray-donut-boxes">
-          <div class="ray-dbox ok">
+          <div id="ray_boxSudah" class="ray-dbox ok" onclick="window.ray_togglePartList('sudah')" title="Klik untuk melihat santri yang sudah mengisi">
             <div id="ray_cntSudah" class="ray-dbox-num">0</div>
             <div class="ray-dbox-lbl">Sudah Mengisi</div>
           </div>
-          <div class="ray-dbox no">
+          <div id="ray_boxBelum" class="ray-dbox no" onclick="window.ray_togglePartList('belum')" title="Klik untuk melihat santri yang belum mengisi">
             <div id="ray_cntBelum" class="ray-dbox-num">0</div>
             <div class="ray-dbox-lbl">Belum Mengisi</div>
           </div>
         </div>
+        <div id="ray_partDetail" class="ray-part-detail" style="display:none;"></div>
       </div>
     </div>
 
@@ -18669,11 +18741,11 @@ body,
 <!-- ==================== VIEW: BELUM MENGISI AMAL YAUMI ==================== -->
 <div id="view-belum-amal-yaumi" class="spa-view">
   <div class="bay-topbar">
-    <div class="bay-title">Belum Mengisi</div>
-    <div class="bay-actions">
-      <button type="button" class="bay-btn" style="background:#16a34a;border-color:#4ade80;" onclick="window.bay_kirimWA()"><i class="fa-brands fa-whatsapp"></i> Kirim WA</button>
-      <button type="button" class="bay-btn" onclick="switchMainView('rekap-amal-yaumi', event)">Laporan</button>
-      <button type="button" class="bay-btn" onclick="switchMainView('amal-yaumi', event)">Input</button>
+    <div class="ay-uniform-topbar">
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); window.bay_kirimWA();">Kirim WA</button>
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('rekap-amal-yaumi', event);">Laporan</button>
+      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('amal-yaumi', event);">Input</button>
+      <button type="button" class="ay-uniform-btn active" onclick="window.ay_setTopActive(this);">Belum Mengisi</button>
     </div>
   </div>
   <div class="bay-wrap">
@@ -18682,11 +18754,11 @@ body,
         <div class="bay-sum-lbl">Total</div>
         <div id="bay_total" class="bay-sum-val">0</div>
       </div>
-      <div class="bay-sum-card ok">
+      <div id="bay_card_sudah" class="bay-sum-card ok" onclick="window.bay_setMode('sudah')" title="Klik untuk melihat santri yang sudah mengisi">
         <div class="bay-sum-lbl">Sudah</div>
         <div id="bay_sudah" class="bay-sum-val">0</div>
       </div>
-      <div class="bay-sum-card no">
+      <div id="bay_card_belum" class="bay-sum-card no bay-active" onclick="window.bay_setMode('belum')" title="Klik untuk melihat santri yang belum mengisi">
         <div class="bay-sum-lbl">Belum</div>
         <div id="bay_belum" class="bay-sum-val">0</div>
       </div>
@@ -50653,8 +50725,16 @@ window.akbmIn_tutupInfoAbsensi = function() {
     { key: "murojaah_hafalan", label: "Murojaah Hafalan", cat: "adab" }
   ];
 
+  window.ay_setTopActive = function(btn) {
+    if (!btn || !btn.parentElement) return;
+    btn.parentElement.querySelectorAll('.ay-uniform-btn').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+  };
   let _loaded = false;
   let _santriList = [];
+  let _sudahList = [];
+  let _belumList = [];
+  let _activePartTab = '';
   let _allAmalan = {};
   let _amalanNormMap = new Map();
   let _activeCat = 'all';
@@ -50780,15 +50860,21 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const totalSantri = _santriList.length;
     let sudahMengisi = 0;
     let totalLaporanHarian = 0;
+    const sudahArr = [];
+    const belumArr = [];
     const amalanCounts = {};
     AMALAN_META.forEach(a => amalanCounts[a.key] = 0);
 
     _santriList.forEach(nama => {
       const rec = _amalanNormMap.get(normKey(nama));
-      if (!rec || typeof rec !== 'object') return;
+      if (!rec || typeof rec !== 'object') {
+        belumArr.push(nama);
+        return;
+      }
       const validDates = Object.keys(rec).filter(tgl => inRange(tgl, range));
       if (validDates.length > 0) {
         sudahMengisi++;
+        sudahArr.push(nama);
         totalLaporanHarian += validDates.length;
         validDates.forEach(tgl => {
           const dayObj = rec[tgl];
@@ -50797,10 +50883,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
             if (Number(dayObj[a.key]) === 1) amalanCounts[a.key]++;
           });
         });
+      } else {
+        belumArr.push(nama);
       }
     });
 
-    const belumMengisi = Math.max(0, totalSantri - sudahMengisi);
+    _sudahList = sudahArr.sort((a, b) => a.localeCompare(b, 'id'));
+    _belumList = belumArr.sort((a, b) => a.localeCompare(b, 'id'));
+    const belumMengisi = _belumList.length;
     const partPct = totalSantri > 0 ? Math.round((sudahMengisi / totalSantri) * 100) : 0;
 
     _globalStats = AMALAN_META.map(a => {
@@ -50831,6 +50921,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       totalLaporanHarian, avgPct, sorted: [...sorted]
     };
     renderDonut(sudahMengisi, belumMengisi);
+    if (_activePartTab) renderPartDetail();
     renderBars();
 
     const topEl = document.getElementById('ray_topList');
@@ -50861,6 +50952,43 @@ window.akbmIn_tutupInfoAbsensi = function() {
       </div>
     `).join('');
   }
+
+  function renderPartDetail() {
+    const panel = document.getElementById('ray_partDetail');
+    const bS = document.getElementById('ray_boxSudah');
+    const bB = document.getElementById('ray_boxBelum');
+    if (bS) bS.classList.toggle('ray-dbox-active', _activePartTab === 'sudah');
+    if (bB) bB.classList.toggle('ray-dbox-active', _activePartTab === 'belum');
+    if (!panel) return;
+    if (!_activePartTab) {
+      panel.style.display = 'none';
+      panel.innerHTML = '';
+      return;
+    }
+    const isOk = _activePartTab === 'sudah';
+    const list = isOk ? _sudahList : _belumList;
+    const title = isOk ? `Sudah Mengisi (${list.length} santri)` : `Belum Mengisi (${list.length} santri)`;
+    const rows = list.length
+      ? list.map((n, i) => `<li><span class="ray-part-idx">${i + 1}</span><span>${escHtml(n)}</span></li>`).join('')
+      : `<li style="justify-content:center;color:#64748b;padding:14px;">${isOk ? 'Belum ada santri yang mengisi.' : 'Alhamdulillah, semua santri sudah mengisi.'}</li>`;
+    panel.innerHTML = `
+      <div class="ray-part-detail-head ${isOk ? 'ok' : 'no'}">
+        <span>${title}</span>
+        <button type="button" class="ray-part-close" onclick="window.ray_togglePartList('')">✕ Tutup</button>
+      </div>
+      <ul class="ray-part-list">${rows}</ul>
+    `;
+    panel.style.display = 'block';
+  }
+
+  window.ray_togglePartList = function(tab) {
+    if (!tab || _activePartTab === tab) {
+      _activePartTab = '';
+    } else {
+      _activePartTab = tab;
+    }
+    renderPartDetail();
+  };
 
   window.ray_setCat = function(cat) {
     _activeCat = cat;
@@ -52254,6 +52382,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   let _students = []; // { nama, kelas, norm }
   let _amalanNormMap = new Map();
   let _lastFilteredList = [];
+  let _viewMode = 'belum'; // 'belum' | 'sudah'
 
   function normKey(s) {
     return String(s || '').trim().toLowerCase().replace(/[\.#\$\[\]]/g, '-').replace(/\s+/g, ' ');
@@ -52342,6 +52471,20 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   }
 
+  window.bay_setMode = function(mode) {
+    if (mode !== 'sudah' && mode !== 'belum') return;
+    _viewMode = mode;
+    const cS = document.getElementById('bay_card_sudah');
+    const cB = document.getElementById('bay_card_belum');
+    if (cS) cS.classList.toggle('bay-active', mode === 'sudah');
+    if (cB) cB.classList.toggle('bay-active', mode === 'belum');
+    const tbl = document.querySelector('#view-belum-amal-yaumi .bay-table');
+    if (tbl) tbl.classList.toggle('bay-mode-sudah', mode === 'sudah');
+    const thead = document.querySelector('#view-belum-amal-yaumi .bay-table thead');
+    if (thead) thead.style.background = mode === 'sudah' ? '#059669' : '#dc2626';
+    window.bay_render();
+  };
+
   window.bay_render = function() {
     if (!_loaded) return;
     const dateEl = document.getElementById('bay_date');
@@ -52354,12 +52497,12 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
     const total = _students.length;
     const belumAll = [];
-    let sudahCount = 0;
+    const sudahAll = [];
 
     _students.forEach(st => {
       const rec = _amalanNormMap.get(st.norm);
       const filled = !!(rec && typeof rec === 'object' && rec[tgl] && typeof rec[tgl] === 'object');
-      if (filled) sudahCount++;
+      if (filled) sudahAll.push(st);
       else belumAll.push(st);
     });
 
@@ -52367,12 +52510,13 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const elSdh = document.getElementById('bay_sudah');
     const elBlm = document.getElementById('bay_belum');
     if (elTot) elTot.textContent = total;
-    if (elSdh) elSdh.textContent = sudahCount;
+    if (elSdh) elSdh.textContent = sudahAll.length;
     if (elBlm) elBlm.textContent = belumAll.length;
 
+    const sourceList = _viewMode === 'sudah' ? sudahAll : belumAll;
     const fKelas = (document.getElementById('bay_kelas') || {}).value || '';
     const fJk = (document.getElementById('bay_jk') || {}).value || '';
-    const filtered = belumAll.filter(st => {
+    const filtered = sourceList.filter(st => {
       const mKls = !fKelas || st.kelas === fKelas;
       const mJk = !fJk || st.jk === fJk;
       return mKls && mJk;
@@ -52380,7 +52524,11 @@ window.akbmIn_tutupInfoAbsensi = function() {
     _lastFilteredList = filtered;
 
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:18px;color:#059669;font-weight:700;">${q ? 'Tidak ditemukan santri yang cocok.' : 'Alhamdulillah, semua santri sudah mengisi pada tanggal ini.'}</td></tr>`;
+      const emptyMsg = _viewMode === 'sudah'
+        ? (q ? 'Tidak ditemukan santri yang cocok.' : 'Belum ada santri yang mengisi pada tanggal ini.')
+        : (q ? 'Tidak ditemukan santri yang cocok.' : 'Alhamdulillah, semua santri sudah mengisi pada tanggal ini.');
+      const emptyColor = _viewMode === 'sudah' ? '#64748b' : '#059669';
+      tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:18px;color:${emptyColor};font-weight:700;">${emptyMsg}</td></tr>`;
       return;
     }
 
@@ -52399,7 +52547,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       return;
     }
     if (!_lastFilteredList.length) {
-      alert('Alhamdulillah, tidak ada santri yang belum mengisi pada filter ini.');
+      alert(_viewMode === 'sudah' ? 'Belum ada santri yang sudah mengisi pada filter ini.' : 'Alhamdulillah, tidak ada santri yang belum mengisi pada filter ini.');
       return;
     }
     const dateVal = (document.getElementById('bay_date') || {}).value || todayIso();
@@ -52418,7 +52566,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const filterLine = filterParts.length ? filterParts.join(' • ') : 'Semua Kelas & JK';
 
     const lines = [];
-    lines.push('*DAFTAR SANTRI BELUM MENGISI AMAL YAUMI*');
+    lines.push(_viewMode === 'sudah' ? '*DAFTAR SANTRI SUDAH MENGISI AMAL YAUMI*' : '*DAFTAR SANTRI BELUM MENGISI AMAL YAUMI*');
     lines.push('');
     lines.push(`Tanggal: *${tglStr}*`);
     lines.push(`Filter: *${filterLine}*`);
@@ -52427,7 +52575,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       lines.push(`${idx + 1}. ${st.nama} (Kls ${st.kelas})`);
     });
     lines.push('');
-    lines.push(`Total Belum Mengisi: *${_lastFilteredList.length} santri*`);
+    lines.push(`${_viewMode === 'sudah' ? 'Total Sudah Mengisi' : 'Total Belum Mengisi'}: *${_lastFilteredList.length} santri*`);
     lines.push('');
 
     const now = new Date();
