@@ -52748,14 +52748,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
 })();
 </script>
 <script>
-// Sinkronisasi Badge Notifikasi Inbox ke Icon Aplikasi IZY-HP
+// Sinkronisasi Badge Inbox (tanpa pop-up notifikasi & tanpa suara)
 window._izyLastUnreadCount = -1;
 window.updateIzyAppIconBadge = async function(rawCount) {
   const count = Math.max(0, Number(rawCount) || 0);
   // 1. Update judul tab / recent apps
   document.title = count > 0 ? `(${count > 99 ? '99+' : count}) IZY-HP` : 'IZY-HP';
 
-  // 2. PWA Badging API (Windows/macOS/iOS 16.4+/Android yang mendukung)
+  // 2. PWA Badging API (silent, tanpa suara/pop-up)
   try {
     if (count > 0 && typeof navigator.setAppBadge === 'function') {
       await navigator.setAppBadge(count);
@@ -52764,51 +52764,19 @@ window.updateIzyAppIconBadge = async function(rawCount) {
     }
   } catch (e) {}
 
-  // 3. Notifikasi SW untuk memicu titik/angka badge di launcher Android (Samsung/Pixel/Xiaomi)
-  try {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    if (!('serviceWorker' in navigator)) return;
-    const reg = await navigator.serviceWorker.ready;
-    if (!reg) return;
-    if (count === 0) {
-      const existing = await reg.getNotifications({ tag: 'izy-inbox-unread' });
-      existing.forEach(n => n.close());
-    } else if (count !== window._izyLastUnreadCount) {
-      await reg.showNotification('IZY-HP • Inbox Pesan', {
-        body: `${count} pesan belum dibaca di Inbox.`,
-        tag: 'izy-inbox-unread',
-        renotify: count > (window._izyLastUnreadCount < 0 ? 0 : window._izyLastUnreadCount),
-        silent: false,
-        icon: './icon-192.png',
-        badge: './icon-192.png',
-        data: { url: './#inbox' }
-      });
-    }
-  } catch (e) {}
-
   window._izyLastUnreadCount = count;
 };
 
-// Minta izin notifikasi secara sopan saat pengguna pertama kali mengetuk menu Inbox
-document.addEventListener('click', (ev) => {
-  const link = ev.target && ev.target.closest ? ev.target.closest('#tabLinkInbox') : null;
-  if (!link) return;
-  try {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().then(perm => {
-        if (perm === 'granted' && window._izyLastUnreadCount > 0) {
-          const c = window._izyLastUnreadCount;
-          window._izyLastUnreadCount = -1;
-          window.updateIzyAppIconBadge(c);
-        }
-      }).catch(() => {});
-    }
-  } catch (e) {}
-}, true);
-
+// Bersihkan notifikasi Inbox lama yang mungkin masih tertinggal di HP
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err));
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      if (reg && typeof reg.getNotifications === 'function') {
+        reg.getNotifications({ tag: 'izy-inbox-unread' })
+          .then(list => list.forEach(n => n.close()))
+          .catch(() => {});
+      }
+    }).catch(err => console.warn('SW gagal:', err));
   });
 }
 </script>
