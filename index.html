@@ -13616,6 +13616,48 @@ body,
   cursor: pointer;
   padding: 4px 6px;
 }
+#view-tarik-anggota .ta-topbar-actions {
+  display: flex; align-items: center; gap: 6px; position: relative;
+}
+#view-tarik-anggota .ta-menu-dropdown {
+  display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 156px;
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(15,23,42,0.18); z-index: 250; overflow: hidden; padding: 4px;
+}
+#view-tarik-anggota .ta-menu-dropdown.open { display: block; }
+#view-tarik-anggota .ta-menu-item {
+  width: 100%; border: none; background: transparent; color: #0f172a;
+  padding: 9px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
+}
+#view-tarik-anggota .ta-menu-item:hover,
+#view-tarik-anggota .ta-menu-item.active { background: #e0f2f1; color: #0f766e; }
+#view-tarik-anggota .ta-proses-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;
+}
+#view-tarik-anggota .ta-proses-stat {
+  border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 6px; text-align: center;
+  background: #f8fafc; cursor: pointer; transition: all 0.2s;
+}
+#view-tarik-anggota .ta-proses-stat.active { border-color: #0f766e; background: #e0f2f1; }
+#view-tarik-anggota .ta-proses-stat .num { font-size: 15px; font-weight: 800; line-height: 1.1; }
+#view-tarik-anggota .ta-proses-stat .lbl { font-size: 10px; font-weight: 700; color: #475569; margin-top: 2px; }
+#view-tarik-anggota .ta-status-icon {
+  font-size: 18px; flex-shrink: 0; line-height: 1;
+}
+#view-tarik-anggota .ta-status-icon.ok { color: #16a34a; }
+#view-tarik-anggota .ta-status-icon.no { color: #dc2626; }
+#view-tarik-anggota .ta-missing-tag {
+  display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 9.5px;
+  font-weight: 700; background: #fee2e2; color: #b91c1c; margin-right: 4px; margin-top: 3px;
+}
+#view-tarik-anggota .ta-ok-tag {
+  display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9.5px;
+  font-weight: 700; background: #dcfce7; color: #15803d; margin-top: 3px;
+}
+#ta_pwdModal .ta-modal-actions { justify-content: center; }
+#ta_pwdModal .ta-modal-actions .ta-btn-primary { width: auto; min-width: 140px; padding-left: 26px; padding-right: 26px; margin-top: 0; }
+#ta_pwdModal .ta-label-center { display: block; text-align: center; font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
 .ta-toast {
   position: fixed;
   left: 50%;
@@ -55180,9 +55222,19 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         <div class="ta-subtitle">Penarikan Anggota Halaqoh &amp; Musyrif Asrama</div>
       </div>
     </div>
-    <button type="button" class="ta-icon-btn" id="ta_btnRefresh" onclick="window.ta_loadAll(true)" title="Muat Ulang Data">
-      <i class="fa-solid fa-rotate-right"></i>
-    </button>
+    <div class="ta-topbar-actions">
+      <button type="button" class="ta-icon-btn" id="ta_btnRefresh" onclick="window.ta_loadAll(true)" title="Muat Ulang Data">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <button type="button" class="ta-icon-btn" id="ta_btnMenu" onclick="window.ta_toggleTopMenu(event)" title="Menu Lainnya" aria-label="Menu Lainnya">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div id="ta_topMenu" class="ta-menu-dropdown">
+        <button type="button" class="ta-menu-item" data-ta-menu="edit" onclick="window.ta_openMenuEdit()">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Data
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="ta-tabs">
@@ -55192,8 +55244,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     <button type="button" class="ta-tab-btn" data-ta-tab="musyrif" onclick="window.ta_switchTab('musyrif')">
       <i class="fa-solid fa-bed"></i> Musyrif
     </button>
-    <button type="button" class="ta-tab-btn" data-ta-tab="edit" onclick="window.ta_switchTab('edit')">
-      <i class="fa-solid fa-pen-to-square"></i> Edit Data
+    <button type="button" class="ta-tab-btn" data-ta-tab="proses" onclick="window.ta_switchTab('proses')">
+      <i class="fa-solid fa-list-check"></i> Proses
     </button>
   </div>
 
@@ -55201,20 +55253,11 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     <!-- TAB 1: HALAQOH -->
     <div id="ta_panel_halaqoh" class="ta-panel active">
       <div class="ta-card">
-        <div class="ta-card-title"><i class="fa-solid fa-book-quran"></i> Tarik Anggota Halaqoh</div>
-
         <div class="ta-field">
-          <label class="ta-label" for="ta_h_datetime">Tanggal &amp; Waktu Tarik Anggota</label>
-          <input type="text" id="ta_h_datetime" class="ta-input" readonly>
-          <div class="ta-hint">Otomatis waktu hari ini (WIB) dan tidak dapat diubah.</div>
-        </div>
-
-        <div class="ta-field">
-          <label class="ta-label" for="ta_h_staf">Pilih Nama Halaqoh (Muhafizh / Pengasuh)</label>
+          <label class="ta-label" for="ta_h_staf">Pilih Muhafizh Halaqoh</label>
           <select id="ta_h_staf" class="ta-select">
             <option value="">Memuat daftar pengasuh...</option>
           </select>
-          <div class="ta-hint">Hanya menampilkan staf aktif kategori <code>statusJob2</code>.</div>
         </div>
 
         <div class="ta-field">
@@ -55227,12 +55270,17 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         <div id="ta_h_preview" class="ta-preview-box"></div>
 
         <div class="ta-field">
-          <label class="ta-label" for="ta_h_kelas">Kelas (Otomatis)</label>
+          <label class="ta-label" for="ta_h_kelas">Kelas</label>
           <input type="text" id="ta_h_kelas" class="ta-input" readonly placeholder="-">
         </div>
 
+        <div class="ta-field">
+          <label class="ta-label" for="ta_h_datetime">Tanggal &amp; Waktu Tarik Anggota</label>
+          <input type="text" id="ta_h_datetime" class="ta-input" readonly>
+        </div>
+
         <button type="button" class="ta-btn-primary" onclick="window.ta_submitHalaqoh()">
-          <i class="fa-solid fa-lock"></i> Tarik ke Halaqoh (Verifikasi Password)
+          <i class="fa-solid fa-lock"></i> Tarik Sekarang
         </button>
       </div>
     </div>
@@ -55240,20 +55288,11 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     <!-- TAB 2: MUSYRIF -->
     <div id="ta_panel_musyrif" class="ta-panel">
       <div class="ta-card">
-        <div class="ta-card-title"><i class="fa-solid fa-bed"></i> Tarik Anggota Musyrif Asrama</div>
-
         <div class="ta-field">
-          <label class="ta-label" for="ta_m_datetime">Tanggal &amp; Waktu Tarik Anggota</label>
-          <input type="text" id="ta_m_datetime" class="ta-input" readonly>
-          <div class="ta-hint">Otomatis waktu hari ini (WIB) dan tidak dapat diubah.</div>
-        </div>
-
-        <div class="ta-field">
-          <label class="ta-label" for="ta_m_staf">Pilih Nama Musyrif</label>
+          <label class="ta-label" for="ta_m_staf">Pilih Nama Musyrif Asrama</label>
           <select id="ta_m_staf" class="ta-select">
             <option value="">Memuat daftar musyrif...</option>
           </select>
-          <div class="ta-hint">Hanya menampilkan staf kategori <code>statusJob2</code> saja.</div>
         </div>
 
         <div class="ta-field">
@@ -55266,14 +55305,19 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         <div id="ta_m_preview" class="ta-preview-box"></div>
 
         <div class="ta-field">
-          <label class="ta-label" for="ta_m_kelas">Kelas (Otomatis)</label>
+          <label class="ta-label" for="ta_m_kelas">Kelas</label>
           <input type="text" id="ta_m_kelas" class="ta-input" readonly placeholder="-">
+        </div>
+
+        <div class="ta-field">
+          <label class="ta-label" for="ta_m_datetime">Tanggal &amp; Waktu Tarik Anggota</label>
+          <input type="text" id="ta_m_datetime" class="ta-input" readonly>
         </div>
 
         <div class="ta-field">
           <label class="ta-label" for="ta_m_asrama">No. Asrama</label>
           <select id="ta_m_asrama" class="ta-select">
-            <option value="">-- Pilih No. Asrama --</option>
+            <option value="">-- Pilih --</option>
             <option value="01">01</option>
             <option value="02">02</option>
             <option value="03">03</option>
@@ -55289,14 +55333,45 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       </div>
     </div>
 
-    <!-- TAB 3: EDIT DATA -->
+    <!-- TAB 3: PROSES (CEK KELENGKAPAN ASRAMA, MUSYRIF, HALAQOH) -->
+    <div id="ta_panel_proses" class="ta-panel">
+      <div class="ta-card">
+        <div class="ta-proses-summary">
+          <div class="ta-proses-stat active" id="ta_p_stat_all" onclick="window.ta_setProsesFilter('all')">
+            <div class="num" id="ta_p_num_all" style="color:#0f766e;">0</div>
+            <div class="lbl">Semua</div>
+          </div>
+          <div class="ta-proses-stat" id="ta_p_stat_belum" onclick="window.ta_setProsesFilter('belum')">
+            <div class="num" id="ta_p_num_belum" style="color:#dc2626;">0</div>
+            <div class="lbl">Belum Lengkap</div>
+          </div>
+          <div class="ta-proses-stat" id="ta_p_stat_lengkap" onclick="window.ta_setProsesFilter('lengkap')">
+            <div class="num" id="ta_p_num_lengkap" style="color:#16a34a;">0</div>
+            <div class="lbl">Lengkap</div>
+          </div>
+        </div>
+        <div class="ta-filter-row">
+          <input type="text" id="ta_p_search" class="ta-input" placeholder="Cari..." oninput="window.ta_renderProsesList()">
+          <select id="ta_p_filterKelas" class="ta-select" onchange="window.ta_renderProsesList()">
+            <option value="">Semua</option>
+          </select>
+        </div>
+        <div class="ta-stat-bar">
+          <span id="ta_p_count">Memuat data...</span>
+        </div>
+        <div id="ta_p_list" class="ta-list">
+          <div class="ta-empty">Memuat data santri...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL EDIT DATA (diakses lewat menu garis tiga pojok kanan atas) -->
     <div id="ta_panel_edit" class="ta-panel">
       <div class="ta-card">
-        <div class="ta-card-title"><i class="fa-solid fa-pen-to-square"></i> Edit Data Halaqoh, Musyrif &amp; Asrama</div>
         <div class="ta-filter-row">
-          <input type="text" id="ta_e_search" class="ta-input" placeholder="Cari santri, halaqoh, musyrif, asrama..." oninput="window.ta_renderEditList()">
+          <input type="text" id="ta_e_search" class="ta-input" placeholder="Cari..." oninput="window.ta_renderEditList()">
           <select id="ta_e_filterKelas" class="ta-select" onchange="window.ta_renderEditList()">
-            <option value="">Semua Kelas</option>
+            <option value="">Semua</option>
           </select>
         </div>
         <div class="ta-stat-bar">
@@ -55358,22 +55433,17 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 <!-- MODAL VERIFIKASI PASSWORD -->
 <div id="ta_pwdModal" class="ta-modal-backdrop" onclick="if(event.target===this)window.ta_closePwdModal()">
   <div class="ta-modal">
-    <div class="ta-modal-title"><i class="fa-solid fa-shield-halved"></i> Verifikasi Password Staf</div>
-    <div class="ta-modal-desc" id="ta_pm_desc"></div>
     <div class="ta-field">
-      <label class="ta-label" for="ta_pm_input">Masukkan Password</label>
+      <label class="ta-label-center" for="ta_pm_input">Password Anda</label>
       <div class="ta-pwd-wrap">
-        <input type="password" id="ta_pm_input" class="ta-input" placeholder="Password staf..." onkeydown="if(event.key==='Enter')window.ta_executePwdConfirm()">
+        <input type="password" id="ta_pm_input" class="ta-input" placeholder="Password Anda" style="text-align:center;" onkeydown="if(event.key==='Enter')window.ta_executePwdConfirm()">
         <button type="button" class="ta-pwd-toggle" onclick="window.ta_togglePwdVis()" aria-label="Tampilkan password">
           <i class="fa-solid fa-eye" id="ta_pm_eye"></i>
         </button>
       </div>
     </div>
     <div class="ta-modal-actions">
-      <button type="button" class="ta-btn-secondary" onclick="window.ta_closePwdModal()">Batal</button>
-      <button type="button" class="ta-btn-primary" id="ta_pm_submitBtn" onclick="window.ta_executePwdConfirm()">
-        <i class="fa-solid fa-check"></i> Verifikasi &amp; Simpan
-      </button>
+      <button type="button" class="ta-btn-primary" id="ta_pm_submitBtn" onclick="window.ta_executePwdConfirm()">Simpan</button>
     </div>
   </div>
 </div>
@@ -55451,15 +55521,44 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     }, 3200);
   }
 
+  let _prosesFilter = 'all';
+
+  window.ta_toggleTopMenu = function(ev) {
+    if (ev) ev.stopPropagation();
+    const menu = document.getElementById('ta_topMenu');
+    if (menu) menu.classList.toggle('open');
+  };
+
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('ta_topMenu');
+    const btn = document.getElementById('ta_btnMenu');
+    if (!menu || !menu.classList.contains('open')) return;
+    if (menu.contains(e.target) || (btn && btn.contains(e.target))) return;
+    menu.classList.remove('open');
+  });
+
+  window.ta_openMenuEdit = function() {
+    const menu = document.getElementById('ta_topMenu');
+    if (menu) menu.classList.remove('open');
+    window.ta_switchTab('edit');
+  };
+
   window.ta_switchTab = function(tab) {
+    const menu = document.getElementById('ta_topMenu');
+    if (menu) menu.classList.remove('open');
     document.querySelectorAll('#view-tarik-anggota .ta-tab-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-ta-tab') === tab);
+    });
+    document.querySelectorAll('#view-tarik-anggota .ta-menu-item').forEach(item => {
+      item.classList.toggle('active', item.getAttribute('data-ta-menu') === tab);
     });
     document.querySelectorAll('#view-tarik-anggota .ta-panel').forEach(p => {
       p.classList.toggle('active', p.id === 'ta_panel_' + tab);
     });
     if (tab === 'edit') {
       window.ta_renderEditList();
+    } else if (tab === 'proses') {
+      window.ta_renderProsesList();
     }
   };
 
@@ -55469,6 +55568,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       window.ta_loadAll(false);
     } else {
       window.ta_renderEditList();
+      window.ta_renderProsesList();
     }
   };
 
@@ -55525,6 +55625,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       window.ta_filterSantriSelect('h');
       window.ta_filterSantriSelect('m');
       window.ta_renderEditList();
+      window.ta_renderProsesList();
 
       _loaded = true;
       if (isManual) showToast('Data guru & santri berhasil diperbarui.', 'success');
@@ -55558,14 +55659,111 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   }
 
   function populateKelasFilter(list) {
-    const sel = document.getElementById('ta_e_filterKelas');
-    if (!sel) return;
-    const prev = sel.value;
     list.sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
-    sel.innerHTML = '<option value="">Semua Kelas</option>' +
+    const optsHtml = '<option value="">Semua</option>' +
       list.map(k => `<option value="${escHtml(k)}">Kelas ${escHtml(k)}</option>`).join('');
-    if (prev) sel.value = prev;
+    ['ta_e_filterKelas', 'ta_p_filterKelas'].forEach(id => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = optsHtml;
+      if (prev) sel.value = prev;
+    });
   }
+
+  function isFieldFilled(val) {
+    const v = String(val || '').trim();
+    return v !== '' && v !== '-' && v.toLowerCase() !== 'null' && v.toLowerCase() !== 'undefined';
+  }
+
+  window.ta_setProsesFilter = function(mode) {
+    _prosesFilter = mode;
+    ['all', 'belum', 'lengkap'].forEach(k => {
+      const el = document.getElementById('ta_p_stat_' + k);
+      if (el) el.classList.toggle('active', k === mode);
+    });
+    window.ta_renderProsesList();
+  };
+
+  window.ta_renderProsesList = function() {
+    const listEl = document.getElementById('ta_p_list');
+    const cntEl = document.getElementById('ta_p_count');
+    if (!listEl) return;
+
+    let totalLengkap = 0;
+    let totalBelum = 0;
+    const enriched = _santriList.map(s => {
+      const hasAsrama = isFieldFilled(s.asrama);
+      const hasMusyrif = isFieldFilled(s.musyrif);
+      const hasHalaqoh = isFieldFilled(s.halaqoh);
+      const complete = hasAsrama && hasMusyrif && hasHalaqoh;
+      if (complete) totalLengkap++; else totalBelum++;
+      const missing = [];
+      if (!hasAsrama) missing.push('No. Asrama');
+      if (!hasMusyrif) missing.push('Musyrif');
+      if (!hasHalaqoh) missing.push('Halaqoh');
+      return { s, complete, missing };
+    });
+
+    const elAll = document.getElementById('ta_p_num_all');
+    const elBelum = document.getElementById('ta_p_num_belum');
+    const elLengkap = document.getElementById('ta_p_num_lengkap');
+    if (elAll) elAll.textContent = String(_santriList.length);
+    if (elBelum) elBelum.textContent = String(totalBelum);
+    if (elLengkap) elLengkap.textContent = String(totalLengkap);
+
+    const q = String(document.getElementById('ta_p_search')?.value || '').trim().toLowerCase();
+    const fk = String(document.getElementById('ta_p_filterKelas')?.value || '').trim();
+
+    const filtered = enriched.filter(item => {
+      if (_prosesFilter === 'belum' && item.complete) return false;
+      if (_prosesFilter === 'lengkap' && !item.complete) return false;
+      if (fk && item.s.kelas !== fk) return false;
+      if (!q) return true;
+      return (
+        item.s.nama.toLowerCase().includes(q) ||
+        item.s.kelas.toLowerCase().includes(q) ||
+        item.s.halaqoh.toLowerCase().includes(q) ||
+        item.s.musyrif.toLowerCase().includes(q) ||
+        item.s.asrama.toLowerCase().includes(q)
+      );
+    });
+
+    filtered.sort((a, b) => {
+      if (a.complete !== b.complete) return a.complete ? 1 : -1;
+      return a.s.nama.localeCompare(b.s.nama, 'id');
+    });
+
+    if (cntEl) cntEl.textContent = `Menampilkan ${filtered.length} dari ${_santriList.length} santri`;
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="ta-empty">Tidak ada data santri yang cocok.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(({ s, complete, missing }) => {
+      const iconHtml = complete
+        ? '<i class="fa-solid fa-circle-check ta-status-icon ok" title="Sudah Lengkap"></i>'
+        : '<i class="fa-solid fa-circle-xmark ta-status-icon no" title="Belum Lengkap"></i>';
+      const statusHtml = complete
+        ? '<span class="ta-ok-tag">Lengkap</span>'
+        : missing.map(m => `<span class="ta-missing-tag">Belum: ${escHtml(m)}</span>`).join('');
+      return `<div class="ta-item-card" style="border-left:4px solid ${complete ? '#16a34a' : '#dc2626'};">
+        <div class="ta-item-info">
+          <div class="ta-item-name" style="display:flex;align-items:center;gap:6px;">
+            ${iconHtml}
+            <span>${escHtml(s.nama)}</span>
+          </div>
+          <div class="ta-item-meta" style="margin-top:4px;">
+            <span class="ta-badge">Kelas ${escHtml(s.kelas || '-')}</span>
+            <span class="ta-badge">Asrama: ${escHtml(s.asrama)}</span><br>
+            Halaqoh: <b>${escHtml(s.halaqoh)}</b><br>
+            Musyrif: <b>${escHtml(s.musyrif)}</b><br>
+            ${statusHtml}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  };
 
   window.ta_filterSantriSelect = function(mode) {
     const qEl = document.getElementById(`ta_${mode}_searchSantri`);
@@ -55638,6 +55836,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
           timestamp: ts
         });
         santri.halaqoh = staf;
+        window.ta_renderProsesList();
         window.ta_onSantriChange('h');
         document.getElementById('ta_h_santri').value = '';
         window.ta_onSantriChange('h');
@@ -55677,6 +55876,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         });
         santri.musyrif = staf;
         santri.asrama = asrama;
+        window.ta_renderProsesList();
         if (asrama !== '-') {
           _asramaSet.add(asrama);
           populateAsramaDatalist();
@@ -55794,6 +55994,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
           populateAsramaDatalist();
         }
         window.ta_renderEditList();
+        window.ta_renderProsesList();
         showToast(`Perubahan data ${s.nama} berhasil disimpan.`, 'success');
       }
     });
@@ -55801,7 +56002,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 
   function openPwdModal(opts) {
     _pendingAction = opts;
-    document.getElementById('ta_pm_desc').innerHTML = opts.desc || '';
+    const descEl = document.getElementById('ta_pm_desc');
+    if (descEl) descEl.innerHTML = opts.desc || '';
     const inp = document.getElementById('ta_pm_input');
     inp.value = '';
     inp.type = 'password';
