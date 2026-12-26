@@ -22149,16 +22149,16 @@ body,
       <div class="mp-setting-card">
         <h3><span>1.</span> Tambah Guru Baru</h3>
         <div style="display:grid;gap:7px;">
-          <input type="text" id="mp_setNamaGuru" class="mp-setting-input" placeholder="Contoh: Ust. Ahmad Fauzi, S.Pd." />
+          <select id="mp_setNamaGuru" class="mp-setting-input" onchange="mp_onPilihGuruSetting(this.value)">
+            <option value="">-- Memuat daftar Pendidik dari identitas_staf... --</option>
+          </select>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
             <select id="mp_setJkGuru" class="mp-setting-input">
-              <option value="Laki-laki">Laki-laki (Ust.)</option>
-              <option value="Perempuan">Perempuan (Usth.)</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
             </select>
             <select id="mp_setJobGuru" class="mp-setting-input">
               <option value="Pendidik">Pendidik</option>
-              <option value="Pengasuh">Pengasuh</option>
-              <option value="Keduanya">Pendidik &amp; Pengasuh</option>
             </select>
           </div>
         </div>
@@ -38484,7 +38484,24 @@ async function initMapelView() {
       if (rS.ok) {
         const dS = await rS.json();
         if (dS && typeof dS === 'object') {
-          mpMasterGuru = Object.values(dS).map(v => v && v.namaUstadz ? String(v.namaUstadz).trim() : '').filter(Boolean);
+          const pendidikRows = [];
+          const seenGuru = new Set();
+          Object.entries(dS).forEach(([k, v]) => {
+            if (!v || !v.namaUstadz) return;
+            const nama = String(v.namaUstadz).trim();
+            if (!nama) return;
+            const j1 = String(v.statusJob1 || '').trim().toLowerCase();
+            if (j1 !== 'pendidik') return; // Selain Pendidik jangan ditampilkan
+            const norm = mpNormText(nama);
+            if (seenGuru.has(norm)) return;
+            seenGuru.add(norm);
+            const rawJk = String(v.kelamin || v.jenisKelamin || '').trim().toLowerCase();
+            const jk = rawJk.startsWith('p') ? 'Perempuan' : 'Laki-laki';
+            pendidikRows.push({ key: k, nama, kelamin: jk });
+          });
+          pendidikRows.sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+          window.__mpStafPendidikList = pendidikRows;
+          mpMasterGuru = pendidikRows.map(x => x.nama);
         }
       }
       if (rJ.ok) {
@@ -38920,8 +38937,32 @@ async function initMapelView() {
   // ============================================================
   // MENU SETTING (TAMBAH GURU, MAPEL, & PERUBAHAN JAM)
   // ============================================================
+  window.mp_renderSettingGuruDropdown = function() {
+    const sel = document.getElementById('mp_setNamaGuru');
+    if (!sel) return;
+    const prev = sel.value;
+    const rows = Array.isArray(window.__mpStafPendidikList) ? window.__mpStafPendidikList : [];
+    if (rows.length === 0) {
+      sel.innerHTML = '<option value="">-- Tidak ada data Pendidik di identitas_staf --</option>';
+      return;
+    }
+    sel.innerHTML = '<option value="">-- Pilih Nama Pendidik --</option>' +
+      rows.map(r => `<option value="${mpEsc(r.nama)}">${mpEsc(r.nama)}</option>`).join('');
+    if (prev && rows.some(r => r.nama === prev)) sel.value = prev;
+  };
+
+  window.mp_onPilihGuruSetting = function(nama) {
+    const rows = Array.isArray(window.__mpStafPendidikList) ? window.__mpStafPendidikList : [];
+    const found = rows.find(r => r.nama === nama);
+    const jkSel = document.getElementById('mp_setJkGuru');
+    if (found && jkSel) {
+      jkSel.value = found.kelamin === 'Perempuan' ? 'Perempuan' : 'Laki-laki';
+    }
+  };
+
   window.mp_openSettingView = async function() {
     await mpLoadMasterOptions(true);
+    window.mp_renderSettingGuruDropdown();
     mpSettingJamDraft = [...mpJamSlots];
     window.mp_renderSettingJamList();
   };
@@ -39054,24 +39095,29 @@ async function initMapelView() {
       if (mpPendingAction === 'addGuru') {
         const nama = (document.getElementById('mp_setNamaGuru')?.value || '').trim();
         const jk = document.getElementById('mp_setJkGuru')?.value || 'Laki-laki';
-        const job = document.getElementById('mp_setJobGuru')?.value || 'Pendidik';
-        const payload = {
-          namaUstadz: nama,
-          kelamin: jk,
-          statusJob1: (job === 'Pendidik' || job === 'Keduanya') ? 'Pendidik' : '',
-          statusJob2: (job === 'Pengasuh' || job === 'Keduanya') ? 'Pengasuh' : '',
-          statusKerja: 'Aktif',
-          timestamp: ts
-        };
-        const r = await fetch(`${MP_BIODATA_URL}/identitas_staf.json`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        const rows = Array.isArray(window.__mpStafPendidikList) ? window.__mpStafPendidikList : [];
+        const existing = rows.find(r => r.nama === nama);
+        if (!existing) {
+          throw new Error('Pilih nama Pendidik dari dropdown identitas_staf terlebih dahulu.');
+        }
+        const r = await fetch(`${MP_BIODATA_URL}/identitas_staf/${encodeURIComponent(existing.key)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            namaUstadz: existing.nama,
+            kelamin: jk,
+            statusJob1: 'Pendidik',
+            statusKerja: 'Aktif',
+            timestamp: ts
+          })
         });
-        if (!r.ok) throw new Error('Gagal menambahkan guru baru ke Firebase.');
-        if (!mpMasterGuru.includes(nama)) mpMasterGuru.push(nama);
+        if (!r.ok) throw new Error('Gagal memperbarui data guru ke Firebase.');
+        existing.kelamin = jk;
+        if (!mpMasterGuru.includes(existing.nama)) mpMasterGuru.push(existing.nama);
         mpBuildDatalists();
         document.getElementById('mp_setNamaGuru').value = '';
         window.mp_tutupModalSimpan();
-        mpToast(`Guru baru "${nama}" berhasil ditambahkan!`, 'ok');
+        mpToast(`Guru "${existing.nama}" berhasil disimpan sebagai Pendidik!`, 'ok');
         return;
       }
 
