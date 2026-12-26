@@ -9837,8 +9837,73 @@ body.full-page-view #view-monitoring-ujian .wrap {
   box-sizing: border-box;
 }
 .ay-uniform-btn:last-child { border-right: none; }
-.ay-uniform-btn.active { background: #f97316; color: #fff; }
+.ay-uniform-btn.active { background: #f97316 !important; color: #fff; }
 .ay-uniform-btn:active { background: #ea580c; }
+.ay-uniform-btn.ay-icon-btn {
+  flex: 0 0 44px;
+  padding: 13px 0;
+}
+.ay-top-menu-wrap {
+  position: relative;
+  flex: 0 0 44px;
+  display: flex;
+}
+.ay-top-menu-wrap > .ay-uniform-btn {
+  width: 100%;
+  flex: 1 1 auto;
+  border-right: none;
+  padding: 13px 0;
+}
+.ay-top-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 210px;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+  z-index: 120;
+  overflow: hidden;
+}
+.ay-top-dropdown.open {
+  display: block;
+}
+.ay-top-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ay-top-dropdown-item:last-child { border-bottom: none; }
+.ay-top-dropdown-item:hover,
+.ay-top-dropdown-item:active {
+  background: #f1f5f9;
+}
+.ay-top-dropdown-item .ay-dd-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+.ay-top-dropdown-item.ay-dd-logout {
+  color: #dc2626;
+}
 
 .ray-header {
   background: #0f766e;
@@ -15866,12 +15931,35 @@ body,
 <!-- ==================== VIEW: AMAL YAUMI ==================== -->
 <div id="view-amal-yaumi" class="spa-view">
 <div class="ay-topbar">
-  <div class="ay-uniform-topbar">
-    <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('png', event);">Menu</button>
-    <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('rekap-amal-yaumi', event);">Laporan</button>
-    <button type="button" class="ay-uniform-btn active" onclick="window.ay_setTopActive(this);">Input</button>
-    <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('belum-amal-yaumi', event);">Belum Mengisi</button>
-    <button type="button" id="ay_btnLogout" class="ay-uniform-btn" style="display:none;background:#475569;" onclick="window.ay_logout && window.ay_logout()">Keluar</button>
+  <div class="ay-uniform-topbar" data-ay-view="amal-yaumi">
+    <button type="button" class="ay-uniform-btn active" data-ay-tab="amal-yaumi" onclick="window.ay_goTab('amal-yaumi', event);">Input</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="rekap-amal-yaumi" onclick="window.ay_goTab('rekap-amal-yaumi', event);">Laporan</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="belum-amal-yaumi" onclick="window.ay_goTab('belum-amal-yaumi', event);">Belum Mengisi</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="rincian-amal-yaumi" onclick="window.ay_goTab('rincian-amal-yaumi', event);">Rincian</button>
+    <button type="button" class="ay-uniform-btn ay-icon-btn" title="Refresh" aria-label="Refresh" onclick="window.ay_softRefresh && window.ay_softRefresh();">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+    </button>
+    <div class="ay-top-menu-wrap">
+      <button type="button" class="ay-uniform-btn ay-icon-btn" title="Menu lainnya" aria-label="Menu lainnya" onclick="window.ay_toggleTopMenu(this, event);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="ay-top-dropdown">
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); switchMainView('png', event);">
+          <span>Menu ke PNG</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.bay_kirimWA && window.bay_kirimWA();">
+          <span>Kirim Laporan</span>
+          <span class="ay-dd-sub">Belum Mengisi</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.ray_sendReportWA && window.ray_sendReportWA();">
+          <span>Kirim Laporan</span>
+          <span class="ay-dd-sub">Persentase</span>
+        </button>
+        <button type="button" id="ay_btnLogout" class="ay-top-dropdown-item ay-dd-logout ay-menu-logout" style="display:none;" onclick="window.ay_closeTopMenus(); window.ay_logout && window.ay_logout();">
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="overlay" id="overlay"></div>
@@ -15987,7 +16075,7 @@ body,
                         </div>
                     </div>
 
-                    <div class="amalan-row">
+                    <div class="amalan-row" id="rowDzuhurSendirian">
                         <div class="amalan-title">&nbsp;&nbsp;&nbsp;Shalat Dzuhur Sendirian</div>
                         <div class="radio-options">
                             <label class="radio-label text-iya"><input type="radio" name="shalat_dzuhur_sendirian" value="1" required> IYA</label>
@@ -15995,11 +16083,19 @@ body,
                         </div>
                     </div>
 
-                    <div class="amalan-row">
+                    <div class="amalan-row" id="rowDzuhurBerjamaah">
                         <div class="amalan-title">&nbsp;&nbsp;&nbsp;Shalat Dzuhur Berjama'ah</div>
                         <div class="radio-options">
                             <label class="radio-label text-iya"><input type="radio" name="shalat_dzuhur_berjamaah" value="1" required> IYA</label>
                             <label class="radio-label text-tidak"><input type="radio" name="shalat_dzuhur_berjamaah" value="0"> TIDAK</label>
+                        </div>
+                    </div>
+
+                    <div class="amalan-row" id="rowJumatBerjamaah" style="display: none;">
+                        <div class="amalan-title">&nbsp;&nbsp;&nbsp;Shalat Jum'at Berjama'ah</div>
+                        <div class="radio-options">
+                            <label class="radio-label text-iya"><input type="radio" name="shalat_jumat_berjamaah" value="1"> IYA</label>
+                            <label class="radio-label text-tidak"><input type="radio" name="shalat_jumat_berjamaah" value="0"> TIDAK</label>
                         </div>
                     </div>
 
@@ -18376,12 +18472,36 @@ body,
 <!-- ==================== VIEW: REKAP AMAL YAUMI ==================== -->
 <div id="view-rekap-amal-yaumi" class="spa-view">
   <div class="ray-header">
-    <div class="ay-uniform-topbar">
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); window.ray_sendReportWA();">Report</button>
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); window.ray_reload();">Refresh</button>
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('amal-yaumi', event);">Input</button>
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('belum-amal-yaumi', event);">Belum Mengisi</button>
+    <div class="ay-uniform-topbar" data-ay-view="rekap-amal-yaumi">
+    <button type="button" class="ay-uniform-btn" data-ay-tab="amal-yaumi" onclick="window.ay_goTab('amal-yaumi', event);">Input</button>
+    <button type="button" class="ay-uniform-btn active" data-ay-tab="rekap-amal-yaumi" onclick="window.ay_goTab('rekap-amal-yaumi', event);">Laporan</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="belum-amal-yaumi" onclick="window.ay_goTab('belum-amal-yaumi', event);">Belum Mengisi</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="rincian-amal-yaumi" onclick="window.ay_goTab('rincian-amal-yaumi', event);">Rincian</button>
+    <button type="button" class="ay-uniform-btn ay-icon-btn" title="Refresh" aria-label="Refresh" onclick="window.ray_reload && window.ray_reload();">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+    </button>
+    <div class="ay-top-menu-wrap">
+      <button type="button" class="ay-uniform-btn ay-icon-btn" title="Menu lainnya" aria-label="Menu lainnya" onclick="window.ay_toggleTopMenu(this, event);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="ay-top-dropdown">
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); switchMainView('png', event);">
+          <span>Menu ke PNG</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.bay_kirimWA && window.bay_kirimWA();">
+          <span>Kirim Laporan</span>
+          <span class="ay-dd-sub">Belum Mengisi</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.ray_sendReportWA && window.ray_sendReportWA();">
+          <span>Kirim Laporan</span>
+          <span class="ay-dd-sub">Persentase</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item ay-dd-logout ay-menu-logout" style="display:none;" onclick="window.ay_closeTopMenus(); window.ay_logout && window.ay_logout();">
+          <span>Keluar</span>
+        </button>
+      </div>
     </div>
+  </div>
   </div>
 
   <div class="ray-wrap">
@@ -18450,13 +18570,56 @@ body,
       <div id="ray_topList" style="margin-top:6px;"></div>
     </div>
 
-    <!-- Rincian Per Santri -->
+  </div>
+</div>
+
+<!-- ==================== VIEW: RINCIAN AMAL YAUMI ==================== -->
+<div id="view-rincian-amal-yaumi" class="spa-view">
+  <div class="ray-header">
+    <div class="ay-uniform-topbar" data-ay-view="rincian-amal-yaumi">
+      <button type="button" class="ay-uniform-btn" data-ay-tab="amal-yaumi" onclick="window.ay_goTab('amal-yaumi', event);">Input</button>
+      <button type="button" class="ay-uniform-btn" data-ay-tab="rekap-amal-yaumi" onclick="window.ay_goTab('rekap-amal-yaumi', event);">Laporan</button>
+      <button type="button" class="ay-uniform-btn" data-ay-tab="belum-amal-yaumi" onclick="window.ay_goTab('belum-amal-yaumi', event);">Belum Mengisi</button>
+      <button type="button" class="ay-uniform-btn active" data-ay-tab="rincian-amal-yaumi" onclick="window.ay_goTab('rincian-amal-yaumi', event);">Rincian</button>
+      <button type="button" class="ay-uniform-btn ay-icon-btn" title="Refresh" aria-label="Refresh" onclick="window.ray_reload && window.ray_reload();">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+      <div class="ay-top-menu-wrap">
+        <button type="button" class="ay-uniform-btn ay-icon-btn" title="Menu lainnya" aria-label="Menu lainnya" onclick="window.ay_toggleTopMenu(this, event);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="ay-top-dropdown">
+          <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); switchMainView('png', event);">
+            <span>Menu ke PNG</span>
+          </button>
+          <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.bay_kirimWA && window.bay_kirimWA();">
+            <span>Kirim Laporan</span>
+            <span class="ay-dd-sub">Belum Mengisi</span>
+          </button>
+          <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.ray_sendReportWA && window.ray_sendReportWA();">
+            <span>Kirim Laporan</span>
+            <span class="ay-dd-sub">Persentase</span>
+          </button>
+          <button type="button" class="ay-top-dropdown-item ay-dd-logout ay-menu-logout" style="display:none;" onclick="window.ay_closeTopMenus(); window.ay_logout && window.ay_logout();">
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ray-body" style="padding:12px;">
+    <div id="ray_rincianLoading" class="ray-card" style="text-align:center;color:#0f766e;font-weight:700;font-size:13px;padding:18px 12px;">Memuat data rincian santri...</div>
     <div id="ray_indCard" class="ray-card" style="display:none;">
       <div class="ray-card-title">Rincian Per Santri</div>
       <div class="ray-card-sub">Pilih nama santri untuk melihat kedisiplinan individu</div>
       <select id="ray_santriSelect" class="ray-select" onchange="window.ray_renderIndividu()">
         <option value="">-- Pilih Nama Santri --</option>
       </select>
+      <div id="ray_rincianSubTabs" style="display:flex;gap:8px;margin-top:10px;margin-bottom:10px;">
+        <button type="button" id="ray_subBtnPct" onclick="window.ray_setRincianTab('pct')" style="flex:1;padding:9px 8px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;">Persentase Mengisi</button>
+        <button type="button" id="ray_subBtnTgl" onclick="window.ray_setRincianTab('tgl')" style="flex:1;padding:9px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer;">Rincian Tanggal Mengisi</button>
+      </div>
       <div id="ray_indResult"></div>
     </div>
   </div>
@@ -18741,12 +18904,36 @@ body,
 <!-- ==================== VIEW: BELUM MENGISI AMAL YAUMI ==================== -->
 <div id="view-belum-amal-yaumi" class="spa-view">
   <div class="bay-topbar">
-    <div class="ay-uniform-topbar">
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); window.bay_kirimWA();">Kirim WA</button>
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('rekap-amal-yaumi', event);">Laporan</button>
-      <button type="button" class="ay-uniform-btn" onclick="window.ay_setTopActive(this); switchMainView('amal-yaumi', event);">Input</button>
-      <button type="button" class="ay-uniform-btn active" onclick="window.ay_setTopActive(this);">Belum Mengisi</button>
+    <div class="ay-uniform-topbar" data-ay-view="belum-amal-yaumi">
+    <button type="button" class="ay-uniform-btn" data-ay-tab="amal-yaumi" onclick="window.ay_goTab('amal-yaumi', event);">Input</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="rekap-amal-yaumi" onclick="window.ay_goTab('rekap-amal-yaumi', event);">Laporan</button>
+    <button type="button" class="ay-uniform-btn active" data-ay-tab="belum-amal-yaumi" onclick="window.ay_goTab('belum-amal-yaumi', event);">Belum Mengisi</button>
+    <button type="button" class="ay-uniform-btn" data-ay-tab="rincian-amal-yaumi" onclick="window.ay_goTab('rincian-amal-yaumi', event);">Rincian</button>
+    <button type="button" class="ay-uniform-btn ay-icon-btn" title="Refresh" aria-label="Refresh" onclick="window.initBelumAmalYaumi && window.initBelumAmalYaumi();">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+    </button>
+    <div class="ay-top-menu-wrap">
+      <button type="button" class="ay-uniform-btn ay-icon-btn" title="Menu lainnya" aria-label="Menu lainnya" onclick="window.ay_toggleTopMenu(this, event);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="ay-top-dropdown">
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); switchMainView('png', event);">
+          <span>Menu ke PNG</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.bay_kirimWA && window.bay_kirimWA();">
+          <span>Kirim Laporan</span>
+          <span class="ay-dd-sub">Belum Mengisi</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item" onclick="window.ay_closeTopMenus(); window.ray_sendReportWA && window.ray_sendReportWA();">
+          <span>Kirim Laporan</span>
+          <span class="ay-dd-sub">Persentase</span>
+        </button>
+        <button type="button" class="ay-top-dropdown-item ay-dd-logout ay-menu-logout" style="display:none;" onclick="window.ay_closeTopMenus(); window.ay_logout && window.ay_logout();">
+          <span>Keluar</span>
+        </button>
+      </div>
     </div>
+  </div>
   </div>
   <div class="bay-wrap">
     <div class="bay-sum">
@@ -23625,8 +23812,55 @@ body,
         });
     }
 
+    window.__izyNormStafName = window.__izyNormStafName || function(s) {
+        return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    };
+    window.__izyInactiveStafSet = window.__izyInactiveStafSet || new Set();
+    window.__izyIsStafInactive = window.__izyIsStafInactive || function(name) {
+        if (!name) return false;
+        return window.__izyInactiveStafSet.has(window.__izyNormStafName(name));
+    };
+    window.__izyUpdateInactiveStafFromIdentitas = window.__izyUpdateInactiveStafFromIdentitas || function(identitasObj) {
+        const next = new Set();
+        if (identitasObj && typeof identitasObj === 'object') {
+            Object.values(identitasObj).forEach(st => {
+                if (!st || typeof st !== 'object') return;
+                const stKerja = String(st.statusKerja || '').trim().toLowerCase();
+                if (stKerja === 'tidak aktif') {
+                    const nm = String(st.namaUstadz || st.nama || '').trim();
+                    if (nm) next.add(window.__izyNormStafName(nm));
+                }
+            });
+        }
+        window.__izyInactiveStafSet = next;
+        window.__izyInactiveStafLoaded = true;
+        return next;
+    };
+    window.__izyEnsureInactiveStafLoaded = window.__izyEnsureInactiveStafLoaded || async function() {
+        if (window.__izyInactiveStafLoaded) return window.__izyInactiveStafSet;
+        if (window.__izyInactiveStafPromise) return window.__izyInactiveStafPromise;
+        window.__izyInactiveStafPromise = (async () => {
+            try {
+                const resp = await fetch("https://__izy_proxy__/biodata/identitas_staf.json", { cache: "no-store" });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    window.__izyUpdateInactiveStafFromIdentitas(data);
+                }
+            } catch (e) {
+                console.warn("Gagal memuat status kerja staf:", e);
+            } finally {
+                window.__izyInactiveStafPromise = null;
+            }
+            return window.__izyInactiveStafSet;
+        })();
+        return window.__izyInactiveStafPromise;
+    };
+
     function checkUstadzBirthday() {
         window.dbBiodata.ref("identitas_staf").on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                window.__izyUpdateInactiveStafFromIdentitas(snapshot.val());
+            }
             const containerBox = document.getElementById("ultahUstadzBox"); const tableBody = document.getElementById("ultahUstadzTableBody");
             tableBody.innerHTML = "";
             if (snapshot.exists()) {
@@ -23825,7 +24059,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -24002,6 +24236,8 @@ body,
         } else if (viewName === 'bank-soal') {
             initBankSoalView();
         } else if (viewName === 'amal-yaumi') {
+            if (window.ay_syncTopActive) window.ay_syncTopActive('amal-yaumi');
+            if (window.ay_closeTopMenus) window.ay_closeTopMenus();
             initAmalYaumiView();
         } else if (viewName === 'adab') {
             initAdabView();
@@ -24042,9 +24278,17 @@ body,
         } else if (viewName === 'hutang-daftar') {
             if (window.initHutangDaftar) window.initHutangDaftar();
         } else if (viewName === 'rekap-amal-yaumi') {
+            if (window.ay_syncTopActive) window.ay_syncTopActive('rekap-amal-yaumi');
+            if (window.ay_closeTopMenus) window.ay_closeTopMenus();
             if (window.initRekapAmalYaumi) window.initRekapAmalYaumi();
         } else if (viewName === 'belum-amal-yaumi') {
+            if (window.ay_syncTopActive) window.ay_syncTopActive('belum-amal-yaumi');
+            if (window.ay_closeTopMenus) window.ay_closeTopMenus();
             if (window.initBelumAmalYaumi) window.initBelumAmalYaumi();
+        } else if (viewName === 'rincian-amal-yaumi') {
+            if (window.ay_syncTopActive) window.ay_syncTopActive('rincian-amal-yaumi');
+            if (window.ay_closeTopMenus) window.ay_closeTopMenus();
+            if (window.initRincianAmalYaumi) window.initRincianAmalYaumi();
         } else if (viewName === 'control-home') {
             if (window.initControlHome) window.initControlHome();
         } else if (viewName === 'password-santri') {
@@ -37209,7 +37453,6 @@ async function initTasmiView() {
 
   onValue(ref(dbTasmi, '/'), (snapshot) => {
     allData = [];
-    const bulanNama = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
     const rootVal = snapshot.val() || {};
     const collectRecords = (obj) => {
       if (!obj || typeof obj !== 'object') return;
@@ -37227,19 +37470,6 @@ async function initTasmiView() {
       const wa = a.waktuInput || (a.tanggal ? new Date(a.tanggal).getTime() : 0);
       const wb = b.waktuInput || (b.tanggal ? new Date(b.tanggal).getTime() : 0);
       return wb - wa;
-    });
-    const existingBulan = new Set(Array.from(filterBulan.options).map(o => o.value).filter(Boolean));
-    allData.forEach(d => {
-      if (d.tanggal) {
-        const dt = new Date(d.tanggal);
-        if (!isNaN(dt.getTime())) {
-          const bStr = bulanNama[dt.getMonth()] + " " + dt.getFullYear();
-          if (!existingBulan.has(bStr)) {
-            existingBulan.add(bStr);
-            filterBulan.appendChild(new Option(bStr, bStr));
-          }
-        }
-      }
     });
     currentPage = 1;
     renderTable();
@@ -37800,6 +38030,7 @@ function initRekapJurnalView() {
     async function muatPasswordStaf(force = false) {
       if (isPasswordLoaded && !force) return;
       try {
+        if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
         const res = await fetch(`${BIODATA_DB_URL}/password_staf.json`, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
@@ -37812,7 +38043,9 @@ function initRekapJurnalView() {
             if (val.namaAsli) {
               const namaTrim = val.namaAsli.trim();
               stafPasswords[namaTrim] = String(val.password).trim();
-              daftarNamaStaf.push(namaTrim);
+              if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(namaTrim)) {
+                daftarNamaStaf.push(namaTrim);
+              }
             }
             stafPasswords[key] = String(val.password).trim();
           }
@@ -38532,7 +38765,7 @@ function initInputJurnalView() {
         const prevGuru = guruSelect.value;
         const prevMapel = mapelSelect.value;
 
-        let uniqueGuru = [...new Set(daftarGuruMentah)].filter(Boolean).sort((a, b) => a.localeCompare(b));
+        let uniqueGuru = [...new Set(daftarGuruMentah)].filter(n => n && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(n))).sort((a, b) => a.localeCompare(b));
         guruSelect.innerHTML = '<option value="">-- Pilih --</option>';
         uniqueGuru.forEach(nama => guruSelect.appendChild(new Option(nama, nama)));
         if (prevGuru && uniqueGuru.includes(prevGuru)) guruSelect.value = prevGuru;
@@ -38546,6 +38779,7 @@ function initInputJurnalView() {
 
     async function muatMasterDataKbm() {
         let punyaCacheSegar = false;
+        if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
         try {
             const cached = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || 'null');
             if (cached && (cached.jam_mapel || cached.password_staf)) {
@@ -39272,8 +39506,9 @@ async function initInputNilaiView() {
 
         const mainGuruSelect = document.getElementById('headerGuru');
         const prevGuru = mainGuruSelect.value;
+        const aktifGuruList = window.globalAuthGuru.filter(g => !window.__izyIsStafInactive || !window.__izyIsStafInactive(g.namaAsli));
         mainGuruSelect.innerHTML = '<option value="" disabled selected>Guru</option>' +
-            window.globalAuthGuru.map(g => `<option value="${g.id}">${g.namaAsli}</option>`).join('');
+            aktifGuruList.map(g => `<option value="${g.id}">${g.namaAsli}</option>`).join('');
         if (prevGuru) mainGuruSelect.value = prevGuru;
 
         window.loadMapelHeader();
@@ -39368,6 +39603,7 @@ async function initInputNilaiView() {
     // PENGAMBILAN DATA BIODATA SANTRI, MAPEL, DAN PASSWORD STAF (PARALEL + CACHE)
     // =========================================================================
     async function initDataMaster() {
+        if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
         let hasValidCache = false;
         try {
             const cachedStr = localStorage.getItem(BIO_CACHE_KEY);
@@ -40137,7 +40373,8 @@ async function initBankSoalView() {
       updateFilterDropdowns(); 
     });
 
-    onValue(stafRef, (snapshot) => {
+    onValue(stafRef, async (snapshot) => {
+      if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
       const opsi = '<option value="" selected>-- Pilih --</option>';
       selectGuru.innerHTML = opsi;
       filterGuru.innerHTML = opsi;
@@ -40157,7 +40394,9 @@ async function initBankSoalView() {
           if (staf) {
             const nama = (staf.namaAsli || key).trim();
             stafAuthMap[nama] = String(staf.password || '').trim();
-            daftarGuru.push(nama);
+            if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nama)) {
+              daftarGuru.push(nama);
+            }
           }
         });
         
@@ -41066,10 +41305,11 @@ function initAmalYaumiView() {
                     radioHalanganIya.required = false; 
                 }
 
+                updateTampilanShalatJumat();
+
                 loginSection.style.display = "none";
                 mainAppSection.style.display = "block";
-                const btnAyLogout = document.getElementById('ay_btnLogout');
-                if (btnAyLogout) btnAyLogout.style.display = "inline-flex";
+                document.querySelectorAll('.ay-menu-logout').forEach(el => { el.style.display = "flex"; });
                 cekWaktuKunci();
             } else {
                 showToast("Password tidak sesuai! Silakan periksa kembali.");
@@ -41081,14 +41321,49 @@ function initAmalYaumiView() {
             document.getElementById('successModal').style.display = 'none';
             currentSantriName = "";
             isPerempuan = false; 
-            document.getElementById('amalanForm').reset(); 
+            document.getElementById('amalanForm').reset();
+            updateTampilanShalatJumat(); 
             document.getElementById('loginForm').reset();
             mainAppSection.style.display = "none";
             loginSection.style.display = "block";
-            const btnAyLogout = document.getElementById('ay_btnLogout');
-            if (btnAyLogout) btnAyLogout.style.display = "none";
+            document.querySelectorAll('.ay-menu-logout').forEach(el => { el.style.display = "none"; });
         }
         window.ay_logout = backToLogin;
+
+        const TANGGAL_JUMAT_LIBURAN = ['2026-12-25', '2027-01-01'];
+        function isHariJumatLiburan() {
+            const now = new Date();
+            const tglStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            return TANGGAL_JUMAT_LIBURAN.includes(tglStr);
+        }
+
+        function updateTampilanShalatJumat() {
+            const rowDzS = document.getElementById('rowDzuhurSendirian');
+            const rowDzB = document.getElementById('rowDzuhurBerjamaah');
+            const rowJum = document.getElementById('rowJumatBerjamaah');
+            const rDzS = document.querySelector('input[name="shalat_dzuhur_sendirian"][value="1"]');
+            const rDzB = document.querySelector('input[name="shalat_dzuhur_berjamaah"][value="1"]');
+            const rJum = document.querySelector('input[name="shalat_jumat_berjamaah"][value="1"]');
+            const tampilJumat = (!isPerempuan) && isHariJumatLiburan();
+
+            if (tampilJumat) {
+                if (rowDzS) rowDzS.style.display = 'none';
+                if (rowDzB) rowDzB.style.display = 'none';
+                if (rDzS) rDzS.required = false;
+                if (rDzB) rDzB.required = false;
+                document.querySelectorAll('input[name="shalat_dzuhur_sendirian"], input[name="shalat_dzuhur_berjamaah"]').forEach(el => { el.checked = false; });
+                if (rowJum) rowJum.style.display = 'flex';
+                if (rJum) rJum.required = true;
+            } else {
+                if (rowDzS) rowDzS.style.display = 'flex';
+                if (rowDzB) rowDzB.style.display = 'flex';
+                if (rDzS) rDzS.required = true;
+                if (rDzB) rDzB.required = true;
+                if (rowJum) rowJum.style.display = 'none';
+                if (rJum) rJum.required = false;
+                document.querySelectorAll('input[name="shalat_jumat_berjamaah"]').forEach(el => { el.checked = false; });
+            }
+        }
 
         const sholatMapping = {
             "shalat_shubuh_sendirian": "shalat_shubuh_berjamaah",
@@ -41154,7 +41429,7 @@ function initAmalYaumiView() {
             const radioGroups = [
                 "halangan", "qiyamullail", "dua_rokaat_qobliyah_shubuh", "shalat_shubuh_sendirian", 
                 "shalat_shubuh_berjamaah", "dzikir_pagi", "shalat_dhuha", "dua_rokaat_qobliyah_dzuhur", 
-                "shalat_dzuhur_sendirian", "shalat_dzuhur_berjamaah", "dua_rokaat_badiyah_dzuhur", 
+                "shalat_dzuhur_sendirian", "shalat_dzuhur_berjamaah", "shalat_jumat_berjamaah", "dua_rokaat_badiyah_dzuhur", 
                 "shalat_ashar_sendirian", "shalat_ashar_berjamaah", "dzikir_sore", "olah_raga_sore", 
                 "shalat_maghrib_sendirian", "shalat_maghrib_berjamaah", "dua_rokaat_badiyah_maghrib", 
                 "shalat_isya_sendirian", "shalat_isya_berjamaah", "dua_rokaat_badiyah_isya", 
@@ -41169,6 +41444,12 @@ function initAmalYaumiView() {
 
             if (!isPerempuan) {
                 delete dataAmalan["halangan"];
+            }
+            if (!isPerempuan && isHariJumatLiburan()) {
+                delete dataAmalan["shalat_dzuhur_sendirian"];
+                delete dataAmalan["shalat_dzuhur_berjamaah"];
+            } else {
+                delete dataAmalan["shalat_jumat_berjamaah"];
             }
 
             const _nowSave = new Date();
@@ -41267,6 +41548,9 @@ async function initAdabView() {
 
     get(ref(dbBiodata, "/")).then((biodataSnapshot) => {
         const dataBiodata = biodataSnapshot.val() || {};
+        if (dataBiodata.identitas_staf && window.__izyUpdateInactiveStafFromIdentitas) {
+            window.__izyUpdateInactiveStafFromIdentitas(dataBiodata.identitas_staf);
+        }
         let daftarNamaMentah = [];
         let daftarUstadzMentah = [];
 
@@ -41284,7 +41568,11 @@ async function initAdabView() {
                     };
                 }
                 if (obj.hasOwnProperty('namaUstadz') && obj.namaUstadz) {
-                    daftarUstadzMentah.push(obj.namaUstadz.trim());
+                    const stKerja = String(obj.statusKerja || '').trim().toLowerCase();
+                    const nmUst = obj.namaUstadz.trim();
+                    if (stKerja !== 'tidak aktif' && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nmUst))) {
+                        daftarUstadzMentah.push(nmUst);
+                    }
                 }
                 for (let key in obj) {
                     if (typeof obj[key] === 'object' && obj[key] !== null) {
@@ -42895,6 +43183,7 @@ function initKhotibView() {
       if (khMasterLoadingPromise && !force) return khMasterLoadingPromise;
       khMasterLoadingPromise = (async () => {
         try {
+          if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
           const [staffResp, santriResp] = await Promise.all([
             fetch(`${STAFF_URL}?t=${Date.now()}`),
             fetch(`${SANTRI_URL}?t=${Date.now()}`)
@@ -42907,7 +43196,7 @@ function initKhotibView() {
             for (const key in staffData) {
               const s = staffData[key];
               const nm = (s && s.namaAsli ? String(s.namaAsli) : String(key)).trim();
-              if (nm) guruSet.add(nm);
+              if (nm && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nm))) guruSet.add(nm);
             }
           }
           khGuruList = Array.from(guruSet).sort((a, b) => a.localeCompare(b, 'id'));
@@ -44791,6 +45080,9 @@ async function initAkunGuruView() {
             const snapIdentitas = await get(ref(dbBiodata, "identitas_staf"));
             let identitasMap = {};
             if (snapIdentitas.exists()) {
+                if (window.__izyUpdateInactiveStafFromIdentitas) {
+                    window.__izyUpdateInactiveStafFromIdentitas(snapIdentitas.val());
+                }
                 snapIdentitas.forEach(child => {
                     const val = child.val();
                     if (val.namaUstadz && val.tglLahir) {
@@ -44819,7 +45111,9 @@ async function initAkunGuruView() {
             const userSelect = document.getElementById("ag_username");
             userSelect.innerHTML = '<option value="" disabled selected>-- Pilih Nama Anda --</option>';
             
-            const sortedStaff = Object.keys(STAFF_DATA).sort((a,b) => STAFF_DATA[a].n.localeCompare(STAFF_DATA[b].n));
+            const sortedStaff = Object.keys(STAFF_DATA)
+                .filter(k => !window.__izyIsStafInactive || !window.__izyIsStafInactive(STAFF_DATA[k].n))
+                .sort((a,b) => STAFF_DATA[a].n.localeCompare(STAFF_DATA[b].n));
             sortedStaff.forEach(k => {
                 userSelect.add(new Option(STAFF_DATA[k].n, k));
             });
@@ -46678,6 +46972,9 @@ async function kstf_loadBiodata() {
       }
       const nonAktifStafNormSet = new Set();
       if (root.identitas_staf) {
+        if (window.__izyUpdateInactiveStafFromIdentitas) {
+          window.__izyUpdateInactiveStafFromIdentitas(root.identitas_staf);
+        }
         Object.values(root.identitas_staf).forEach(st => {
           if (!st || !st.namaUstadz) return;
           const nm = String(st.namaUstadz).trim();
@@ -46689,6 +46986,10 @@ async function kstf_loadBiodata() {
           }
         });
       }
+      // Hapus juga nama staf tidak aktif jika sempat masuk dari field halaqoh santri
+      [...ustadzSet].forEach(nm => {
+        if (nonAktifStafNormSet.has(kstf_norm(nm))) ustadzSet.delete(nm);
+      });
       if (root.password_staf) {
         Object.entries(root.password_staf).forEach(([k, st]) => {
           if (!st || typeof st !== "object" || st.password == null) return;
@@ -47485,6 +47786,7 @@ async function ensureMasterData() {
   if (masterLoading) return masterLoading;
   masterLoading = (async () => {
     try {
+      if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
       const [sSnap, pSnap] = await Promise.all([
         get(ref(dbBio, 'identitas_santri')),
         get(ref(dbBio, 'password_staf'))
@@ -47524,7 +47826,9 @@ async function ensureMasterData() {
         if (!d) return;
         const nm = String(d.namaAsli || d.nama || k).trim();
         if (!nm) return;
-        tmpNames.add(nm);
+        if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nm)) {
+          tmpNames.add(nm);
+        }
         if (d.password !== undefined && d.password !== null && String(d.password).trim() !== '') {
           tmpPass[nm] = String(d.password).trim();
         }
@@ -48260,10 +48564,13 @@ window.initAbsensiKbmView = function() {
       }
     }
 
+    if (data.identitas_staf && window.__izyUpdateInactiveStafFromIdentitas) {
+      window.__izyUpdateInactiveStafFromIdentitas(data.identitas_staf);
+    }
     if (data.password_staf) {
       for (let key in data.password_staf) {
         const s = data.password_staf[key];
-        if (s && s.namaAsli) {
+        if (s && s.namaAsli && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(s.namaAsli))) {
           daftarGuruAuth.push({ id: key, namaAsli: s.namaAsli, password: s.password });
         }
       }
@@ -50091,6 +50398,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const bdb = bioDb();
     if (!bdb) return;
     try {
+      if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
       const [idSnap, psSnap, stSnap] = await Promise.all([
         bdb.ref('identitas_santri').once('value'),
         bdb.ref('password_santri').once('value'),
@@ -50125,7 +50433,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (stSnap.exists()) {
         Object.entries(stSnap.val()).forEach(([k, v]) => {
           const n = (v && v.namaAsli) ? String(v.namaAsli).trim() : String(k).trim();
-          if (n && !stafMap.has(n.toLowerCase())) stafMap.set(n.toLowerCase(), n);
+          if (n && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(n)) && !stafMap.has(n.toLowerCase())) stafMap.set(n.toLowerCase(), n);
         });
       }
       _santriList = Array.from(santriMap.values()).sort((a, b) => a.localeCompare(b, 'id'));
@@ -50733,11 +51041,55 @@ window.akbmIn_tutupInfoAbsensi = function() {
     { key: "murojaah_hafalan", label: "Murojaah Hafalan", cat: "adab" }
   ];
 
+  window.ay_closeTopMenus = function() {
+    document.querySelectorAll('.ay-top-dropdown.open').forEach(el => el.classList.remove('open'));
+  };
+  window.ay_toggleTopMenu = function(btn, evt) {
+    if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+    const wrap = btn && btn.closest('.ay-top-menu-wrap');
+    const dd = wrap && wrap.querySelector('.ay-top-dropdown');
+    if (!dd) return;
+    const willOpen = !dd.classList.contains('open');
+    window.ay_closeTopMenus();
+    if (willOpen) dd.classList.add('open');
+  };
+  window.ay_syncTopActive = function(viewName) {
+    const valid = ['amal-yaumi', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi'];
+    if (!valid.includes(viewName)) return;
+    document.querySelectorAll('.ay-uniform-topbar').forEach(bar => {
+      bar.querySelectorAll('.ay-uniform-btn').forEach(el => {
+        const tab = el.getAttribute('data-ay-tab');
+        if (tab === viewName) el.classList.add('active');
+        else el.classList.remove('active');
+      });
+    });
+  };
   window.ay_setTopActive = function(btn) {
-    if (!btn || !btn.parentElement) return;
+    if (!btn) return;
+    const tab = btn.getAttribute && btn.getAttribute('data-ay-tab');
+    if (tab) {
+      window.ay_syncTopActive(tab);
+      return;
+    }
+    if (!btn.parentElement) return;
     btn.parentElement.querySelectorAll('.ay-uniform-btn').forEach(el => el.classList.remove('active'));
     btn.classList.add('active');
   };
+  window.ay_goTab = function(viewName, evt) {
+    window.ay_closeTopMenus();
+    window.ay_syncTopActive(viewName);
+    if (window.currentMainView !== viewName) {
+      switchMainView(viewName, evt);
+    }
+  };
+  if (!window._ayTopMenuOutsideBound) {
+    window._ayTopMenuOutsideBound = true;
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest || !e.target.closest('.ay-top-menu-wrap')) {
+        window.ay_closeTopMenus();
+      }
+    });
+  }
   let _loaded = false;
   let _santriList = [];
   let _sudahList = [];
@@ -50829,6 +51181,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
       _loaded = true;
       if (loadEl) loadEl.style.display = 'none';
+      const rLoadEl = document.getElementById('ray_rincianLoading');
+      if (rLoadEl) rLoadEl.style.display = 'none';
       ['ray_kpiWrap','ray_donutCard','ray_barsCard','ray_topCard','ray_indCard'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = id === 'ray_kpiWrap' ? 'grid' : 'block';
@@ -51058,27 +51412,128 @@ window.akbmIn_tutupInfoAbsensi = function() {
     window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   };
 
+  let _rayRincianTab = 'pct';
+
+  function rayFormatTglIndo(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || '-');
+  }
+
+  function rayFormatWaktuHms(raw) {
+    if (raw === undefined || raw === null || raw === '') return '-';
+    if (typeof raw === 'number' && !isNaN(raw)) {
+      const dt = new Date(raw);
+      if (!isNaN(dt.getTime())) {
+        return dt.toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour12: false });
+      }
+    }
+    const s = String(raw).trim();
+    const hms = s.match(/(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?/);
+    if (hms) {
+      return `${String(hms[1]).padStart(2, '0')}:${hms[2]}:${hms[3] ? hms[3] : '00'}`;
+    }
+    const dt = new Date(s);
+    if (!isNaN(dt.getTime())) {
+      return dt.toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour12: false });
+    }
+    return s || '-';
+  }
+
+  window.ray_setRincianTab = function(tab) {
+    _rayRincianTab = (tab === 'tgl') ? 'tgl' : 'pct';
+    const bPct = document.getElementById('ray_subBtnPct');
+    const bTgl = document.getElementById('ray_subBtnTgl');
+    if (bPct) {
+      if (_rayRincianTab === 'pct') {
+        bPct.style.background = '#0f766e';
+        bPct.style.color = '#ffffff';
+        bPct.style.border = 'none';
+      } else {
+        bPct.style.background = '#f8fafc';
+        bPct.style.color = '#334155';
+        bPct.style.border = '1px solid #cbd5e1';
+      }
+    }
+    if (bTgl) {
+      if (_rayRincianTab === 'tgl') {
+        bTgl.style.background = '#0f766e';
+        bTgl.style.color = '#ffffff';
+        bTgl.style.border = 'none';
+      } else {
+        bTgl.style.background = '#f8fafc';
+        bTgl.style.color = '#334155';
+        bTgl.style.border = '1px solid #cbd5e1';
+      }
+    }
+    window.ray_renderIndividu();
+  };
+
   window.ray_renderIndividu = function() {
     const nama = ((document.getElementById('ray_santriSelect') || {}).value || '').trim();
     const out = document.getElementById('ray_indResult');
     if (!out) return;
-    if (!nama) { out.innerHTML = ''; return; }
+    if (!nama) {
+      out.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12.5px;padding:12px 0;">Silakan pilih nama santri terlebih dahulu.</div>';
+      return;
+    }
 
     const range = getPeriodRange();
     const rec = _amalanNormMap.get(normKey(nama));
     let totalHariMengisi = 0;
     const counts = {};
+    const tglRows = [];
+
     if (rec && typeof rec === 'object') {
-      Object.keys(rec).forEach(tgl => {
+      Object.keys(rec).sort().forEach(tgl => {
         if (!inRange(tgl, range)) return;
-        totalHariMengisi++;
         const dayObj = rec[tgl];
-        if (dayObj && typeof dayObj === 'object') {
-          Object.keys(dayObj).forEach(k => {
-            if (Number(dayObj[k]) === 1) counts[k] = (counts[k] || 0) + 1;
-          });
-        }
+        if (!dayObj || typeof dayObj !== 'object') return;
+        totalHariMengisi++;
+        const rawWaktu = dayObj.waktu_simpan || dayObj.waktu_ceklis || dayObj.waktu_input || dayObj.jam_input || dayObj.waktu || dayObj.timestamp || dayObj.updatedAt || dayObj.createdAt || '';
+        tglRows.push({ tgl, waktu: rayFormatWaktuHms(rawWaktu) });
+        Object.keys(dayObj).forEach(k => {
+          if (Number(dayObj[k]) === 1) counts[k] = (counts[k] || 0) + 1;
+        });
       });
+    }
+
+    if (_rayRincianTab === 'tgl') {
+      if (tglRows.length === 0) {
+        out.innerHTML = '<div style="text-align:center;color:#dc2626;font-weight:700;font-size:13px;padding:12px 0;">Belum ada tanggal pengisian pada periode ini.</div>';
+        return;
+      }
+      let tbl = `
+        <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+            <thead>
+              <tr style="background:#0f766e;color:#fff;">
+                <th style="padding:9px 8px;text-align:center;width:44px;border-right:1px solid rgba(255,255,255,0.2);">NO</th>
+                <th style="padding:9px 10px;text-align:left;border-right:1px solid rgba(255,255,255,0.2);">TANGGAL</th>
+                <th style="padding:9px 10px;text-align:center;width:128px;">WAKTU</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+      let adaWaktuKosong = false;
+      tglRows.forEach((r, idx) => {
+        const bg = idx % 2 === 1 ? '#f0fdfa' : '#ffffff';
+        const isKosong = !r.waktu || r.waktu === '-';
+        if (isKosong) adaWaktuKosong = true;
+        const waktuLabel = isKosong ? '-' : `${r.waktu} WIB`;
+        tbl += `
+          <tr style="background:${bg};border-top:1px solid #e2e8f0;">
+            <td style="padding:8px;text-align:center;font-weight:700;color:#475569;">${idx + 1}</td>
+            <td style="padding:8px 10px;text-align:left;font-weight:600;color:#0f172a;">${escHtml(rayFormatTglIndo(r.tgl))}</td>
+            <td style="padding:8px 10px;text-align:center;font-family:monospace;font-weight:700;color:${isKosong ? '#94a3b8' : '#0f766e'};white-space:nowrap;">${escHtml(waktuLabel)}</td>
+          </tr>
+        `;
+      });
+      tbl += '</tbody></table></div>';
+      if (adaWaktuKosong) {
+        tbl += '<div style="margin-top:8px;font-size:11px;color:#64748b;line-height:1.4;">* Data bertanda <b>-</b> dikirim sebelum pencatatan jam aktif, sehingga jam pengisiannya tidak tersimpan di server. Pengisian baru otomatis menampilkan waktu (WIB).</div>';
+      }
+      out.innerHTML = tbl;
+      return;
     }
 
     const totalHari = range ? range.days : Math.max(1, totalHariMengisi);
@@ -51124,6 +51579,20 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
   window.initRekapAmalYaumi = function() {
     if (!_loaded) fetchAllData();
+  };
+
+  window.initRincianAmalYaumi = function() {
+    if (!_loaded) {
+      const rLoadEl = document.getElementById('ray_rincianLoading');
+      if (rLoadEl) rLoadEl.style.display = 'block';
+      fetchAllData();
+    } else {
+      const rLoadEl = document.getElementById('ray_rincianLoading');
+      if (rLoadEl) rLoadEl.style.display = 'none';
+      const indCard = document.getElementById('ray_indCard');
+      if (indCard) indCard.style.display = 'block';
+      window.ray_renderIndividu();
+    }
   };
 })();
 </script>
