@@ -10230,7 +10230,39 @@ body.full-page-view #view-monitoring-ujian .wrap {
   max-width: 500px;
   margin: 0 auto;
 }
-#view-password-santri .ps-header { text-align: center; margin-bottom: 22px; padding-top: 8px; }
+#view-password-santri .ps-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+#view-password-santri .ps-mode-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+}
+#view-password-santri .ps-mode-btn.active {
+  background: var(--ps-tosca);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(15, 157, 154, 0.25);
+}
+#view-password-santri .ps-header { text-align: center; margin-bottom: 22px; padding-top: 4px; }
 #view-password-santri .ps-header h1 { color: var(--ps-tosca); font-size: 20px; font-weight: 800; margin: 0 0 4px 0; text-transform: uppercase; }
 #view-password-santri .ps-header p { color: #94a3b8; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; margin: 0; }
 #view-password-santri .ps-form-section {
@@ -19083,9 +19115,18 @@ body,
 <!-- ==================== VIEW: PASSWORD SANTRI ==================== -->
 <div id="view-password-santri" class="spa-view">
   <div class="ps-container">
+    <div class="ps-mode-tabs">
+      <button type="button" id="ps_tabSantri" class="ps-mode-btn active" onclick="window.ps_switchMode('santri')">
+        <i class="fas fa-user-graduate"></i> Password Santri
+      </button>
+      <button type="button" id="ps_tabGuru" class="ps-mode-btn" onclick="window.ps_switchMode('guru')">
+        <i class="fas fa-chalkboard-user"></i> Password Guru
+      </button>
+    </div>
+
     <div class="ps-header">
-      <h1><i class="fas fa-user-graduate"></i> PASSWORD SANTRI</h1>
-      <p>BUAT &amp; GANTI PASSWORD SANTRI IZY</p>
+      <h1 id="ps_headerTitle"><i class="fas fa-user-graduate"></i> PASSWORD SANTRI</h1>
+      <p id="ps_headerSub">BUAT &amp; GANTI PASSWORD SANTRI IZY</p>
     </div>
 
     <form id="ps_passwordForm" onsubmit="event.preventDefault();">
@@ -19093,7 +19134,7 @@ body,
         <div class="ps-section-title">Data Autentikasi</div>
 
         <div class="ps-form-group">
-          <label class="ps-label" for="ps_namaSantri">Nama Santri</label>
+          <label class="ps-label" id="ps_namaLabel" for="ps_namaSantri">Nama Santri</label>
           <select id="ps_namaSantri" required>
             <option value="">Memuat Daftar Santri...</option>
           </select>
@@ -54707,6 +54748,11 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   };
 
+  let _psMode = 'santri'; // 'santri' | 'guru'
+  let _guruLoaded = false;
+  let _santriCache = [];
+  let _guruCache = [];
+
   function collectSantriNames(obj, out) {
     if (obj && typeof obj === 'object') {
       if (Object.prototype.hasOwnProperty.call(obj, 'namaSantri') && obj.namaSantri) {
@@ -54718,6 +54764,73 @@ window.akbmIn_tutupInfoAbsensi = function() {
         }
       }
     }
+  }
+
+  function collectGuruNames(obj, out) {
+    if (obj && typeof obj === 'object') {
+      if (Object.prototype.hasOwnProperty.call(obj, 'namaUstadz') && obj.namaUstadz) {
+        const nm = String(obj.namaUstadz).trim();
+        if (nm && nm !== '-' && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nm))) {
+          out.push(nm);
+        }
+      }
+      for (const k in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] && typeof obj[k] === 'object') {
+          collectGuruNames(obj[k], out);
+        }
+      }
+    }
+  }
+
+  function renderSelectOptions(list, placeholder, emptyText) {
+    const selectEl = document.getElementById('ps_namaSantri');
+    if (!selectEl) return;
+    selectEl.innerHTML = `<option value="" disabled selected>${placeholder}</option>`;
+    list.forEach(nama => {
+      const opt = document.createElement('option');
+      opt.value = nama;
+      opt.textContent = nama;
+      selectEl.appendChild(opt);
+    });
+    if (list.length === 0) {
+      selectEl.innerHTML = `<option value="">${emptyText}</option>`;
+    }
+  }
+
+  function resetPasswordInputs() {
+    const form = document.getElementById('ps_passwordForm');
+    const oldPassGroup = document.getElementById('ps_oldPassGroup');
+    if (form) form.reset();
+    if (oldPassGroup) oldPassGroup.style.display = 'none';
+    ['ps_passOld', 'ps_passInput', 'ps_passConfirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.borderColor = '#cbd5e1'; el.type = 'password'; }
+    });
+    document.querySelectorAll('#view-password-santri .ps-toggle-password').forEach(ic => {
+      ic.classList.remove('fa-eye-slash');
+      ic.classList.add('fa-eye');
+    });
+  }
+
+  async function findPasswordStafEntry(namaGuru) {
+    const idAman = sanitizeKey(namaGuru);
+    const directSnap = await window.dbBiodata.ref('password_staf/' + idAman).once('value');
+    if (directSnap.exists()) {
+      return { key: idAman, data: directSnap.val() || {} };
+    }
+    const allSnap = await window.dbBiodata.ref('password_staf').once('value');
+    const allData = allSnap.val() || {};
+    const targetLow = String(namaGuru || '').trim().toLowerCase();
+    for (const k in allData) {
+      const v = allData[k];
+      if (!v || typeof v !== 'object') continue;
+      const nAsliLow = String(v.namaAsli || '').trim().toLowerCase();
+      const kNormLow = k.replace(/_/g, '.').trim().toLowerCase();
+      if (nAsliLow === targetLow || kNormLow === targetLow) {
+        return { key: k, data: v };
+      }
+    }
+    return { key: idAman, data: null };
   }
 
   async function loadSantriList() {
@@ -54738,23 +54851,90 @@ window.akbmIn_tutupInfoAbsensi = function() {
         collectSantriNames(rootSnap.val() || {}, daftar);
       }
 
-      const unique = [...new Set(daftar)].sort((a, b) => a.localeCompare(b));
-      selectEl.innerHTML = '<option value="" disabled selected>-- Pilih Nama Santri --</option>';
-      unique.forEach(nama => {
-        const opt = document.createElement('option');
-        opt.value = nama;
-        opt.textContent = nama;
-        selectEl.appendChild(opt);
-      });
-      if (unique.length === 0) {
-        selectEl.innerHTML = '<option value="">(Data Santri Kosong)</option>';
-      }
+      _santriCache = [...new Set(daftar)].sort((a, b) => a.localeCompare(b, 'id-ID'));
       _santriLoaded = true;
+      if (_psMode === 'santri') {
+        renderSelectOptions(_santriCache, '-- Pilih Nama Santri --', '(Data Santri Kosong)');
+      }
     } catch (err) {
       console.error('Gagal memuat daftar santri:', err);
-      selectEl.innerHTML = '<option value="">Gagal Memuat Data</option>';
+      if (_psMode === 'santri') selectEl.innerHTML = '<option value="">Gagal Memuat Data</option>';
     }
   }
+
+  async function loadGuruList() {
+    const selectEl = document.getElementById('ps_namaSantri');
+    if (!selectEl) return;
+    if (!window.dbBiodata) {
+      selectEl.innerHTML = '<option value="">Menghubungkan ke database...</option>';
+      setTimeout(loadGuruList, 400);
+      return;
+    }
+    try {
+      if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value');
+      const daftar = [];
+      collectGuruNames(snap.val() || {}, daftar);
+
+      if (daftar.length === 0) {
+        const psSnap = await window.dbBiodata.ref('password_staf').once('value');
+        const psData = psSnap.val() || {};
+        Object.values(psData).forEach(v => {
+          if (v && v.namaAsli) {
+            const nm = String(v.namaAsli).trim();
+            if (nm && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nm))) daftar.push(nm);
+          }
+        });
+      }
+
+      _guruCache = [...new Set(daftar)].sort((a, b) => a.localeCompare(b, 'id-ID'));
+      _guruLoaded = true;
+      if (_psMode === 'guru') {
+        renderSelectOptions(_guruCache, '-- Pilih Nama Guru --', '(Data Guru Kosong)');
+      }
+    } catch (err) {
+      console.error('Gagal memuat daftar guru:', err);
+      if (_psMode === 'guru') selectEl.innerHTML = '<option value="">Gagal Memuat Data</option>';
+    }
+  }
+
+  window.ps_switchMode = function(mode) {
+    _psMode = (mode === 'guru') ? 'guru' : 'santri';
+    const tabSantri = document.getElementById('ps_tabSantri');
+    const tabGuru = document.getElementById('ps_tabGuru');
+    const titleEl = document.getElementById('ps_headerTitle');
+    const subEl = document.getElementById('ps_headerSub');
+    const labelEl = document.getElementById('ps_namaLabel');
+
+    if (tabSantri) tabSantri.classList.toggle('active', _psMode === 'santri');
+    if (tabGuru) tabGuru.classList.toggle('active', _psMode === 'guru');
+
+    resetPasswordInputs();
+
+    if (_psMode === 'guru') {
+      if (titleEl) titleEl.innerHTML = '<i class="fas fa-chalkboard-user"></i> PASSWORD GURU';
+      if (subEl) subEl.textContent = 'BUAT & GANTI PASSWORD GURU IZY';
+      if (labelEl) labelEl.textContent = 'Nama Guru';
+      if (_guruLoaded && _guruCache.length > 0) {
+        renderSelectOptions(_guruCache, '-- Pilih Nama Guru --', '(Data Guru Kosong)');
+      } else {
+        const selectEl = document.getElementById('ps_namaSantri');
+        if (selectEl) selectEl.innerHTML = '<option value="">Memuat Daftar Guru...</option>';
+        loadGuruList();
+      }
+    } else {
+      if (titleEl) titleEl.innerHTML = '<i class="fas fa-user-graduate"></i> PASSWORD SANTRI';
+      if (subEl) subEl.textContent = 'BUAT & GANTI PASSWORD SANTRI IZY';
+      if (labelEl) labelEl.textContent = 'Nama Santri';
+      if (_santriLoaded && _santriCache.length > 0) {
+        renderSelectOptions(_santriCache, '-- Pilih Nama Santri --', '(Data Santri Kosong)');
+      } else {
+        const selectEl = document.getElementById('ps_namaSantri');
+        if (selectEl) selectEl.innerHTML = '<option value="">Memuat Daftar Santri...</option>';
+        loadSantriList();
+      }
+    }
+  };
 
   async function handleSantriChange(e) {
     const nama = e.target.value;
@@ -54766,10 +54946,17 @@ window.akbmIn_tutupInfoAbsensi = function() {
       oldPassGroup.style.display = 'none';
       return;
     }
-    const idAman = sanitizeKey(nama);
     try {
-      const checkSnap = await window.dbBiodata.ref('password_santri/' + idAman).once('value');
-      if (checkSnap.exists()) {
+      let hasPass = false;
+      if (_psMode === 'guru') {
+        const found = await findPasswordStafEntry(nama);
+        hasPass = !!(found.data && found.data.password !== undefined && String(found.data.password).trim() !== '');
+      } else {
+        const idAman = sanitizeKey(nama);
+        const checkSnap = await window.dbBiodata.ref('password_santri/' + idAman).once('value');
+        hasPass = checkSnap.exists();
+      }
+      if (hasPass) {
         oldPassGroup.style.display = 'flex';
         passOldInput.value = '';
       } else {
@@ -54794,24 +54981,33 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const passOld = passOldInput ? passOldInput.value : '';
     const pass1 = pass1El ? pass1El.value : '';
     const pass2 = pass2El ? pass2El.value : '';
+    const isGuru = _psMode === 'guru';
 
-    if (!nama) return showToast('<i class="fas fa-exclamation-triangle"></i> Pilih nama santri terlebih dahulu!', true);
+    if (!nama) return showToast(`<i class="fas fa-exclamation-triangle"></i> Pilih nama ${isGuru ? 'guru' : 'santri'} terlebih dahulu!`, true);
     if (!window.dbBiodata) return showToast('<i class="fas fa-exclamation-circle"></i> Database belum siap, coba lagi.', true);
 
-    const idAman = sanitizeKey(nama);
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memvalidasi...';
 
     try {
-      const snap = await window.dbBiodata.ref('password_santri/' + idAman).once('value');
+      let targetKey = sanitizeKey(nama);
+      let existingData = null;
 
-      if (snap.exists()) {
-        const dataLama = snap.val() || {};
+      if (isGuru) {
+        const found = await findPasswordStafEntry(nama);
+        targetKey = found.key;
+        existingData = (found.data && found.data.password !== undefined && String(found.data.password).trim() !== '') ? found.data : null;
+      } else {
+        const snap = await window.dbBiodata.ref('password_santri/' + targetKey).once('value');
+        existingData = snap.exists() ? (snap.val() || {}) : null;
+      }
+
+      if (existingData) {
         if (!passOld) {
           passOldInput.style.borderColor = '#ef4444';
           return showToast('<i class="fas fa-exclamation-triangle"></i> Masukkan password lama untuk mengganti!', true);
         }
-        if (passOld !== dataLama.password) {
+        if (String(passOld) !== String(existingData.password)) {
           passOldInput.style.borderColor = '#ef4444';
           return showToast('<i class="fas fa-times-circle"></i> Password lama yang Anda masukkan salah!', true);
         }
@@ -54830,16 +55026,25 @@ window.akbmIn_tutupInfoAbsensi = function() {
       pass1El.style.borderColor = '#cbd5e1';
       pass2El.style.borderColor = '#cbd5e1';
 
-      await window.dbBiodata.ref('password_santri/' + idAman).set({
-        namaAsli: nama,
-        password: pass1,
-        updateTerakhir: getWaktuSimpan()
-      });
+      if (isGuru) {
+        // Gunakan update() agar field existing seperti id & role tetap aman
+        await window.dbBiodata.ref('password_staf/' + targetKey).update({
+          namaAsli: nama,
+          password: pass1,
+          updateTerakhir: getWaktuSimpan()
+        });
+      } else {
+        await window.dbBiodata.ref('password_santri/' + targetKey).set({
+          namaAsli: nama,
+          password: pass1,
+          updateTerakhir: getWaktuSimpan()
+        });
+      }
 
       if (form) form.reset();
       if (santriSelect) santriSelect.value = '';
       if (oldPassGroup) oldPassGroup.style.display = 'none';
-      showToast('<i class="fas fa-check-circle"></i> Password berhasil disimpan / diperbarui!');
+      showToast(`<i class="fas fa-check-circle"></i> Password ${isGuru ? 'guru' : 'santri'} berhasil disimpan / diperbarui!`);
 
       document.querySelectorAll('#view-password-santri .ps-password-container').forEach(container => {
         const inp = container.querySelector('input');
