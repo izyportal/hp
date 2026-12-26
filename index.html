@@ -9227,6 +9227,127 @@ body.full-page-view #view-monitoring-ujian .wrap {
   padding: 6px 12px; cursor: pointer; font-weight: bold; border-radius: 0; transition: all 0.25s; font-size: 11.5px; white-space: nowrap;
 }
 #view-mapel .nav-btn.active { background-color: var(--tosca-accent); color: var(--tosca-dark); }
+#view-mapel .nav-btn.mp-edit-btn { border-color: #fde68a; color: #fde68a; }
+#view-mapel .nav-btn.mp-edit-btn.active { background-color: #f59e0b; border-color: #f59e0b; color: #0f172a; }
+@media (max-width: 480px) {
+  #view-mapel .nav-container { padding: 8px 6px; }
+  #view-mapel .mp-btn-group { gap: 4px; justify-content: space-between; }
+  #view-mapel .nav-btn { padding: 6px 7px; font-size: 10.5px; flex: 1; text-align: center; }
+}
+#view-mapel .mp-edit-toolbar {
+  background: #fff; border: 1px solid var(--tosca-accent); border-radius: 10px; padding: 10px;
+  margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+#view-mapel .mp-edit-filters {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px;
+}
+#view-mapel .mp-edit-filters select,
+#view-mapel .mp-edit-field select,
+#view-mapel .mp-edit-field input {
+  width: 100%; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+  font-size: 12px; color: #0f172a; background: #fff; outline: none;
+}
+#view-mapel .mp-edit-filters select:focus,
+#view-mapel .mp-edit-field select:focus,
+#view-mapel .mp-edit-field input:focus { border-color: var(--tosca-mid); box-shadow: 0 0 0 2px rgba(0,137,123,0.12); }
+#view-mapel .mp-edit-actions-row {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+}
+#view-mapel .mp-mini-btn {
+  padding: 6px 10px; border-radius: 6px; border: none; font-size: 11px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+#view-mapel .mp-mini-btn.add { background: #0f766e; color: #fff; }
+#view-mapel .mp-mini-btn.reset { background: #e2e8f0; color: #334155; }
+#view-mapel .mp-mini-btn.conflict { background: #dc2626; color: #fff; }
+#view-mapel .mp-mini-btn.del { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+#view-mapel .mp-mini-btn.undo { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+#view-mapel .mp-conflict-banner {
+  display: none; background: #fef2f2; border: 1.5px solid #dc2626; color: #991b1b;
+  border-radius: 8px; padding: 9px 11px; margin-bottom: 10px; font-size: 11.5px; line-height: 1.45;
+}
+#view-mapel .mp-conflict-banner.show { display: block; }
+#view-mapel .mp-edit-card {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px;
+  margin-bottom: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); transition: border-color 0.2s, background 0.2s;
+}
+#view-mapel .mp-edit-card.is-modified { border-color: #f59e0b; background: #fffbeb; }
+#view-mapel .mp-edit-card.is-new { border-color: #0284c7; background: #f0f9ff; }
+#view-mapel .mp-edit-card.is-deleted { border-color: #94a3b8; background: #f1f5f9; opacity: 0.72; }
+#view-mapel .mp-edit-card.is-conflict { border: 2px solid #dc2626 !important; background: #fef2f2 !important; }
+#view-mapel .mp-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px dashed #cbd5e1; font-size: 11px; font-weight: 800; color: #0f766e;
+}
+#view-mapel .mp-edit-card.is-conflict .mp-card-head { color: #b91c1c; border-bottom-color: #fca5a5; }
+#view-mapel .mp-badge {
+  display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.3px;
+}
+#view-mapel .mp-badge.mod { background: #fef3c7; color: #92400e; }
+#view-mapel .mp-badge.new { background: #dbeafe; color: #1d4ed8; }
+#view-mapel .mp-badge.del { background: #e2e8f0; color: #475569; }
+#view-mapel .mp-badge.err { background: #dc2626; color: #fff; }
+#view-mapel .mp-edit-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+}
+#view-mapel .mp-edit-field.full { grid-column: 1 / -1; }
+#view-mapel .mp-edit-field label {
+  display: block; font-size: 10px; font-weight: 700; color: #475569; margin-bottom: 2px; text-transform: uppercase;
+}
+#view-mapel .mp-conflict-msg {
+  margin-top: 7px; background: #fee2e2; border: 1px solid #f87171; border-radius: 6px;
+  padding: 6px 8px; font-size: 11px; font-weight: 700; color: #991b1b; line-height: 1.4;
+}
+#view-mapel .mp-save-bar {
+  position: sticky; bottom: 76px; z-index: 90; margin-top: 12px;
+  background: rgba(255,255,255,0.97); border: 1.5px solid var(--tosca-dark); border-radius: 10px;
+  padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+}
+#view-mapel .mp-save-btn {
+  background: #00695c; color: #fff; border: none; border-radius: 8px;
+  padding: 9px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+#view-mapel .mp-save-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.mp-modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.58); z-index: 99999;
+  align-items: center; justify-content: center; padding: 16px;
+}
+.mp-modal-overlay.show { display: flex; }
+.mp-modal-box {
+  background: #fff; width: 100%; max-width: 360px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.mp-modal-head {
+  background: #00695c; color: #fff; padding: 12px 14px; font-size: 13.5px; font-weight: 800;
+}
+.mp-modal-body { padding: 14px; font-size: 12px; color: #334155; }
+.mp-modal-body label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin: 8px 0 4px; }
+.mp-modal-body select, .mp-modal-body input {
+  width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; box-sizing: border-box;
+}
+.mp-modal-body select:focus, .mp-modal-body input:focus { border-color: #00695c; }
+.mp-modal-err {
+  display: none; margin-top: 8px; padding: 7px 9px; background: #fee2e2; color: #b91c1c;
+  border-radius: 6px; font-size: 11.5px; font-weight: 700;
+}
+.mp-modal-foot {
+  display: flex; gap: 8px; padding: 0 14px 14px; justify-content: flex-end;
+}
+.mp-modal-foot button {
+  padding: 8px 14px; border-radius: 7px; border: none; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.mp-modal-foot .btn-cancel { background: #e2e8f0; color: #334155; }
+.mp-modal-foot .btn-confirm { background: #00695c; color: #fff; }
+.mp-toast {
+  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 100000;
+  background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 999px; font-size: 12px;
+  font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.28); opacity: 0; pointer-events: none;
+  transition: opacity 0.25s; max-width: 90vw; text-align: center;
+}
+.mp-toast.show { opacity: 1; }
+.mp-toast.err { background: #b91c1c; }
+.mp-toast.ok { background: #0f766e; }
 #view-mapel .container { padding: 16px 10px; max-width: 900px; margin: 0 auto; }
 #view-mapel .schedule-section { display: none; }
 #view-mapel .schedule-section.active { display: block; }
@@ -21984,6 +22105,7 @@ body,
       <button type="button" class="nav-btn active" onclick="mp_switchTab('mp_putra', this)">PUTRA</button>
       <button type="button" class="nav-btn" onclick="mp_switchTab('mp_putri', this)">PUTRI</button>
       <button type="button" class="nav-btn" onclick="mp_kirimWA()">DOWNLOAD</button>
+      <button type="button" class="nav-btn mp-edit-btn" id="mp_btnEdit" onclick="mp_switchTab('mp_editSection', this)">EDIT</button>
     </div>
   </div>
   <div class="container">
@@ -21995,6 +22117,94 @@ body,
       <h2>JADWAL PELAJARAN PUTRI</h2>
       <div id="mp_kontenPutri"><div class="loading-text">Memuat jadwal dari database...</div></div>
     </div>
+    <div id="mp_editSection" class="schedule-section">
+      <h2>EDIT JADWAL MAPEL</h2>
+      <div class="mp-edit-toolbar">
+        <div class="mp-edit-filters">
+          <select id="mp_fHari" onchange="mp_renderEditList()">
+            <option value="ALL">Semua Hari</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Sabtu">Sabtu</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Ahad">Ahad</option>
+          </select>
+          <select id="mp_fGender" onchange="mp_renderEditList()">
+            <option value="Putra">Putra</option>
+            <option value="Putri">Putri</option>
+            <option value="ALL">Semua</option>
+          </select>
+          <select id="mp_fKelas" onchange="mp_renderEditList()">
+            <option value="ALL">Semua Kls</option>
+            <option value="7">Kelas 7</option>
+            <option value="8">Kelas 8</option>
+            <option value="9">Kelas 9</option>
+            <option value="10">Kelas 10</option>
+            <option value="11">Kelas 11</option>
+            <option value="12">Kelas 12</option>
+          </select>
+        </div>
+        <div class="mp-edit-actions-row">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="mp-mini-btn add" onclick="mp_tambahBarisJadwal()">+ Tambah Jadwal</button>
+            <button type="button" class="mp-mini-btn reset" onclick="mp_resetEditDraft()">Reset</button>
+          </div>
+          <button type="button" class="mp-mini-btn conflict" id="mp_btnLihatTabrakan" style="display:none;" onclick="mp_toggleFilterTabrakan()">Lihat Tabrakan</button>
+        </div>
+      </div>
+
+      <div id="mp_conflictBanner" class="mp-conflict-banner"></div>
+      <div id="mp_editList"><div class="loading-text">Memuat data jadwal untuk diedit...</div></div>
+
+      <div class="mp-save-bar">
+        <div id="mp_changeSummary" style="font-size:11px;font-weight:700;color:#334155;line-height:1.3;">
+          Belum ada perubahan
+        </div>
+        <button type="button" class="mp-save-btn" id="mp_btnSimpanPerubahan" onclick="mp_bukaModalSimpan()">Simpan Perubahan</button>
+      </div>
+    </div>
+    <datalist id="mp_dlMapel"></datalist>
+    <datalist id="mp_dlGuru"></datalist>
+    <div id="mp_passModal" class="mp-modal-overlay">
+      <div class="mp-modal-box">
+        <div class="mp-modal-head">Otorisasi Kepala Sekolah</div>
+        <div class="mp-modal-body">
+          <div style="font-size:11.5px;color:#475569;line-height:1.4;">
+            Hanya <b>Ust. Sabta</b> dan <b>Ust. Rahmat</b> yang berhak menyimpan perubahan jadwal Mapel.
+          </div>
+          <label for="mp_kepsekSelect">Pilih Akun Kepala Sekolah</label>
+          <select id="mp_kepsekSelect">
+            <option value="Ust. Sabta Bukhari Muslim, S.Pd.I.">Ust. Sabta Bukhari Muslim, S.Pd.I.</option>
+            <option value="Ust. Rahmat Saleh Siregar, S.Sos.">Ust. Rahmat Saleh Siregar, S.Sos.</option>
+          </select>
+          <label for="mp_kepsekPass">Password</label>
+          <input type="password" id="mp_kepsekPass" placeholder="Masukkan password..." />
+          <div id="mp_modalErr" class="mp-modal-err"></div>
+        </div>
+        <div class="mp-modal-foot">
+          <button type="button" class="btn-cancel" onclick="mp_tutupModalSimpan()">Batal</button>
+          <button type="button" class="btn-confirm" id="mp_btnKonfirmSimpan" onclick="mp_konfirmasiSimpanPerubahan()">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+    <div id="mp_addNewModal" class="mp-modal-overlay">
+      <div class="mp-modal-box">
+        <div class="mp-modal-head" id="mp_addNewTitle">Tambah Baru</div>
+        <div class="mp-modal-body">
+          <div id="mp_addNewDesc" style="font-size:11.5px;color:#475569;line-height:1.4;"></div>
+          <label for="mp_addNewInput" id="mp_addNewLabel">Nama Baru</label>
+          <input type="text" id="mp_addNewInput" placeholder="Ketik nama..." />
+          <div id="mp_addNewErr" class="mp-modal-err"></div>
+        </div>
+        <div class="mp-modal-foot">
+          <button type="button" class="btn-cancel" onclick="mp_tutupAddNewModal()">Batal</button>
+          <button type="button" class="btn-confirm" onclick="mp_konfirmasiAddNew()">Tambahkan</button>
+        </div>
+      </div>
+    </div>
+    <div id="mp_toast" class="mp-toast"></div>
     <div class="footer">&copy; 2026 Sistem Jadwal Terpadu</div>
   </div>
 </div>
@@ -37940,7 +38150,10 @@ window.mp_switchTab = function(targetId, btn) {
   document.querySelectorAll('#view-mapel .schedule-section').forEach(s => s.classList.remove('active'));
   document.getElementById(targetId).classList.add('active');
   document.querySelectorAll('#view-mapel .nav-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (targetId === 'mp_editSection' && typeof window.mp_openEditView === 'function') {
+    window.mp_openEditView();
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
@@ -38061,8 +38274,726 @@ async function initMapelView() {
 
     kontenPutra.innerHTML = generateHTML(groupedPutra);
     kontenPutri.innerHTML = generateHTML(groupedPutri);
+    window.__mpLatestRawData = data;
+    if (typeof window.mp_syncEditDataFromLive === 'function') {
+      window.mp_syncEditDataFromLive(data);
+    }
   });
 }
+
+// ============================================================
+// FITUR EDIT JADWAL MAPEL + DETEKSI TABRAKAN + OTORISASI KEPSEK
+// ============================================================
+(function() {
+  const MP_BIODATA_URL = "https://__izy_proxy__/biodata";
+  const MP_ALLOWED_KEPSEK = [
+    "Ust. Sabta Bukhari Muslim, S.Pd.I.",
+    "Ust. Rahmat Saleh Siregar, S.Sos."
+  ];
+  const MP_HARI_LIST = ["Senin", "Selasa", "Rabu", "Kamis", "Sabtu", "Jumat", "Ahad"];
+  const MP_JAM_SLOTS = [
+    "08.00-08.40",
+    "08.40-09.20",
+    "09.35-10.15",
+    "10.15-10.55",
+    "11.10-11.50",
+    "11.50-12.30"
+  ];
+  const MP_KELAS_LIST = ["7", "8", "9", "10", "11", "12"];
+
+  let mpOrigRecords = {};     // key -> original object
+  let mpDraftRecords = {};    // key -> working object (includes __isNew, __deleted)
+  let mpMasterLoaded = false;
+  let mpMasterMapel = [];
+  let mpMasterGuru = [];
+  let mpNewMasterMapel = [];
+  let mpAddNewCtx = null; // { key, field: 'namaMapel'|'namaGuru' }
+  let mpOnlyConflict = false;
+  let mpEditDirty = false;
+  let mpNewCounter = 0;
+
+  function mpEsc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function mpToast(msg, type) {
+    const el = document.getElementById('mp_toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'mp-toast show' + (type ? ' ' + type : '');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.className = 'mp-toast'; }, 3000);
+  }
+
+  function mpNormText(s) {
+    return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function mpParseRange(jamStr) {
+    const m = String(jamStr || '').replace(/:/g, '.').match(/(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
+    if (!m) return null;
+    const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (isNaN(start) || isNaN(end) || end <= start) return null;
+    return [start, end];
+  }
+
+  function mpIsTimeOverlap(j1, j2) {
+    const s1 = mpNormText(j1), s2 = mpNormText(j2);
+    if (!s1 || !s2) return false;
+    if (s1 === s2) return true;
+    const r1 = mpParseRange(s1), r2 = mpParseRange(s2);
+    if (!r1 || !r2) return false;
+    return r1[0] < r2[1] && r2[0] < r1[1];
+  }
+
+  function mpClone(obj) {
+    return JSON.parse(JSON.stringify(obj || {}));
+  }
+
+  function mpFormatNowTimestamp() {
+    const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+    const p = n => String(n).padStart(2, '0');
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  function mpBuildDatalists() {
+    const mapelSet = new Set(mpMasterMapel);
+    const guruSet = new Set(mpMasterGuru);
+    Object.values(mpDraftRecords).forEach(r => {
+      if (r && r.namaMapel) mapelSet.add(String(r.namaMapel).trim());
+      if (r && r.namaGuru) guruSet.add(String(r.namaGuru).trim());
+    });
+    const dlM = document.getElementById('mp_dlMapel');
+    const dlG = document.getElementById('mp_dlGuru');
+    if (dlM) {
+      dlM.innerHTML = Array.from(mapelSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'))
+        .map(v => `<option value="${mpEsc(v)}"></option>`).join('');
+    }
+    if (dlG) {
+      dlG.innerHTML = Array.from(guruSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'))
+        .map(v => `<option value="${mpEsc(v)}"></option>`).join('');
+    }
+  }
+
+  async function mpLoadMasterOptions() {
+    if (mpMasterLoaded) return;
+    try {
+      const [rM, rS] = await Promise.all([
+        fetch(`${MP_BIODATA_URL}/mapel.json`, { cache: 'no-store' }),
+        fetch(`${MP_BIODATA_URL}/identitas_staf.json`, { cache: 'no-store' })
+      ]);
+      if (rM.ok) {
+        const dM = await rM.json();
+        if (dM && typeof dM === 'object') {
+          mpMasterMapel = Object.values(dM).map(v => v && v.namaMapel ? String(v.namaMapel).trim() : '').filter(Boolean);
+        }
+      }
+      if (rS.ok) {
+        const dS = await rS.json();
+        if (dS && typeof dS === 'object') {
+          const gSet = new Set();
+          Object.values(dS).forEach(v => {
+            if (!v || !v.namaUstadz) return;
+            const job1 = String(v.statusJob1 || '').trim().toLowerCase();
+            if (job1 !== 'pendidik') return;
+            const nama = String(v.namaUstadz).trim();
+            if (nama) gSet.add(nama);
+          });
+          mpMasterGuru = Array.from(gSet).sort((a, b) => a.localeCompare(b, 'id-ID'));
+        }
+      }
+      mpMasterLoaded = true;
+    } catch (e) {
+      console.warn('Gagal memuat master mapel/staf:', e);
+    }
+    mpBuildDatalists();
+    if (document.getElementById('mp_editSection')?.classList.contains('active')) {
+      window.mp_renderEditList();
+    }
+  }
+
+  function mpIsRecordModified(key) {
+    const d = mpDraftRecords[key];
+    if (!d) return false;
+    if (d.__isNew) return !d.__deleted;
+    if (d.__deleted) return true;
+    const o = mpOrigRecords[key];
+    if (!o) return true;
+    const fields = ['hari', 'jamMasuk', 'jenisKelamin', 'kelas', 'namaMapel', 'namaGuru'];
+    return fields.some(f => String(d[f] || '').trim() !== String(o[f] || '').trim());
+  }
+
+  function mpGetChangesSummary() {
+    let added = 0, updated = 0, deleted = 0;
+    Object.keys(mpDraftRecords).forEach(k => {
+      const d = mpDraftRecords[k];
+      if (!d) return;
+      if (d.__isNew) {
+        if (!d.__deleted) added++;
+      } else if (d.__deleted) {
+        deleted++;
+      } else if (mpIsRecordModified(k)) {
+        updated++;
+      }
+    });
+    return { added, updated, deleted, total: added + updated + deleted };
+  }
+
+  function mpDetectConflicts() {
+    // Returns Map<key, string[]> of conflict explanation messages
+    const activeKeys = Object.keys(mpDraftRecords).filter(k => mpDraftRecords[k] && !mpDraftRecords[k].__deleted);
+    const reasonsByKey = {};
+    const pairLines = [];
+    const addReason = (k, msg) => {
+      if (!reasonsByKey[k]) reasonsByKey[k] = [];
+      if (!reasonsByKey[k].includes(msg)) reasonsByKey[k].push(msg);
+    };
+
+    for (let i = 0; i < activeKeys.length; i++) {
+      const k1 = activeKeys[i];
+      const a = mpDraftRecords[k1];
+      const h1 = mpNormText(a.hari);
+      if (!h1) continue;
+      for (let j = i + 1; j < activeKeys.length; j++) {
+        const k2 = activeKeys[j];
+        const b = mpDraftRecords[k2];
+        if (mpNormText(b.hari) !== h1) continue;
+        if (!mpIsTimeOverlap(a.jamMasuk, b.jamMasuk)) continue;
+
+        const g1 = mpNormText(a.namaGuru), g2 = mpNormText(b.namaGuru);
+        const sameGuru = g1 && g2 && g1 === g2;
+        const jk1 = mpNormText(a.jenisKelamin), jk2 = mpNormText(b.jenisKelamin);
+        const sameKelas = mpNormText(a.kelas) === mpNormText(b.kelas);
+        const sameMapel = mpNormText(a.namaMapel) === mpNormText(b.namaMapel);
+        const isCombinedClass = (jk1 !== jk2) && sameKelas && sameMapel;
+        const sameClassSlot = (jk1 === jk2) && sameKelas;
+
+        if (sameGuru && !isCombinedClass) {
+          const msgA = `Tabrakan Guru: ${a.namaGuru} juga terjadwal di ${b.jenisKelamin} Kelas ${b.kelas} (${b.namaMapel || '-'}) pada ${b.hari} jam ${b.jamMasuk}.`;
+          const msgB = `Tabrakan Guru: ${b.namaGuru} juga terjadwal di ${a.jenisKelamin} Kelas ${a.kelas} (${a.namaMapel || '-'}) pada ${a.hari} jam ${a.jamMasuk}.`;
+          addReason(k1, msgA);
+          addReason(k2, msgB);
+          pairLines.push(`${a.namaGuru} bentrok pada ${a.hari} (${a.jamMasuk}): ${a.jenisKelamin} Kls ${a.kelas} (${a.namaMapel || '-'}) vs ${b.jenisKelamin} Kls ${b.kelas} (${b.namaMapel || '-'}).`);
+        } else if (sameClassSlot) {
+          const msgA = `Tabrakan Kelas: ${a.jenisKelamin} Kelas ${a.kelas} memiliki jadwal ganda dengan ${b.namaMapel || '-'} (${b.namaGuru || '-'}) pada ${b.hari} jam ${b.jamMasuk}.`;
+          const msgB = `Tabrakan Kelas: ${b.jenisKelamin} Kelas ${b.kelas} memiliki jadwal ganda dengan ${a.namaMapel || '-'} (${a.namaGuru || '-'}) pada ${a.hari} jam ${a.jamMasuk}.`;
+          addReason(k1, msgA);
+          addReason(k2, msgB);
+          pairLines.push(`${a.jenisKelamin} Kls ${a.kelas} bentrok pada ${a.hari} (${a.jamMasuk}): ${a.namaMapel || '-'} (${a.namaGuru || '-'}) vs ${b.namaMapel || '-'} (${b.namaGuru || '-'}).`);
+        }
+      }
+    }
+    return { reasonsByKey, pairLines };
+  }
+
+  function mpSortKeys(keys) {
+    const hOrder = (h) => {
+      const idx = MP_HARI_LIST.findIndex(x => x.toLowerCase() === String(h || '').toLowerCase());
+      return idx === -1 ? 99 : idx;
+    };
+    return keys.sort((k1, k2) => {
+      const a = mpDraftRecords[k1] || {}, b = mpDraftRecords[k2] || {};
+      if (!!a.__isNew !== !!b.__isNew) return a.__isNew ? -1 : 1;
+      const hd = hOrder(a.hari) - hOrder(b.hari);
+      if (hd !== 0) return hd;
+      const gd = String(a.jenisKelamin || '').localeCompare(String(b.jenisKelamin || ''));
+      if (gd !== 0) return gd;
+      const kd = String(a.kelas || '').localeCompare(String(b.kelas || ''), undefined, { numeric: true });
+      if (kd !== 0) return kd;
+      return String(a.jamMasuk || '').localeCompare(String(b.jamMasuk || ''));
+    });
+  }
+
+  function mpBuildOptions(list, curVal, prefix) {
+    const opts = list.map(v => `<option value="${mpEsc(v)}" ${String(v) === String(curVal) ? 'selected' : ''}>${prefix ? prefix + ' ' : ''}${mpEsc(v)}</option>`);
+    if (curVal && !list.map(String).includes(String(curVal))) {
+      opts.unshift(`<option value="${mpEsc(curVal)}" selected>${prefix ? prefix + ' ' : ''}${mpEsc(curVal)}</option>`);
+    }
+    return opts.join('');
+  }
+
+  function mpBuildGuruOptions(curVal) {
+    const cur = String(curVal || '').trim();
+    const list = mpMasterGuru.length > 0
+      ? mpMasterGuru
+      : Array.from(new Set(Object.values(mpDraftRecords).map(r => r && r.namaGuru ? String(r.namaGuru).trim() : '').filter(Boolean)))
+          .sort((a, b) => a.localeCompare(b, 'id-ID'));
+    const opts = ['<option value="" ' + (!cur ? 'selected' : '') + '>-- Pilih Guru --</option>'];
+    const hasCur = list.some(v => v.toLowerCase() === cur.toLowerCase());
+    if (cur && !hasCur) {
+      opts.push(`<option value="${mpEsc(cur)}" selected>${mpEsc(cur)}</option>`);
+    }
+    list.forEach(v => {
+      const sel = cur && v.toLowerCase() === cur.toLowerCase() ? 'selected' : '';
+      opts.push(`<option value="${mpEsc(v)}" ${sel}>${mpEsc(v)}</option>`);
+    });
+    opts.push('<option value="__ADD_NEW_GURU__">+ Tambah Guru Baru...</option>');
+    return opts.join('');
+  }
+
+  function mpBuildMapelOptions(curVal) {
+    const cur = String(curVal || '').trim();
+    const mapelSet = new Set([...mpMasterMapel, ...mpNewMasterMapel]);
+    Object.values(mpDraftRecords).forEach(r => {
+      if (r && r.namaMapel) mapelSet.add(String(r.namaMapel).trim());
+    });
+    const list = Array.from(mapelSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'));
+    const opts = ['<option value="" ' + (!cur ? 'selected' : '') + '>-- Pilih Mapel --</option>'];
+    const hasCur = list.some(v => v.toLowerCase() === cur.toLowerCase());
+    if (cur && !hasCur) {
+      opts.push(`<option value="${mpEsc(cur)}" selected>${mpEsc(cur)}</option>`);
+    }
+    list.forEach(v => {
+      const sel = cur && v.toLowerCase() === cur.toLowerCase() ? 'selected' : '';
+      opts.push(`<option value="${mpEsc(v)}" ${sel}>${mpEsc(v)}</option>`);
+    });
+    opts.push('<option value="__ADD_NEW_MAPEL__">+ Tambah Mapel Baru...</option>');
+    return opts.join('');
+  }
+
+  window.mp_onSelectWithAdd = function(key, field, val) {
+    if (val === '__ADD_NEW_MAPEL__' || val === '__ADD_NEW_GURU__') {
+      mpAddNewCtx = { key, field };
+      const isMapel = field === 'namaMapel';
+      const titleEl = document.getElementById('mp_addNewTitle');
+      const descEl = document.getElementById('mp_addNewDesc');
+      const lblEl = document.getElementById('mp_addNewLabel');
+      const inpEl = document.getElementById('mp_addNewInput');
+      const errEl = document.getElementById('mp_addNewErr');
+      if (titleEl) titleEl.textContent = isMapel ? 'Tambah Mata Pelajaran Baru' : 'Tambah Pengajar (Guru) Baru';
+      if (descEl) descEl.innerHTML = isMapel
+        ? 'Mapel baru akan langsung masuk ke dropdown dan ikut tersimpan ke master <b>biodata/mapel</b> saat Anda menekan <b>Simpan Perubahan</b>.'
+        : 'Nama guru baru akan langsung masuk ke dropdown dan tersimpan di jadwal. Untuk data lengkap &amp; password login, tambahkan juga di <b>Identitas Staf</b>.';
+      if (lblEl) lblEl.textContent = isMapel ? 'Nama Mata Pelajaran' : 'Nama Lengkap & Gelar Guru';
+      if (inpEl) { inpEl.value = ''; inpEl.placeholder = isMapel ? 'Contoh: Tajwid / Prakarya' : 'Contoh: Ust. Ahmad Fauzi, S.Pd.'; }
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      document.getElementById('mp_addNewModal')?.classList.add('show');
+      setTimeout(() => { if (inpEl) inpEl.focus(); }, 80);
+      window.mp_renderEditList();
+      return;
+    }
+    window.mp_onFieldChange(key, field, val);
+  };
+
+  window.mp_tutupAddNewModal = function() {
+    document.getElementById('mp_addNewModal')?.classList.remove('show');
+    mpAddNewCtx = null;
+  };
+
+  window.mp_konfirmasiAddNew = function() {
+    if (!mpAddNewCtx) return;
+    const val = String(document.getElementById('mp_addNewInput')?.value || '').trim();
+    const errEl = document.getElementById('mp_addNewErr');
+    if (!val) {
+      if (errEl) { errEl.textContent = 'Nama wajib diisi!'; errEl.style.display = 'block'; }
+      return;
+    }
+    const { key, field } = mpAddNewCtx;
+    if (field === 'namaMapel') {
+      if (!mpMasterMapel.some(x => x.toLowerCase() === val.toLowerCase()) && !mpNewMasterMapel.some(x => x.toLowerCase() === val.toLowerCase())) {
+        mpNewMasterMapel.push(val);
+      }
+      mpToast(`Mapel "${val}" ditambahkan ke dropdown.`, 'ok');
+    } else {
+      if (!mpMasterGuru.some(x => x.toLowerCase() === val.toLowerCase())) {
+        mpMasterGuru.push(val);
+        mpMasterGuru.sort((a, b) => a.localeCompare(b, 'id-ID'));
+      }
+      mpToast(`Guru "${val}" ditambahkan ke dropdown.`, 'ok');
+    }
+    mpAddNewCtx = null;
+    document.getElementById('mp_addNewModal')?.classList.remove('show');
+    window.mp_onFieldChange(key, field, val);
+  };
+
+  window.mp_syncEditDataFromLive = function(rawData) {
+    if (!rawData || typeof rawData !== 'object') return;
+    if (mpEditDirty) return; // Jangan timpa perubahan draft yang belum disimpan
+    mpOrigRecords = {};
+    mpDraftRecords = {};
+    Object.keys(rawData).forEach(k => {
+      if (rawData[k] && typeof rawData[k] === 'object') {
+        mpOrigRecords[k] = mpClone(rawData[k]);
+        mpDraftRecords[k] = mpClone(rawData[k]);
+      }
+    });
+    mpBuildDatalists();
+    if (document.getElementById('mp_editSection')?.classList.contains('active')) {
+      window.mp_renderEditList();
+    }
+  };
+
+  window.mp_openEditView = async function() {
+    if (Object.keys(mpDraftRecords).length === 0 && window.__mpLatestRawData) {
+      window.mp_syncEditDataFromLive(window.__mpLatestRawData);
+    } else if (Object.keys(mpDraftRecords).length === 0) {
+      try {
+        const res = await fetch(`${MP_BIODATA_URL}/jam_mapel.json`, { cache: 'no-store' });
+        if (res.ok) {
+          const live = await res.json();
+          window.__mpLatestRawData = live || {};
+          window.mp_syncEditDataFromLive(live || {});
+        }
+      } catch (e) {
+        mpToast('Gagal memuat data jadwal dari server.', 'err');
+      }
+    }
+    mpLoadMasterOptions();
+    window.mp_renderEditList();
+  };
+
+  window.mp_toggleFilterTabrakan = function() {
+    mpOnlyConflict = !mpOnlyConflict;
+    const btn = document.getElementById('mp_btnLihatTabrakan');
+    if (btn) btn.textContent = mpOnlyConflict ? 'Tampilkan Semua' : 'Lihat Tabrakan';
+    window.mp_renderEditList();
+  };
+
+  window.mp_resetEditDraft = function() {
+    mpEditDirty = false;
+    mpOnlyConflict = false;
+    const btn = document.getElementById('mp_btnLihatTabrakan');
+    if (btn) btn.textContent = 'Lihat Tabrakan';
+    mpDraftRecords = {};
+    const src = window.__mpLatestRawData || mpOrigRecords;
+    Object.keys(src).forEach(k => {
+      if (src[k] && typeof src[k] === 'object') {
+        mpOrigRecords[k] = mpClone(src[k]);
+        mpDraftRecords[k] = mpClone(src[k]);
+      }
+    });
+    mpBuildDatalists();
+    window.mp_renderEditList();
+    mpToast('Draft direset ke data terakhir dari server.');
+  };
+
+  window.mp_tambahBarisJadwal = function() {
+    const fH = document.getElementById('mp_fHari')?.value || 'Senin';
+    const fG = document.getElementById('mp_fGender')?.value || 'Putra';
+    const fK = document.getElementById('mp_fKelas')?.value || '7';
+    const newKey = `__new_${Date.now()}_${++mpNewCounter}`;
+    mpDraftRecords[newKey] = {
+      __isNew: true,
+      hari: fH === 'ALL' ? 'Senin' : fH,
+      jamMasuk: '08.00-08.40',
+      jenisKelamin: fG === 'ALL' ? 'Putra' : fG,
+      kelas: fK === 'ALL' ? '7' : fK,
+      namaMapel: '',
+      namaGuru: ''
+    };
+    mpEditDirty = true;
+    mpOnlyConflict = false;
+    window.mp_renderEditList();
+    mpToast('Baris jadwal baru ditambahkan. Lengkapi lalu klik Simpan Perubahan.');
+  };
+
+  window.mp_onFieldChange = function(key, field, val) {
+    if (!mpDraftRecords[key]) return;
+    mpDraftRecords[key][field] = val;
+    mpEditDirty = mpGetChangesSummary().total > 0;
+    window.mp_renderEditList();
+  };
+
+  window.mp_toggleHapusBaris = function(key) {
+    const rec = mpDraftRecords[key];
+    if (!rec) return;
+    if (rec.__isNew) {
+      delete mpDraftRecords[key];
+    } else {
+      rec.__deleted = !rec.__deleted;
+    }
+    mpEditDirty = mpGetChangesSummary().total > 0;
+    window.mp_renderEditList();
+  };
+
+  window.mp_renderEditList = function() {
+    const listEl = document.getElementById('mp_editList');
+    const bannerEl = document.getElementById('mp_conflictBanner');
+    const sumEl = document.getElementById('mp_changeSummary');
+    const btnTab = document.getElementById('mp_btnLihatTabrakan');
+    if (!listEl) return;
+
+    const { reasonsByKey, pairLines } = mpDetectConflicts();
+    const conflictKeys = Object.keys(reasonsByKey);
+
+    if (bannerEl) {
+      if (conflictKeys.length > 0) {
+        const preview = pairLines.slice(0, 6).map(line => `<div style="margin-top:3px;">• ${mpEsc(line)}</div>`).join('');
+        const extra = pairLines.length > 6 ? `<div style="margin-top:4px;font-style:italic;">...dan ${pairLines.length - 6} tabrakan lainnya.</div>` : '';
+        bannerEl.innerHTML = `<div style="font-weight:800;font-size:12px;">⚠ Ditemukan ${pairLines.length} jadwal tabrakan (${conflictKeys.length} kartu berwarna merah):</div>${preview}${extra}`;
+        bannerEl.classList.add('show');
+        if (btnTab) {
+          btnTab.style.display = 'inline-flex';
+          btnTab.textContent = mpOnlyConflict ? 'Tampilkan Semua' : `Lihat Tabrakan (${conflictKeys.length})`;
+        }
+      } else {
+        bannerEl.innerHTML = '';
+        bannerEl.classList.remove('show');
+        if (btnTab) btnTab.style.display = 'none';
+        mpOnlyConflict = false;
+      }
+    }
+
+    const sum = mpGetChangesSummary();
+    if (sumEl) {
+      if (sum.total === 0) {
+        sumEl.innerHTML = 'Belum ada perubahan';
+        sumEl.style.color = '#475569';
+      } else {
+        const parts = [];
+        if (sum.updated) parts.push(`${sum.updated} diubah`);
+        if (sum.added) parts.push(`${sum.added} baru`);
+        if (sum.deleted) parts.push(`${sum.deleted} dihapus`);
+        sumEl.innerHTML = `<span style="color:#b45309;">${parts.join(' • ')}</span>` + (conflictKeys.length > 0 ? `<br><span style="color:#dc2626;">${pairLines.length} tabrakan harus diperbaiki</span>` : '');
+      }
+    }
+
+    const fH = document.getElementById('mp_fHari')?.value || 'ALL';
+    const fG = document.getElementById('mp_fGender')?.value || 'ALL';
+    const fK = document.getElementById('mp_fKelas')?.value || 'ALL';
+
+    let keys = mpSortKeys(Object.keys(mpDraftRecords));
+    keys = keys.filter(k => {
+      const r = mpDraftRecords[k];
+      if (!r) return false;
+      if (mpOnlyConflict) return !!reasonsByKey[k];
+      if (r.__isNew) return true; // Baris baru selalu tampil agar mudah diisi
+      if (fH !== 'ALL' && String(r.hari || '').toLowerCase() !== fH.toLowerCase()) return false;
+      if (fG !== 'ALL' && String(r.jenisKelamin || '').toLowerCase() !== fG.toLowerCase()) return false;
+      if (fK !== 'ALL' && String(r.kelas || '').trim() !== String(fK).trim()) return false;
+      return true;
+    });
+
+    if (keys.length === 0) {
+      listEl.innerHTML = '<div class="loading-text">Tidak ada jadwal yang sesuai filter.</div>';
+      return;
+    }
+
+    listEl.innerHTML = keys.map(k => {
+      const r = mpDraftRecords[k];
+      const isDel = !!r.__deleted;
+      const isNew = !!r.__isNew;
+      const isMod = !isNew && !isDel && mpIsRecordModified(k);
+      const reasons = reasonsByKey[k] || [];
+      const isConflict = reasons.length > 0 && !isDel;
+
+      const cardClasses = ['mp-edit-card'];
+      if (isConflict) cardClasses.push('is-conflict');
+      else if (isDel) cardClasses.push('is-deleted');
+      else if (isNew) cardClasses.push('is-new');
+      else if (isMod) cardClasses.push('is-modified');
+
+      let badge = '';
+      if (isConflict) badge = '<span class="mp-badge err">TABRAKAN</span>';
+      else if (isDel) badge = '<span class="mp-badge del">AKAN DIHAPUS</span>';
+      else if (isNew) badge = '<span class="mp-badge new">BARU</span>';
+      else if (isMod) badge = '<span class="mp-badge mod">DIUBAH</span>';
+
+      const kEsc = mpEsc(k).replace(/'/g, "\\'");
+      const disAttr = isDel ? 'disabled' : '';
+      const conflictHtml = isConflict
+        ? `<div class="mp-conflict-msg">${reasons.map(m => `<div>⚠ ${mpEsc(m)}</div>`).join('')}</div>`
+        : '';
+
+      return `
+        <div class="${cardClasses.join(' ')}">
+          <div class="mp-card-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>${mpEsc(r.hari || '-')} • ${mpEsc(r.jamMasuk || '-')} • ${mpEsc(r.jenisKelamin || '-')} Kls ${mpEsc(r.kelas || '-')}</span>
+              ${badge}
+            </div>
+            <button type="button" class="mp-mini-btn ${isDel ? 'undo' : 'del'}" onclick="mp_toggleHapusBaris('${kEsc}')">
+              ${isDel ? 'Batal Hapus' : 'Hapus'}
+            </button>
+          </div>
+          <div class="mp-edit-grid">
+            <div class="mp-edit-field">
+              <label>Hari</label>
+              <select ${disAttr} onchange="mp_onFieldChange('${kEsc}','hari',this.value)">${mpBuildOptions(MP_HARI_LIST, r.hari)}</select>
+            </div>
+            <div class="mp-edit-field">
+              <label>Jam Masuk</label>
+              <select ${disAttr} onchange="mp_onFieldChange('${kEsc}','jamMasuk',this.value)">${mpBuildOptions(MP_JAM_SLOTS, r.jamMasuk)}</select>
+            </div>
+            <div class="mp-edit-field">
+              <label>Putra / Putri</label>
+              <select ${disAttr} onchange="mp_onFieldChange('${kEsc}','jenisKelamin',this.value)">${mpBuildOptions(['Putra', 'Putri'], r.jenisKelamin)}</select>
+            </div>
+            <div class="mp-edit-field">
+              <label>Kelas</label>
+              <select ${disAttr} onchange="mp_onFieldChange('${kEsc}','kelas',this.value)">${mpBuildOptions(MP_KELAS_LIST, r.kelas, 'Kelas')}</select>
+            </div>
+            <div class="mp-edit-field full">
+              <label>Mata Pelajaran</label>
+              <select ${disAttr} onchange="mp_onSelectWithAdd('${kEsc}','namaMapel',this.value)">${mpBuildMapelOptions(r.namaMapel)}</select>
+            </div>
+            <div class="mp-edit-field full">
+              <label>Pengajar (Nama Guru)</label>
+              <select ${disAttr} onchange="mp_onSelectWithAdd('${kEsc}','namaGuru',this.value)">${mpBuildGuruOptions(r.namaGuru)}</select>
+            </div>
+          </div>
+          ${conflictHtml}
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.mp_bukaModalSimpan = function() {
+    const sum = mpGetChangesSummary();
+    if (sum.total === 0) {
+      mpToast('Belum ada perubahan jadwal untuk disimpan.', 'err');
+      return;
+    }
+    const { pairLines } = mpDetectConflicts();
+    const modal = document.getElementById('mp_passModal');
+    const errEl = document.getElementById('mp_modalErr');
+    const passEl = document.getElementById('mp_kepsekPass');
+    if (errEl) {
+      if (pairLines.length > 0) {
+        errEl.style.display = 'block';
+        errEl.textContent = `Perhatian: masih ada ${pairLines.length} jadwal tabrakan (berwarna merah). Periksa kembali sebelum menyimpan.`;
+      } else {
+        errEl.style.display = 'none';
+        errEl.textContent = '';
+      }
+    }
+    if (passEl) passEl.value = '';
+    if (modal) modal.classList.add('show');
+    setTimeout(() => { if (passEl) passEl.focus(); }, 80);
+  };
+
+  window.mp_tutupModalSimpan = function() {
+    const modal = document.getElementById('mp_passModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  async function mpVerifyKepsekPassword(namaKepsek, inputPass) {
+    if (!MP_ALLOWED_KEPSEK.includes(namaKepsek)) return false;
+    const res = await fetch(`${MP_BIODATA_URL}/password_staf.json`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Gagal memeriksa password ke server.');
+    const pd = await res.json();
+    if (!pd || typeof pd !== 'object') throw new Error('Data password staf kosong.');
+    const targetNorm = mpNormText(namaKepsek);
+    for (const k in pd) {
+      const v = pd[k];
+      if (!v || v.password === undefined) continue;
+      const nAsli = mpNormText(v.namaAsli || '');
+      const kNorm = mpNormText(k.replace(/_/g, '.'));
+      if (nAsli === targetNorm || kNorm === targetNorm) {
+        return String(v.password).trim() === String(inputPass || '').trim();
+      }
+    }
+    return false;
+  }
+
+  window.mp_konfirmasiSimpanPerubahan = async function() {
+    const namaKepsek = document.getElementById('mp_kepsekSelect')?.value || '';
+    const pass = document.getElementById('mp_kepsekPass')?.value || '';
+    const errEl = document.getElementById('mp_modalErr');
+    const btn = document.getElementById('mp_btnKonfirmSimpan');
+
+    const showErr = (m) => {
+      if (errEl) { errEl.textContent = m; errEl.style.display = 'block'; }
+    };
+    if (!MP_ALLOWED_KEPSEK.includes(namaKepsek)) {
+      return showErr('Akses ditolak! Hanya Ust. Sabta dan Ust. Rahmat yang berhak.');
+    }
+    if (!pass.trim()) {
+      return showErr('Password wajib diisi!');
+    }
+
+    if (btn) { btn.disabled = true; btn.textContent = 'Memeriksa...'; }
+    try {
+      const valid = await mpVerifyKepsekPassword(namaKepsek, pass);
+      if (!valid) {
+        showErr(`Password salah untuk ${namaKepsek}!`);
+        if (btn) { btn.disabled = false; btn.textContent = 'Simpan Perubahan'; }
+        return;
+      }
+
+      if (btn) btn.textContent = 'Menyimpan...';
+      const ts = mpFormatNowTimestamp();
+      const tasks = [];
+
+      Object.keys(mpDraftRecords).forEach(k => {
+        const d = mpDraftRecords[k];
+        if (!d) return;
+        const cleanObj = {
+          hari: String(d.hari || '').trim(),
+          jamMasuk: String(d.jamMasuk || '').trim(),
+          jenisKelamin: String(d.jenisKelamin || '').trim(),
+          kelas: String(d.kelas || '').trim(),
+          namaMapel: String(d.namaMapel || '').trim(),
+          namaGuru: String(d.namaGuru || '').trim(),
+          timestamp: ts
+        };
+        if (d.__isNew && !d.__deleted) {
+          tasks.push(fetch(`${MP_BIODATA_URL}/jam_mapel.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cleanObj)
+          }));
+        } else if (!d.__isNew && d.__deleted) {
+          tasks.push(fetch(`${MP_BIODATA_URL}/jam_mapel/${encodeURIComponent(k)}.json`, {
+            method: 'DELETE'
+          }));
+        } else if (!d.__isNew && mpIsRecordModified(k)) {
+          tasks.push(fetch(`${MP_BIODATA_URL}/jam_mapel/${encodeURIComponent(k)}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cleanObj)
+          }));
+        }
+      });
+
+      // Simpan mapel baru ke master biodata/mapel agar permanen di semua dropdown
+      if (mpNewMasterMapel.length > 0) {
+        const existingLower = new Set(mpMasterMapel.map(x => x.toLowerCase()));
+        mpNewMasterMapel.forEach(mName => {
+          if (!existingLower.has(mName.toLowerCase())) {
+            tasks.push(fetch(`${MP_BIODATA_URL}/mapel.json`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ namaMapel: mName, timestamp: ts })
+            }));
+          }
+        });
+      }
+
+      const results = await Promise.all(tasks);
+      const failed = results.filter(r => !r.ok);
+      if (failed.length > 0) {
+        throw new Error(`${failed.length} operasi gagal disimpan ke Firebase.`);
+      }
+
+      // Refresh data terbaru dari Firebase agar tampilan Putra/Putri & Edit sinkron
+      if (mpNewMasterMapel.length > 0) {
+        mpNewMasterMapel.forEach(mName => {
+          if (!mpMasterMapel.some(x => x.toLowerCase() === mName.toLowerCase())) mpMasterMapel.push(mName);
+        });
+        mpMasterMapel.sort((a, b) => a.localeCompare(b, 'id-ID'));
+        mpNewMasterMapel = [];
+      }
+      mpEditDirty = false;
+      const freshRes = await fetch(`${MP_BIODATA_URL}/jam_mapel.json`, { cache: 'no-store' });
+      if (freshRes.ok) {
+        const freshData = await freshRes.json();
+        window.__mpLatestRawData = freshData || {};
+        window.mp_syncEditDataFromLive(freshData || {});
+      }
+      window.mp_tutupModalSimpan();
+      window.mp_renderEditList();
+      mpToast(`Perubahan berhasil disimpan oleh ${namaKepsek.split(',')[0]}!`, 'ok');
+    } catch (err) {
+      console.error('Simpan jadwal Mapel error:', err);
+      showErr(err.message || 'Gagal menyimpan perubahan ke server.');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Simpan Perubahan'; }
+    }
+  };
+})();
 
 let rekapJurnalInitialized = false;
 function initRekapJurnalView() {
