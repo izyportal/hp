@@ -22233,8 +22233,7 @@ body,
         <button type="button" class="mp-save-btn" id="mp_btnSimpanPerubahan" onclick="mp_bukaModalSimpan()">Simpan Perubahan</button>
       </div>
     </div>
-    <datalist id="mp_dlMapel"></datalist>
-    <datalist id="mp_dlGuru"></datalist>
+
     <div id="mp_passModal" class="mp-modal-overlay">
       <div class="mp-modal-box">
         <div class="mp-modal-head">Otorisasi Kepala Sekolah</div>
@@ -38345,7 +38344,7 @@ async function initMapelView() {
     kontenPutra.innerHTML = generateHTML(groupedPutra);
     kontenPutri.innerHTML = generateHTML(groupedPutri);
     window.__mpLatestRawData = data;
-    if (typeof window.mp_syncEditDataFromLive === 'function') {
+    if (document.getElementById('mp_editSection')?.classList.contains('active') && typeof window.mp_syncEditDataFromLive === 'function') {
       window.mp_syncEditDataFromLive(data);
     }
   });
@@ -38432,6 +38431,11 @@ async function initMapelView() {
     return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   }
 
+  let mpMapelOptionsList = [];
+  let mpGuruOptionsList = [];
+  let mpMapelOptionsHtmlCache = {};
+  let mpGuruOptionsHtmlCache = {};
+
   function mpBuildDatalists() {
     const mapelSet = new Set(mpMasterMapel);
     const guruSet = new Set(mpMasterGuru);
@@ -38440,16 +38444,27 @@ async function initMapelView() {
       if (r && r.namaMapel) mapelSet.add(String(r.namaMapel).trim());
       if (r && r.namaGuru) guruSet.add(String(r.namaGuru).trim());
     }
-    const dlM = document.getElementById('mp_dlMapel');
-    const dlG = document.getElementById('mp_dlGuru');
-    if (dlM) {
-      dlM.innerHTML = Array.from(mapelSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'))
-        .map(v => `<option value="${mpEsc(v)}"></option>`).join('');
+    mpMapelOptionsList = Array.from(mapelSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'));
+    mpGuruOptionsList = Array.from(guruSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'));
+    mpMapelOptionsHtmlCache = {};
+    mpGuruOptionsHtmlCache = {};
+  }
+
+  function mpBuildSelectOptions(list, cache, curVal, placeholder) {
+    const cur = String(curVal || '').trim();
+    if (cache[cur]) return cache[cur];
+    const out = [];
+    if (!cur) out.push(`<option value="" selected>${mpEsc(placeholder)}</option>`);
+    for (let i = 0; i < list.length; i++) {
+      const v = list[i];
+      out.push(`<option value="${mpEsc(v)}"${v === cur ? ' selected' : ''}>${mpEsc(v)}</option>`);
     }
-    if (dlG) {
-      dlG.innerHTML = Array.from(guruSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id-ID'))
-        .map(v => `<option value="${mpEsc(v)}"></option>`).join('');
+    if (cur && list.indexOf(cur) === -1) {
+      out.unshift(`<option value="${mpEsc(cur)}" selected>${mpEsc(cur)}</option>`);
     }
+    const htmlStr = out.join('');
+    cache[cur] = htmlStr;
+    return htmlStr;
   }
 
   async function mpLoadMasterOptions(force) {
@@ -38798,6 +38813,7 @@ async function initMapelView() {
     const listEl = document.getElementById('mp_editList');
     if (!listEl) return;
 
+    if (!mpMapelOptionsList.length || !mpGuruOptionsList.length) mpBuildDatalists();
     mpUpdateSummaryAndBanner();
     const { reasonsByKey } = mpLastConflicts;
 
@@ -38883,11 +38899,11 @@ async function initMapelView() {
             </div>
             <div class="mp-edit-field full">
               <label>Mata Pelajaran</label>
-              <input type="text" list="mp_dlMapel" ${disAttr} value="${mpEsc(r.namaMapel || '')}" placeholder="Pilih / ketik mapel..." onchange="mp_onFieldChange('${kJs}','namaMapel',this.value.trim())" />
+              <select ${disAttr} onchange="mp_onFieldChange('${kJs}','namaMapel',this.value)">${mpBuildSelectOptions(mpMapelOptionsList, mpMapelOptionsHtmlCache, r.namaMapel, '-- Pilih Mata Pelajaran --')}</select>
             </div>
             <div class="mp-edit-field full">
               <label>Pengajar (Nama Guru)</label>
-              <input type="text" list="mp_dlGuru" ${disAttr} value="${mpEsc(r.namaGuru || '')}" placeholder="Pilih / ketik nama guru..." onchange="mp_onFieldChange('${kJs}','namaGuru',this.value.trim())" />
+              <select ${disAttr} onchange="mp_onFieldChange('${kJs}','namaGuru',this.value)">${mpBuildSelectOptions(mpGuruOptionsList, mpGuruOptionsHtmlCache, r.namaGuru, '-- Pilih Pengajar --')}</select>
             </div>
           </div>
           <div class="mp-card-conflict-slot">${conflictHtml}</div>
