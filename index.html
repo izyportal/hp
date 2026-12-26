@@ -13169,7 +13169,10 @@ body,
         <a href="#" id="tabLinkInfo" onclick="switchMainView('info', event)">Info</a><span>|</span>
         <a href="#" id="tabLinkCuaca" onclick="switchMainView('cuaca', event)">Cuaca</a><span>|</span>
         <a href="#" id="tabLinkAdzan" onclick="switchMainView('adzan', event)">Adzan</a><span>|</span>
-        <a href="#" id="tabLinkAudio" onclick="switchMainView('audio', event)">Audio</a>
+        <a href="#" id="tabLinkAudio" onclick="switchMainView('audio', event)">Audio</a><span>|</span>
+        <button type="button" id="btnRefreshApp" onclick="izyHardRefreshApp(event)" title="Muat ulang versi terbaru dari GitHub" aria-label="Refresh Aplikasi" style="background:none;border:none;padding:2px 4px;margin:0;color:var(--primary-green);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;transition:transform 0.15s ease;">
+            <i id="iconRefreshApp" class="fas fa-sync-alt"></i>
+        </button>
     </div>
 </div>
 
@@ -53405,5 +53408,69 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   });
 }
 </script>
+
+<script>
+(function() {
+  // Bersihkan parameter cache-buster ?_r=... agar URL tetap rapi setelah refresh paksa
+  try {
+    if (/^https?:/.test(location.protocol) && location.search.indexOf('_r=') !== -1) {
+      const cleanUrl = new URL(location.href);
+      cleanUrl.searchParams.delete('_r');
+      const next = cleanUrl.pathname + (cleanUrl.search ? cleanUrl.search : '') + cleanUrl.hash;
+      history.replaceState(null, '', next);
+    }
+  } catch (e) {}
+
+  window.izyHardRefreshApp = async function(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    const btn = document.getElementById('btnRefreshApp');
+    const icon = document.getElementById('iconRefreshApp');
+    if (btn && btn.dataset.refreshing === '1') return;
+    if (btn) {
+      btn.dataset.refreshing = '1';
+      btn.style.opacity = '0.6';
+      btn.style.pointerEvents = 'none';
+    }
+    if (icon) icon.classList.add('fa-spin');
+
+    if (typeof window.showToast === 'function') {
+      try { window.showToast('Memuat versi terbaru...'); } catch (e) {}
+    }
+
+    try {
+      // 1. Hapus semua Cache Storage (PWA / Service Worker cache)
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k).catch(() => {})));
+      }
+      // 2. Perbarui & lepas registrasi Service Worker lama agar file HTML terbaru langsung diambil
+      if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(async r => {
+          try { await r.update(); } catch (e) {}
+          try { await r.unregister(); } catch (e) {}
+        }));
+      }
+    } catch (e) {
+      console.warn('Hard refresh cache clear warning:', e);
+    }
+
+    // 3. Muat ulang paksa dari server dengan cache-buster ?_r=timestamp
+    setTimeout(() => {
+      if (/^https?:/.test(location.protocol)) {
+        const u = new URL(location.href);
+        u.searchParams.set('_r', String(Date.now()));
+        window.location.replace(u.toString());
+      } else {
+        window.location.reload();
+      }
+    }, 200);
+  };
+})();
+</script>
+
 </body>
 </html>
