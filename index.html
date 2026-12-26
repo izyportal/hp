@@ -700,20 +700,68 @@
     .char-counter { font-size: 10px; font-weight: 600; color: #94a3b8; text-align: right; margin-top: 6px; margin-bottom: 8px; display: block; }
 
     .ultah-container {
-        background: white; margin: 0 auto 15px auto; padding: 12px 15px; border-radius: 18px; box-shadow: var(--shadow); width: 92%; max-width: 500px;
-        display: none; opacity: 0; animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; 
-        border: 1.5px dashed #ef4444;
+        position: relative; overflow: hidden;
+        background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 65%, #fff7ed 100%);
+        margin: 0 auto 15px auto; padding: 14px 14px 12px 14px;
+        border-radius: 20px; border: 1px solid #cceae6;
+        box-shadow: 0 8px 20px -8px rgba(0, 121, 107, 0.18);
+        width: 92%; max-width: 500px;
+        display: none; opacity: 0; animation: windowsEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
     }
-    .ultah-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #ef4444; }
-    .ultah-header h3 { margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-    .ultah-header i { font-size: 14px; animation: bounce 1s infinite; }
-    .ultah-table-wrapper { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #f1f5f9; }
-    .ultah-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .ultah-table th { background-color: #fff5f5; color: #ef4444; font-weight: 800; padding: 8px 5px; text-transform: uppercase; font-size: 8px; letter-spacing: 0.3px; }
-    .ultah-table td { padding: 8px 5px; border-bottom: 1px solid #f1f5f9; color: #475569; font-weight: 500; font-size: 9.5px; vertical-align: middle; }
-    .ultah-table tr:last-child td { border-bottom: none; }
-    .ultah-table .text-center { text-align: center; }
-    .ultah-badge-umur { background: #fee2e2; color: #ef4444; padding: 3px 6px; border-radius: 6px; font-weight: 800; font-size: 8.5px; display: inline-block; white-space: nowrap; }
+    .ultah-container::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+        background: linear-gradient(90deg, #00796b 0%, #14b8a6 55%, #f97316 100%);
+    }
+    .ultah-header {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 10px; margin-bottom: 10px;
+    }
+    .ultah-header-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .ultah-icon-badge {
+        width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+        background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+        color: #ffffff; display: flex; align-items: center; justify-content: center;
+        font-size: 13px; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.25);
+    }
+    .ultah-header h3 {
+        margin: 0; font-size: 12px; font-weight: 800; color: #0f766e;
+        text-transform: uppercase; letter-spacing: 0.4px; line-height: 1.2;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ultah-count-pill {
+        background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa;
+        font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+        white-space: nowrap; flex-shrink: 0;
+    }
+    .ultah-list { display: flex; flex-direction: column; gap: 7px; }
+    .ultah-item {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #e2f1ef; border-radius: 13px;
+        padding: 9px 11px;
+    }
+    .ultah-num {
+        width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+        background: #e6f6f4; color: #0f766e;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 10px; font-weight: 800;
+    }
+    .ultah-info { flex: 1; min-width: 0; }
+    .ultah-name {
+        font-size: 11px; font-weight: 800; color: #0f766e;
+        line-height: 1.25; overflow-wrap: break-word;
+    }
+    .ultah-date {
+        font-size: 9.5px; font-weight: 600; color: #64748b; margin-top: 2px;
+        display: flex; align-items: center; gap: 4px;
+    }
+    .ultah-date i { color: #f97316; font-size: 9px; }
+    .ultah-badge-umur {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        color: #ffffff; padding: 4px 9px; border-radius: 999px;
+        font-weight: 800; font-size: 9.5px; white-space: nowrap; flex-shrink: 0;
+        box-shadow: 0 3px 8px rgba(249, 115, 22, 0.22);
+    }
 
     .menu-wrapper { 
         padding: 5px 15px; width: 100%; display: flex; justify-content: center; 
@@ -13190,22 +13238,13 @@ body,
 
 <div class="ultah-container" id="ultahSantriBox">
     <div class="ultah-header">
-        <i class="fas fa-birthday-cake"></i>
-        <h3>Baarakallaahu Fii Umrik ...</h3>
+        <div class="ultah-header-left">
+            <div class="ultah-icon-badge"><i class="fas fa-birthday-cake"></i></div>
+            <h3>Baarakallaahu Fii Umrik</h3>
+        </div>
+        <span class="ultah-count-pill" id="ultahSantriCount">0 Santri</span>
     </div>
-    <div class="ultah-table-wrapper">
-        <table class="ultah-table">
-            <thead>
-                <tr>
-                    <th class="text-center" style="width: 10%">No</th>
-                    <th style="width: 45%">Nama Santri</th>
-                    <th style="width: 30%">Tgl Lahir</th>
-                    <th class="text-center" style="width: 15%">Umur</th>
-                </tr>
-            </thead>
-            <tbody id="ultahTableBody"></tbody>
-        </table>
-    </div>
+    <div class="ultah-list" id="ultahTableBody"></div>
 </div>
 
 <div class="menu-wrapper">
@@ -13515,22 +13554,13 @@ body,
 
 <div class="ultah-container" id="ultahUstadzBox">
     <div class="ultah-header">
-        <i class="fas fa-birthday-cake"></i>
-        <h3>Ustadz/ah Yang Berulang Tahun Hari Ini</h3>
+        <div class="ultah-header-left">
+            <div class="ultah-icon-badge"><i class="fas fa-birthday-cake"></i></div>
+            <h3>Milad Ustadz/ah</h3>
+        </div>
+        <span class="ultah-count-pill" id="ultahUstadzCount">0 Ustadz/ah</span>
     </div>
-    <div class="ultah-table-wrapper">
-        <table class="ultah-table">
-            <thead>
-                <tr>
-                    <th class="text-center" style="width: 10%">No</th>
-                    <th style="width: 45%">Nama Ustadz</th>
-                    <th style="width: 30%">Tgl Lahir</th>
-                    <th class="text-center" style="width: 15%">Umur</th>
-                </tr>
-            </thead>
-            <tbody id="ultahUstadzTableBody"></tbody>
-        </table>
-    </div>
+    <div class="ultah-list" id="ultahUstadzTableBody"></div>
 </div>
 
 <div class="calendar-container">
@@ -23795,22 +23825,30 @@ body,
 
     function checkSantriBirthday() {
         window.dbBiodata.ref("identitas_santri").on('value', (snapshot) => {
-            const containerBox = document.getElementById("ultahSantriBox"); const tableBody = document.getElementById("ultahTableBody");
-            tableBody.innerHTML = "";
+            const containerBox = document.getElementById("ultahSantriBox");
+            const listEl = document.getElementById("ultahTableBody");
+            const countEl = document.getElementById("ultahSantriCount");
+            if (!containerBox || !listEl) return;
+            listEl.innerHTML = "";
             if (snapshot.exists()) {
-                const sekarang = new Date(); let adaUltah = false; let no = 1;
+                const sekarang = new Date(); let count = 0;
                 Object.values(snapshot.val()).forEach(santri => {
                     if (santri.tglLahir && santri.tglLahir.split("-").length === 3) {
                         const parts = santri.tglLahir.split("-");
                         if (parseInt(parts[2]) === sekarang.getDate() && parseInt(parts[1]) - 1 === sekarang.getMonth()) {
-                            adaUltah = true;
-                            const tr = document.createElement("tr");
-                            tr.innerHTML = `<td class="text-center">${no++}</td><td style="font-weight:700; color:var(--primary-green); font-size:9.5px;">${santri.namaSantri || '-'}</td><td style="font-size:9px;">${formatTanggalIndo(santri.tglLahir)}</td><td class="text-center"><span class="ultah-badge-umur">${Math.max(0, sekarang.getFullYear() - parseInt(parts[0]))} Thn</span></td>`;
-                            tableBody.appendChild(tr);
+                            count++;
+                            const umur = Math.max(0, sekarang.getFullYear() - parseInt(parts[0]));
+                            const item = document.createElement("div");
+                            item.className = "ultah-item";
+                            item.innerHTML = `<div class="ultah-num">${count}</div><div class="ultah-info"><div class="ultah-name">${santri.namaSantri || '-'}</div><div class="ultah-date"><i class="far fa-calendar-alt"></i>${formatTanggalIndo(santri.tglLahir)}</div></div><span class="ultah-badge-umur">${umur} Thn</span>`;
+                            listEl.appendChild(item);
                         }
                     }
                 });
-                containerBox.style.display = adaUltah ? "block" : "none";
+                if (countEl) countEl.textContent = `${count} Santri`;
+                containerBox.style.display = count > 0 ? "block" : "none";
+            } else {
+                containerBox.style.display = "none";
             }
         });
     }
@@ -23864,22 +23902,30 @@ body,
             if (snapshot.exists()) {
                 window.__izyUpdateInactiveStafFromIdentitas(snapshot.val());
             }
-            const containerBox = document.getElementById("ultahUstadzBox"); const tableBody = document.getElementById("ultahUstadzTableBody");
-            tableBody.innerHTML = "";
+            const containerBox = document.getElementById("ultahUstadzBox");
+            const listEl = document.getElementById("ultahUstadzTableBody");
+            const countEl = document.getElementById("ultahUstadzCount");
+            if (!containerBox || !listEl) return;
+            listEl.innerHTML = "";
             if (snapshot.exists()) {
-                const sekarang = new Date(); let adaUltah = false; let no = 1;
+                const sekarang = new Date(); let count = 0;
                 Object.values(snapshot.val()).forEach(ustadz => {
                     if (ustadz.tglLahir && ustadz.tglLahir.split("-").length === 3) {
                         const parts = ustadz.tglLahir.split("-");
                         if (parseInt(parts[2]) === sekarang.getDate() && parseInt(parts[1]) - 1 === sekarang.getMonth()) {
-                            adaUltah = true;
-                            const tr = document.createElement("tr");
-                            tr.innerHTML = `<td class="text-center">${no++}</td><td style="font-weight:700; color:var(--primary-green); font-size:9.5px;">${ustadz.namaUstadz || '-'}</td><td style="font-size:9px;">${formatTanggalIndo(ustadz.tglLahir)}</td><td class="text-center"><span class="ultah-badge-umur">${Math.max(0, sekarang.getFullYear() - parseInt(parts[0]))} Thn</span></td>`;
-                            tableBody.appendChild(tr);
+                            count++;
+                            const umur = Math.max(0, sekarang.getFullYear() - parseInt(parts[0]));
+                            const item = document.createElement("div");
+                            item.className = "ultah-item";
+                            item.innerHTML = `<div class="ultah-num">${count}</div><div class="ultah-info"><div class="ultah-name">${ustadz.namaUstadz || '-'}</div><div class="ultah-date"><i class="far fa-calendar-alt"></i>${formatTanggalIndo(ustadz.tglLahir)}</div></div><span class="ultah-badge-umur">${umur} Thn</span>`;
+                            listEl.appendChild(item);
                         }
                     }
                 });
-                containerBox.style.display = adaUltah ? "block" : "none";
+                if (countEl) countEl.textContent = `${count} Ustadz/ah`;
+                containerBox.style.display = count > 0 ? "block" : "none";
+            } else {
+                containerBox.style.display = "none";
             }
         });
     }
