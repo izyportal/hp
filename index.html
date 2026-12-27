@@ -16801,9 +16801,9 @@ body,
 <div id="view-png" class="spa-view">
     <div class="png-wrapper">
 <div class="menu-grid">
-    <div class="menu-item" onclick="switchMainView('adab', event)">
-      <i class="fa-solid fa-hand-holding-heart" style="color: #ff9800;"></i>
-      <span>Input Adab</span>
+    <div class="menu-item" onclick="switchMainView('tarik-anggota', event)">
+      <i class="fa-solid fa-user-plus" style="color: #0a9898;"></i>
+      <span>Tarik Anggota</span>
     </div>
 
     <div class="menu-item" onclick="switchMainView('amal-yaumi', event)">
@@ -16816,14 +16816,14 @@ body,
       <span>Input RAB</span>
     </div>
 
-    <div class="menu-item" onclick="switchMainView('tarik-anggota', event)">
-      <i class="fa-solid fa-user-plus" style="color: #0a9898;"></i>
-      <span>Tarik Anggota</span>
-    </div>
-
     <div class="menu-item" onclick="switchMainView('hutang', event)">
       <i class="fa-solid fa-hand-holding-dollar" style="color: #0a9898;"></i>
       <span>Hutang</span>
+    </div>
+
+    <div class="menu-item" onclick="switchMainView('adab', event)">
+      <i class="fa-solid fa-hand-holding-heart" style="color: #ff9800;"></i>
+      <span>Input Adab</span>
     </div>
 
   </div>
@@ -56478,6 +56478,13 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   }
 
+  function toTitleCase(s) {
+    return String(s || '')
+      .trim()
+      .toLowerCase()
+      .replace(/(^|[\s\-'/.(])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+  }
+
   function escHtml(s) {
     return String(s || '')
       .replace(/&/g, '&amp;')
@@ -56611,7 +56618,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       const kelasSet = new Set();
       Object.entries(santriData).forEach(([key, val]) => {
         if (!val || typeof val !== 'object') return;
-        const nama = String(val.namaSantri || '').trim();
+        const nama = toTitleCase(String(val.namaSantri || '').trim());
         if (!nama) return;
         const kelas = String(val.sekarangKelas || '').trim();
         const asrama = String(val.asrama || '-').trim() || '-';
@@ -56904,7 +56911,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       return s.nama.toLowerCase().includes(q) || s.kelas.toLowerCase().includes(q);
     });
     sel.innerHTML = '<option value="">-- Pilih Nama Santri (' + filtered.length + ') --</option>' +
-      filtered.map(s => `<option value="${escHtml(s.key)}">${escHtml(s.nama)} (Kls ${escHtml(s.kelas || '-')})</option>`).join('');
+      filtered.map(s => `<option value="${escHtml(s.key)}">${escHtml(s.nama)}</option>`).join('');
     if (prev && filtered.some(s => s.key === prev)) {
       sel.value = prev;
     }
