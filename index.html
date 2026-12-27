@@ -436,6 +436,35 @@ window.__izyFindStafKey = function(raw, namaTarget) {
   }
   return null;
 };
+window.__izyNormSantriPassMap = function(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(k => {
+    const v = raw[k];
+    if (!v || typeof v !== 'object') return;
+    const nama = String(v.namaSantri || v.namaAsli || v.nama || '').trim();
+    if (!nama) return;
+    out[k] = Object.assign({}, v, {
+      namaAsli: nama,
+      namaSantri: nama,
+      password: v.password !== undefined && v.password !== null ? String(v.password) : ''
+    });
+  });
+  return out;
+};
+window.__izyFindSantriKey = function(raw, namaTarget) {
+  if (!raw || typeof raw !== 'object') return null;
+  const targetLow = String(namaTarget || '').trim().toLowerCase();
+  const targetNorm = targetLow.replace(/[^a-z0-9]/g, '');
+  for (const k of Object.keys(raw)) {
+    const v = raw[k];
+    if (!v || typeof v !== 'object') continue;
+    const nLow = String(v.namaSantri || v.namaAsli || v.nama || '').trim().toLowerCase();
+    const nNorm = nLow.replace(/[^a-z0-9]/g, '');
+    if (nLow && (nLow === targetLow || nNorm === targetNorm)) return k;
+  }
+  return null;
+};
   window.__izyProxy = {
     WORKER_URL,
     initializeApp: initializeAppFn,
@@ -24614,7 +24643,7 @@ body,
                 }));
             }
             if (!santriMap) {
-                fetches.push(window.dbBiodata.ref('password_santri').once('value').then(snap => {
+                fetches.push(window.dbBiodata.ref('identitas_santri').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormSantriPassMap(s.val()) })).then(snap => {
                     santriMap = snap && snap.exists() ? (snap.val() || {}) : {};
                     window._statusAkunCache.santri = santriMap;
                 }));
@@ -24739,10 +24768,12 @@ body,
         submitBtn.disabled = true; errorMsg.style.display = 'none';
 
         try {
-            const nodePath = peran === 'guru' ? 'identitas_staf' : 'password_santri';
+            const nodePath = peran === 'guru' ? 'identitas_staf' : 'identitas_santri';
             const snap = await window.dbBiodata.ref(nodePath).once('value');
             const rawMapData = snap && snap.exists() ? (snap.val() || {}) : {};
-            const mapData = peran === 'guru' && window.__izyNormStafMap ? window.__izyNormStafMap(rawMapData) : rawMapData;
+            const mapData = peran === 'guru'
+                ? (window.__izyNormStafMap ? window.__izyNormStafMap(rawMapData) : rawMapData)
+                : (window.__izyNormSantriPassMap ? window.__izyNormSantriPassMap(rawMapData) : rawMapData);
             window._statusAkunCache[peran] = mapData;
 
             const verifiedNama = _statusVerifyPass(mapData, akunNama, password);
@@ -25934,12 +25965,13 @@ body,
         btnVerif.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
         btnVerif.disabled = true;
         try {
-            const snapshot = await window.dbBiodata.ref('password_santri').once('value');
+            const snapshot = await window.dbBiodata.ref('identitas_santri').once('value');
             let valid = false;
             if (snapshot.exists()) {
                 snapshot.forEach(child => {
-                    const data = child.val();
-                    if (data.namaAsli && data.namaAsli.toLowerCase() === targetNamaDariList.toLowerCase() && String(data.password) === String(inputPass)) valid = true;
+                    const data = child.val() || {};
+                    const n = String(data.namaSantri || data.namaAsli || '').trim().toLowerCase();
+                    if (n && n === targetNamaDariList.trim().toLowerCase() && data.password !== undefined && String(data.password) === String(inputPass)) valid = true;
                 });
             }
             if (valid) {
@@ -25964,12 +25996,13 @@ body,
         btnLogin.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
         btnLogin.disabled = true;
         try {
-            const snapshot = await window.dbBiodata.ref('password_santri').once('value');
+            const snapshot = await window.dbBiodata.ref('identitas_santri').once('value');
             let valid = false;
             if (snapshot.exists()) {
                 snapshot.forEach(child => {
-                    const data = child.val();
-                    if (data.namaAsli && data.namaAsli.toLowerCase() === selectNama.toLowerCase() && String(data.password) === String(inputPass)) valid = true;
+                    const data = child.val() || {};
+                    const n = String(data.namaSantri || data.namaAsli || '').trim().toLowerCase();
+                    if (n && n === selectNama.trim().toLowerCase() && data.password !== undefined && String(data.password) === String(inputPass)) valid = true;
                 });
             }
             if (valid) bukaRuangChat(selectNama);
@@ -43396,7 +43429,7 @@ function initAmalYaumiView() {
 
         const BIODATA_DB_URL = "https://__izy_proxy__/biodata";
         const AMAL_DB_URL = "https://__izy_proxy__/amal_yaumi";
-        const CACHE_PASS_KEY = "ay_password_santri_v1";
+        const CACHE_PASS_KEY = "ay_identitas_pass_santri_v2";
         const CACHE_ID_KEY = "ay_identitas_santri_v1";
 
         let toastTimer = null;
@@ -43461,7 +43494,7 @@ function initAmalYaumiView() {
             for (const idSantri in dataPass) {
                 const santri = dataPass[idSantri];
                 if (!santri) continue;
-                const nama = santri.namaAsli;
+                const nama = String(santri.namaSantri || santri.namaAsli || '').trim();
                 const pass = santri.password;
                 if (nama && pass) {
                     userData[nama] = pass;
@@ -43497,7 +43530,7 @@ function initAmalYaumiView() {
             })
             .catch(err => console.error("Gagal memuat identitas:", err));
 
-        fetch("https://__izy_proxy__/biodata/password_santri.json")
+        fetch("https://__izy_proxy__/biodata/identitas_santri.json")
             .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
             .then(dataPass => {
                 prosesDataPassword(dataPass);
@@ -47608,7 +47641,7 @@ async function initAkunWaliView() {
         return str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
     };
 
-    get(ref(dbBiodata, "password_santri")).then((snapshot) => {
+    get(ref(dbBiodata, "identitas_santri")).then((snapshot) => {
         if (snapshot.exists()) {
             const dataPassword = snapshot.val();
             const usernameSelect = document.getElementById("aws_username");
@@ -47617,8 +47650,10 @@ async function initAkunWaliView() {
             let arrSantri = [];
             for (let idAman in dataPassword) {
                 const s = dataPassword[idAman];
-                if (s.namaAsli && s.password) {
-                    arrSantri.push({ nama: s.namaAsli, password: s.password, key: idAman });
+                if (!s || typeof s !== 'object') continue;
+                const nama = String(s.namaSantri || s.namaAsli || '').trim();
+                if (nama && s.password !== undefined && String(s.password) !== '') {
+                    arrSantri.push({ nama: nama, password: String(s.password), key: idAman });
                 }
             }
             
@@ -47733,7 +47768,7 @@ async function initAkunWaliView() {
         }
 
         try {
-            const dbRef = ref(dbBiodata, `password_santri/${KODE_SANTRI_LOGGED_IN}`);
+            const dbRef = ref(dbBiodata, `identitas_santri/${KODE_SANTRI_LOGGED_IN}`);
             await update(dbRef, {
                 password: newPass,
                 updateTerakhir: new Date().toLocaleString('id-ID')
@@ -52835,16 +52870,16 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (!bdb) return;
     try {
       if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
-      const [idSnap, psSnap, stSnap] = await Promise.all([
+      const [idSnap, stSnap] = await Promise.all([
         bdb.ref('identitas_santri').once('value'),
-        bdb.ref('password_santri').once('value'),
         bdb.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }))
       ]);
+      const psSnap = idSnap;
       const santriMap = new Map();
-      // Prioritize Title Case namaAsli from password_santri
+      // Prioritize Title Case namaSantri/namaAsli from identitas_santri
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = String((v && (v.namaAsli || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const n = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
           if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
@@ -52961,7 +52996,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (!target || !pass) return { ok: false, msg: 'Nama dan password wajib diisi.' };
 
     const [psSnap, stSnap] = await Promise.all([
-      bdb.ref('password_santri').once('value'),
+      bdb.ref('identitas_santri').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormSantriPassMap(s.val()) })),
       bdb.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }))
     ]);
     let foundName = false;
@@ -53578,16 +53613,16 @@ window.akbmIn_tutupInfoAbsensi = function() {
       return;
     }
     try {
-      const [idSnap, psSnap, amSnap] = await Promise.all([
+      const [idSnap, amSnap] = await Promise.all([
         bdb.ref('identitas_santri').once('value'),
-        bdb.ref('password_santri').once('value'),
         cdb.ref('amalan_santri').once('value')
       ]);
+      const psSnap = idSnap;
 
       const santriMap = new Map();
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = String((v && (v.namaAsli || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const n = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
           if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
@@ -55252,13 +55287,13 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (countEl) countEl.textContent = 'Memuat password santri...';
     if (listEl) listEl.innerHTML = '';
     try {
-      const snap = await window.dbBiodata.ref('password_santri').once('value');
+      const snap = await window.dbBiodata.ref('identitas_santri').once('value');
       const raw = snap.exists() && snap.val() ? snap.val() : {};
       _passSantriCache = Object.entries(raw)
-        .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined)
+        .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined && String(v.password).trim() !== '')
         .map(([k, v]) => ({
           key: k,
-          nama: String((v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
+          nama: String((v.namaSantri || v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
           password: String(v.password || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
@@ -55329,11 +55364,11 @@ window.akbmIn_tutupInfoAbsensi = function() {
       return;
     }
     try {
-      const [idSnap, psSnap, amSnap] = await Promise.all([
+      const [idSnap, amSnap] = await Promise.all([
         bdb.ref('identitas_santri').once('value'),
-        bdb.ref('password_santri').once('value'),
         cdb.ref('amalan_santri').once('value')
       ]);
+      const psSnap = idSnap;
 
       const map = new Map();
       // Ambil dari identitas_santri dulu agar kelas terisi lengkap
@@ -55352,7 +55387,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
           map.set(k, { nama, kelas, jk, norm: k });
         });
       }
-      // Lengkapi Title Case dari password_santri jika ada
+      // Lengkapi Title Case dari identitas_santri jika ada
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
           if (!v || !(v.namaAsli || v.namaUstadz || '')) return;
@@ -55743,6 +55778,22 @@ window.akbmIn_tutupInfoAbsensi = function() {
     return { key: null, data: null };
   }
 
+  async function findPasswordSantriEntry(namaSantri) {
+    const allSnap = await window.dbBiodata.ref('identitas_santri').once('value');
+    const allData = allSnap.val() || {};
+    const targetKey = window.__izyFindSantriKey ? window.__izyFindSantriKey(allData, namaSantri) : null;
+    if (targetKey && allData[targetKey]) {
+      const v = allData[targetKey];
+      return {
+        key: targetKey,
+        data: Object.assign({}, v, {
+          namaAsli: v.namaSantri || v.namaAsli || ''
+        })
+      };
+    }
+    return { key: null, data: null };
+  }
+
   async function loadSantriList() {
     const selectEl = document.getElementById('ps_namaSantri');
     if (!selectEl) return;
@@ -55853,9 +55904,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
         const found = await findPasswordStafEntry(nama);
         hasPass = !!(found.data && found.data.password !== undefined && String(found.data.password).trim() !== '');
       } else {
-        const idAman = sanitizeKey(nama);
-        const checkSnap = await window.dbBiodata.ref('password_santri/' + idAman).once('value');
-        hasPass = checkSnap.exists();
+        const found = await findPasswordSantriEntry(nama);
+        hasPass = !!(found.data && found.data.password !== undefined && String(found.data.password).trim() !== '');
       }
       if (hasPass) {
         oldPassGroup.style.display = 'flex';
@@ -55899,8 +55949,9 @@ window.akbmIn_tutupInfoAbsensi = function() {
         targetKey = found.key;
         existingData = (found.data && found.data.password !== undefined && String(found.data.password).trim() !== '') ? found.data : null;
       } else {
-        const snap = await window.dbBiodata.ref('password_santri/' + targetKey).once('value');
-        existingData = snap.exists() ? (snap.val() || {}) : null;
+        const found = await findPasswordSantriEntry(nama);
+        targetKey = found.key;
+        existingData = (found.data && found.data.password !== undefined && String(found.data.password).trim() !== '') ? found.data : null;
       }
 
       if (existingData) {
@@ -55936,8 +55987,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
           updateTerakhir: getWaktuSimpan()
         });
       } else {
-        await window.dbBiodata.ref('password_santri/' + targetKey).set({
-          namaAsli: nama,
+        if (!targetKey) {
+          return showToast('<i class="fas fa-times-circle"></i> Data santri tidak ditemukan di identitas_santri!', true);
+        }
+        await window.dbBiodata.ref('identitas_santri/' + targetKey).update({
           password: pass1,
           updateTerakhir: getWaktuSimpan()
         });
