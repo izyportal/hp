@@ -43723,13 +43723,17 @@ function initAmalYaumiView() {
                     const _nowChk = new Date();
                     const _tglChk = `${_nowChk.getFullYear()}-${String(_nowChk.getMonth() + 1).padStart(2, '0')}-${String(_nowChk.getDate()).padStart(2, '0')}`;
                     const _safeChk = nama.replace(/[\.\#\$\[\]]/g, "-");
-                    const _chkRes = await fetch(`${AMAL_DB_URL}/amalan_santri/${encodeURIComponent(_safeChk)}/${_tglChk}.json`);
-                    if (_chkRes.ok) {
-                        const _chkData = await _chkRes.json();
-                        if (_chkData && typeof _chkData === 'object') {
-                            showToast("Anda Sudah Mengisi Amal Yaumi");
-                            alert("Anda Sudah Mengisi Amal Yaumi");
-                            return;
+                    const _safeChkUpper = _safeChk.toUpperCase();
+                    const _chkKeys = _safeChkUpper !== _safeChk ? [_safeChk, _safeChkUpper] : [_safeChk];
+                    for (const _ck of _chkKeys) {
+                        const _chkRes = await fetch(`${AMAL_DB_URL}/amalan_santri/${encodeURIComponent(_ck)}/${_tglChk}.json`);
+                        if (_chkRes.ok) {
+                            const _chkData = await _chkRes.json();
+                            if (_chkData && typeof _chkData === 'object') {
+                                showToast("Anda Sudah Mengisi Amal Yaumi");
+                                alert("Anda Sudah Mengisi Amal Yaumi");
+                                return;
+                            }
                         }
                     }
                 } catch (_errChk) {
@@ -43910,12 +43914,16 @@ function initAmalYaumiView() {
             }
 
             const safeCleanName = currentSantriName.replace(/[\.\#\$\[\]]/g, "-");
+            const safeCleanUpper = safeCleanName.toUpperCase();
             const pushUrl = `${AMAL_DB_URL}/amalan_santri/${encodeURIComponent(safeCleanName)}/${tanggalValue}.json`;
+            const checkUrls = safeCleanUpper !== safeCleanName
+                ? [pushUrl, `${AMAL_DB_URL}/amalan_santri/${encodeURIComponent(safeCleanUpper)}/${tanggalValue}.json`]
+                : [pushUrl];
 
-            fetch(pushUrl)
-                .then((res) => res.ok ? res.json() : null)
-                .then((existing) => {
-                    if (existing && typeof existing === 'object') {
+            Promise.all(checkUrls.map(u => fetch(u).then(res => res.ok ? res.json() : null).catch(() => null)))
+                .then((existingList) => {
+                    const existing = existingList.find(x => x && typeof x === 'object');
+                    if (existing) {
                         showToast("Anda Sudah Mengisi Amal Yaumi");
                         alert("Anda Sudah Mengisi Amal Yaumi");
                         saveBtn.style.display = 'block';
@@ -53739,7 +53747,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
       _allAmalan = amSnap.exists() ? amSnap.val() : {};
       _amalanNormMap = new Map();
       Object.entries(_allAmalan).forEach(([k, val]) => {
-        _amalanNormMap.set(normKey(k), val);
+        if (!val || typeof val !== 'object') return;
+        const nk = normKey(k);
+        const prev = _amalanNormMap.get(nk);
+        _amalanNormMap.set(nk, prev ? Object.assign({}, prev, val) : Object.assign({}, val));
       });
 
       const sel = document.getElementById('ray_santriSelect');
@@ -55566,7 +55577,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
       _amalanNormMap = new Map();
       if (amSnap.exists()) {
         Object.entries(amSnap.val()).forEach(([k, val]) => {
-          _amalanNormMap.set(normKey(k), val);
+          if (!val || typeof val !== 'object') return;
+          const nk = normKey(k);
+          const prev = _amalanNormMap.get(nk);
+          _amalanNormMap.set(nk, prev ? Object.assign({}, prev, val) : Object.assign({}, val));
         });
       }
       _loaded = true;
