@@ -441,7 +441,7 @@ window.__izyToTitleCase = function(str) {
   if (!s) return '';
   // Jika sudah huruf campuran (bukan KAPITAL semua), biarkan seperti aslinya
   if (s !== s.toUpperCase()) return s;
-  return s.toLowerCase().replace(/(^|[\s\-'(])([a-z])/g, function(_, p, c) {
+  return s.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, function(_, p, c) {
     return p + c.toUpperCase();
   });
 };
@@ -10232,7 +10232,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
   font-size: 14px; font-style: italic; font-weight: 600; line-height: 1.55; margin: 0 0 8px;
 }
 #view-sop-kunjungan .sop-topbar-actions {
-  display: flex; align-items: center; gap: 6px; shrink: 0;
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
 }
 #view-sop-kunjungan .sop-top-btn {
   background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.38);
@@ -18904,7 +18904,7 @@ body,
 <div id="view-beban-tahfizh" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12px;white-space:nowrap;;margin:0 auto;">CAPAIAN TAHFIZH SANTRI</span>
+    <span style="font-weight:800;font-size:12px;white-space:nowrap;margin:0 auto;">CAPAIAN TAHFIZH SANTRI</span>
   </div>
   <div class="bt-wrap">
     <div class="bt-sub">SEMESTER 1 - TAHUN AJARAN : 2026/2027</div>
@@ -18990,7 +18990,7 @@ body,
 <div id="view-belum-setoran" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">BELUM SETORAN TAHFIZH</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">BELUM SETORAN TAHFIZH</span>
   </div>
   <div class="blm-wrap">
     <div class="blm-info-card">
@@ -19017,7 +19017,7 @@ body,
 <div id="view-cek-keaktifan-tahfizh" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA KEAKTIFAN TAHFIZH</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">DATA KEAKTIFAN TAHFIZH</span>
   </div>
   <div style="padding:0 8px;">
     <div class="thf-ringan-card">
@@ -19055,7 +19055,7 @@ body,
 <div id="view-tahfizh-terbaik" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">NILAI TAHFIZH TERBAIK</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">NILAI TAHFIZH TERBAIK</span>
   </div>
   <div style="padding:0 8px;">
     <div class="thf-ringan-card">
@@ -19091,7 +19091,7 @@ body,
 <div id="view-rekap-absen-halaqoh" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">REKAP ABSENSI HALAQOH</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">REKAP ABSENSI HALAQOH</span>
   </div>
   <div class="rah-wrap">
     <div class="rah-card">
@@ -19120,7 +19120,7 @@ body,
 <div id="view-absensi-halaqoh-hari-ini" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;;margin:0 auto;">ABSENSI HALAQOH HARI INI</span>
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;margin:0 auto;">ABSENSI HALAQOH HARI INI</span>
   </div>
   <div class="ahh-wrap">
     <div style="overflow-x:auto;">
@@ -19149,7 +19149,7 @@ body,
 <div id="view-rekap-hadir-halaqoh" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;;margin:0 auto;">SELALU HADIR HALAQOH</span>
+    <span style="font-weight:800;font-size:11.5px;white-space:nowrap;margin:0 auto;">SELALU HADIR HALAQOH</span>
   </div>
   <div class="rhh-wrap">
     <table>
@@ -19171,7 +19171,7 @@ body,
 <div id="view-tilawah-ramadhan" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">MONITORING TILAWAH</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">MONITORING TILAWAH</span>
   </div>
   <div class="trm-card">
     <div class="trm-head">
@@ -21026,7 +21026,7 @@ body,
 <div id="view-rapor-absensi-kbm" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">RAPOR ABSENSI KBM</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">RAPOR ABSENSI KBM</span>
   </div>
   <div class="rak-wrap">
     <div class="rak-header">
@@ -21094,7 +21094,7 @@ body,
 <div id="view-data-lembaga" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA LEMBAGA</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">DATA LEMBAGA</span>
   </div>
   <div class="dl-header">
     <h1>PONDOK PESANTREN IBNUL JAUZY</h1>
@@ -21196,7 +21196,7 @@ body,
 <div id="view-data-alumni" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DATA ALUMNI</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">DATA ALUMNI</span>
   </div>
   <div class="da-card">
     <div class="da-header">
@@ -21240,7 +21240,7 @@ body,
 <div id="view-buku-panduan" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">BUKU PANDUAN</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">BUKU PANDUAN</span>
   </div>
   <div class="bp-header">
     <h1>BUKU PANDUAN AJAR IZY</h1>
@@ -21400,7 +21400,7 @@ body,
 <div id="view-cek-bank-soal" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">REKAP BANK SOAL</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">REKAP BANK SOAL</span>
   </div>
   <div class="cbs-header">
     <h1>REKAP BANK SOAL</h1>
@@ -21426,7 +21426,7 @@ body,
 <div id="view-kalender-pendidikan" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">KALENDER PENDIDIKAN</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">KALENDER PENDIDIKAN</span>
   </div>
   <div class="kp-wrap">
     <div class="kp-topbar">
@@ -21484,7 +21484,7 @@ body,
 <div id="view-jumlah-input-nilai" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">JUMLAH INPUT NILAI</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">JUMLAH INPUT NILAI</span>
   </div>
   <div class="jin-wrap">
     <div class="jin-nav">
@@ -21517,7 +21517,7 @@ body,
 <div id="view-cek-input-nilai" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">CEK INPUT NILAI GURU MAPEL</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">CEK INPUT NILAI GURU MAPEL</span>
   </div>
   <div class="cin-wrap">
     <div class="cin-navbar">
@@ -21575,7 +21575,7 @@ body,
 <div id="view-syarat-pendaftaran" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">SYARAT PENDAFTARAN</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">SYARAT PENDAFTARAN</span>
   </div>
   <div class="sp-wrap">
     <div class="sp-card">
@@ -21628,7 +21628,7 @@ body,
 <div id="view-perlengkapan-putra" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">PERLENGKAPAN PUTRA</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">PERLENGKAPAN PUTRA</span>
   </div>
   <div class="ppu-wrap">
     <div class="ppu-card">
@@ -21673,7 +21673,7 @@ body,
 <div id="view-perlengkapan-putri" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">PERLENGKAPAN PUTRI</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">PERLENGKAPAN PUTRI</span>
   </div>
   <div class="ppi-wrap">
     <div class="ppi-card">
@@ -21861,7 +21861,7 @@ body,
 <div id="view-asesmen-santri-baru" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">ASESMEN SANTRI BARU</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">ASESMEN SANTRI BARU</span>
   </div>
   <div class="asb-wrap">
     <div class="asb-card">
@@ -21890,7 +21890,7 @@ body,
 <div id="view-asesmen-wali-santri" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">ASESMEN WALI SANTRI</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">ASESMEN WALI SANTRI</span>
   </div>
   <div class="aws-wrap">
     <div class="aws-head-card">
@@ -21915,7 +21915,7 @@ body,
 <div id="view-hasil-santri-baru" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">HASIL SANTRI BARU</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">HASIL SANTRI BARU</span>
   </div>
   <div class="hsa-container">
     <div class="hsa-header">
@@ -21959,7 +21959,7 @@ body,
 <div id="view-hasil-wali-santri" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">HASIL WALI SANTRI</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">HASIL WALI SANTRI</span>
   </div>
   <div class="hsa-container">
     <div class="hsa-header">
@@ -22003,7 +22003,7 @@ body,
 <div id="view-password-asesmen" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">PASSWORD ASESMEN</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">PASSWORD ASESMEN</span>
   </div>
   <div class="pa-wrap">
     <div class="pa-card">
@@ -22276,7 +22276,7 @@ body,
 <div id="view-soal-dasar-islam" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">DASAR AGAMA ISLAM</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">DASAR AGAMA ISLAM</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -22299,7 +22299,7 @@ body,
 <div id="view-soal-mtk-smp" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">MATEMATIKA SMP</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">MATEMATIKA SMP</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -22322,7 +22322,7 @@ body,
 <div id="view-soal-mtk-sma" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">MATEMATIKA SMA</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">MATEMATIKA SMA</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -22345,7 +22345,7 @@ body,
 <div id="view-soal-arab-sma" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">BAHASA ARAB SMA</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">BAHASA ARAB SMA</span>
   </div>
   <div class="sd-exam-wrap">
     <div class="sd-exam-header">
@@ -22452,7 +22452,7 @@ body,
 <div id="view-input-setoran-harian" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">SETORAN TAHFIZH</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">SETORAN TAHFIZH</span>
   </div>
   <div class="kstf-wrap" style="max-width:540px;">
     <div class="kstf-card kstf-card-teal">
@@ -22587,7 +22587,7 @@ body,
 <div id="view-input-setoran-tasmi" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">SETORAN TASMI'</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">SETORAN TASMI'</span>
   </div>
   <div class="kstf-wrap" style="max-width:580px;">
     <div class="kstf-card kstf-card-teal">
@@ -22640,7 +22640,7 @@ body,
 <div id="view-input-tilawah-ramadhan" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">TILAWAH RAMADHAN</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">TILAWAH RAMADHAN</span>
   </div>
   <div class="kstf-wrap" style="max-width:540px;">
     <div class="kstf-card kstf-card-gold">
@@ -22681,7 +22681,7 @@ body,
 <div id="view-nilai-ujian-tahfizh" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">NILAI UJIAN TAHFIZH</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">NILAI UJIAN TAHFIZH</span>
   </div>
   <div class="kstf-wrap" style="max-width:600px;">
     <div class="kstf-card kstf-card-teal">
@@ -22767,7 +22767,7 @@ body,
 <div id="view-cek-umur" class="spa-view">
   <div class="jurnal-nav-topbar">
     
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">KALKULATOR UMUR</span>
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">KALKULATOR UMUR</span>
   </div>
   <div class="cu-card">
     <div class="cu-inner">
@@ -35438,7 +35438,7 @@ Ustadz/ah, saya mau tanya tentang :
 
     const toTitleCase = (str) => {
         if (!str) return "";
-        let text = str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        let text = str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
         if (text.includes("Ja'Far")) {
             text = text.replace("Ja'Far", "Ja'far");
         }
@@ -36635,7 +36635,7 @@ async function initRekapHadirHalaqohView() {
   }, "rekapHadirBiodataApp");
 
   const tbody = document.getElementById("rhh_dataBody");
-  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
 
   try {
     const [snapBio, snapAbsen] = await Promise.all([
@@ -36986,7 +36986,7 @@ function initDataAlumniView() {
   dataAlumniInitialized = true;
 
   function titleCase(str) {
-    return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    return str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
   }
 
   const tbody = document.querySelector('#da_hasilTable tbody');
@@ -38904,7 +38904,7 @@ async function initTasmiView() {
     const namaBulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
     return `${d.getDate()} ${namaBulan[d.getMonth()]} ${d.getFullYear()}`;
   }
-  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
 
   const hasilTable = document.querySelector('#ts_hasilTable tbody');
   const prevPageBtn = document.getElementById('ts_prevPage');
@@ -41844,7 +41844,7 @@ async function initInputNilaiView() {
 
     const toTitleCase = (str) => {
         if (!str) return "";
-        let text = str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        let text = str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
         if (text.includes("Ja'Far")) {
             text = text.replace("Ja'Far", "Ja'far");
         }
@@ -43998,7 +43998,7 @@ async function initAdabView() {
 
     const toTitleCase = (str) => {
         if (!str) return "";
-        return str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        return str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
     };
 
     function setToday() {
@@ -45088,7 +45088,7 @@ async function initKlasemenAdabView() {
   const dbBiodata = getDatabase(appBiodata);
 
   const normalizeName = (name) => name ? name.trim().toLowerCase() : "";
-  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+  const toTitleCase = (str) => !str ? "" : str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
 
   document.getElementById('ka_searchInput').addEventListener('keyup', function(e) {
     const input = e.target.value.toLowerCase();
@@ -45354,7 +45354,7 @@ async function initTabunganView() {
 
     const toTitleCase = (str) => {
       if (!str) return "";
-      return str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+      return str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
     };
 
     
@@ -47749,7 +47749,7 @@ async function initAkunWaliView() {
     const normalizeName = (name) => name ? name.trim().toLowerCase() : "";
     const toTitleCase = (str) => {
         if (!str) return "";
-        return str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        return str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
     };
 
     get(ref(dbBiodata, "identitas_santri")).then((snapshot) => {
@@ -49352,7 +49352,7 @@ function kstf_norm(nama = "") {
 
 function kstf_title(str) {
   if (!str) return "";
-  let t = String(str).toLocaleLowerCase("id-ID").replace(/\b\w/g, s => s.toUpperCase());
+  let t = String(str).toLocaleLowerCase("id-ID").replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
   if (t.includes("Ja'Far")) t = t.replace("Ja'Far", "Ja'far");
   return t;
 }
@@ -50294,6 +50294,8 @@ async function initNilaiUjianTahfizhView() {
 <div id="izyModToast" class="izymod-toast"></div>
 
 <script type="module">
+(() => {
+
 const { initializeApp } = window.__izyProxy;
 const { getDatabase, ref, get, update } = window.__izyProxy;
 
@@ -50387,7 +50389,7 @@ async function ensureMasterData() {
         if (!nama) return;
         const status = String(d.status || d.statusSantri || 'aktif').toLowerCase();
         if (status.includes('keluar') || status.includes('alumni') || status.includes('pindah') || status.includes('non')) return;
-        nama = nama.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+        nama = nama.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
         if (nama === 'Firiyal') nama = 'Firial';
         const rawKelas = d.sekarangKelas || d.kelas || '';
         const kelas = String(rawKelas).replace(/^Kelas\s+/i, '').trim();
@@ -51036,10 +51038,14 @@ window.izymodRenderReport = function() {
     </tr>`;
   }).join('');
 };
+
+})();
 </script>
 
 
 <script type="module">
+(() => {
+
 const { initializeApp } = window.__izyProxy;
 const { getDatabase, ref, push, get } = window.__izyProxy;
 
@@ -51065,7 +51071,7 @@ window.initAbsensiKbmView = function() {
 
   const toTitleCase = (str) => {
     if (!str) return "";
-    let text = String(str).toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+    let text = String(str).toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
     if (text.includes("Ja'Far")) text = text.replace("Ja'Far", "Ja'far");
     if (text === "Ppkn") return "PPKn";
     if (text === "Pkwu") return "PKWU";
@@ -51338,8 +51344,12 @@ window.initAbsensiKbmView = function() {
     if (m) m.classList.remove('open');
   };
 };
+
+})();
 </script>
 <script type="module">
+(() => {
+
 const { initializeApp } = window.__izyProxy;
 const { getDatabase, ref, get } = window.__izyProxy;
 
@@ -51567,8 +51577,12 @@ TTD,
 
   await window.tspp_refresh();
 };
+
+})();
 </script>
 <script type="module">
+(() => {
+
 const { initializeApp } = window.__izyProxy;
 const { getDatabase, ref, get, set, remove, push, child } = window.__izyProxy;
 
@@ -52770,7 +52784,7 @@ window.initBendaharaInputView = async function() {
       const arr = [];
       if (snap.exists()) Object.values(snap.val()).forEach(it => {
         if (it.namaSantri) {
-          let nm = it.namaSantri.toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+          let nm = it.namaSantri.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
           if (nm.includes("Ja'Far")) nm = nm.replace("Ja'Far", "Ja'far");
           arr.push(nm);
         }
@@ -52842,6 +52856,8 @@ window.initBendaharaInputView = async function() {
   await genNo();
   await loadSantri();
 };
+
+})();
 </script>
 <script>
 window.akbmIn_showInfoAbsensi = function() {
@@ -52976,7 +52992,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const str = String(s || '').trim().replace(/\s+/g, ' ');
     if (!str) return '';
     if (str === str.toUpperCase()) {
-      return str.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+      return str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
     }
     return str;
   }
@@ -53696,7 +53712,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   function toTitle(s) {
     const str = String(s || '').trim().replace(/\s+/g, ' ');
     if (!str) return '';
-    return str === str.toUpperCase() ? str.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : str;
+    return str === str.toUpperCase() ? str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase()) : str;
   }
   function escHtml(s) {
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -55518,7 +55534,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   function toTitle(s) {
     const str = String(s || '').trim().replace(/\s+/g, ' ');
     if (!str) return '';
-    return str === str.toUpperCase() ? str.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : str;
+    return str === str.toUpperCase() ? str.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase()) : str;
   }
   function escHtml(s) {
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -55851,7 +55867,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
   function toTitleCase(str) {
     if (!str) return '';
-    return String(str).toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+    return String(str).toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
   }
 
   window.ps_togglePasswordVisibility = function(inputId, iconEl) {
@@ -56493,7 +56509,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     return String(s || '')
       .trim()
       .toLowerCase()
-      .replace(/(^|[\s\-'/.(])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+      .replace(/(^|[\s\-/.(])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
   }
 
   function escHtml(s) {
@@ -57352,7 +57368,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   function angToTitle(s) {
     return String(s || '').trim().replace(/\s+/g, ' ')
       .toLowerCase()
-      .replace(/(^|[\s'-])([a-z])/g, (_, p, c) => p + c.toUpperCase());
+      .replace(/(^|[\s\-])([a-z])/g, (_, p, c) => p + c.toUpperCase());
   }
 
   function angParseRecords(rawObj) {
