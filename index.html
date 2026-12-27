@@ -436,14 +436,24 @@ window.__izyFindStafKey = function(raw, namaTarget) {
   }
   return null;
 };
+window.__izyToTitleCase = function(str) {
+  const s = String(str || '').trim().replace(/\s+/g, ' ');
+  if (!s) return '';
+  // Jika sudah huruf campuran (bukan KAPITAL semua), biarkan seperti aslinya
+  if (s !== s.toUpperCase()) return s;
+  return s.toLowerCase().replace(/(^|[\s\-'(])([a-z])/g, function(_, p, c) {
+    return p + c.toUpperCase();
+  });
+};
 window.__izyNormSantriPassMap = function(raw) {
   const out = {};
   if (!raw || typeof raw !== 'object') return out;
   Object.keys(raw).forEach(k => {
     const v = raw[k];
     if (!v || typeof v !== 'object') return;
-    const nama = String(v.namaSantri || v.namaAsli || v.nama || '').trim();
-    if (!nama) return;
+    const rawNama = String(v.namaAsli || v.namaSantri || v.nama || '').trim();
+    if (!rawNama) return;
+    const nama = window.__izyToTitleCase(rawNama);
     out[k] = Object.assign({}, v, {
       namaAsli: nama,
       namaSantri: nama,
@@ -43455,7 +43465,7 @@ function initAmalYaumiView() {
 
         const BIODATA_DB_URL = "https://__izy_proxy__/biodata";
         const AMAL_DB_URL = "https://__izy_proxy__/amal_yaumi";
-        const CACHE_PASS_KEY = "ay_identitas_pass_santri_v2";
+        const CACHE_PASS_KEY = "ay_identitas_pass_santri_v3";
         const CACHE_ID_KEY = "ay_identitas_santri_v1";
 
         let toastTimer = null;
@@ -43575,7 +43585,8 @@ function initAmalYaumiView() {
             for (const idSantri in dataPass) {
                 const santri = dataPass[idSantri];
                 if (!santri) continue;
-                const nama = String(santri.namaSantri || santri.namaAsli || '').trim();
+                const rawNama = String(santri.namaAsli || santri.namaSantri || '').trim();
+                const nama = window.__izyToTitleCase ? window.__izyToTitleCase(rawNama) : rawNama;
                 const pass = santri.password;
                 if (nama && pass) {
                     userData[nama] = pass;
@@ -47737,7 +47748,8 @@ async function initAkunWaliView() {
             for (let idAman in dataPassword) {
                 const s = dataPassword[idAman];
                 if (!s || typeof s !== 'object') continue;
-                const nama = String(s.namaSantri || s.namaAsli || '').trim();
+                const rawNama = String(s.namaAsli || s.namaSantri || '').trim();
+                const nama = window.__izyToTitleCase ? window.__izyToTitleCase(rawNama) : rawNama;
                 if (nama && s.password !== undefined && String(s.password) !== '') {
                     arrSantri.push({ nama: nama, password: String(s.password), key: idAman });
                 }
@@ -52965,7 +52977,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
       // Prioritize Title Case namaSantri/namaAsli from identitas_santri
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const rawN = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const n = window.__izyToTitleCase ? window.__izyToTitleCase(rawN) : rawN;
           if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
@@ -53708,7 +53721,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const santriMap = new Map();
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const rawN = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const n = window.__izyToTitleCase ? window.__izyToTitleCase(rawN) : rawN;
           if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
@@ -55431,7 +55445,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined && String(v.password).trim() !== '')
         .map(([k, v]) => ({
           key: k,
-          nama: String((v.namaSantri || v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
+          nama: (window.__izyToTitleCase ? window.__izyToTitleCase(String((v.namaAsli || v.namaSantri || v.namaUstadz || '') || k).replace(/_/g, '.')) : String((v.namaAsli || v.namaSantri || v.namaUstadz || '') || k).replace(/_/g, '.').trim()),
           password: String(v.password || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
@@ -55925,7 +55939,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       return {
         key: targetKey,
         data: Object.assign({}, v, {
-          namaAsli: v.namaSantri || v.namaAsli || ''
+          namaAsli: window.__izyToTitleCase ? window.__izyToTitleCase(v.namaAsli || v.namaSantri || '') : (v.namaAsli || v.namaSantri || '')
         })
       };
     }
