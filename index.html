@@ -48742,6 +48742,7 @@ async function kstf_loadBiodata() {
       const santriList = [];
       const ustadzSet = new Set();
       const halaqohMap = {};
+      const halaqohLengkapMap = {};
       const kelasMap = {};
       const kelaminMap = {};
 
@@ -48757,11 +48758,23 @@ async function kstf_loadBiodata() {
           kelasMap[title] = kls;
           kelasMap[asli] = kls;
           kelaminMap[title] = kel;
+          const _kstfIsFilled = (val) => {
+            const v = String(val || "").trim();
+            return v !== "" && v !== "-" && v.toLowerCase() !== "null" && v.toLowerCase() !== "undefined";
+          };
           const h = String(s.halaqoh || "").trim();
-          if (h && h !== "-") {
+          const hasHalaqoh = _kstfIsFilled(h);
+          const hasMusyrif = _kstfIsFilled(s.musyrif);
+          const hasAsrama = _kstfIsFilled(s.asrama);
+          if (hasHalaqoh) {
             ustadzSet.add(h);
             if (!halaqohMap[h]) halaqohMap[h] = [];
             if (!halaqohMap[h].includes(title)) halaqohMap[h].push(title);
+            // Khusus Absensi KST & Setoran Tahfizh: hanya tampil jika Tarik Anggota lengkap (Halaqoh + Musyrif + Asrama)
+            if (hasMusyrif && hasAsrama) {
+              if (!halaqohLengkapMap[h]) halaqohLengkapMap[h] = [];
+              if (!halaqohLengkapMap[h].includes(title)) halaqohLengkapMap[h].push(title);
+            }
           }
         });
       }
@@ -48785,6 +48798,12 @@ async function kstf_loadBiodata() {
       [...ustadzSet].forEach(nm => {
         if (nonAktifStafNormSet.has(kstf_norm(nm))) ustadzSet.delete(nm);
       });
+      Object.keys(halaqohLengkapMap).forEach(h => {
+        const baseH = h.replace(/-[A-Z]$/i, "").trim();
+        if (nonAktifStafNormSet.has(kstf_norm(h)) || nonAktifStafNormSet.has(kstf_norm(baseH))) {
+          delete halaqohLengkapMap[h];
+        }
+      });
       if (root.password_staf) {
         Object.entries(root.password_staf).forEach(([k, st]) => {
           if (!st || typeof st !== "object" || st.password == null) return;
@@ -48797,11 +48816,15 @@ async function kstf_loadBiodata() {
         });
       }
       Object.keys(halaqohMap).forEach(h => halaqohMap[h].sort((a, b) => a.localeCompare(b, "id")));
+      Object.keys(halaqohLengkapMap).forEach(h => halaqohLengkapMap[h].sort((a, b) => a.localeCompare(b, "id")));
+      const halaqohLengkapKeys = Object.keys(halaqohLengkapMap).sort((a, b) => a.localeCompare(b, "id"));
       return {
         passMap,
         santriUnique: [...new Set(santriList)].sort((a, b) => a.localeCompare(b, "id")),
         ustadzUnique: [...ustadzSet].sort((a, b) => a.localeCompare(b, "id")),
         halaqohMap,
+        halaqohLengkapMap,
+        halaqohLengkapKeys,
         kelasMap,
         kelaminMap
       };
@@ -48811,8 +48834,82 @@ async function kstf_loadBiodata() {
 }
 
 // ---------- 1. ABSENSI KST ----------
+window.kstf_invalidateBiodataCache = function() {
+  kstf_biodataCachePromise = null;
+};
+
 let akst_inited = false;
 let akst_bio = null;
+let ish_bio_ref = null;
+
+function akst_fillUstadzDropdown(bioObj) {
+  const sel = document.getElementById("akst_ustadz");
+  if (!sel || !bioObj) return;
+  const prev = sel.value;
+  const keys = bioObj.halaqohLengkapKeys || Object.keys(bioObj.halaqohLengkapMap || {}).sort((a, b) => a.localeCompare(b, "id"));
+  if (!keys.length) {
+    sel.innerHTML = '<option value="">-- Belum ada Pembimbing lengkap (lengkapi Tarik Anggota) --</option>';
+    const wrap = document.getElementById("akst_daftarSantri");
+    if (wrap) wrap.innerHTML = "";
+    return;
+  }
+  sel.innerHTML = '<option value="">-- Pilih Pembimbing --</option>';
+  keys.forEach(k => sel.appendChild(new Option(k, k)));
+  if (prev && keys.includes(prev)) {
+    sel.value = prev;
+  } else {
+    const wrap = document.getElementById("akst_daftarSantri");
+    if (wrap) wrap.innerHTML = "";
+  }
+}
+
+function ish_fillUstadzDropdown(bioObj) {
+  const uSel = document.getElementById("ish_ustadz");
+  const sSel = document.getElementById("ish_namaSantri");
+  const klsIn = document.getElementById("ish_kelas");
+  const kelIn = document.getElementById("ish_jenisKelamin");
+  if (!uSel || !bioObj) return;
+  const prev = uSel.value;
+  const keys = bioObj.halaqohLengkapKeys || Object.keys(bioObj.halaqohLengkapMap || {}).sort((a, b) => a.localeCompare(b, "id"));
+  if (!keys.length) {
+    uSel.innerHTML = '<option value="">-- Belum ada Muhafizh/ah lengkap (lengkapi Tarik Anggota) --</option>';
+    if (sSel) { sSel.disabled = true; sSel.innerHTML = '<option value="">Lengkapi Tarik Anggota dulu...</option>'; }
+    if (klsIn) klsIn.value = "";
+    if (kelIn) kelIn.value = "";
+    return;
+  }
+  uSel.innerHTML = '<option value="">. . .</option>';
+  keys.forEach(u => uSel.appendChild(new Option(u, u)));
+  if (prev && keys.includes(prev)) {
+    uSel.value = prev;
+    if (sSel) {
+      const prevS = sSel.value;
+      const list = bioObj.halaqohLengkapMap?.[prev] || [];
+      if (list.length) {
+        sSel.disabled = false;
+        sSel.innerHTML = '<option value="">. . .</option>';
+        list.forEach(s => sSel.appendChild(new Option(s, s)));
+        if (prevS && list.includes(prevS)) sSel.value = prevS;
+      }
+    }
+  } else if (sSel) {
+    sSel.disabled = true;
+    sSel.innerHTML = '<option value="">Pilih Muhafizh/ah dulu...</option>';
+    if (klsIn) klsIn.value = "";
+    if (kelIn) kelIn.value = "";
+  }
+}
+
+window.kstf_refreshTarikFilteredViews = async function() {
+  kstf_biodataCachePromise = null;
+  try {
+    const fresh = await kstf_loadBiodata();
+    if (akst_inited) { akst_bio = fresh; akst_fillUstadzDropdown(fresh); }
+    if (ish_inited) { ish_bio_ref = fresh; ish_fillUstadzDropdown(fresh); }
+  } catch (e) {
+    console.warn("Gagal menyegarkan daftar KST/Setoran setelah Tarik Anggota:", e);
+  }
+};
 function akst_setTanggal() {
   const h = document.getElementById("akst_hari"), b = document.getElementById("akst_bulan"), t = document.getElementById("akst_tahun");
   if (!h || !b || !t) return;
@@ -48832,8 +48929,8 @@ function akst_setTanggal() {
 function akst_tampilkanSantri() {
   const u = document.getElementById("akst_ustadz").value;
   const wrap = document.getElementById("akst_daftarSantri");
-  if (!u || !akst_bio || !akst_bio.halaqohMap[u]) { wrap.innerHTML = ""; return; }
-  let rows = akst_bio.halaqohMap[u].map(n => `
+  if (!u || !akst_bio || !akst_bio.halaqohLengkapMap?.[u]?.length) { wrap.innerHTML = ""; return; }
+  let rows = akst_bio.halaqohLengkapMap[u].map(n => `
     <tr>
       <td class="kstf-name">${n}</td>
       <td><input type="checkbox" onclick="akst_check(this)"></td>
@@ -48848,15 +48945,19 @@ function akst_check(cb) {
   cb.closest("tr").querySelectorAll('input[type="checkbox"]').forEach(x => { if (x !== cb) x.checked = false; });
 }
 async function initAbsensiKstView() {
-  if (akst_inited) return;
+  if (akst_inited) {
+    try {
+      akst_bio = await kstf_loadBiodata();
+      akst_fillUstadzDropdown(akst_bio);
+    } catch (_) {}
+    return;
+  }
   akst_inited = true;
   akst_setTanggal();
   const sel = document.getElementById("akst_ustadz");
   try {
     akst_bio = await kstf_loadBiodata();
-    const halaqohKeys = Object.keys(akst_bio.halaqohMap).sort((a, b) => a.localeCompare(b, "id"));
-    sel.innerHTML = '<option value="">-- Pilih Pembimbing --</option>';
-    halaqohKeys.forEach(k => sel.appendChild(new Option(k, k)));
+    akst_fillUstadzDropdown(akst_bio);
   } catch (err) {
     sel.innerHTML = '<option value="">Gagal memuat data</option>';
   }
@@ -48868,7 +48969,7 @@ async function initAbsensiKstView() {
     const tahun = document.getElementById("akst_tahun").value;
     const hName = sel.value;
     if (!hari || !bulan || !tahun || !hName) return kstf_notif("akst_notif", "Lengkapi tanggal dan pembimbing!", true);
-    const list = akst_bio?.halaqohMap[hName] || [];
+    const list = akst_bio?.halaqohLengkapMap?.[hName] || [];
     if (!list.length) return kstf_notif("akst_notif", "Tidak ada santri di halaqoh ini!", true);
 
     const baseName = hName.replace(/-[A-Z]$/i, "").trim();
@@ -48917,7 +49018,13 @@ async function initAbsensiKstView() {
 // ---------- 2. SETORAN HARIAN ----------
 let ish_inited = false;
 async function initInputSetoranHarianView() {
-  if (ish_inited) return;
+  if (ish_inited) {
+    try {
+      ish_bio_ref = await kstf_loadBiodata();
+      ish_fillUstadzDropdown(ish_bio_ref);
+    } catch (_) {}
+    return;
+  }
   ish_inited = true;
 
   const tglSel = document.getElementById("ish_tanggal"), blnSel = document.getElementById("ish_bulan"), thnSel = document.getElementById("ish_tahun");
@@ -48954,16 +49061,16 @@ async function initInputSetoranHarianView() {
   let bio = null;
   try {
     bio = await kstf_loadBiodata();
-    uSel.innerHTML = '<option value="">. . .</option>';
-    bio.ustadzUnique.forEach(u => uSel.appendChild(new Option(u, u)));
-    sSel.innerHTML = '<option value="">Pilih Muhafizh/ah dulu...</option>';
+    ish_bio_ref = bio;
+    ish_fillUstadzDropdown(bio);
   } catch (err) {
     uSel.innerHTML = '<option value="">Gagal Server</option>';
   }
 
   uSel.addEventListener("change", function() {
     klsIn.value = ""; kelIn.value = "";
-    const list = bio?.halaqohMap[this.value] || [];
+    const curBio = ish_bio_ref || bio;
+    const list = curBio?.halaqohLengkapMap?.[this.value] || [];
     if (!this.value) {
       sSel.disabled = true; sSel.innerHTML = '<option value="">Pilih Muhafizh/ah dulu...</option>';
     } else if (list.length) {
@@ -56060,6 +56167,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         window.ta_onSantriChange('h');
         document.getElementById('ta_h_santri').value = '';
         window.ta_onSantriChange('h');
+        if (typeof window.kstf_refreshTarikFilteredViews === 'function') window.kstf_refreshTarikFilteredViews();
         showToast(`Berhasil menarik ${santri.nama} ke halaqoh ${staf}.`, 'success');
       }
     });
@@ -56103,6 +56211,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         }
         document.getElementById('ta_m_santri').value = '';
         window.ta_onSantriChange('m');
+        if (typeof window.kstf_refreshTarikFilteredViews === 'function') window.kstf_refreshTarikFilteredViews();
         showToast(`Berhasil menarik ${santri.nama} ke Musyrif ${staf} (${asrama}).`, 'success');
       }
     });
