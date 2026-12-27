@@ -405,6 +405,37 @@
     }
   };
 
+window.__izyNormStafMap = function(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(k => {
+    const v = raw[k];
+    if (!v || typeof v !== 'object') return;
+    const nama = String(v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || '').trim();
+    const kode = String(v.kodeUstadz !== undefined ? v.kodeUstadz : (v.id || '')).trim();
+    out[k] = Object.assign({}, v, {
+      id: kode,
+      kodeUstadz: kode,
+      namaAsli: nama,
+      namaUstadz: nama,
+      password: v.password !== undefined && v.password !== null ? String(v.password) : ''
+    });
+  });
+  return out;
+};
+window.__izyFindStafKey = function(raw, namaTarget) {
+  if (!raw || typeof raw !== 'object') return null;
+  const targetLow = String(namaTarget || '').trim().toLowerCase();
+  const targetNorm = targetLow.replace(/[^a-z0-9]/g, '');
+  for (const k of Object.keys(raw)) {
+    const v = raw[k];
+    if (!v || typeof v !== 'object') continue;
+    const nLow = String(v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || '').trim().toLowerCase();
+    const nNorm = nLow.replace(/[^a-z0-9]/g, '');
+    if (nLow && (nLow === targetLow || nNorm === targetNorm)) return k;
+  }
+  return null;
+};
   window.__izyProxy = {
     WORKER_URL,
     initializeApp: initializeAppFn,
@@ -24577,7 +24608,7 @@ body,
             let santriMap = !force ? window._statusAkunCache.santri : null;
             const fetches = [];
             if (!guruMap) {
-                fetches.push(window.dbBiodata.ref('password_staf').once('value').then(snap => {
+                fetches.push(window.dbBiodata.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) })).then(snap => {
                     guruMap = snap && snap.exists() ? (snap.val() || {}) : {};
                     window._statusAkunCache.guru = guruMap;
                 }));
@@ -24597,7 +24628,7 @@ body,
                 Object.keys(mapObj).forEach(k => {
                     const v = mapObj[k];
                     if (!v || typeof v !== 'object' || v.password === undefined) return;
-                    const display = String(v.namaAsli || k.replace(/_/g, '.')).trim();
+                    const display = String((v.namaAsli || v.namaUstadz || '') || k.replace(/_/g, '.')).trim();
                     const low = display.toLowerCase();
                     if (display && !seen.has(peranKey + '::' + low)) {
                         seen.add(peranKey + '::' + low);
@@ -24628,7 +24659,7 @@ body,
         for (const k in mapData) {
             const v = mapData[k];
             if (!v || typeof v !== 'object' || v.password === undefined) continue;
-            const nAsli = String(v.namaAsli || k.replace(/_/g, '.')).trim();
+            const nAsli = String((v.namaAsli || v.namaUstadz || '') || k.replace(/_/g, '.')).trim();
             if (norm(nAsli) === tNorm || norm(k.replace(/_/g, '.')) === tNorm) {
                 if (String(v.password).trim() === String(inputPass || '').trim()) {
                     return nAsli;
@@ -24708,9 +24739,10 @@ body,
         submitBtn.disabled = true; errorMsg.style.display = 'none';
 
         try {
-            const nodePath = peran === 'guru' ? 'password_staf' : 'password_santri';
+            const nodePath = peran === 'guru' ? 'identitas_staf' : 'password_santri';
             const snap = await window.dbBiodata.ref(nodePath).once('value');
-            const mapData = snap && snap.exists() ? (snap.val() || {}) : {};
+            const rawMapData = snap && snap.exists() ? (snap.val() || {}) : {};
+            const mapData = peran === 'guru' && window.__izyNormStafMap ? window.__izyNormStafMap(rawMapData) : rawMapData;
             window._statusAkunCache[peran] = mapData;
 
             const verifiedNama = _statusVerifyPass(mapData, akunNama, password);
@@ -25026,12 +25058,12 @@ body,
         if (!inputPass) { errorMsg.textContent = 'Password kosong!'; errorMsg.style.display = 'block'; return; }
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengecek...'; submitBtn.disabled = true; errorMsg.style.display = 'none';
 
-        window.dbBiodata.ref("password_staf").once("value").then((snapshot) => {
+        window.dbBiodata.ref("identitas_staf").once("value").then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) })).then((snapshot) => {
             submitBtn.innerHTML = 'Masuk <i class="fas fa-arrow-right"></i>'; submitBtn.disabled = false;
             let authorized = false;
             if (snapshot.exists()) {
                 Object.entries(snapshot.val()).forEach(([key, staf]) => {
-                    if (staf.password === inputPass && ((staf.namaAsli || key).includes("Suharman") || (staf.namaAsli || key).includes("Nur Walad"))) authorized = true;
+                    if (staf.password === inputPass && (((staf.namaAsli || staf.namaUstadz || '') || key).includes("Suharman") || ((staf.namaAsli || staf.namaUstadz || '') || key).includes("Nur Walad"))) authorized = true;
                 });
                 if (authorized) { closePasswordModal(); switchMainView('bendahara'); } 
                 else { errorMsg.textContent = 'Password salah!'; errorMsg.style.display = 'block'; }
@@ -26111,8 +26143,8 @@ body,
 
     async function cekPasswordStafInfo(inputPwd) {
         try {
-            const response = await fetch("https://__izy_proxy__/biodata/password_staf.json");
-            const staffData = await response.json();
+            const response = await fetch("https://__izy_proxy__/biodata/identitas_staf.json");
+            const staffData = window.__izyNormStafMap(await response.json());
             if (staffData) {
                 for (let key in staffData) {
                     if (staffData[key].password === inputPwd) {
@@ -34444,9 +34476,9 @@ Ustadz/ah, saya mau tanya tentang :
         btnSimpan.innerText = "Memverifikasi...";
 
         try {
-            const passUrl = "https://__izy_proxy__/biodata/password_staf.json";
+            const passUrl = "https://__izy_proxy__/biodata/identitas_staf.json";
             const passResponse = await fetch(passUrl);
-            const passData = await passResponse.json();
+            const passData = window.__izyNormStafMap(await passResponse.json());
 
             let passwordValid = false;
             let guruDitemukan = false;
@@ -34457,7 +34489,7 @@ Ustadz/ah, saya mau tanya tentang :
                 for (const key in passData) {
                     const staf = passData[key];
                     const keyNormal = normalizeNameStr(key);
-                    const namaAsliNormal = normalizeNameStr(staf.namaAsli);
+                    const namaAsliNormal = normalizeNameStr((staf.namaAsli || staf.namaUstadz || ''));
 
                     if (guruNormal === keyNormal || guruNormal === namaAsliNormal) {
                         guruDitemukan = true;
@@ -37306,7 +37338,7 @@ async function initKalenderPendidikanView() {
     }
   };
 
-  const STAFF_PASSWORD_URL = "https://__izy_proxy__/biodata/password_staf.json";
+  const STAFF_PASSWORD_URL = "https://__izy_proxy__/biodata/identitas_staf.json";
   function showLoginError(msg) {
     const errEl = document.getElementById("kp_loginError");
     errEl.textContent = msg;
@@ -37878,14 +37910,14 @@ async function ma_checkPassword() {
 
   try {
     if (selected.isGuruAuth) {
-      const resp = await fetch("https://__izy_proxy__/biodata/password_staf.json");
+      const resp = await fetch("https://__izy_proxy__/biodata/identitas_staf.json");
       if (!resp.ok) throw new Error('Gagal cek password guru');
-      const staffData = await resp.json();
+      const staffData = window.__izyNormStafMap(await resp.json());
       let guruNama = '';
       if (staffData) {
         for (const key in staffData) {
           if (staffData[key] && staffData[key].password === input) {
-            guruNama = staffData[key].namaAsli || key;
+            guruNama = (staffData[key].namaAsli || staffData[key].namaUstadz || '') || key;
             break;
           }
         }
@@ -38336,7 +38368,7 @@ const psb_state = {
   staffUnlocked: false
 };
 const PSB_RTDB_BASE = "https://__izy_proxy__/asesmen_psb/perlengkapan_psb";
-const PSB_STAFF_URL = "https://__izy_proxy__/biodata/password_staf.json";
+const PSB_STAFF_URL = "https://__izy_proxy__/biodata/identitas_staf.json";
 
 function psb_escape(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -38475,7 +38507,7 @@ async function psb_submitAuth() {
   try {
     const resp = await fetch(PSB_STAFF_URL);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const staffData = await resp.json();
+    const staffData = window.__izyNormStafMap(await resp.json());
     let valid = false;
     if (staffData) {
       for (const k in staffData) {
@@ -40121,15 +40153,15 @@ async function initMapelView() {
 
   async function mpVerifyKepsekPassword(namaKepsek, inputPass) {
     if (!MP_ALLOWED_KEPSEK.includes(namaKepsek)) return false;
-    const res = await fetch(`${MP_BIODATA_URL}/password_staf.json`, { cache: 'no-store' });
+    const res = await fetch(`${MP_BIODATA_URL}/identitas_staf.json`, { cache: 'no-store' });
     if (!res.ok) throw new Error('Gagal memeriksa password ke server.');
-    const pd = await res.json();
+    const pd = window.__izyNormStafMap(await res.json());
     if (!pd || typeof pd !== 'object') throw new Error('Data password staf kosong.');
     const targetNorm = mpNormText(namaKepsek);
     for (const k in pd) {
       const v = pd[k];
       if (!v || v.password === undefined) continue;
-      const nAsli = mpNormText(v.namaAsli || '');
+      const nAsli = mpNormText((v.namaAsli || v.namaUstadz || '') || '');
       const kNorm = mpNormText(k.replace(/_/g, '.'));
       if (nAsli === targetNorm || kNorm === targetNorm) {
         return String(v.password).trim() === String(inputPass || '').trim();
@@ -40318,17 +40350,17 @@ function initRekapJurnalView() {
       if (isPasswordLoaded && !force) return;
       try {
         if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
-        const res = await fetch(`${BIODATA_DB_URL}/password_staf.json`, { cache: 'no-store' });
+        const res = await fetch(`${BIODATA_DB_URL}/identitas_staf.json`, { cache: 'no-store' });
         if (!res.ok) return;
-        const data = await res.json();
+        const data = window.__izyNormStafMap(await res.json());
         if (!data || typeof data !== 'object') return;
         stafPasswords = {};
         daftarNamaStaf = [];
         for (const key in data) {
           const val = data[key];
           if (val && val.password) {
-            if (val.namaAsli) {
-              const namaTrim = val.namaAsli.trim();
+            if ((val.namaAsli || val.namaUstadz || '')) {
+              const namaTrim = (val.namaAsli || val.namaUstadz || '').trim();
               stafPasswords[namaTrim] = String(val.password).trim();
               if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(namaTrim)) {
                 daftarNamaStaf.push(namaTrim);
@@ -40686,7 +40718,7 @@ function initRekapJurnalView() {
         await muatPasswordStaf(false);
         const expectedPassword = getGuruPassword(item.guru);
         if (!expectedPassword) {
-          alert(`Password untuk guru "${item.guru}" belum terdaftar di database password_staf!`);
+          alert(`Password untuk guru "${item.guru}" belum terdaftar di database identitas_staf!`);
           return;
         }
 
@@ -40757,7 +40789,7 @@ function initRekapJurnalView() {
       const guruName = item.guru || editGuru.value;
       const expectedPassword = getGuruPassword(guruName);
       if (!expectedPassword) {
-        alert(`Password untuk guru "${guruName}" belum terdaftar di database password_staf!`);
+        alert(`Password untuk guru "${guruName}" belum terdaftar di database identitas_staf!`);
         return;
       }
 
@@ -41039,8 +41071,8 @@ function initInputJurnalView() {
             for (let id in passwordStafObj) {
                 const stafData = passwordStafObj[id];
                 if (!stafData) continue;
-                if (stafData.namaAsli) {
-                    const namaStaf = String(stafData.namaAsli).trim();
+                if ((stafData.namaAsli || stafData.namaUstadz || '')) {
+                    const namaStaf = String((stafData.namaAsli || stafData.namaUstadz || '')).trim();
                     daftarGuruMentah.push(namaStaf);
                     if (stafData.password !== undefined && stafData.password !== null && String(stafData.password).trim() !== '') {
                         globalPasswordStaf[namaStaf] = String(stafData.password).trim();
@@ -41069,8 +41101,8 @@ function initInputJurnalView() {
         if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
         try {
             const cached = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || 'null');
-            if (cached && (cached.jam_mapel || cached.password_staf)) {
-                terapkanMasterBiodata(cached.jam_mapel, cached.password_staf);
+            if (cached && (cached.jam_mapel || cached.identitas_staf || cached.password_staf)) {
+                terapkanMasterBiodata(cached.jam_mapel, window.__izyNormStafMap(cached.identitas_staf || cached.password_staf));
                 if (cached.savedAt && (Date.now() - cached.savedAt) < MASTER_CACHE_TTL) {
                     punyaCacheSegar = true;
                 }
@@ -41082,10 +41114,10 @@ function initInputJurnalView() {
         try {
             const [resJam, resPass] = await Promise.all([
                 fetch(`${BIODATA_DB_URL}/jam_mapel.json`, { cache: 'no-store' }),
-                fetch(`${BIODATA_DB_URL}/password_staf.json`, { cache: 'no-store' })
+                fetch(`${BIODATA_DB_URL}/identitas_staf.json`, { cache: 'no-store' })
             ]);
             const jamMapelData = resJam.ok ? await resJam.json() : null;
-            const passStafData = resPass.ok ? await resPass.json() : null;
+            const passStafData = resPass.ok ? window.__izyNormStafMap(await resPass.json()) : null;
 
             if (jamMapelData || passStafData) {
                 terapkanMasterBiodata(jamMapelData, passStafData);
@@ -41093,7 +41125,7 @@ function initInputJurnalView() {
                     localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify({
                         savedAt: Date.now(),
                         jam_mapel: jamMapelData,
-                        password_staf: passStafData
+                        identitas_staf: passStafData
                     }));
                 } catch (e) {}
             }
@@ -41515,26 +41547,26 @@ function initInputJurnalView() {
 
     async function refreshPasswordTerbaru() {
         try {
-            const res = await fetch(`${BIODATA_DB_URL}/password_staf.json?t=${Date.now()}`, { cache: 'no-store' });
+            const res = await fetch(`${BIODATA_DB_URL}/identitas_staf.json?t=${Date.now()}`, { cache: 'no-store' });
             if (res.ok) {
-                const passObj = await res.json();
+                const passObj = window.__izyNormStafMap(await res.json());
                 if (passObj && typeof passObj === 'object') {
                     for (let id in passObj) {
                         const stafData = passObj[id];
-                        if (stafData && stafData.namaAsli && stafData.password !== undefined && stafData.password !== null) {
-                            globalPasswordStaf[String(stafData.namaAsli).trim()] = String(stafData.password).trim();
+                        if (stafData && (stafData.namaAsli || stafData.namaUstadz || '') && stafData.password !== undefined && stafData.password !== null) {
+                            globalPasswordStaf[String((stafData.namaAsli || stafData.namaUstadz || '')).trim()] = String(stafData.password).trim();
                         }
                     }
                     try {
                         const cached = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || '{}');
-                        cached.password_staf = passObj;
+                        cached.identitas_staf = passObj;
                         cached.savedAt = Date.now();
                         localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify(cached));
                     } catch (e) {}
                 }
             }
         } catch (err) {
-            console.warn('Gagal menyegarkan password_staf:', err);
+            console.warn('Gagal menyegarkan identitas_staf:', err);
         }
     }
 
@@ -41911,7 +41943,7 @@ async function initInputNilaiView() {
                 fetchJson('/santri.json'),
                 fetchJson('/mapel.json'),
                 fetchJson('/jam_mapel.json'),
-                fetchJson('/password_staf.json')
+                fetchJson('/identitas_staf.json')
             ]);
 
             let finalSantri = santriNode;
@@ -41925,7 +41957,7 @@ async function initInputNilaiView() {
                 finalSantri = rootData;
                 finalMapel = finalMapel || rootData.mapel;
                 finalJamMapel = finalJamMapel || rootData.jam_mapel;
-                finalPassStaf = finalPassStaf || rootData.password_staf;
+                finalPassStaf = finalPassStaf || window.__izyNormStafMap(rootData.identitas_staf);
             }
 
             const parsed = prosesRawBiodata(finalSantri, finalMapel, finalJamMapel, finalPassStaf);
@@ -42299,7 +42331,7 @@ async function initBankSoalView() {
     const dbBiodata = getDatabase(appBiodata);
     
     const mapelRef = ref(dbBiodata, 'mapel');
-    const stafRef = ref(dbBiodata, 'password_staf');
+    const stafRef = ref(dbBiodata, 'identitas_staf');
     const jadwalRef = ref(dbBiodata, 'jam_mapel');
 
     let bankSoalList = [];
@@ -42679,7 +42711,7 @@ async function initBankSoalView() {
         Object.keys(data).forEach(key => {
           const staf = data[key];
           if (staf) {
-            const nama = (staf.namaAsli || key).trim();
+            const nama = ((staf.namaAsli || staf.namaUstadz || '') || key).trim();
             stafAuthMap[nama] = String(staf.password || '').trim();
             if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nama)) {
               daftarGuru.push(nama);
@@ -43870,11 +43902,12 @@ async function initAdabView() {
         }
         scanDataDB(dataBiodata);
 
-        if (dataBiodata.password_staf) {
-            for (let id in dataBiodata.password_staf) {
-                const stafData = dataBiodata.password_staf[id];
-                if (stafData.namaAsli && stafData.password) {
-                    globalPasswordStaf[stafData.namaAsli.trim()] = stafData.password;
+        if (dataBiodata.identitas_staf) {
+            const _normS = window.__izyNormStafMap(dataBiodata.identitas_staf);
+            for (let id in _normS) {
+                const stafData = _normS[id];
+                if ((stafData.namaAsli || stafData.namaUstadz || '') && stafData.password) {
+                    globalPasswordStaf[(stafData.namaAsli || stafData.namaUstadz || '').trim()] = stafData.password;
                 }
             }
         }
@@ -44044,7 +44077,7 @@ function initRabView() {
   (function() {
 
         const FIREBASE_BASE_URL = 'https://__izy_proxy__/bendahara/rab';
-        const STAFF_PASSWORD_URL = 'https://__izy_proxy__/biodata/password_staf.json';
+        const STAFF_PASSWORD_URL = 'https://__izy_proxy__/biodata/identitas_staf.json';
         const APPROVER_NAME = 'Ust. Suharman, A.Md.';
 
         let items = JSON.parse(localStorage.getItem('rabItems')) || [];
@@ -45456,7 +45489,7 @@ function initKhotibView() {
   (function() {
     const ROOT_DB_URL = "https://__izy_proxy__/biodata";
     const BASE_URL = `${ROOT_DB_URL}/jadwal_khotib`;
-    const STAFF_URL = `${ROOT_DB_URL}/password_staf.json`;
+    const STAFF_URL = `${ROOT_DB_URL}/identitas_staf.json`;
     const SANTRI_URL = `${ROOT_DB_URL}/identitas_santri.json`;
     let jadwalList = [];
     let editMode = false;
@@ -45512,7 +45545,7 @@ function initKhotibView() {
       const allowedNames = ['sabta', 'suharman', 'abdurrahman', 'rahmat'];
       const resp = await fetch(`${STAFF_URL}?t=${Date.now()}`);
       if (!resp.ok) throw new Error('Gagal cek password guru');
-      const staffData = await resp.json();
+      const staffData = window.__izyNormStafMap(await resp.json());
       if (!staffData) return null;
       for (const key in staffData) {
         const s = staffData[key];
@@ -46390,14 +46423,20 @@ async function initAkunGuruView() {
 
         try {
             const namaAsli = STAFF_DATA[loggedInUser].n;
-            const safeKey = sanitizeKey(namaAsli);
             const waktuUpdate = new Date().toLocaleString('id-ID', {
                 timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
                 hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
             }).replace(/\./g, ':');
-
-            await set(ref(dbBiodata, "password_staf/" + safeKey + "/password"), passNew);
-            await set(ref(dbBiodata, "password_staf/" + safeKey + "/updateTerakhir"), waktuUpdate);
+            let targetKey = loggedInUser;
+            const cekSnap = await get(ref(dbBiodata, "identitas_staf/" + targetKey));
+            if (!cekSnap.exists()) {
+                const allSnap = await get(ref(dbBiodata, "identitas_staf"));
+                const foundKey = window.__izyFindStafKey ? window.__izyFindStafKey(allSnap.val() || {}, namaAsli) : null;
+                if (!foundKey) throw new Error("Data staf tidak ditemukan di identitas_staf");
+                targetKey = foundKey;
+            }
+            await set(ref(dbBiodata, "identitas_staf/" + targetKey + "/password"), passNew);
+            await set(ref(dbBiodata, "identitas_staf/" + targetKey + "/updateTerakhir"), waktuUpdate);
 
             STAFF_DATA[loggedInUser].p = passNew;
             window.ag_showToast("Password berhasil diubah!", "success");
@@ -47378,19 +47417,21 @@ async function initAkunGuruView() {
                 });
             }
 
-            const snapPass = await get(ref(dbBiodata, "password_staf"));
+            const snapPass = await get(ref(dbBiodata, "identitas_staf"));
             if (snapPass.exists()) {
-                const passData = snapPass.val();
+                const passData = window.__izyNormStafMap ? window.__izyNormStafMap(snapPass.val()) : snapPass.val();
                 for (let key in passData) {
                     let info = passData[key];
-                    const namaLow = (info.namaAsli || "").trim().toLowerCase();
+                    if (!info || !info.namaUstadz) continue;
+                    const namaLow = (info.namaAsli || info.namaUstadz || "").trim().toLowerCase();
                     STAFF_DATA[key] = {
-                        id: info.id || "N/A",
-                        n: info.namaAsli,
+                        id: info.kodeUstadz || info.id || "N/A",
+                        kodeUstadz: info.kodeUstadz || info.id || "",
+                        n: info.namaAsli || info.namaUstadz,
                         g: parseInt(info.gajiPokok) || 0,
-                        p: info.password,
+                        p: info.password || "",
                         role: info.role || "staf",
-                        tglLahir: identitasMap[namaLow] || info.tanggalLahir || info.tanggal_lahir || ""
+                        tglLahir: identitasMap[namaLow] || info.tglLahir || info.tanggalLahir || info.tanggal_lahir || ""
                     };
                 }
             }
@@ -48484,7 +48525,7 @@ window.hsd_currentTitle = 'HASIL DASAR ISLAM';
 window.hsd_allRows = [];
 window.hsd_unsub = null;
 
-const SD_STAFF_URL = 'https://__izy_proxy__/biodata/password_staf.json';
+const SD_STAFF_URL = 'https://__izy_proxy__/biodata/identitas_staf.json';
 window.psd_currentJenjang = 'smp';
 window.psd_guruNama = '';
 window.psd_cache = {
@@ -48576,12 +48617,12 @@ async function sd_checkPassword() {
     try {
       const resp = await fetch(SD_STAFF_URL, { cache: 'no-store' });
       if (!resp.ok) throw new Error('Gagal memeriksa password guru.');
-      const staffData = await resp.json();
+      const staffData = window.__izyNormStafMap(await resp.json());
       let guruNama = '';
       if (staffData) {
         for (const key in staffData) {
           if (staffData[key] && String(staffData[key].password) === input) {
-            guruNama = staffData[key].namaAsli || key;
+            guruNama = (staffData[key].namaAsli || staffData[key].namaUstadz || '') || key;
             break;
           }
         }
@@ -49296,8 +49337,8 @@ async function kstf_loadBiodata() {
           delete halaqohLengkapMap[h];
         }
       });
-      if (root.password_staf) {
-        Object.entries(root.password_staf).forEach(([k, st]) => {
+      if (root.identitas_staf) {
+        Object.entries(window.__izyNormStafMap(root.identitas_staf)).forEach(([k, st]) => {
           if (!st || typeof st !== "object" || st.password == null) return;
           const namaAsli = String(st.namaAsli || k).trim();
           if (!namaAsli) return;
@@ -49712,7 +49753,7 @@ async function initInputTilawahRamadhanView() {
     e.preventDefault();
     const pemb = pSel.value;
     const savedPass = bio?.passMap.get(kstf_norm(pemb));
-    if (savedPass === undefined) return kstf_notif("itr_notif", "Password pembimbing belum terdaftar di password_staf.", true);
+    if (savedPass === undefined) return kstf_notif("itr_notif", "Password pembimbing belum terdaftar di identitas_staf.", true);
     const now = new Date();
     const jam = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
     const payload = {
@@ -49777,7 +49818,7 @@ async function initNilaiUjianTahfizhView() {
     e.preventDefault();
     const penguji = pSel.value;
     const savedPass = bio?.passMap.get(kstf_norm(penguji));
-    if (savedPass === undefined) return kstf_notif("nut_notif", "Password untuk penguji ini belum terdaftar di password_staf.", true);
+    if (savedPass === undefined) return kstf_notif("nut_notif", "Password untuk penguji ini belum terdaftar di identitas_staf.", true);
     const iso = tglIn.value;
     const parts = iso.split("-");
     const tglFormatted = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
@@ -50183,7 +50224,7 @@ async function ensureMasterData() {
       if (window.__izyEnsureInactiveStafLoaded) await window.__izyEnsureInactiveStafLoaded();
       const [sSnap, pSnap] = await Promise.all([
         get(ref(dbBio, 'identitas_santri')),
-        get(ref(dbBio, 'password_staf'))
+        get(ref(dbBio, 'identitas_staf')).then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }))
       ]);
       const rawSantri = sSnap.exists() ? sSnap.val() : {};
       const tmpSantri = [];
@@ -50317,7 +50358,7 @@ window.izymodConfirmAuth = async function() {
   if (expected === null || expected !== pw) {
     // Refresh password terbaru dari Firebase sekali
     try {
-      const pSnap = await get(ref(dbBio, 'password_staf'));
+      const pSnap = await get(ref(dbBio, 'identitas_staf')).then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }));
       if (pSnap.exists()) {
         const raw = pSnap.val() || {};
         Object.keys(raw).forEach(k => {
@@ -50961,9 +51002,10 @@ window.initAbsensiKbmView = function() {
     if (data.identitas_staf && window.__izyUpdateInactiveStafFromIdentitas) {
       window.__izyUpdateInactiveStafFromIdentitas(data.identitas_staf);
     }
-    if (data.password_staf) {
-      for (let key in data.password_staf) {
-        const s = data.password_staf[key];
+    if (data.identitas_staf) {
+      const _normG = window.__izyNormStafMap(data.identitas_staf);
+      for (let key in _normG) {
+        const s = _normG[key];
         if (s && s.namaAsli && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(s.namaAsli))) {
           daftarGuruAuth.push({ id: key, namaAsli: s.namaAsli, password: s.password });
         }
@@ -52796,13 +52838,13 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const [idSnap, psSnap, stSnap] = await Promise.all([
         bdb.ref('identitas_santri').once('value'),
         bdb.ref('password_santri').once('value'),
-        bdb.ref('password_staf').once('value')
+        bdb.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }))
       ]);
       const santriMap = new Map();
       // Prioritize Title Case namaAsli from password_santri
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = String((v && v.namaAsli) || '').trim().replace(/\s+/g, ' ');
+          const n = String((v && (v.namaAsli || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
           if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
@@ -52810,7 +52852,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (idSnap.exists()) {
         Object.values(idSnap.val()).forEach(v => {
           if (!v) return;
-          const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
           const n = toTitleCase(raw);
           if (n) {
             const kLow = n.toLowerCase();
@@ -52826,7 +52868,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const stafMap = new Map();
       if (stSnap.exists()) {
         Object.entries(stSnap.val()).forEach(([k, v]) => {
-          const n = (v && v.namaAsli) ? String(v.namaAsli).trim() : String(k).trim();
+          const n = (v && (v.namaAsli || v.namaUstadz || '')) ? String((v.namaAsli || v.namaUstadz || '')).trim() : String(k).trim();
           if (n && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(n)) && !stafMap.has(n.toLowerCase())) stafMap.set(n.toLowerCase(), n);
         });
       }
@@ -52920,7 +52962,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
     const [psSnap, stSnap] = await Promise.all([
       bdb.ref('password_santri').once('value'),
-      bdb.ref('password_staf').once('value')
+      bdb.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }))
     ]);
     let foundName = false;
     let matched = false;
@@ -52928,7 +52970,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (!snap.exists()) return;
       Object.entries(snap.val()).forEach(([k, v]) => {
         if (!v) return;
-        const n = String((v.namaAsli || (useKeyFallback ? k : ''))).trim().toLowerCase();
+        const n = String(((v.namaAsli || v.namaUstadz || '') || (useKeyFallback ? k : ''))).trim().toLowerCase();
         if (n === target) {
           foundName = true;
           if (String(v.password) === pass) matched = true;
@@ -53545,14 +53587,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const santriMap = new Map();
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const n = String((v && v.namaAsli) || '').trim().replace(/\s+/g, ' ');
+          const n = String((v && (v.namaAsli || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
           if (n) santriMap.set(n.toLowerCase(), n);
         });
       }
       if (idSnap.exists()) {
         Object.values(idSnap.val()).forEach(v => {
           if (!v) return;
-          const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
           const n = toTitle(raw);
           if (n && !santriMap.has(n.toLowerCase())) santriMap.set(n.toLowerCase(), n);
         });
@@ -54211,12 +54253,12 @@ window.akbmIn_tutupInfoAbsensi = function() {
     btn.disabled = true; btn.textContent = 'Cek...';
     errEl.style.display = 'none';
     try {
-      const snap = await window.dbBiodata.ref('password_staf').once('value');
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }));
       let allowedName = '';
       if (snap.exists()) {
         Object.entries(snap.val()).forEach(([key, staf]) => {
           if (!staf) return;
-          const nama = String(staf.namaAsli || key || '');
+          const nama = String((staf.namaAsli || staf.namaUstadz || '') || key || '');
           const low = nama.toLowerCase();
           const isAllowedOwner = low.includes('nur walad');
           if (isAllowedOwner && String(staf.password) === String(pass)) {
@@ -54649,6 +54691,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
             <label class="adm-label">Golongan Darah</label>
             <select id="${prefix}_golonganDarah" class="adm-select">${golOpts}</select>
           </div>
+          <div class="adm-field">
+            <label class="adm-label">Kode Ustadz</label>
+            <input type="text" id="${prefix}_kodeUstadz" class="adm-input" maxlength="10" placeholder="Contoh: NW" value="${esc(d.kodeUstadz || '')}" style="text-transform:uppercase;">
+          </div>
           <div class="adm-field adm-col-2">
             <label class="adm-label">Tugas / Jabatan</label>
             <div class="adm-checks">
@@ -54716,6 +54762,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       tempatLahir: valOf(prefix + '_tempatLahir'),
       tglLahir: valOf(prefix + '_tglLahir'),
       golonganDarah: valOf(prefix + '_golonganDarah'),
+      kodeUstadz: valOf(prefix + '_kodeUstadz').toUpperCase(),
       tahunMulaiMengajar: valOf(prefix + '_tahunMulaiMengajar'),
       tahunTidakAktifBekerja: (valOf(prefix + '_statusKerja') === 'Tidak Aktif') ? valOf(prefix + '_tahunTidakAktifBekerja') : '',
       statusKerja: valOf(prefix + '_statusKerja') || 'Aktif',
@@ -55153,13 +55200,13 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (countEl) countEl.textContent = 'Memuat password staf...';
     if (listEl) listEl.innerHTML = '';
     try {
-      const snap = await window.dbBiodata.ref('password_staf').once('value');
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }));
       const raw = snap.exists() && snap.val() ? snap.val() : {};
       _passStafCache = Object.entries(raw)
         .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined)
         .map(([k, v]) => ({
           key: k,
-          nama: String(v.namaAsli || k).replace(/_/g, '.').trim(),
+          nama: String((v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
           password: String(v.password || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
@@ -55211,7 +55258,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined)
         .map(([k, v]) => ({
           key: k,
-          nama: String(v.namaAsli || k).replace(/_/g, '.').trim(),
+          nama: String((v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
           password: String(v.password || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
@@ -55293,7 +55340,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (idSnap.exists()) {
         Object.values(idSnap.val()).forEach(v => {
           if (!v) return;
-          const raw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
           const nama = toTitle(raw);
           if (!nama) return;
           const k = normKey(nama);
@@ -55308,8 +55355,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
       // Lengkapi Title Case dari password_santri jika ada
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          if (!v || !v.namaAsli) return;
-          const nama = String(v.namaAsli).trim().replace(/\s+/g, ' ');
+          if (!v || !(v.namaAsli || v.namaUstadz || '')) return;
+          const nama = String((v.namaAsli || v.namaUstadz || '')).trim().replace(/\s+/g, ' ');
           const k = normKey(nama);
           if (map.has(k)) {
             map.get(k).nama = nama;
@@ -55674,24 +55721,26 @@ window.akbmIn_tutupInfoAbsensi = function() {
   }
 
   async function findPasswordStafEntry(namaGuru) {
-    const idAman = sanitizeKey(namaGuru);
-    const directSnap = await window.dbBiodata.ref('password_staf/' + idAman).once('value');
-    if (directSnap.exists()) {
-      return { key: idAman, data: directSnap.val() || {} };
-    }
-    const allSnap = await window.dbBiodata.ref('password_staf').once('value');
+    const allSnap = await window.dbBiodata.ref('identitas_staf').once('value');
     const allData = allSnap.val() || {};
     const targetLow = String(namaGuru || '').trim().toLowerCase();
+    const targetNorm = targetLow.replace(/[^a-z0-9]/g, '');
     for (const k in allData) {
       const v = allData[k];
       if (!v || typeof v !== 'object') continue;
-      const nAsliLow = String(v.namaAsli || '').trim().toLowerCase();
-      const kNormLow = k.replace(/_/g, '.').trim().toLowerCase();
-      if (nAsliLow === targetLow || kNormLow === targetLow) {
-        return { key: k, data: v };
+      const nLow = String(v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || '').trim().toLowerCase();
+      const nNorm = nLow.replace(/[^a-z0-9]/g, '');
+      if (nLow === targetLow || (nNorm && nNorm === targetNorm)) {
+        return {
+          key: k,
+          data: Object.assign({}, v, {
+            id: v.kodeUstadz || v.id || '',
+            namaAsli: v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || ''
+          })
+        };
       }
     }
-    return { key: idAman, data: null };
+    return { key: null, data: null };
   }
 
   async function loadSantriList() {
@@ -55737,16 +55786,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const daftar = [];
       collectGuruNames(snap.val() || {}, daftar);
 
-      if (daftar.length === 0) {
-        const psSnap = await window.dbBiodata.ref('password_staf').once('value');
-        const psData = psSnap.val() || {};
-        Object.values(psData).forEach(v => {
-          if (v && v.namaAsli) {
-            const nm = String(v.namaAsli).trim();
-            if (nm && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nm))) daftar.push(nm);
-          }
-        });
-      }
+
 
       _guruCache = [...new Set(daftar)].sort((a, b) => a.localeCompare(b, 'id-ID'));
       _guruLoaded = true;
@@ -55888,9 +55928,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
       pass2El.style.borderColor = '#cbd5e1';
 
       if (isGuru) {
-        // Gunakan update() agar field existing seperti id & role tetap aman
-        await window.dbBiodata.ref('password_staf/' + targetKey).update({
-          namaAsli: nama,
+        if (!targetKey) {
+          return showToast('<i class="fas fa-times-circle"></i> Data staf tidak ditemukan di identitas_staf!', true);
+        }
+        await window.dbBiodata.ref('identitas_staf/' + targetKey).update({
           password: pass1,
           updateTerakhir: getWaktuSimpan()
         });
@@ -56859,14 +56900,14 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
     try {
-      const res = await fetch(DB_BASE + '/password_staf.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('Gagal membaca password_staf');
-      const pwData = await res.json() || {};
+      const res = await fetch(DB_BASE + '/identitas_staf.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Gagal membaca identitas_staf');
+      const pwData = window.__izyNormStafMap(await res.json() || {});
       const targetNorm = normName(_pendingAction.staffName);
       let matched = null;
       Object.values(pwData).forEach(v => {
         if (!v || typeof v !== 'object') return;
-        if (normName(v.namaAsli) === targetNorm) matched = v;
+        if (normName((v.namaAsli || v.namaUstadz || '')) === targetNorm) matched = v;
       });
       if (!matched) {
         showToast('Akun password untuk staf ini tidak ditemukan.', 'error');
@@ -56960,7 +57001,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const list = [];
     Object.values(rawObj).forEach(v => {
       if (!v || typeof v !== 'object') return;
-      const namaRaw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+      const namaRaw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
       const nama = angToTitle(namaRaw);
       if (!nama) return;
       const statusRaw = String(v.statusSantri || 'aktif').trim().toLowerCase();
@@ -57197,7 +57238,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 <script>
 (function() {
   const SOP_URL = "https://__izy_proxy__/quotes/sop_kunjungan.json";
-  const SOP_BIODATA_PASS_URL = "https://__izy_proxy__/biodata/password_staf.json";
+  const SOP_BIODATA_PASS_URL = "https://__izy_proxy__/biodata/identitas_staf.json";
   const SOP_CACHE_KEY = "izy_sop_kunjungan_cache_v1";
   let sopCurrentData = { intro: "", items: [], updatedAt: "", editedBy: "", riwayat_edit: {} };
   let sopEditDraft = [];
@@ -57366,7 +57407,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         const v = pd[k];
         if (!v || v.password === undefined) return;
         const passStr = String(v.password).trim();
-        const namaAsli = String(v.namaAsli || "").trim();
+        const namaAsli = String((v.namaAsli || v.namaUstadz || '') || "").trim();
         if (namaAsli) {
           sopGuruPassMap[sopNorm(namaAsli)] = passStr;
           if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(namaAsli)) {
