@@ -22797,7 +22797,6 @@ body,
 <div id="view-anggota-asrama" class="spa-view ang-view">
   <div class="ang-topbar">
     <div class="ang-topbar-left">
-      <button type="button" class="ang-top-btn" onclick="switchMainView('pengasuh', event)">&#8592; PNG</button>
       <span class="ang-title">ANGGOTA ASRAMA</span>
     </div>
     <button type="button" class="ang-top-btn" onclick="ang_loadData('asrama', true)" title="Refresh data">&#8635; Refresh</button>
@@ -22851,7 +22850,6 @@ body,
 <div id="view-anggota-halaqoh" class="spa-view ang-view">
   <div class="ang-topbar">
     <div class="ang-topbar-left">
-      <button type="button" class="ang-top-btn" onclick="switchMainView('pengasuh', event)">&#8592; PNG</button>
       <span class="ang-title">ANGGOTA HALAQOH</span>
     </div>
     <button type="button" class="ang-top-btn" onclick="ang_loadData('halaqoh', true)" title="Refresh data">&#8635; Refresh</button>
@@ -56919,7 +56917,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 // Sumber data: biodata/identitas_santri (field: asrama & halaqoh)
 // ============================================================
 (function() {
-  const ANG_CACHE_KEY = 'izy_anggota_identitas_cache_v1';
+  const ANG_CACHE_KEY = 'izy_anggota_identitas_cache_v2';
   const ANG_BIODATA_URL = 'https://__izy_proxy__/biodata';
   let angRawSantri = [];
   let angLoaded = false;
@@ -56973,13 +56971,15 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       if (seen.has(key)) return;
       seen.add(key);
 
-      const asrama = angCleanMusyrif(v.asrama || v.musyrifAsrama || v.musyrif_asrama || v.namaMusyrif || '');
+      const asrama = angCleanMusyrif(v.musyrif || v.musyrifAsrama || v.musyrif_asrama || v.namaMusyrif || '');
+      const kamarAsrama = angCleanMusyrif(v.asrama || '');
       const halaqoh = angCleanMusyrif(v.halaqoh || v.musyrifHalaqoh || v.ustadzHalaqoh || v.halaqoh_musyrif || '');
       list.push({
         nama,
         kelas: angNormKelas(v.sekarangKelas || v.kelas || v.Kelas || '-'),
         gender: angNormGender(v.kelamin || v.jenisKelamin || v.jk || v.gender || ''),
         asrama,
+        kamarAsrama,
         halaqoh
       });
     });
