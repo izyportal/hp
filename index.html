@@ -10086,6 +10086,84 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 
 
+/* === VIEW: SOP KUNJUNGAN WALI SANTRI === */
+#view-sop-kunjungan {
+  background: #f0fdfa;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+}
+#view-sop-kunjungan * { box-sizing: border-box; }
+#view-sop-kunjungan .sop-topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
+  color: #fff; padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+}
+#view-sop-kunjungan .sop-back-btn {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.38);
+  color: #fff; padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#view-sop-kunjungan .sop-wrap {
+  width: 100%; max-width: 1120px; margin: 0 auto; padding: 16px 14px 20px;
+}
+#view-sop-kunjungan .sop-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #0f766e 100%);
+  color: #fff; border-radius: 14px; padding: 18px 18px 16px; text-align: center;
+  box-shadow: 0 6px 18px rgba(6,78,59,0.22); margin-bottom: 14px;
+}
+#view-sop-kunjungan .sop-hero-title {
+  margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.4px; line-height: 1.25;
+}
+#view-sop-kunjungan .sop-hero-sub {
+  margin: 5px 0 12px; font-size: 12.5px; font-weight: 700; color: #a7f3d0; letter-spacing: 0.6px;
+}
+#view-sop-kunjungan .sop-intro-pill {
+  display: inline-block; max-width: 780px;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.26);
+  border-radius: 10px; padding: 9px 14px; font-size: 12.5px; line-height: 1.5; color: #f0fdf4;
+}
+#view-sop-kunjungan .sop-grid {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+}
+@media (min-width: 760px) {
+  #view-sop-kunjungan .sop-wrap { padding: 20px 24px 28px; }
+  #view-sop-kunjungan .sop-hero-title { font-size: 24px; }
+  #view-sop-kunjungan .sop-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+#view-sop-kunjungan .sop-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: #ffffff; border: 1px solid #cce7e0; border-left: 4px solid #065f46;
+  border-radius: 10px; padding: 12px 14px;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+}
+#view-sop-kunjungan .sop-num {
+  flex: 0 0 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(135deg, #065f46, #0f766e);
+  color: #fff; font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+#view-sop-kunjungan .sop-text {
+  font-size: 13px; line-height: 1.55; color: #1e293b; text-align: left;
+}
+#view-sop-kunjungan .sop-text b { color: #064e3b; }
+#view-sop-kunjungan .sop-item-full { grid-column: 1 / -1; }
+#view-sop-kunjungan .sop-footer-card {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+  color: #f0fdf4; border-radius: 12px; padding: 16px 18px; text-align: center;
+  box-shadow: 0 4px 12px rgba(6,78,59,0.18);
+}
+#view-sop-kunjungan .sop-quote {
+  font-size: 14px; font-style: italic; font-weight: 600; line-height: 1.55; margin: 0 0 8px;
+}
+#view-sop-kunjungan .sop-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: #a7f3d0; text-transform: uppercase;
+}
 /* === VIEW: REKAP AMAL YAUMI (MOBILE DASHBOARD) === */
 #view-rekap-amal-yaumi {
   background: #f0fdfa;
@@ -14964,24 +15042,8 @@ body,
       <span>Catatan Adab</span>
     </div>
 
-    <!-- 5. Jadwal Tlp. Santri Putra -->
-    <div class="menu-item" onclick="window.open('https://i.ibb.co.com/cSG80S5d/Whats-App-Image-2026-08-23-at-07-58-46.jpg', '_blank')">
-      <span class="icon-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
-          <rect x="13" y="9" width="30" height="46" rx="8" fill="url(#gTealD)"/>
-          <rect x="16" y="14" width="24" height="35" rx="4" fill="url(#gPaper)"/>
-          <path d="M23 24C23 22.8 24 22 25.2 22.4L27.5 23.2C28.4 23.5 28.8 24.6 28.3 25.4L27.2 27.1C28.1 28.8 29.4 30.1 31.1 31L32.8 29.9C33.6 29.4 34.7 29.8 35 30.7L35.8 33C36.2 34.2 35.4 35.2 34.2 35.2C27.5 35.2 23 30.7 23 24Z" fill="url(#gGreen)"/>
-          <circle cx="45" cy="41" r="11" fill="url(#gOrg)"/>
-          <circle cx="45" cy="41" r="8" fill="#fff7ed"/>
-          <path d="M45 36.5V41L48 43" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span>Jadwal Tlp. Santri Putra</span>
-    </div>
-
     <!-- 6. SOP Kunjungan Wali Santri -->
-    <div class="menu-item" onclick="window.open('https://i.ibb.co.com/PzDtQgMx/Whats-App-Image-2026-08-23-at-07-56-06.jpg', '_blank')">
+    <div class="menu-item" onclick="switchMainView('sop-kunjungan', event)">
       <span class="icon-3d" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -22719,6 +22781,99 @@ body,
   </div>
 </div>
 
+<!-- ==================== VIEW: SOP KUNJUNGAN WALI SANTRI ==================== -->
+<div id="view-sop-kunjungan" class="spa-view">
+  <div class="sop-topbar">
+    <button type="button" class="sop-back-btn" onclick="switchMainView('menu-pengasuh', event)">&#8592; Kembali</button>
+    <span style="font-size:12.5px;font-weight:800;letter-spacing:0.4px;text-align:right;">SOP KUNJUNGAN WALI SANTRI</span>
+  </div>
+  <div class="sop-wrap">
+    <div class="sop-hero">
+      <h1 class="sop-hero-title">SOP KUNJUNGAN<br>ORANG TUA / KELUARGA SANTRI</h1>
+      <div class="sop-hero-sub">PONDOK PESANTREN IBNUL JAUZY</div>
+      <div class="sop-intro-pill">
+        Demi menjaga ketertiban, kenyamanan dan keberkahan lingkungan pesantren, maka setiap pengunjung wajib mematuhi ketentuan berikut:
+      </div>
+    </div>
+
+    <div class="sop-grid">
+      <div class="sop-item">
+        <div class="sop-num">1</div>
+        <div class="sop-text">Setiap santri boleh dijenguk maksimal (paling sering) <b>1 bulan dua kali (Ahad ke-1 &amp; ke-3)</b>, sesuai waktu yang telah ditentukan oleh pihak pesantren. Selain waktu yang ditentukan pesantren, maka orang tua/wali santri (tamu) wajib melapor kepada pengasuh sebelum datang ke pesantren.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">2</div>
+        <div class="sop-text">Waktu kunjungan dimulai pukul <b>09.00 - 17.00 WIB</b> (pada hari kunjungan yang ditentukan pesantren), dan pukul <b>13.00 - 17.00 WIB</b> jika berkunjung pada hari selain hari kunjungan yang ditentukan pesantren dengan izin pengasuh.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">3</div>
+        <div class="sop-text">Tidak diperkenankan melakukan kunjungan di jam <b>KBM, KST</b> atau jam kegiatan pesantren lainnya.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">4</div>
+        <div class="sop-text">Kunjungan yang dilakukan di luar waktu yang ditentukan, harus meminta izin kepada bagian kepengasuhan Pesantren terlebih dahulu.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">5</div>
+        <div class="sop-text">Jika ada hal penting sehingga berhajat mengunjungi santri satu bulan lebih dari 2 kali, maka harus dengan meminta izin kepada Bagian Kepengasuhan, adapun kebolehannya menunggu keputusan dari Bagian Kepengasuhan.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">6</div>
+        <div class="sop-text">Diharapkan berlapang hati sekiranya permohonan izin kunjungan ditolak oleh asatidz pengasuh karena pertimbangan tertentu (semisal santri masih menjalani masa hukuman).</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">7</div>
+        <div class="sop-text">Bagi yang berkunjung ke pesantren, wajib melapor ke pengasuh yang berjaga.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">8</div>
+        <div class="sop-text">Pengunjung wajib mengisi <b>Buku Tamu</b>.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">9</div>
+        <div class="sop-text">Santri yang dijenguk <b>dilarang menggunakan HP penjenguk</b> (tanpa izin asatidz). Termasuk bermain game, YouTube, Facebook, Instagram dan jejaring sosial lainnya.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">10</div>
+        <div class="sop-text">Santri yang akan diajak keluar kompleks pesantren oleh keluarga saat dijenguk, harus meminta izin dari Bagian Kepengasuhan terlebih dahulu.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">11</div>
+        <div class="sop-text">Santri dilarang keluar kompleks sendirian menggunakan kendaraan penjenguk.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">12</div>
+        <div class="sop-text">Barang yang dibawakan untuk santri saat kunjungan atau titipan, harap diperiksakan ke asatidz terlebih dahulu sebelum disimpan ke kamar.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">13</div>
+        <div class="sop-text">Setiap pengunjung tidak diperkenankan masuk ke kamar santri, kecuali dengan izin asatidz.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">14</div>
+        <div class="sop-text">Pengunjung atau sopir <b>dilarang merokok, memutar musik atau berpakaian tidak islami</b> di kompleks pesantren.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">15</div>
+        <div class="sop-text">Setiap pengunjung laki-laki yang berada di kompleks pesantren wajib mengikuti shalat fardhu berjamaah di Masjid Pesantren.</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-num">16</div>
+        <div class="sop-text">Pengunjung yang tidak mengindahkan ketentuan di atas, maka akan dipertimbangkan perizinan kunjungannya.</div>
+      </div>
+      <div class="sop-item sop-item-full">
+        <div class="sop-num">17</div>
+        <div class="sop-text">Hal yang belum tertera dan dianggap perlu dalam tata tertib ini akan ditambahkan kemudian.</div>
+      </div>
+    </div>
+
+    <div class="sop-footer-card">
+      <p class="sop-quote">&ldquo;Mari bersama menjaga adab, ketertiban dan keberkahan di lingkungan pesantren. Jazakumullah khairan.&rdquo;</p>
+      <div class="sop-tag">Tertib Berkunjung, Berkah Bersama &bull; Pondok Pesantren Ibnul Jauzy</div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: JADWAL MAPEL ==================== -->
 <div id="view-mapel" class="spa-view">
   <div class="nav-container">
@@ -25201,7 +25356,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
