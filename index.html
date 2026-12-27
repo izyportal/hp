@@ -14037,6 +14037,29 @@ body,
 .ta-toast.error { background: #b91c1c; }
 </style>
 
+<style>
+.ay-search-wrap { position: relative; width: 100%; }
+.ay-search-wrap input { width: 100%; box-sizing: border-box; padding-right: 34px; }
+.ay-search-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border: none; border-radius: 50%;
+  background: #e2e8f0; color: #334155; font-size: 16px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.ay-suggest-list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+  max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); z-index: 999;
+}
+.ay-suggest-item {
+  padding: 10px 12px; font-size: 13px; color: #0f172a; cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ay-suggest-item:last-child { border-bottom: none; }
+.ay-suggest-item:hover, .ay-suggest-item:active { background: #ecfdf5; color: #0f766e; }
+.ay-suggest-empty { padding: 10px 12px; font-size: 12.5px; color: #64748b; text-align: center; }
+</style>
 </head>
 <body>
 <div class="sticky-wrapper">
@@ -16881,9 +16904,11 @@ body,
             <form id="loginForm">
                 <div class="input-group">
                     <label for="santriName">Pilih Nama</label>
-                    <select id="santriName" required>
-                        <option value="" disabled selected>-- Memuat Data Santri... --</option>
-                    </select>
+                    <div class="ay-search-wrap">
+                        <input type="text" id="santriName" autocomplete="off" placeholder="Memuat data santri..." required>
+                        <button type="button" id="santriNameClear" class="ay-search-clear" aria-label="Hapus pencarian" style="display:none;">&times;</button>
+                        <div id="santriNameList" class="ay-suggest-list" style="display:none;"></div>
+                    </div>
                 </div>
                 <div class="input-group">
                     <label for="loginPassword">Password</label>
@@ -19514,9 +19539,11 @@ body,
     <div id="ray_indCard" class="ray-card" style="display:none;">
       <div class="ray-card-title">Rincian Per Santri</div>
       <div class="ray-card-sub">Pilih nama santri untuk melihat kedisiplinan individu</div>
-      <select id="ray_santriSelect" class="ray-select" onchange="window.ray_renderIndividu()">
-        <option value="">-- Pilih Nama Santri --</option>
-      </select>
+      <div class="ay-search-wrap">
+        <input type="text" id="ray_santriSelect" class="ray-select" autocomplete="off" placeholder="Ketik nama santri..." style="padding-right:34px;">
+        <button type="button" id="ray_santriClear" class="ay-search-clear" aria-label="Hapus pencarian" style="display:none;">&times;</button>
+        <div id="ray_santriSuggest" class="ay-suggest-list" style="display:none;"></div>
+      </div>
       <div id="ray_rincianSubTabs" style="display:flex;gap:8px;margin-top:10px;margin-bottom:10px;">
         <button type="button" id="ray_subBtnPct" onclick="window.ray_setRincianTab('pct')" style="flex:1;padding:9px 8px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;">Persentase Mengisi</button>
         <button type="button" id="ray_subBtnTgl" onclick="window.ray_setRincianTab('tgl')" style="flex:1;padding:9px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer;">Rincian Tanggal Mengisi</button>
@@ -43474,23 +43501,78 @@ function initAmalYaumiView() {
             }
         }
 
+        let aySantriNames = [];
+        const santriSuggestEl = document.getElementById('santriNameList');
+        const santriClearBtn = document.getElementById('santriNameClear');
+
+        function renderAySuggest(query) {
+            if (!santriSuggestEl) return;
+            const q = String(query || '').trim().toLowerCase();
+            if (!aySantriNames.length) {
+                santriSuggestEl.innerHTML = '<div class="ay-suggest-empty">Memuat data santri...</div>';
+                santriSuggestEl.style.display = 'block';
+                return;
+            }
+            let matches = [];
+            if (!q) {
+                matches = aySantriNames.slice(0, 40);
+            } else {
+                const starts = [];
+                const contains = [];
+                for (let i = 0; i < aySantriNames.length; i++) {
+                    const n = aySantriNames[i];
+                    const low = n.toLowerCase();
+                    if (low.startsWith(q)) starts.push(n);
+                    else if (low.includes(q)) contains.push(n);
+                }
+                matches = starts.concat(contains).slice(0, 40);
+            }
+            if (!matches.length) {
+                santriSuggestEl.innerHTML = '<div class="ay-suggest-empty">Nama tidak ditemukan</div>';
+            } else {
+                santriSuggestEl.innerHTML = matches.map(n =>
+                    '<div class="ay-suggest-item" data-val="' + n.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;') + '">' +
+                    n.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>'
+                ).join('');
+            }
+            santriSuggestEl.style.display = 'block';
+        }
+
+        if (santriSelect && santriSuggestEl) {
+            santriSelect.addEventListener('focus', () => renderAySuggest(santriSelect.value));
+            santriSelect.addEventListener('input', () => {
+                if (santriClearBtn) santriClearBtn.style.display = santriSelect.value ? 'flex' : 'none';
+                renderAySuggest(santriSelect.value);
+            });
+            santriSuggestEl.addEventListener('mousedown', (ev) => {
+                const item = ev.target.closest('.ay-suggest-item');
+                if (!item) return;
+                ev.preventDefault();
+                santriSelect.value = item.getAttribute('data-val') || '';
+                if (santriClearBtn) santriClearBtn.style.display = 'flex';
+                santriSuggestEl.style.display = 'none';
+            });
+            santriSelect.addEventListener('blur', () => {
+                setTimeout(() => { santriSuggestEl.style.display = 'none'; }, 120);
+            });
+        }
+        if (santriClearBtn && santriSelect) {
+            santriClearBtn.addEventListener('click', () => {
+                santriSelect.value = '';
+                santriClearBtn.style.display = 'none';
+                santriSelect.focus();
+                renderAySuggest('');
+            });
+        }
+
         function prosesDataPassword(dataPass) {
             if (!dataPass) {
-                if (Object.keys(userData).length === 0) {
-                    santriSelect.innerHTML = '<option value="" disabled selected>-- Tidak ada data santri --</option>';
+                if (Object.keys(userData).length === 0 && santriSelect) {
+                    santriSelect.placeholder = "Tidak ada data santri";
                 }
                 return;
             }
-            const prevSelected = santriSelect.value;
             userData = {};
-            const fragment = document.createDocumentFragment();
-            const defaultOpt = document.createElement('option');
-            defaultOpt.value = "";
-            defaultOpt.disabled = true;
-            defaultOpt.selected = !prevSelected;
-            defaultOpt.textContent = "-- Pilih Nama Anda --";
-            fragment.appendChild(defaultOpt);
-
             for (const idSantri in dataPass) {
                 const santri = dataPass[idSantri];
                 if (!santri) continue;
@@ -43498,15 +43580,10 @@ function initAmalYaumiView() {
                 const pass = santri.password;
                 if (nama && pass) {
                     userData[nama] = pass;
-                    const option = document.createElement('option');
-                    option.value = nama;
-                    option.textContent = nama;
-                    if (nama === prevSelected) option.selected = true;
-                    fragment.appendChild(option);
                 }
             }
-            santriSelect.innerHTML = "";
-            santriSelect.appendChild(fragment);
+            aySantriNames = Object.keys(userData).sort((a, b) => a.localeCompare(b, 'id-ID'));
+            if (santriSelect) santriSelect.placeholder = "Ketik nama santri...";
             loginBtn.disabled = false;
             loginBtn.innerText = "Masuk";
         }
@@ -43539,7 +43616,7 @@ function initAmalYaumiView() {
             .catch(error => {
                 console.error(error);
                 if (!hasCachedPassword) {
-                    santriSelect.innerHTML = '<option value="" disabled selected>-- Gagal memuat data --</option>';
+                    if (santriSelect) santriSelect.placeholder = "Gagal memuat data";
                     showToast("Gagal mengambil data biodata: " + error.message);
                 }
             });
@@ -43567,18 +43644,21 @@ function initAmalYaumiView() {
             }
 
             // 2. CEK JAM PENGINPUTAN (Hanya pkl 20:00 - 23:59)
+            const formatHMS = (ms) => {
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSec % 60).padStart(2, '0');
+                return `${h}:${m}:${s}`;
+            };
             const countdownEl = document.getElementById('ay_countdownText');
             const jamSekarang = now.getHours();
             if (jamSekarang >= 20) {
                 const targetClose = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
                 const diffCloseMs = Math.max(0, targetClose - now);
-                const diffCloseJam = Math.floor(diffCloseMs / 3600000);
-                const diffCloseMenit = Math.ceil((diffCloseMs % 3600000) / 60000);
-                const adjCloseJam = diffCloseMenit === 60 ? diffCloseJam + 1 : diffCloseJam;
-                const adjCloseMenit = diffCloseMenit === 60 ? 0 : diffCloseMenit;
                 if (countdownEl) {
                     countdownEl.style.color = '#059669';
-                    countdownEl.textContent = `Checklist Ditutup : ${adjCloseJam} Jam ${adjCloseMenit} Menit Lagi`;
+                    countdownEl.textContent = `Checklist Ditutup : ${formatHMS(diffCloseMs)} Lagi`;
                 }
                 saveBtn.disabled = false;
                 saveBtn.innerText = "Simpan Amalan";
@@ -43586,38 +43666,45 @@ function initAmalYaumiView() {
             } else {
                 const targetOpen = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 0, 0);
                 const diffMs = Math.max(0, targetOpen - now);
-                const diffJam = Math.floor(diffMs / 3600000);
-                const diffMenit = Math.ceil((diffMs % 3600000) / 60000);
-                const adjJam = diffMenit === 60 ? diffJam + 1 : diffJam;
-                const adjMenit = diffMenit === 60 ? 0 : diffMenit;
                 if (countdownEl) {
                     countdownEl.style.color = '#0f766e';
-                    countdownEl.textContent = `Checklist Dibuka : ${adjJam} Jam ${adjMenit} Menit Lagi`;
+                    countdownEl.textContent = `Checklist Dibuka : ${formatHMS(diffMs)} Lagi`;
                 }
                 saveBtn.disabled = true;
-                saveBtn.innerText = "Masih Tutup. Nanti Dibuka Pkl. 20:00 - 00:00";
+                saveBtn.innerText = "Masih Tutup. Dibuka Pkl. 20:00 - 00:00";
                 return false;
             }
         }
 
+        let _ayLastDateKey = '';
         updateDate();
+        _ayLastDateKey = tanggalInput ? tanggalInput.value : '';
         cekWaktuKunci();
         window.ay_softRefresh = function() {
             updateDate();
+            _ayLastDateKey = tanggalInput ? tanggalInput.value : '';
             cekWaktuKunci();
             if (typeof showToast === 'function') showToast('Data & waktu diperbarui');
         };
 
         setInterval(() => {
-            updateDate();
+            const nowD = new Date();
+            const dk = `${nowD.getFullYear()}-${String(nowD.getMonth()+1).padStart(2,'0')}-${String(nowD.getDate()).padStart(2,'0')}`;
+            if (dk !== _ayLastDateKey) {
+                _ayLastDateKey = dk;
+                updateDate();
+            }
             cekWaktuKunci();
-        }, 60000);
+        }, 1000);
 
         let currentSantriName = "";
 
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const nama = document.getElementById('santriName').value;
+            const rawNama = document.getElementById('santriName').value.trim();
+            const nama = userData[rawNama]
+                ? rawNama
+                : (aySantriNames.find(n => n.toLowerCase() === rawNama.toLowerCase()) || rawNama);
             const pwd = document.getElementById('loginPassword').value;
 
             if (userData[nama] && userData[nama] === pwd) {
@@ -53643,11 +53730,63 @@ window.akbmIn_tutupInfoAbsensi = function() {
       });
 
       const sel = document.getElementById('ray_santriSelect');
-      if (sel) {
-        const prev = sel.value;
-        sel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>' +
-          _santriList.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
-        if (prev && _santriList.includes(prev)) sel.value = prev;
+      const raySug = document.getElementById('ray_santriSuggest');
+      const rayClr = document.getElementById('ray_santriClear');
+      if (sel && raySug && !sel.dataset.aySearchBound) {
+        sel.dataset.aySearchBound = '1';
+        const renderRaySuggest = (qRaw) => {
+          const q = String(qRaw || '').trim().toLowerCase();
+          if (!_santriList.length) {
+            raySug.innerHTML = '<div class="ay-suggest-empty">Memuat data santri...</div>';
+            raySug.style.display = 'block';
+            return;
+          }
+          let matches = [];
+          if (!q) {
+            matches = _santriList.slice(0, 40);
+          } else {
+            const starts = [];
+            const contains = [];
+            for (let i = 0; i < _santriList.length; i++) {
+              const n = _santriList[i];
+              const low = n.toLowerCase();
+              if (low.startsWith(q)) starts.push(n);
+              else if (low.includes(q)) contains.push(n);
+            }
+            matches = starts.concat(contains).slice(0, 40);
+          }
+          raySug.innerHTML = matches.length
+            ? matches.map(n => `<div class="ay-suggest-item" data-val="${escHtml(n)}">${escHtml(n)}</div>`).join('')
+            : '<div class="ay-suggest-empty">Nama tidak ditemukan</div>';
+          raySug.style.display = 'block';
+        };
+        sel.addEventListener('focus', () => renderRaySuggest(sel.value));
+        sel.addEventListener('input', () => {
+          if (rayClr) rayClr.style.display = sel.value ? 'flex' : 'none';
+          renderRaySuggest(sel.value);
+          if (!sel.value.trim()) window.ray_renderIndividu();
+        });
+        raySug.addEventListener('mousedown', (ev) => {
+          const item = ev.target.closest('.ay-suggest-item');
+          if (!item) return;
+          ev.preventDefault();
+          sel.value = item.getAttribute('data-val') || '';
+          if (rayClr) rayClr.style.display = 'flex';
+          raySug.style.display = 'none';
+          window.ray_renderIndividu();
+        });
+        sel.addEventListener('blur', () => {
+          setTimeout(() => { raySug.style.display = 'none'; }, 120);
+        });
+        if (rayClr) {
+          rayClr.addEventListener('click', () => {
+            sel.value = '';
+            rayClr.style.display = 'none';
+            raySug.style.display = 'none';
+            window.ray_renderIndividu();
+            sel.focus();
+          });
+        }
       }
 
       _loaded = true;
