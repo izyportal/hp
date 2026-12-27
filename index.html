@@ -23813,8 +23813,17 @@ body,
 <div id="statusModal" class="modal-overlay" onclick="closeStatusModal()">
     <div class="modal-content modal-status-light" onclick="event.stopPropagation()">
         <span class="pass-light-title" style="color: var(--primary-green); font-weight: 800; font-size: 15px;"><i class="fas fa-pen"></i> Buat Status Baru</span>
-        <div class="pass-input-group" style="margin-bottom: 12px;">
-            <input type="text" id="inputStatusNama" placeholder="Nama / Inisial Anda..." maxlength="40" autocomplete="off" style="text-align: left; padding-right: 15px;">
+        <div class="pass-input-group" id="statusAkunSearchWrap" style="margin-bottom: 10px; position: relative;">
+            <input type="text" id="inputStatusAkunSearch" placeholder="Memuat daftar nama..." autocomplete="off" style="text-align: left; padding-right: 34px; width: 100%; padding: 10px 34px 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 12px; color: var(--text-dark); background: #f8fafc; outline: none;">
+            <button type="button" id="btnClearStatusAkun" onclick="clearStatusAkunSearch()" style="display:none; position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; font-size:15px; cursor:pointer; padding:2px 4px;" aria-label="Hapus pencarian">&times;</button>
+            <input type="hidden" id="inputStatusAkun" value="">
+            <div id="statusAkunDropdown" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; box-shadow:0 10px 24px rgba(15,23,42,0.14); max-height:175px; overflow-y:auto; z-index:9999; text-align:left;"></div>
+        </div>
+        <div class="pass-input-group" style="margin-bottom: 10px;">
+            <input type="password" id="inputStatusPassword" placeholder="Password akun Anda..." autocomplete="off" style="text-align: left; padding-right: 15px;">
+        </div>
+        <div class="pass-input-group" style="margin-bottom: 10px;">
+            <input type="text" id="inputStatusNama" placeholder="Nama Samaran" maxlength="40" autocomplete="off" style="text-align: left; padding-right: 15px;">
         </div>
         <div class="pass-input-group" style="margin-bottom: 12px;">
             <textarea id="inputStatusTeks" placeholder="Tuliskan status atau info terbaru disini (maks 175 karakter)..." maxlength="175" rows="4" style="width: 100%; padding: 12px 15px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--text-dark); outline: none; background: #f8fafc; resize: none; transition: 0.2s;"></textarea>
@@ -23985,6 +23994,166 @@ body,
         }
     }
 
+    window._statusAkunCache = { santri: null, guru: null };
+    window._statusAkunEntries = [];
+
+    function _renderStatusAkunDropdown(queryText) {
+        const dd = document.getElementById('statusAkunDropdown');
+        const clearBtn = document.getElementById('btnClearStatusAkun');
+        if (!dd) return;
+        const q = String(queryText || '').trim().toLowerCase();
+        if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+
+        const list = window._statusAkunEntries || [];
+        if (list.length === 0) {
+            dd.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#64748b;text-align:center;">Data akun belum tersedia</div>';
+            dd.style.display = 'block';
+            return;
+        }
+        const filtered = q ? list.filter(it => it.nama.toLowerCase().includes(q)) : list;
+        if (filtered.length === 0) {
+            dd.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#dc2626;text-align:center;">Nama tidak ditemukan</div>';
+            dd.style.display = 'block';
+            return;
+        }
+        dd.innerHTML = filtered.map(item => {
+            const safeVal = `${item.peran}::${item.nama}`.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+            const safeName = item.nama.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            const roleBadge = item.peran === 'guru'
+                ? '<span style="font-size:9.5px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:1px 6px;border-radius:999px;margin-left:6px;">Guru</span>'
+                : '<span style="font-size:9.5px;font-weight:700;color:#475569;background:#f1f5f9;padding:1px 6px;border-radius:999px;margin-left:6px;">Santri</span>';
+            return `<div class="status-akun-item" data-val="${safeVal}" data-nama="${safeName}" style="padding:9px 12px;font-size:12px;color:#0f172a;cursor:pointer;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${safeName}</span>${roleBadge}
+            </div>`;
+        }).join('');
+        dd.querySelectorAll('.status-akun-item').forEach(el => {
+            el.addEventListener('mousedown', function(ev) {
+                ev.preventDefault();
+                const val = this.getAttribute('data-val') || '';
+                const nama = this.getAttribute('data-nama') || '';
+                const hiddenEl = document.getElementById('inputStatusAkun');
+                const searchEl = document.getElementById('inputStatusAkunSearch');
+                const clrBtn = document.getElementById('btnClearStatusAkun');
+                if (hiddenEl) hiddenEl.value = val;
+                if (searchEl) searchEl.value = nama;
+                if (clrBtn) clrBtn.style.display = nama ? 'block' : 'none';
+                dd.style.display = 'none';
+            });
+        });
+        dd.style.display = 'block';
+    }
+
+    window.clearStatusAkunSearch = function() {
+        const hiddenEl = document.getElementById('inputStatusAkun');
+        const searchEl = document.getElementById('inputStatusAkunSearch');
+        const clrBtn = document.getElementById('btnClearStatusAkun');
+        if (hiddenEl) hiddenEl.value = '';
+        if (searchEl) {
+            searchEl.value = '';
+            searchEl.focus();
+        }
+        if (clrBtn) clrBtn.style.display = 'none';
+        _renderStatusAkunDropdown('');
+    };
+
+    (function _bindStatusAkunSearch() {
+        const searchEl = document.getElementById('inputStatusAkunSearch');
+        const wrapEl = document.getElementById('statusAkunSearchWrap');
+        const ddEl = document.getElementById('statusAkunDropdown');
+        if (!searchEl || searchEl.dataset.bound) return;
+        searchEl.dataset.bound = '1';
+        searchEl.addEventListener('input', function() {
+            const hiddenEl = document.getElementById('inputStatusAkun');
+            if (hiddenEl) hiddenEl.value = '';
+            _renderStatusAkunDropdown(this.value);
+        });
+        searchEl.addEventListener('focus', function() {
+            if ((window._statusAkunEntries || []).length > 0) {
+                _renderStatusAkunDropdown(this.value);
+            }
+        });
+        document.addEventListener('click', function(ev) {
+            if (wrapEl && ddEl && !wrapEl.contains(ev.target)) {
+                ddEl.style.display = 'none';
+            }
+        });
+    })();
+
+    async function muatDaftarAkunStatus(force = false) {
+        const searchEl = document.getElementById('inputStatusAkunSearch');
+        const hiddenEl = document.getElementById('inputStatusAkun');
+        const ddEl = document.getElementById('statusAkunDropdown');
+        if (!searchEl || !hiddenEl) return;
+        searchEl.placeholder = 'Memuat daftar nama...';
+        if (ddEl) ddEl.style.display = 'none';
+
+        try {
+            let guruMap = !force ? window._statusAkunCache.guru : null;
+            let santriMap = !force ? window._statusAkunCache.santri : null;
+            const fetches = [];
+            if (!guruMap) {
+                fetches.push(window.dbBiodata.ref('password_staf').once('value').then(snap => {
+                    guruMap = snap && snap.exists() ? (snap.val() || {}) : {};
+                    window._statusAkunCache.guru = guruMap;
+                }));
+            }
+            if (!santriMap) {
+                fetches.push(window.dbBiodata.ref('password_santri').once('value').then(snap => {
+                    santriMap = snap && snap.exists() ? (snap.val() || {}) : {};
+                    window._statusAkunCache.santri = santriMap;
+                }));
+            }
+            if (fetches.length > 0) await Promise.all(fetches);
+
+            const entries = [];
+            const seen = new Set();
+            const collect = (mapObj, peranKey) => {
+                if (!mapObj || typeof mapObj !== 'object') return;
+                Object.keys(mapObj).forEach(k => {
+                    const v = mapObj[k];
+                    if (!v || typeof v !== 'object' || v.password === undefined) return;
+                    const display = String(v.namaAsli || k.replace(/_/g, '.')).trim();
+                    const low = display.toLowerCase();
+                    if (display && !seen.has(peranKey + '::' + low)) {
+                        seen.add(peranKey + '::' + low);
+                        entries.push({ peran: peranKey, nama: display });
+                    }
+                });
+            };
+            collect(guruMap, 'guru');
+            collect(santriMap, 'santri');
+            entries.sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+
+            window._statusAkunEntries = entries;
+            if (entries.length === 0) {
+                searchEl.placeholder = 'Data akun belum tersedia';
+                return;
+            }
+            searchEl.placeholder = 'Cari & pilih nama Anda...';
+        } catch (err) {
+            console.error('Gagal memuat akun status:', err);
+            searchEl.placeholder = 'Gagal memuat, periksa koneksi';
+        }
+    }
+
+    function _statusVerifyPass(mapData, targetNama, inputPass) {
+        if (!mapData || !targetNama) return false;
+        const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const tNorm = norm(targetNama);
+        for (const k in mapData) {
+            const v = mapData[k];
+            if (!v || typeof v !== 'object' || v.password === undefined) continue;
+            const nAsli = String(v.namaAsli || k.replace(/_/g, '.')).trim();
+            if (norm(nAsli) === tNorm || norm(k.replace(/_/g, '.')) === tNorm) {
+                if (String(v.password).trim() === String(inputPass || '').trim()) {
+                    return nAsli;
+                }
+                return false;
+            }
+        }
+        return false;
+    }
+
     function openStatusModal() {
         const now = new Date();
         const totalMinutes = now.getHours() * 60 + now.getMinutes();
@@ -23993,12 +24162,23 @@ body,
             alert("Fitur Tambah Status ditutup sementara pada pukul 23:00 - 02:29 WIB.\nSilakan coba lagi mulai pukul 02:30 WIB.");
             return; 
         }
+        const akunSearchEl = document.getElementById('inputStatusAkunSearch');
+        const akunHiddenEl = document.getElementById('inputStatusAkun');
+        const akunClearEl = document.getElementById('btnClearStatusAkun');
+        const akunDdEl = document.getElementById('statusAkunDropdown');
+        if (akunSearchEl) akunSearchEl.value = '';
+        if (akunHiddenEl) akunHiddenEl.value = '';
+        if (akunClearEl) akunClearEl.style.display = 'none';
+        if (akunDdEl) akunDdEl.style.display = 'none';
+        const passEl = document.getElementById('inputStatusPassword');
+        if (passEl) passEl.value = '';
         document.getElementById('inputStatusNama').value = '';
         document.getElementById('inputStatusTeks').value = '';
         document.getElementById('charCounter').textContent = '0 / 175 karakter';
         document.getElementById('charCounter').style.color = '#94a3b8';
         document.getElementById('statusErrorMsg').style.display = 'none';
         document.getElementById('statusModal').classList.add('active');
+        muatDaftarAkunStatus();
     }
 
     function closeStatusModal() { document.getElementById('statusModal').classList.remove('active'); }
@@ -24013,38 +24193,78 @@ body,
         });
     }
 
-    function submitStatus() {
+    async function submitStatus() {
+        const rawAkun = ((document.getElementById('inputStatusAkun') || {}).value || '').trim();
+        let peran = 'santri';
+        let akunNama = rawAkun;
+        if (rawAkun.includes('::')) {
+            const sepIdx = rawAkun.indexOf('::');
+            peran = rawAkun.slice(0, sepIdx) === 'guru' ? 'guru' : 'santri';
+            akunNama = rawAkun.slice(sepIdx + 2).trim();
+        }
+        const password = ((document.getElementById('inputStatusPassword') || {}).value || '').trim();
         const nama = document.getElementById('inputStatusNama').value.trim();
         let teks = document.getElementById('inputStatusTeks').value.trim();
         const errorMsg = document.getElementById('statusErrorMsg');
         const submitBtn = document.querySelector('#statusModal .pass-btn-submit-light');
 
+        if (!akunNama || !password) {
+            errorMsg.textContent = 'Pilih nama akun dan masukkan password Anda!';
+            errorMsg.style.display = 'block'; return;
+        }
         if (!nama || !teks) {
-            errorMsg.textContent = 'Nama dan Teks Status tidak boleh kosong!';
+            errorMsg.textContent = 'Nama Samaran dan Teks Status tidak boleh kosong!';
             errorMsg.style.display = 'block'; return;
         }
 
         if (teks.length > 175) teks = teks.substring(0, 175);
 
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
         submitBtn.disabled = true; errorMsg.style.display = 'none';
 
-        const now = new Date();
-        let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 0, 0);
-        
-        window.dbQuotesizy.ref('status_update').push().set({
-            nama: nama, teks: teks,
-            timestamp: firebase.database.ServerValue.TIMESTAMP,
-            expiredAt: targetDate.getTime()
-        }).then(() => {
+        try {
+            const nodePath = peran === 'guru' ? 'password_staf' : 'password_santri';
+            const snap = await window.dbBiodata.ref(nodePath).once('value');
+            const mapData = snap && snap.exists() ? (snap.val() || {}) : {};
+            window._statusAkunCache[peran] = mapData;
+
+            const verifiedNama = _statusVerifyPass(mapData, akunNama, password);
+            if (!verifiedNama) {
+                errorMsg.textContent = 'Password salah untuk akun ' + akunNama + '!';
+                errorMsg.style.display = 'block';
+                submitBtn.innerHTML = 'Kirim Status <i class="fas fa-paper-plane"></i>';
+                submitBtn.disabled = false;
+                return;
+            }
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            const now = new Date();
+            let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 0, 0);
+            let waktuWib = '';
+            try {
+                waktuWib = now.toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' }) + ' WIB';
+            } catch (e) {
+                waktuWib = now.toISOString();
+            }
+
+            await window.dbQuotesizy.ref('status_update').push().set({
+                nama: nama,
+                teks: teks,
+                pembuat: verifiedNama,
+                peran: peran === 'guru' ? 'Guru/Staf' : 'Santri',
+                waktu_wib: waktuWib,
+                timestamp: firebase.database.ServerValue.TIMESTAMP,
+                expiredAt: targetDate.getTime()
+            });
+
             submitBtn.innerHTML = 'Kirim Status <i class="fas fa-paper-plane"></i>';
             submitBtn.disabled = false; closeStatusModal();
-        }).catch((error) => {
+        } catch (error) {
             submitBtn.innerHTML = 'Kirim Status <i class="fas fa-paper-plane"></i>';
             submitBtn.disabled = false;
             errorMsg.textContent = 'Gagal mengirim! Periksa koneksi.';
             errorMsg.style.display = 'block'; console.error(error);
-        });
+        }
     }
 
     function loadStatuses() {
