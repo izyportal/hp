@@ -16765,11 +16765,6 @@ body,
       <span>Setoran Tasmi'</span>
     </div>
 
-    <div class="menu-item" onclick="switchMainView('input-tilawah-ramadhan', event)">
-      <i class="fa-solid fa-moon"></i>
-      <span>Tilawah Ramadhan</span>
-    </div>
-
     <div class="menu-item" onclick="switchMainView('nilai-ujian-tahfizh', event)">
       <i class="fa-solid fa-file-pen"></i>
       <span>Nilai Ujian Tahfizh</span>
@@ -16824,6 +16819,11 @@ body,
     <div class="menu-item" onclick="switchMainView('adab', event)">
       <i class="fa-solid fa-hand-holding-heart" style="color: #ff9800;"></i>
       <span>Input Adab</span>
+    </div>
+
+    <div class="menu-item" onclick="switchMainView('input-tilawah-ramadhan', event)">
+      <i class="fa-solid fa-moon" style="color: #0a9898;"></i>
+      <span>Tilawah Ramadhan</span>
     </div>
 
   </div>
@@ -22399,13 +22399,12 @@ body,
 
 <!-- ==================== VIEW: ABSENSI KST ==================== -->
 <div id="view-absensi-kst" class="spa-view">
-  <div class="jurnal-nav-topbar">
-    
-    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;;margin:0 auto;">ABSENSI KST</span>
+  <div class="jurnal-nav-topbar" style="position:relative;">
+    <span style="font-weight:800;font-size:12.5px;white-space:nowrap;margin:0 auto;">ABSENSI KST</span>
+    <button type="button" onclick="window.akst_toggleKodeModal(true)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.38);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">Kode Absensi</button>
   </div>
   <div class="kstf-wrap">
     <div class="kstf-card">
-      <div class="kstf-banner">Absensi Kegiatan Setoran Tahfizh</div>
       <form id="akst_form">
         <div class="kstf-field">
           <label>Tanggal:</label>
@@ -22422,22 +22421,29 @@ body,
           </select>
         </div>
         <div id="akst_daftarSantri" class="kstf-table-wrap"></div>
-        <div class="kstf-ket">
-          <h4>Keterangan Kode Absensi:</h4>
-          <ul>
-            <li><b>S1</b> = Sakit, berobat di pondok</li>
-            <li><b>S2</b> = Sakit, pulang berobat</li>
-            <li><b>I1</b> = Izin, masih di pondok</li>
-            <li><b>I2</b> = Izin, pulang ada keperluan</li>
-            <li><b>A</b> = Tanpa keterangan</li>
-          </ul>
-        </div>
         <div class="kstf-btn-row">
           <button type="submit" id="akst_btnSubmit" class="kstf-btn">Simpan Absensi</button>
           <button type="button" class="kstf-btn kstf-btn-blue" onclick="switchMainView('rekap-absen-halaqoh', event)">Tampilkan Rekap</button>
         </div>
         <div id="akst_notif" class="kstf-notif"></div>
       </form>
+    </div>
+  </div>
+  <div id="akst_kodeModal" onclick="if(event.target===this)window.akst_toggleKodeModal(false)" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.45);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#ffffff;border-radius:14px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.22);">
+      <div style="background:#00695c;color:#ffffff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:800;font-size:13px;">Keterangan Kode Absensi</span>
+        <button type="button" onclick="window.akst_toggleKodeModal(false)" style="background:none;border:none;color:#ffffff;font-size:20px;line-height:1;cursor:pointer;padding:0 2px;">&times;</button>
+      </div>
+      <div class="kstf-ket" style="margin:0;border:none;border-radius:0;background:#f0fdf4;padding:14px 16px;">
+        <ul style="margin:0;">
+          <li><b>S1</b> = Sakit, berobat di pondok</li>
+          <li><b>S2</b> = Sakit, pulang berobat</li>
+          <li><b>I1</b> = Izin, masih di pondok</li>
+          <li><b>I2</b> = Izin, pulang ada keperluan</li>
+          <li><b>A</b> = Tanpa keterangan</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -49516,13 +49522,18 @@ let akst_inited = false;
 let akst_bio = null;
 let ish_bio_ref = null;
 
+window.akst_toggleKodeModal = function(show) {
+  const m = document.getElementById("akst_kodeModal");
+  if (m) m.style.display = show ? "flex" : "none";
+};
+
 function akst_fillUstadzDropdown(bioObj) {
   const sel = document.getElementById("akst_ustadz");
   if (!sel || !bioObj) return;
   const prev = sel.value;
   const keys = bioObj.halaqohLengkapKeys || Object.keys(bioObj.halaqohLengkapMap || {}).sort((a, b) => a.localeCompare(b, "id"));
   if (!keys.length) {
-    sel.innerHTML = '<option value="">-- Belum ada Pembimbing lengkap (lengkapi Tarik Anggota) --</option>';
+    sel.innerHTML = '<option value="">-- Belum ada Pembimbing lengkap --</option>';
     const wrap = document.getElementById("akst_daftarSantri");
     if (wrap) wrap.innerHTML = "";
     return;
