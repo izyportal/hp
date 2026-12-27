@@ -10161,9 +10161,129 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-sop-kunjungan .sop-quote {
   font-size: 14px; font-style: italic; font-weight: 600; line-height: 1.55; margin: 0 0 8px;
 }
-#view-sop-kunjungan .sop-tag {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: #a7f3d0; text-transform: uppercase;
+#view-sop-kunjungan .sop-topbar-actions {
+  display: flex; align-items: center; gap: 6px; shrink: 0;
 }
+#view-sop-kunjungan .sop-top-btn {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.38);
+  color: #fff; padding: 6px 10px; border-radius: 8px;
+  font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px; transition: background 0.2s;
+}
+#view-sop-kunjungan .sop-top-btn:active { background: rgba(255,255,255,0.32); }
+#view-sop-kunjungan .sop-top-btn.edit-btn {
+  background: #f59e0b; border-color: #f59e0b; color: #0f172a; font-weight: 800;
+}
+#view-sop-kunjungan .sop-top-btn.icon-only {
+  padding: 6px 9px;
+}
+#view-sop-kunjungan .sop-spin { animation: sopSpin 0.8s linear infinite; }
+@keyframes sopSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#view-sop-kunjungan .sop-edit-panel {
+  display: none; background: #fff; border: 1.5px solid #0f766e; border-radius: 12px;
+  padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(6,78,59,0.12);
+}
+#view-sop-kunjungan .sop-edit-panel.show { display: block; }
+#view-sop-kunjungan .sop-edit-label {
+  display: block; font-size: 11px; font-weight: 800; color: #065f46; text-transform: uppercase;
+  margin-bottom: 4px; letter-spacing: 0.3px;
+}
+#view-sop-kunjungan .sop-edit-textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-size: 12.5px; font-family: inherit; line-height: 1.45; color: #0f172a;
+  resize: vertical; outline: none; background: #f8fafc;
+}
+#view-sop-kunjungan .sop-edit-textarea:focus { border-color: #0f766e; background: #fff; }
+#view-sop-kunjungan .sop-edit-row {
+  border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 10px; margin-bottom: 8px;
+  background: #f0fdfa;
+}
+#view-sop-kunjungan .sop-edit-row-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px;
+}
+#view-sop-kunjungan .sop-edit-row-btns { display: flex; gap: 4px; }
+#view-sop-kunjungan .sop-row-btn {
+  border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 6px;
+  padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+#view-sop-kunjungan .sop-row-btn.del { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+#view-sop-kunjungan .sop-edit-footer {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0;
+}
+#view-sop-kunjungan .sop-btn-primary {
+  background: #065f46; color: #fff; border: none; border-radius: 8px;
+  padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+#view-sop-kunjungan .sop-btn-secondary {
+  background: #e2e8f0; color: #334155; border: none; border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+#view-sop-kunjungan .sop-btn-add {
+  background: #0f766e; color: #fff; border: none; border-radius: 8px;
+  padding: 7px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.sop-toast {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; z-index: 100001; opacity: 0; pointer-events: none;
+  transition: opacity 0.25s; max-width: 90vw; text-align: center;
+}
+.sop-toast.show { opacity: 1; }
+.sop-toast.ok { background: #065f46; }
+.sop-toast.err { background: #b91c1c; }
+#view-sop-kunjungan .sop-action-bar {
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  margin-bottom: 12px;
+}
+#view-sop-kunjungan .sop-wa-btn {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #fff; border: none; border-radius: 10px;
+  padding: 9px 16px; font-size: 12.5px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 7px;
+  cursor: pointer; box-shadow: 0 3px 10px rgba(22,163,74,0.28);
+  letter-spacing: 0.2px; transition: transform 0.15s, opacity 0.2s;
+}
+#view-sop-kunjungan .sop-wa-btn:active { transform: scale(0.97); }
+.sop-modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+  z-index: 100000; align-items: center; justify-content: center; padding: 16px;
+}
+.sop-modal-overlay.show { display: flex; }
+.sop-modal-box {
+  background: #fff; width: 100%; max-width: 360px; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.3); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.sop-modal-head {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+  color: #fff; padding: 12px 15px; font-size: 13.5px; font-weight: 800;
+}
+.sop-modal-body { padding: 14px 15px; font-size: 12px; color: #334155; }
+.sop-modal-body label {
+  display: block; font-size: 11px; font-weight: 800; color: #065f46;
+  margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.2px;
+}
+.sop-modal-body select, .sop-modal-body input {
+  width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+  font-size: 13px; outline: none; box-sizing: border-box; background: #f8fafc; color: #0f172a;
+}
+.sop-modal-body select:focus, .sop-modal-body input:focus { border-color: #0f766e; background: #fff; }
+.sop-modal-summary {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px;
+  padding: 7px 10px; font-size: 11px; color: #0f766e; line-height: 1.45; margin-bottom: 6px;
+}
+.sop-modal-err {
+  display: none; margin-top: 9px; padding: 7px 10px; background: #fee2e2;
+  color: #b91c1c; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+}
+.sop-modal-foot {
+  display: flex; gap: 8px; padding: 0 15px 14px; justify-content: flex-end;
+}
+.sop-modal-foot button {
+  padding: 8px 14px; border-radius: 8px; border: none; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.sop-modal-foot .btn-cancel { background: #e2e8f0; color: #334155; }
+.sop-modal-foot .btn-confirm { background: #065f46; color: #fff; }
 /* === VIEW: REKAP AMAL YAUMI (MOBILE DASHBOARD) === */
 #view-rekap-amal-yaumi {
   background: #f0fdfa;
@@ -22784,94 +22904,68 @@ body,
 <!-- ==================== VIEW: SOP KUNJUNGAN WALI SANTRI ==================== -->
 <div id="view-sop-kunjungan" class="spa-view">
   <div class="sop-topbar">
-    <button type="button" class="sop-back-btn" onclick="switchMainView('menu-pengasuh', event)">&#8592; Kembali</button>
-    <span style="font-size:12.5px;font-weight:800;letter-spacing:0.4px;text-align:right;">SOP KUNJUNGAN WALI SANTRI</span>
+    <span style="font-size:12.5px;font-weight:800;letter-spacing:0.4px;text-align:left;line-height:1.2;">SOP KUNJUNGAN WALI SANTRI</span>
+    <div class="sop-topbar-actions">
+      <button type="button" class="sop-top-btn icon-only" id="sopBtnRefresh" onclick="sop_muatData(true)" title="Refresh SOP Kunjungan" aria-label="Refresh">
+        <i class="fa-solid fa-rotate-right" id="sopRefreshIcon"></i>
+      </button>
+      <button type="button" class="sop-top-btn edit-btn" id="sopBtnEdit" onclick="sop_toggleEditMode()">
+        <i class="fa-solid fa-pen-to-square"></i><span>Edit</span>
+      </button>
+      <button type="button" class="sop-top-btn icon-only" id="sopBtnWA" onclick="sop_kirimWA()" title="Kirim ke WA" aria-label="Kirim ke WA" style="background:#16a34a;border-color:#22c55e;">
+        <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i>
+      </button>
+    </div>
   </div>
   <div class="sop-wrap">
-    <div class="sop-hero">
-      <h1 class="sop-hero-title">SOP KUNJUNGAN<br>ORANG TUA / KELUARGA SANTRI</h1>
-      <div class="sop-hero-sub">PONDOK PESANTREN IBNUL JAUZY</div>
-      <div class="sop-intro-pill">
-        Demi menjaga ketertiban, kenyamanan dan keberkahan lingkungan pesantren, maka setiap pengunjung wajib mematuhi ketentuan berikut:
+    <div class="sop-hero" id="sopHeroBox" style="padding:12px 14px;">
+      <div class="sop-intro-pill" id="sopIntroText">Memuat pengantar SOP...</div>
+    </div>
+
+    <div class="sop-edit-panel" id="sopEditPanel">
+      <div style="margin-bottom:10px;">
+        <label class="sop-edit-label" for="sopEditIntro">Kalimat Pembuka</label>
+        <textarea id="sopEditIntro" class="sop-edit-textarea" rows="2" placeholder="Masukkan kalimat pembuka..."></textarea>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <label class="sop-edit-label" style="margin:0;">Daftar Poin SOP (boleh pakai &lt;b&gt;...&lt;/b&gt; untuk huruf tebal)</label>
+        <button type="button" class="sop-btn-add" onclick="sop_tambahPoin()">+ Tambah Poin</button>
+      </div>
+      <div id="sopEditItemsWrap"></div>
+      <div class="sop-edit-footer">
+        <span id="sopEditStatus" style="font-size:11px;color:#64748b;font-weight:600;">Sumber: Firebase quotesizy / sop_kunjungan</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="sop-btn-secondary" onclick="sop_toggleEditMode(false)">Batal</button>
+          <button type="button" class="sop-btn-primary" id="sopBtnSimpan" onclick="sop_bukaModalPasswordGuru()">Simpan Perubahan</button>
+        </div>
       </div>
     </div>
 
-    <div class="sop-grid">
-      <div class="sop-item">
-        <div class="sop-num">1</div>
-        <div class="sop-text">Setiap santri boleh dijenguk maksimal (paling sering) <b>1 bulan dua kali (Ahad ke-1 &amp; ke-3)</b>, sesuai waktu yang telah ditentukan oleh pihak pesantren. Selain waktu yang ditentukan pesantren, maka orang tua/wali santri (tamu) wajib melapor kepada pengasuh sebelum datang ke pesantren.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">2</div>
-        <div class="sop-text">Waktu kunjungan dimulai pukul <b>09.00 - 17.00 WIB</b> (pada hari kunjungan yang ditentukan pesantren), dan pukul <b>13.00 - 17.00 WIB</b> jika berkunjung pada hari selain hari kunjungan yang ditentukan pesantren dengan izin pengasuh.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">3</div>
-        <div class="sop-text">Tidak diperkenankan melakukan kunjungan di jam <b>KBM, KST</b> atau jam kegiatan pesantren lainnya.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">4</div>
-        <div class="sop-text">Kunjungan yang dilakukan di luar waktu yang ditentukan, harus meminta izin kepada bagian kepengasuhan Pesantren terlebih dahulu.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">5</div>
-        <div class="sop-text">Jika ada hal penting sehingga berhajat mengunjungi santri satu bulan lebih dari 2 kali, maka harus dengan meminta izin kepada Bagian Kepengasuhan, adapun kebolehannya menunggu keputusan dari Bagian Kepengasuhan.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">6</div>
-        <div class="sop-text">Diharapkan berlapang hati sekiranya permohonan izin kunjungan ditolak oleh asatidz pengasuh karena pertimbangan tertentu (semisal santri masih menjalani masa hukuman).</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">7</div>
-        <div class="sop-text">Bagi yang berkunjung ke pesantren, wajib melapor ke pengasuh yang berjaga.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">8</div>
-        <div class="sop-text">Pengunjung wajib mengisi <b>Buku Tamu</b>.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">9</div>
-        <div class="sop-text">Santri yang dijenguk <b>dilarang menggunakan HP penjenguk</b> (tanpa izin asatidz). Termasuk bermain game, YouTube, Facebook, Instagram dan jejaring sosial lainnya.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">10</div>
-        <div class="sop-text">Santri yang akan diajak keluar kompleks pesantren oleh keluarga saat dijenguk, harus meminta izin dari Bagian Kepengasuhan terlebih dahulu.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">11</div>
-        <div class="sop-text">Santri dilarang keluar kompleks sendirian menggunakan kendaraan penjenguk.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">12</div>
-        <div class="sop-text">Barang yang dibawakan untuk santri saat kunjungan atau titipan, harap diperiksakan ke asatidz terlebih dahulu sebelum disimpan ke kamar.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">13</div>
-        <div class="sop-text">Setiap pengunjung tidak diperkenankan masuk ke kamar santri, kecuali dengan izin asatidz.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">14</div>
-        <div class="sop-text">Pengunjung atau sopir <b>dilarang merokok, memutar musik atau berpakaian tidak islami</b> di kompleks pesantren.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">15</div>
-        <div class="sop-text">Setiap pengunjung laki-laki yang berada di kompleks pesantren wajib mengikuti shalat fardhu berjamaah di Masjid Pesantren.</div>
-      </div>
-      <div class="sop-item">
-        <div class="sop-num">16</div>
-        <div class="sop-text">Pengunjung yang tidak mengindahkan ketentuan di atas, maka akan dipertimbangkan perizinan kunjungannya.</div>
-      </div>
-      <div class="sop-item sop-item-full">
-        <div class="sop-num">17</div>
-        <div class="sop-text">Hal yang belum tertera dan dianggap perlu dalam tata tertib ini akan ditambahkan kemudian.</div>
-      </div>
-    </div>
-
-    <div class="sop-footer-card">
-      <p class="sop-quote">&ldquo;Mari bersama menjaga adab, ketertiban dan keberkahan di lingkungan pesantren. Jazakumullah khairan.&rdquo;</p>
-      <div class="sop-tag">Tertib Berkunjung, Berkah Bersama &bull; Pondok Pesantren Ibnul Jauzy</div>
+    <div class="sop-grid" id="sopGridWrap">
+      <div style="grid-column:1/-1;text-align:center;padding:22px;color:#0f766e;font-weight:700;">Memuat SOP Kunjungan...</div>
     </div>
   </div>
+  <div id="sopPassModal" class="sop-modal-overlay">
+    <div class="sop-modal-box">
+      <div class="sop-modal-head">Verifikasi Password Guru</div>
+      <div class="sop-modal-body">
+        <div id="sopModalDiffSummary" class="sop-modal-summary"></div>
+        <div style="font-size:11.5px;color:#475569;line-height:1.4;">
+          Setiap perubahan SOP Kunjungan wajib diverifikasi dengan akun dan password guru/staf.
+        </div>
+        <label for="sopGuruSelect">Pilih Nama Guru / Staf</label>
+        <select id="sopGuruSelect"><option value="">Memuat daftar guru...</option></select>
+        <label for="sopGuruPass">Password Guru</label>
+        <input type="password" id="sopGuruPass" placeholder="Masukkan password..." />
+        <div id="sopModalErr" class="sop-modal-err"></div>
+      </div>
+      <div class="sop-modal-foot">
+        <button type="button" class="btn-cancel" onclick="sop_tutupModalPasswordGuru()">Batal</button>
+        <button type="button" class="btn-confirm" id="sopBtnKonfirmSimpan" onclick="sop_konfirmasiSimpan()">Konfirmasi &amp; Simpan</button>
+      </div>
+    </div>
+  </div>
+  <div id="sopToast" class="sop-toast"></div>
 </div>
 
 <!-- ==================== VIEW: JADWAL MAPEL ==================== -->
@@ -25358,6 +25452,9 @@ body,
         window.currentMainView = viewName;
         const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
+        if (viewName === 'sop-kunjungan' && typeof window.sop_muatData === 'function') {
+          window.sop_muatData(false);
+        }
         window.scrollTo(0, 0);
 
         // Tutup dropdown audio jika terbuka
@@ -57094,6 +57191,405 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       });
     }
     window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  };
+})();
+</script>
+<script>
+(function() {
+  const SOP_URL = "https://__izy_proxy__/quotes/sop_kunjungan.json";
+  const SOP_BIODATA_PASS_URL = "https://__izy_proxy__/biodata/password_staf.json";
+  const SOP_CACHE_KEY = "izy_sop_kunjungan_cache_v1";
+  let sopCurrentData = { intro: "", items: [], updatedAt: "", editedBy: "", riwayat_edit: {} };
+  let sopEditDraft = [];
+  let sopLoaded = false;
+  let sopGuruPassMap = {};   // normalized name -> password string
+  let sopGuruList = [];      // sorted display names
+  let sopGuruLoaded = false;
+
+  function sopToast(msg, type) {
+    const el = document.getElementById("sopToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "sop-toast show" + (type ? " " + type : "");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.className = "sop-toast"; }, 3000);
+  }
+
+  function sopSanitizeHtml(htmlStr) {
+    return String(htmlStr || "")
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  }
+
+  function sopEscAttr(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function sopHtmlToWaText(htmlStr) {
+    return String(htmlStr || "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/?(?:b|strong)[^>]*>/gi, "*")
+      .replace(/<\/?(?:i|em)[^>]*>/gi, "_")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+\n/g, "\n")
+      .trim();
+  }
+
+  function sopNowWib() {
+    const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+    const p = n => String(n).padStart(2, "0");
+    return {
+      display: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} WIB`,
+      shortWa: `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())} WIB`,
+      key: `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`
+    };
+  }
+
+  function sopNorm(s) {
+    return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function sopRender(data) {
+    const introEl = document.getElementById("sopIntroText");
+    const heroEl = document.getElementById("sopHeroBox");
+    const gridEl = document.getElementById("sopGridWrap");
+    const intro = String((data && data.intro) || "").trim();
+    const items = Array.isArray(data && data.items)
+      ? data.items.filter(x => x !== null && x !== undefined && String(x).trim() !== "")
+      : (data && data.items && typeof data.items === "object"
+          ? Object.values(data.items).filter(x => String(x || "").trim() !== "")
+          : []);
+
+    if (introEl && heroEl) {
+      if (intro) {
+        introEl.innerHTML = sopSanitizeHtml(intro);
+        heroEl.style.display = "block";
+      } else {
+        heroEl.style.display = "none";
+      }
+    }
+    if (!gridEl) return;
+    if (!items.length) {
+      gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:22px;color:#64748b;font-weight:600;">Belum ada data SOP Kunjungan di Firebase.</div>';
+      return;
+    }
+    gridEl.innerHTML = items.map((text, idx) => {
+      const fullCls = (idx === items.length - 1 && items.length % 2 === 1) ? " sop-item-full" : "";
+      return `
+        <div class="sop-item${fullCls}">
+          <div class="sop-num">${idx + 1}</div>
+          <div class="sop-text">${sopSanitizeHtml(text)}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.sop_kirimWA = function() {
+    const items = (sopCurrentData.items || []).filter(x => String(x || "").trim() !== "");
+    if (!items.length) {
+      sopToast("Data SOP belum dimuat untuk dikirim ke WA.", "err");
+      return;
+    }
+    const introWa = sopHtmlToWaText(sopCurrentData.intro || "");
+    const tglWa = sopNowWib().shortWa;
+    let pesan = "*SOP KUNJUNGAN WALI SANTRI*\n*Pondok Pesantren Ibnul Jauzy*\n";
+    if (introWa) pesan += "\n" + introWa + "\n";
+    pesan += "\n" + items.map((t, i) => `${i + 1}. ${sopHtmlToWaText(t)}`).join("\n\n");
+    pesan += `\n\n_Ditarik dari IZY Portal • ${tglWa}_`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(pesan)}`, "_blank");
+  };
+
+  window.sop_muatData = async function(forceRefresh) {
+    const icon = document.getElementById("sopRefreshIcon");
+    if (icon) icon.classList.add("sop-spin");
+
+    if (!sopLoaded && !forceRefresh) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(SOP_CACHE_KEY) || "null");
+        if (cached && typeof cached === "object") {
+          sopCurrentData = cached;
+          sopRender(cached);
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const res = await fetch(SOP_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        const itemsArr = Array.isArray(data.items)
+          ? data.items
+          : (data.items && typeof data.items === "object" ? Object.values(data.items) : []);
+        sopCurrentData = {
+          intro: String(data.intro || ""),
+          items: itemsArr.map(x => String(x || "")),
+          updatedAt: data.updatedAt || "",
+          editedBy: data.editedBy || "",
+          lastEditChanges: data.lastEditChanges || [],
+          riwayat_edit: (data.riwayat_edit && typeof data.riwayat_edit === "object") ? data.riwayat_edit : {}
+        };
+        try { localStorage.setItem(SOP_CACHE_KEY, JSON.stringify(sopCurrentData)); } catch (e) {}
+        sopRender(sopCurrentData);
+        sopLoaded = true;
+        if (forceRefresh) sopToast("SOP Kunjungan diperbarui.", "ok");
+      } else {
+        sopCurrentData = { intro: "", items: [], updatedAt: "", editedBy: "", riwayat_edit: {} };
+        sopRender(sopCurrentData);
+      }
+    } catch (err) {
+      console.error("sop_muatData error:", err);
+      if (forceRefresh) sopToast("Gagal memuat SOP dari Firebase.", "err");
+    } finally {
+      if (icon) icon.classList.remove("sop-spin");
+    }
+  };
+
+  async function sopMuatPasswordGuru(force = false) {
+    if (sopGuruLoaded && !force && sopGuruList.length > 0) return;
+    if (window.__izyEnsureInactiveStafLoaded) {
+      try { await window.__izyEnsureInactiveStafLoaded(); } catch (e) {}
+    }
+    const res = await fetch(SOP_BIODATA_PASS_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("Gagal memuat daftar guru/staf.");
+    const pd = await res.json();
+    sopGuruPassMap = {};
+    const names = [];
+    if (pd && typeof pd === "object") {
+      Object.keys(pd).forEach(k => {
+        const v = pd[k];
+        if (!v || v.password === undefined) return;
+        const passStr = String(v.password).trim();
+        const namaAsli = String(v.namaAsli || "").trim();
+        if (namaAsli) {
+          sopGuruPassMap[sopNorm(namaAsli)] = passStr;
+          if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(namaAsli)) {
+            names.push(namaAsli);
+          }
+        }
+        sopGuruPassMap[sopNorm(k.replace(/_/g, "."))] = passStr;
+      });
+    }
+    sopGuruList = Array.from(new Set(names)).sort((a, b) => a.localeCompare(b, "id-ID"));
+    sopGuruLoaded = true;
+  }
+
+  function sopComputeDiff(oldData, newIntro, newItems) {
+    const changes = [];
+    const oldIntro = String((oldData && oldData.intro) || "").trim();
+    const oldItems = Array.isArray(oldData && oldData.items) ? oldData.items.map(x => String(x || "").trim()) : [];
+    const cleanNewIntro = String(newIntro || "").trim();
+    const cleanNewItems = (newItems || []).map(x => String(x || "").trim()).filter(Boolean);
+
+    if (oldIntro !== cleanNewIntro) {
+      changes.push({
+        bagian: "Kalimat Pembuka",
+        jenis: oldIntro ? "diubah" : "ditambah",
+        sebelum: oldIntro,
+        sesudah: cleanNewIntro
+      });
+    }
+
+    const maxLen = Math.max(oldItems.length, cleanNewItems.length);
+    for (let i = 0; i < maxLen; i++) {
+      const o = i < oldItems.length ? oldItems[i] : null;
+      const n = i < cleanNewItems.length ? cleanNewItems[i] : null;
+      if (o === null && n !== null) {
+        changes.push({ bagian: `Poin ${i + 1}`, jenis: "ditambah", sebelum: "", sesudah: n });
+      } else if (o !== null && n === null) {
+        changes.push({ bagian: `Poin ${i + 1}`, jenis: "dihapus", sebelum: o, sesudah: "" });
+      } else if (o !== n) {
+        changes.push({ bagian: `Poin ${i + 1}`, jenis: "diubah", sebelum: o, sesudah: n });
+      }
+    }
+    return changes;
+  }
+
+  function sopRenderEditRows() {
+    const wrap = document.getElementById("sopEditItemsWrap");
+    if (!wrap) return;
+    if (!sopEditDraft.length) {
+      wrap.innerHTML = '<div style="text-align:center;padding:12px;color:#64748b;font-size:12px;">Belum ada poin. Klik "+ Tambah Poin".</div>';
+      return;
+    }
+    wrap.innerHTML = sopEditDraft.map((txt, idx) => `
+      <div class="sop-edit-row">
+        <div class="sop-edit-row-head">
+          <span style="font-size:11.5px;font-weight:800;color:#065f46;">Poin ${idx + 1}</span>
+          <div class="sop-edit-row-btns">
+            <button type="button" class="sop-row-btn" onclick="sop_geserPoin(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Naik">↑</button>
+            <button type="button" class="sop-row-btn" onclick="sop_geserPoin(${idx}, 1)" ${idx === sopEditDraft.length - 1 ? "disabled" : ""} title="Turun">↓</button>
+            <button type="button" class="sop-row-btn del" onclick="sop_hapusPoin(${idx})" title="Hapus">Hapus</button>
+          </div>
+        </div>
+        <textarea class="sop-edit-textarea" rows="3" oninput="sop_updateDraftPoin(${idx}, this.value)">${sopEscAttr(txt)}</textarea>
+      </div>
+    `).join("");
+  }
+
+  window.sop_toggleEditMode = function(forceState) {
+    const panel = document.getElementById("sopEditPanel");
+    if (!panel) return;
+    const willOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("show");
+    if (willOpen) {
+      const introInp = document.getElementById("sopEditIntro");
+      if (introInp) introInp.value = sopCurrentData.intro || "";
+      sopEditDraft = (sopCurrentData.items || []).slice();
+      const statusEl = document.getElementById("sopEditStatus");
+      if (statusEl) {
+        if (sopCurrentData.updatedAt) {
+          statusEl.textContent = "Terakhir diubah" + (sopCurrentData.editedBy ? ` oleh ${sopCurrentData.editedBy}` : "") + ` (${sopCurrentData.updatedAt})`;
+        } else {
+          statusEl.textContent = "Sumber: Firebase quotesizy / sop_kunjungan";
+        }
+      }
+      sopRenderEditRows();
+      panel.classList.add("show");
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      panel.classList.remove("show");
+    }
+  };
+
+  window.sop_updateDraftPoin = function(idx, val) {
+    if (idx >= 0 && idx < sopEditDraft.length) sopEditDraft[idx] = val;
+  };
+
+  window.sop_tambahPoin = function() {
+    sopEditDraft.push("");
+    sopRenderEditRows();
+    const wrap = document.getElementById("sopEditItemsWrap");
+    if (wrap && wrap.lastElementChild) {
+      const ta = wrap.lastElementChild.querySelector("textarea");
+      if (ta) ta.focus();
+    }
+  };
+
+  window.sop_hapusPoin = function(idx) {
+    sopEditDraft.splice(idx, 1);
+    sopRenderEditRows();
+  };
+
+  window.sop_geserPoin = function(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= sopEditDraft.length) return;
+    const tmp = sopEditDraft[idx];
+    sopEditDraft[idx] = sopEditDraft[target];
+    sopEditDraft[target] = tmp;
+    sopRenderEditRows();
+  };
+
+  window.sop_bukaModalPasswordGuru = async function() {
+    const introVal = String(document.getElementById("sopEditIntro")?.value || "").trim();
+    const cleanItems = sopEditDraft.map(x => String(x || "").trim()).filter(Boolean);
+    const changes = sopComputeDiff(sopCurrentData, introVal, cleanItems);
+    if (!changes.length) {
+      sopToast("Belum ada perubahan teks untuk disimpan.", "err");
+      return;
+    }
+
+    const modal = document.getElementById("sopPassModal");
+    const sel = document.getElementById("sopGuruSelect");
+    const passEl = document.getElementById("sopGuruPass");
+    const errEl = document.getElementById("sopModalErr");
+    const sumEl = document.getElementById("sopModalDiffSummary");
+
+    if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+    if (passEl) passEl.value = "";
+    if (sumEl) {
+      const listTxt = changes.slice(0, 5).map(c => `${c.bagian} (${c.jenis})`).join(", ");
+      sumEl.innerHTML = `<b>${changes.length} perubahan terdeteksi:</b> ${sopEscAttr(listTxt)}${changes.length > 5 ? ", ..." : ""}`;
+    }
+    if (modal) modal.classList.add("show");
+
+    try {
+      await sopMuatPasswordGuru(true);
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Pilih Nama Guru / Staf --</option>' +
+          sopGuruList.map(n => `<option value="${sopEscAttr(n)}">${sopEscAttr(n)}</option>`).join("");
+      }
+    } catch (e) {
+      if (errEl) { errEl.textContent = e.message || "Gagal memuat daftar guru."; errEl.style.display = "block"; }
+    }
+  };
+
+  window.sop_tutupModalPasswordGuru = function() {
+    const modal = document.getElementById("sopPassModal");
+    if (modal) modal.classList.remove("show");
+  };
+
+  window.sop_konfirmasiSimpan = async function() {
+    const namaGuru = String(document.getElementById("sopGuruSelect")?.value || "").trim();
+    const inputPass = String(document.getElementById("sopGuruPass")?.value || "").trim();
+    const errEl = document.getElementById("sopModalErr");
+    const btn = document.getElementById("sopBtnKonfirmSimpan");
+
+    const showErr = (m) => {
+      if (errEl) { errEl.textContent = m; errEl.style.display = "block"; }
+    };
+    if (!namaGuru) return showErr("Silakan pilih nama guru/staf terlebih dahulu.");
+    if (!inputPass) return showErr("Password guru wajib diisi.");
+
+    const expectedPass = sopGuruPassMap[sopNorm(namaGuru)];
+    if (expectedPass === undefined) {
+      return showErr(`Password untuk ${namaGuru} tidak ditemukan di server.`);
+    }
+    if (expectedPass !== inputPass) {
+      return showErr(`Password salah untuk ${namaGuru}!`);
+    }
+
+    const introVal = String(document.getElementById("sopEditIntro")?.value || "").trim();
+    const cleanItems = sopEditDraft.map(x => String(x || "").trim()).filter(Boolean);
+    const changes = sopComputeDiff(sopCurrentData, introVal, cleanItems);
+    const nowInfo = sopNowWib();
+
+    // Simpan riwayat edit terbaru (maksimal 25 entri agar tetap ringan)
+    const oldLog = (sopCurrentData.riwayat_edit && typeof sopCurrentData.riwayat_edit === "object")
+      ? { ...sopCurrentData.riwayat_edit }
+      : {};
+    oldLog[nowInfo.key] = {
+      editor: namaGuru,
+      waktu: nowInfo.display,
+      perubahan: changes
+    };
+    const logKeys = Object.keys(oldLog).sort().reverse().slice(0, 25);
+    const trimmedLog = {};
+    logKeys.forEach(k => { trimmedLog[k] = oldLog[k]; });
+
+    if (btn) { btn.disabled = true; btn.textContent = "Menyimpan..."; }
+    try {
+      const payload = {
+        intro: introVal,
+        items: cleanItems,
+        updatedAt: nowInfo.display,
+        editedBy: namaGuru,
+        lastEditChanges: changes,
+        riwayat_edit: trimmedLog
+      };
+      const res = await fetch(SOP_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      sopCurrentData = payload;
+      try { localStorage.setItem(SOP_CACHE_KEY, JSON.stringify(payload)); } catch (e) {}
+      sopRender(payload);
+      window.sop_tutupModalPasswordGuru();
+      window.sop_toggleEditMode(false);
+      sopToast(`Perubahan disimpan oleh ${namaGuru.split(",")[0]}!`, "ok");
+    } catch (err) {
+      console.error("sop_konfirmasiSimpan error:", err);
+      showErr("Gagal menyimpan perubahan ke Firebase.");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Konfirmasi & Simpan"; }
+    }
   };
 })();
 </script>
