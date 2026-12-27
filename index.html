@@ -9206,6 +9206,103 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-nilai-rata-akademik .empty-row { padding: 25px 10px; text-align: center; color: #999; font-style: italic; font-size: 12px; }
 
 /* === VIEW: JADWAL MAPEL === */
+/* ==================== ANGGOTA ASRAMA & ANGGOTA HALAQOH ==================== */
+.ang-view {
+  background: #f1f5f9;
+  min-height: 100vh;
+  padding-bottom: 92px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #0f172a;
+}
+.ang-view * { box-sizing: border-box; }
+.ang-topbar {
+  position: sticky; top: 0; z-index: 120;
+  background: linear-gradient(135deg, #00695c 0%, #0f766e 100%);
+  color: #fff; padding: 10px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+}
+.ang-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ang-title { font-size: 14px; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ang-top-btn {
+  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+  color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.ang-wrap { max-width: 820px; margin: 0 auto; padding: 12px 10px; }
+.ang-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.ang-kpi {
+  background: #fff; border-radius: 10px; padding: 9px 8px; text-align: center;
+  border: 1.5px solid #e2e8f0; cursor: pointer; transition: 0.18s;
+  box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+}
+.ang-kpi.is-active { border-color: #0f766e; box-shadow: 0 0 0 2px rgba(15,118,110,0.15); }
+.ang-kpi-num { font-size: 20px; font-weight: 900; line-height: 1.1; }
+.ang-kpi-lbl { font-size: 9.5px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-top: 3px; }
+.ang-kpi.total .ang-kpi-num { color: #0f766e; }
+.ang-kpi.sudah .ang-kpi-num { color: #15803d; }
+.ang-kpi.belum .ang-kpi-num { color: #be123c; }
+.ang-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.ang-tab-btn {
+  padding: 8px 6px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+  background: #fff; color: #334155; font-size: 11px; font-weight: 800; cursor: pointer;
+  text-align: center; line-height: 1.2; transition: 0.18s;
+}
+.ang-tab-btn.active { background: #0f766e; border-color: #0f766e; color: #fff; }
+.ang-tab-btn.belum.active { background: #be123c; border-color: #be123c; color: #fff; }
+.ang-tab-btn.sudah.active { background: #15803d; border-color: #15803d; color: #fff; }
+.ang-filter-bar {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px;
+  margin-bottom: 10px; display: grid; grid-template-columns: 1fr 92px 86px; gap: 6px;
+}
+.ang-filter-bar input, .ang-filter-bar select {
+  width: 100%; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 7px;
+  font-size: 12px; color: #0f172a; background: #fff; outline: none;
+}
+.ang-filter-bar input:focus, .ang-filter-bar select:focus { border-color: #0f766e; }
+.ang-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: #475569;
+}
+.ang-wa-btn {
+  background: #16a34a; color: #fff; border: none; border-radius: 7px;
+  padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.ang-card {
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden;
+  margin-bottom: 8px; box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+}
+.ang-card summary {
+  list-style: none; cursor: pointer; padding: 10px 12px;
+  background: #f0fdfa; color: #0f766e; font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid transparent;
+}
+.ang-card[open] summary { border-bottom-color: #ccfbf1; }
+.ang-card summary::-webkit-details-marker { display: none; }
+.ang-badge {
+  background: #0f766e; color: #fff; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; white-space: nowrap;
+}
+.ang-badge.putri { background: #db2777; }
+.ang-badge.putra { background: #0369a1; }
+.ang-badge.zero { background: #be123c; }
+.ang-table-wrap { width: 100%; overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid #e2e8f0; }
+.ang-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ang-table th {
+  background: #0f766e; color: #fff; padding: 8px 7px; font-size: 10.5px; font-weight: 800;
+  text-transform: uppercase; text-align: center;
+}
+.ang-table.belum th { background: #be123c; }
+.ang-table.sudah th { background: #15803d; }
+.ang-table td { padding: 7px 7px; border-top: 1px solid #e2e8f0; color: #0f172a; }
+.ang-table tr:nth-child(even) td { background: #f8fafc; }
+.ang-table.belum tr:nth-child(even) td { background: #fff1f2; }
+.ang-empty {
+  background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px;
+  padding: 22px 14px; text-align: center; font-size: 12.5px; color: #64748b; font-weight: 600;
+}
 #view-mapel {
   --tosca-dark: #00695c; --tosca-mid: #00897b; --tosca-light: #e0f2f1; --tosca-accent: #b2dfdb; --white: #ffffff; --text-main: #334155;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -14923,6 +15020,39 @@ body,
         </svg>
       </span>
       <span>Laporan Amal Yaumi Santri</span>
+    </div>
+
+    <!-- 9. Anggota Asrama -->
+    <div class="menu-item" onclick="switchMainView('anggota-asrama', event)">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <path d="M10 30L32 12L54 30V51C54 53.2 52.2 55 50 55H14C11.8 55 10 53.2 10 51V30Z" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.4"/>
+          <path d="M6 31L32 10L58 31L54 35.5L32 17.5L10 35.5L6 31Z" fill="url(#gTeal)"/>
+          <circle cx="24" cy="36" r="4.2" fill="url(#gBlue)"/>
+          <path d="M16.5 49C16.5 44.5 19.8 41.5 24 41.5C28.2 41.5 31.5 44.5 31.5 49V51H16.5V49Z" fill="url(#gBlue)"/>
+          <circle cx="40" cy="36" r="4.2" fill="url(#gGreen)"/>
+          <path d="M32.5 49C32.5 44.5 35.8 41.5 40 41.5C44.2 41.5 47.5 44.5 47.5 49V51H32.5V49Z" fill="url(#gGreen)"/>
+        </svg>
+      </span>
+      <span>Anggota Asrama</span>
+    </div>
+
+    <!-- 10. Anggota Halaqoh -->
+    <div class="menu-item" onclick="switchMainView('anggota-halaqoh', event)">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <circle cx="32" cy="31" r="21" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.4"/>
+          <circle cx="32" cy="31" r="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+          <path d="M21 25C25 23.5 29 24.5 32 27C35 24.5 39 23.5 43 25V39C39 37.5 35 38.5 32 41C29 38.5 25 37.5 21 39V25Z" fill="url(#gTeal)"/>
+          <line x1="32" y1="27" x2="32" y2="41" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="32" cy="14" r="4.5" fill="url(#gOrg)"/>
+          <circle cx="15" cy="37" r="4" fill="url(#gBlue)"/>
+          <circle cx="49" cy="37" r="4" fill="url(#gGreen)"/>
+        </svg>
+      </span>
+      <span>Anggota Halaqoh</span>
     </div>
 
   </div>
@@ -22481,6 +22611,114 @@ body,
   </div>
 </div>
 
+<!-- ==================== VIEW: ANGGOTA ASRAMA ==================== -->
+<div id="view-anggota-asrama" class="spa-view ang-view">
+  <div class="ang-topbar">
+    <div class="ang-topbar-left">
+      <button type="button" class="ang-top-btn" onclick="switchMainView('pengasuh', event)">&#8592; PNG</button>
+      <span class="ang-title">ANGGOTA ASRAMA</span>
+    </div>
+    <button type="button" class="ang-top-btn" onclick="ang_loadData('asrama', true)" title="Refresh data">&#8635; Refresh</button>
+  </div>
+  <div class="ang-wrap">
+    <div class="ang-kpi-grid">
+      <div class="ang-kpi total" id="ang_asrama_kpi_group" onclick="ang_setTab('asrama', 'group')">
+        <div class="ang-kpi-num" id="ang_asrama_total">0</div>
+        <div class="ang-kpi-lbl">Total Santri</div>
+      </div>
+      <div class="ang-kpi sudah" id="ang_asrama_kpi_sudah" onclick="ang_setTab('asrama', 'sudah')">
+        <div class="ang-kpi-num" id="ang_asrama_sudah">0</div>
+        <div class="ang-kpi-lbl">Sudah Ada</div>
+      </div>
+      <div class="ang-kpi belum" id="ang_asrama_kpi_belum" onclick="ang_setTab('asrama', 'belum')">
+        <div class="ang-kpi-num" id="ang_asrama_belum">0</div>
+        <div class="ang-kpi-lbl">Belum Ada</div>
+      </div>
+    </div>
+    <div class="ang-tabs">
+      <button type="button" class="ang-tab-btn active" id="ang_asrama_tab_group" onclick="ang_setTab('asrama', 'group')">Per Musyrif</button>
+      <button type="button" class="ang-tab-btn sudah" id="ang_asrama_tab_sudah" onclick="ang_setTab('asrama', 'sudah')">Sudah Memiliki<br>Musyrif Asrama</button>
+      <button type="button" class="ang-tab-btn belum" id="ang_asrama_tab_belum" onclick="ang_setTab('asrama', 'belum')">Belum Memiliki<br>Musyrif Asrama</button>
+    </div>
+    <div class="ang-filter-bar">
+      <input type="text" id="ang_asrama_search" placeholder="Cari nama santri / musyrif..." oninput="ang_render('asrama')" />
+      <select id="ang_asrama_gender" onchange="ang_render('asrama')">
+        <option value="ALL">L / P</option>
+        <option value="Putra">Putra</option>
+        <option value="Putri">Putri</option>
+      </select>
+      <select id="ang_asrama_kelas" onchange="ang_render('asrama')">
+        <option value="ALL">Kelas</option>
+        <option value="7">Kls 7</option>
+        <option value="8">Kls 8</option>
+        <option value="9">Kls 9</option>
+        <option value="10">Kls 10</option>
+        <option value="11">Kls 11</option>
+        <option value="12">Kls 12</option>
+      </select>
+    </div>
+    <div class="ang-toolbar">
+      <span id="ang_asrama_info">Memuat data...</span>
+      <button type="button" class="ang-wa-btn" onclick="ang_shareWA('asrama')">Kirim WA</button>
+    </div>
+    <div id="ang_asrama_content"><div class="ang-empty">Memuat data anggota asrama dari server...</div></div>
+  </div>
+</div>
+
+<!-- ==================== VIEW: ANGGOTA HALAQOH ==================== -->
+<div id="view-anggota-halaqoh" class="spa-view ang-view">
+  <div class="ang-topbar">
+    <div class="ang-topbar-left">
+      <button type="button" class="ang-top-btn" onclick="switchMainView('pengasuh', event)">&#8592; PNG</button>
+      <span class="ang-title">ANGGOTA HALAQOH</span>
+    </div>
+    <button type="button" class="ang-top-btn" onclick="ang_loadData('halaqoh', true)" title="Refresh data">&#8635; Refresh</button>
+  </div>
+  <div class="ang-wrap">
+    <div class="ang-kpi-grid">
+      <div class="ang-kpi total" id="ang_halaqoh_kpi_group" onclick="ang_setTab('halaqoh', 'group')">
+        <div class="ang-kpi-num" id="ang_halaqoh_total">0</div>
+        <div class="ang-kpi-lbl">Total Santri</div>
+      </div>
+      <div class="ang-kpi sudah" id="ang_halaqoh_kpi_sudah" onclick="ang_setTab('halaqoh', 'sudah')">
+        <div class="ang-kpi-num" id="ang_halaqoh_sudah">0</div>
+        <div class="ang-kpi-lbl">Sudah Ada</div>
+      </div>
+      <div class="ang-kpi belum" id="ang_halaqoh_kpi_belum" onclick="ang_setTab('halaqoh', 'belum')">
+        <div class="ang-kpi-num" id="ang_halaqoh_belum">0</div>
+        <div class="ang-kpi-lbl">Belum Ada</div>
+      </div>
+    </div>
+    <div class="ang-tabs">
+      <button type="button" class="ang-tab-btn active" id="ang_halaqoh_tab_group" onclick="ang_setTab('halaqoh', 'group')">Per Musyrif</button>
+      <button type="button" class="ang-tab-btn sudah" id="ang_halaqoh_tab_sudah" onclick="ang_setTab('halaqoh', 'sudah')">Sudah Memiliki<br>Musyrif Halaqoh</button>
+      <button type="button" class="ang-tab-btn belum" id="ang_halaqoh_tab_belum" onclick="ang_setTab('halaqoh', 'belum')">Belum Memiliki<br>Musyrif Halaqoh</button>
+    </div>
+    <div class="ang-filter-bar">
+      <input type="text" id="ang_halaqoh_search" placeholder="Cari nama santri / musyrif..." oninput="ang_render('halaqoh')" />
+      <select id="ang_halaqoh_gender" onchange="ang_render('halaqoh')">
+        <option value="ALL">L / P</option>
+        <option value="Putra">Putra</option>
+        <option value="Putri">Putri</option>
+      </select>
+      <select id="ang_halaqoh_kelas" onchange="ang_render('halaqoh')">
+        <option value="ALL">Kelas</option>
+        <option value="7">Kls 7</option>
+        <option value="8">Kls 8</option>
+        <option value="9">Kls 9</option>
+        <option value="10">Kls 10</option>
+        <option value="11">Kls 11</option>
+        <option value="12">Kls 12</option>
+      </select>
+    </div>
+    <div class="ang-toolbar">
+      <span id="ang_halaqoh_info">Memuat data...</span>
+      <button type="button" class="ang-wa-btn" onclick="ang_shareWA('halaqoh')">Kirim WA</button>
+    </div>
+    <div id="ang_halaqoh_content"><div class="ang-empty">Memuat data anggota halaqoh dari server...</div></div>
+  </div>
+</div>
+
 <!-- ==================== VIEW: JADWAL MAPEL ==================== -->
 <div id="view-mapel" class="spa-view">
   <div class="nav-container">
@@ -24963,7 +25201,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         window.scrollTo(0, 0);
 
@@ -25187,6 +25425,10 @@ body,
             if (window.ay_syncTopActive) window.ay_syncTopActive('rekap-amal-yaumi');
             if (window.ay_closeTopMenus) window.ay_closeTopMenus();
             if (window.initRekapAmalYaumi) window.initRekapAmalYaumi();
+        } else if (viewName === 'anggota-asrama') {
+            if (window.ang_loadData) window.ang_loadData('asrama', false);
+        } else if (viewName === 'anggota-halaqoh') {
+            if (window.ang_loadData) window.ang_loadData('halaqoh', false);
         } else if (viewName === 'belum-amal-yaumi') {
             if (window.ay_syncTopActive) window.ay_syncTopActive('belum-amal-yaumi');
             if (window.ay_closeTopMenus) window.ay_closeTopMenus();
@@ -56419,5 +56661,286 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 })();
 </script>
 
+<script>
+// ============================================================
+// ANGGOTA ASRAMA & ANGGOTA HALAQOH (MENU PENGASUH)
+// Sumber data: biodata/identitas_santri (field: asrama & halaqoh)
+// ============================================================
+(function() {
+  const ANG_CACHE_KEY = 'izy_anggota_identitas_cache_v1';
+  const ANG_BIODATA_URL = 'https://__izy_proxy__/biodata';
+  let angRawSantri = [];
+  let angLoaded = false;
+  let angTab = { asrama: 'group', halaqoh: 'group' };
+
+  function angEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function angCleanMusyrif(val) {
+    const s = String(val == null ? '' : val).trim().replace(/\s+/g, ' ');
+    if (!s || s === '-' || s === '--' || /^(belum ada|tidak ada|kosong|null|undefined|n\/a)$/i.test(s)) {
+      return '';
+    }
+    return s;
+  }
+
+  function angNormGender(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (s.startsWith('p') || s.includes('putri') || s.includes('akhwat') || s.includes('perempuan')) return 'Putri';
+    if (s.startsWith('l') || s.includes('putra') || s.includes('ikhwan') || s.includes('laki')) return 'Putra';
+    return '-';
+  }
+
+  function angNormKelas(raw) {
+    const m = String(raw || '').match(/\b(7|8|9|10|11|12)\b/);
+    return m ? m[1] : (String(raw || '-').trim() || '-');
+  }
+
+  function angToTitle(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ')
+      .toLowerCase()
+      .replace(/(^|[\s'-])([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  }
+
+  function angParseRecords(rawObj) {
+    if (!rawObj || typeof rawObj !== 'object') return [];
+    const seen = new Set();
+    const list = [];
+    Object.values(rawObj).forEach(v => {
+      if (!v || typeof v !== 'object') return;
+      const namaRaw = v.namaSantri || v.nama || v.namaAsli || v.Nama || v['Nama Lengkap'] || '';
+      const nama = angToTitle(namaRaw);
+      if (!nama) return;
+      const statusRaw = String(v.statusSantri || 'aktif').trim().toLowerCase();
+      if (statusRaw.includes('alumni') || statusRaw.includes('keluar') || statusRaw.includes('pindah') || statusRaw.includes('lulus') || statusRaw.includes('nonaktif')) {
+        return;
+      }
+      const key = nama.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+
+      const asrama = angCleanMusyrif(v.asrama || v.musyrifAsrama || v.musyrif_asrama || v.namaMusyrif || '');
+      const halaqoh = angCleanMusyrif(v.halaqoh || v.musyrifHalaqoh || v.ustadzHalaqoh || v.halaqoh_musyrif || '');
+      list.push({
+        nama,
+        kelas: angNormKelas(v.sekarangKelas || v.kelas || v.Kelas || '-'),
+        gender: angNormGender(v.kelamin || v.jenisKelamin || v.jk || v.gender || ''),
+        asrama,
+        halaqoh
+      });
+    });
+    list.sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+    return list;
+  }
+
+  function angGetFiltered(mode) {
+    const q = String(document.getElementById(`ang_${mode}_search`)?.value || '').trim().toLowerCase();
+    const g = document.getElementById(`ang_${mode}_gender`)?.value || 'ALL';
+    const k = document.getElementById(`ang_${mode}_kelas`)?.value || 'ALL';
+    return angRawSantri.filter(s => {
+      if (g !== 'ALL' && s.gender !== g) return false;
+      if (k !== 'ALL' && s.kelas !== k) return false;
+      if (q) {
+        const mus = mode === 'asrama' ? s.asrama : s.halaqoh;
+        if (!s.nama.toLowerCase().includes(q) && !mus.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  window.ang_setTab = function(mode, tab) {
+    angTab[mode] = tab;
+    ['group', 'sudah', 'belum'].forEach(t => {
+      const btn = document.getElementById(`ang_${mode}_tab_${t}`);
+      const kpi = document.getElementById(`ang_${mode}_kpi_${t}`);
+      if (btn) btn.classList.toggle('active', t === tab);
+      if (kpi) kpi.classList.toggle('is-active', t === tab);
+    });
+    window.ang_render(mode);
+  };
+
+  window.ang_loadData = async function(mode, force = false) {
+    const contentEl = document.getElementById(`ang_${mode}_content`);
+    if (force && contentEl) {
+      contentEl.innerHTML = '<div class="ang-empty">Memperbarui data dari server...</div>';
+    }
+    if (!force && angLoaded && angRawSantri.length > 0) {
+      window.ang_render(mode);
+      return;
+    }
+
+    // Tampilkan cache dulu agar instan jika tersedia
+    if (!force && angRawSantri.length === 0) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(ANG_CACHE_KEY) || 'null');
+        if (Array.isArray(cached) && cached.length > 0) {
+          angRawSantri = cached;
+          window.ang_render(mode);
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const res = await fetch(`${ANG_BIODATA_URL}/identitas_santri.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      angRawSantri = angParseRecords(data);
+      angLoaded = true;
+      try { localStorage.setItem(ANG_CACHE_KEY, JSON.stringify(angRawSantri)); } catch (e) {}
+      window.ang_render(mode);
+    } catch (err) {
+      console.error('ang_loadData error:', err);
+      if (angRawSantri.length === 0 && contentEl) {
+        contentEl.innerHTML = `<div class="ang-empty">Gagal memuat data: ${angEsc(err.message)}. Pastikan koneksi internet aktif lalu tekan Refresh.</div>`;
+      } else {
+        window.ang_render(mode);
+      }
+    }
+  };
+
+  window.ang_render = function(mode) {
+    const labelType = mode === 'asrama' ? 'Musyrif Asrama' : 'Musyrif Halaqoh';
+    const allFiltered = angGetFiltered(mode);
+    const sudahAll = angRawSantri.filter(s => !!(mode === 'asrama' ? s.asrama : s.halaqoh));
+    const belumAll = angRawSantri.filter(s => !(mode === 'asrama' ? s.asrama : s.halaqoh));
+
+    const elTotal = document.getElementById(`ang_${mode}_total`);
+    const elSudah = document.getElementById(`ang_${mode}_sudah`);
+    const elBelum = document.getElementById(`ang_${mode}_belum`);
+    if (elTotal) elTotal.textContent = angRawSantri.length;
+    if (elSudah) elSudah.textContent = sudahAll.length;
+    if (elBelum) elBelum.textContent = belumAll.length;
+
+    const sudahList = allFiltered.filter(s => !!(mode === 'asrama' ? s.asrama : s.halaqoh));
+    const belumList = allFiltered.filter(s => !(mode === 'asrama' ? s.asrama : s.halaqoh));
+    const tab = angTab[mode] || 'group';
+    const infoEl = document.getElementById(`ang_${mode}_info`);
+    const contentEl = document.getElementById(`ang_${mode}_content`);
+    if (!contentEl) return;
+
+    if (tab === 'group') {
+      const byMusyrif = new Map();
+      sudahList.forEach(s => {
+        const m = mode === 'asrama' ? s.asrama : s.halaqoh;
+        if (!byMusyrif.has(m)) byMusyrif.set(m, []);
+        byMusyrif.get(m).push(s);
+      });
+      const musNames = Array.from(byMusyrif.keys()).sort((a, b) => a.localeCompare(b, 'id-ID'));
+      if (infoEl) infoEl.textContent = `${musNames.length} Musyrif • ${sudahList.length} Santri terdata`;
+
+      if (musNames.length === 0) {
+        contentEl.innerHTML = `<div class="ang-empty">Belum ada santri yang memiliki ${labelType} pada filter ini.<br>Saat musyrif sudah menarik data anggota, daftar akan tampil di sini.</div>`;
+        return;
+      }
+
+      contentEl.innerHTML = musNames.map((mus, i) => {
+        const members = byMusyrif.get(mus);
+        const rows = members.map((s, idx) => `
+          <tr>
+            <td style="text-align:center;width:36px;font-weight:700;color:#64748b;">${idx + 1}</td>
+            <td style="font-weight:600;">${angEsc(s.nama)}</td>
+            <td style="text-align:center;width:54px;">${angEsc(s.kelas)}</td>
+            <td style="text-align:center;width:48px;font-weight:700;color:${s.gender === 'Putri' ? '#db2777' : '#0369a1'};">${s.gender === 'Putri' ? 'P' : (s.gender === 'Putra' ? 'L' : '-')}</td>
+          </tr>
+        `).join('');
+        const isPutriGroup = members.length > 0 && members.every(m => m.gender === 'Putri');
+        const isPutraGroup = members.length > 0 && members.every(m => m.gender === 'Putra');
+        const badgeCls = isPutriGroup ? 'ang-badge putri' : (isPutraGroup ? 'ang-badge putra' : 'ang-badge');
+        return `
+          <details class="ang-card" ${i === 0 ? 'open' : ''}>
+            <summary>
+              <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${angEsc(mus)}</span>
+              <span class="${badgeCls}">${members.length} Santri</span>
+            </summary>
+            <table class="ang-table">
+              <thead><tr><th>No</th><th style="text-align:left;">Nama Santri</th><th>Kls</th><th>L/P</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </details>
+        `;
+      }).join('');
+    } else if (tab === 'sudah') {
+      if (infoEl) infoEl.textContent = `${sudahList.length} santri sudah memiliki ${labelType}`;
+      if (sudahList.length === 0) {
+        contentEl.innerHTML = `<div class="ang-empty">Belum ada santri yang memiliki ${labelType} pada filter ini.</div>`;
+        return;
+      }
+      const rows = sudahList.map((s, idx) => {
+        const mus = mode === 'asrama' ? s.asrama : s.halaqoh;
+        return `
+          <tr>
+            <td style="text-align:center;width:36px;font-weight:700;color:#64748b;">${idx + 1}</td>
+            <td style="font-weight:600;">${angEsc(s.nama)}<div style="font-size:10px;color:#64748b;font-weight:600;">Kls ${angEsc(s.kelas)} • ${angEsc(s.gender)}</div></td>
+            <td style="font-size:11.5px;font-weight:700;color:#0f766e;">${angEsc(mus)}</td>
+          </tr>
+        `;
+      }).join('');
+      contentEl.innerHTML = `
+        <div class="ang-table-wrap">
+          <table class="ang-table sudah">
+            <thead><tr><th>No</th><th style="text-align:left;">Nama Santri</th><th style="text-align:left;">${labelType}</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      if (infoEl) infoEl.textContent = `${belumList.length} santri belum memiliki ${labelType}`;
+      if (belumList.length === 0) {
+        contentEl.innerHTML = `<div class="ang-empty" style="color:#15803d;border-color:#86efac;background:#f0fdf4;">Alhamdulillah! Seluruh santri sudah memiliki ${labelType}.</div>`;
+        return;
+      }
+      const rows = belumList.map((s, idx) => `
+        <tr>
+          <td style="text-align:center;width:36px;font-weight:700;color:#be123c;">${idx + 1}</td>
+          <td style="font-weight:600;color:#881337;">${angEsc(s.nama)}</td>
+          <td style="text-align:center;width:54px;">${angEsc(s.kelas)}</td>
+          <td style="text-align:center;width:48px;font-weight:700;color:${s.gender === 'Putri' ? '#db2777' : '#0369a1'};">${s.gender === 'Putri' ? 'P' : (s.gender === 'Putra' ? 'L' : '-')}</td>
+        </tr>
+      `).join('');
+      contentEl.innerHTML = `
+        <div class="ang-table-wrap">
+          <table class="ang-table belum">
+            <thead><tr><th>No</th><th style="text-align:left;">Nama Santri</th><th>Kls</th><th>L/P</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+  };
+
+  window.ang_shareWA = function(mode) {
+    const labelType = mode === 'asrama' ? 'Musyrif Asrama' : 'Musyrif Halaqoh';
+    const allFiltered = angGetFiltered(mode);
+    const tab = angTab[mode] || 'group';
+    const lines = [];
+    if (tab === 'belum') {
+      const list = allFiltered.filter(s => !(mode === 'asrama' ? s.asrama : s.halaqoh));
+      lines.push(`*DAFTAR SANTRI BELUM MEMILIKI ${labelType.toUpperCase()} (${list.length})*`, '');
+      list.forEach((s, i) => lines.push(`${i + 1}. ${s.nama} (Kls ${s.kelas} - ${s.gender})`));
+    } else if (tab === 'sudah') {
+      const list = allFiltered.filter(s => !!(mode === 'asrama' ? s.asrama : s.halaqoh));
+      lines.push(`*DAFTAR SANTRI SUDAH MEMILIKI ${labelType.toUpperCase()} (${list.length})*`, '');
+      list.forEach((s, i) => lines.push(`${i + 1}. ${s.nama} — ${mode === 'asrama' ? s.asrama : s.halaqoh}`));
+    } else {
+      const byMusyrif = new Map();
+      allFiltered.filter(s => !!(mode === 'asrama' ? s.asrama : s.halaqoh)).forEach(s => {
+        const m = mode === 'asrama' ? s.asrama : s.halaqoh;
+        if (!byMusyrif.has(m)) byMusyrif.set(m, []);
+        byMusyrif.get(m).push(s);
+      });
+      lines.push(`*DAFTAR ${mode === 'asrama' ? 'ANGGOTA ASRAMA' : 'ANGGOTA HALAQOH'}*`, '');
+      Array.from(byMusyrif.keys()).sort((a, b) => a.localeCompare(b, 'id-ID')).forEach(mus => {
+        const mem = byMusyrif.get(mus);
+        lines.push(`*${mus}* (${mem.length} santri)`);
+        mem.forEach((s, i) => lines.push(`${i + 1}. ${s.nama} (Kls ${s.kelas})`));
+        lines.push('');
+      });
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  };
+})();
+</script>
 </body>
 </html>
