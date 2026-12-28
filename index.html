@@ -19632,6 +19632,11 @@ body,
       <div class="ch-title" id="ch_topbarTitle"><i class="fa-solid fa-user-shield"></i> ADMIN</div>
     </div>
     <span id="ch_adminLabel" class="ch-badge-admin">Otorisasi</span>
+    <div id="adm_pst_modeTabs" style="display:none;align-items:center;gap:6px;flex-shrink:0;">
+      <button type="button" id="adm_pst_btnPassword" onclick="window.adm_setPassStafMode('password')" style="padding:6px 12px;border-radius:4px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.55);background:#ffffff;color:#0f766e;transition:all .15s ease;">Password</button>
+      <button type="button" id="adm_pst_btnKode" onclick="window.adm_setPassStafMode('kode')" style="padding:6px 12px;border-radius:4px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.45);background:rgba(255,255,255,0.16);color:#ffffff;transition:all .15s ease;">Kode</button>
+      <button type="button" id="adm_pst_btnWaAll" title="Kirim semua via WhatsApp" onclick="window.adm_waAllPassStaf()" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:4px;font-size:13px;font-weight:800;cursor:pointer;border:1px solid #22c55e;background:#25D366;color:#ffffff;transition:all .15s ease;"><i class="fa-brands fa-whatsapp"></i></button>
+    </div>
   </div>
 
   <!-- MENU UTAMA ADMIN (terpisah seperti Menu Akun) -->
@@ -19803,14 +19808,16 @@ body,
 
   <!-- TAB 6: PASSWORD STAF -->
   <div id="adm_pane_password-staf" class="adm-pane">
-    <div class="adm-wrap">
-      <div class="adm-card" style="padding:10px;">
-        <div class="adm-filter-bar" style="margin-bottom:8px;">
-          <input type="text" id="adm_pst_search" class="adm-input" placeholder="Cari nama staf/guru..." oninput="window.adm_renderPasswordStaf()">
-          <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordStaf(true)"><i class="fa-solid fa-rotate-right"></i></button>
+    <div class="adm-wrap" style="padding:0;gap:0;">
+      <div class="adm-card" style="border:none;border-radius:0;box-shadow:none;padding:10px 12px 24px;">
+        <div style="background:#fff;padding-top:2px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;">
+          <div class="adm-filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="adm_pst_search" class="adm-input" placeholder="Cari nama staf/guru..." oninput="window.adm_renderPasswordStaf()">
+            <button type="button" class="adm-icon-btn" title="Refresh" onclick="window.adm_loadPasswordStaf(true)"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+          <div id="adm_pst_count" class="adm-count"></div>
         </div>
-        <div id="adm_pst_count" class="adm-count" style="margin-bottom:8px;"></div>
-        <div id="adm_pst_list" class="adm-list"></div>
+        <div id="adm_pst_list" class="adm-list" style="margin-top:0;gap:0;max-height:none;overflow-y:visible;"></div>
       </div>
     </div>
   </div>
@@ -54996,11 +55003,20 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (window.currentMainView === 'control-home') {
       document.body.classList.toggle('full-page-view', _activeMenu !== 'menu');
     }
+    const isPassStaf = (_activeMenu === 'password-staf');
     const backBtn = document.getElementById('adm_backToMenuBtn');
     if (backBtn) {
-      backBtn.style.display = (_activeMenu === 'menu') ? 'none' : 'inline-flex';
+      backBtn.style.display = (_activeMenu === 'menu' || isPassStaf) ? 'none' : 'inline-flex';
       backBtn.style.alignItems = 'center';
       backBtn.style.gap = '4px';
+    }
+    const adminLbl = document.getElementById('ch_adminLabel');
+    if (adminLbl) {
+      adminLbl.style.display = isPassStaf ? 'none' : '';
+    }
+    const pstTabs = document.getElementById('adm_pst_modeTabs');
+    if (pstTabs) {
+      pstTabs.style.display = isPassStaf ? 'inline-flex' : 'none';
     }
     const titleEl = document.getElementById('ch_topbarTitle');
     const tMap = {
@@ -55010,7 +55026,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       'edit-santri': 'EDIT SANTRI',
       'tambah-staf': 'TAMBAH STAF',
       'edit-staf': 'EDIT STAF',
-      'password-staf': 'PASSWORD STAF',
+      'password-staf': (_passStafMode === 'kode' ? 'KODE STAF' : 'PASSWORD STAF'),
       'password-santri': 'PASSWORD SANTRI'
     };
     if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-user-shield"></i> ' + (tMap[_activeMenu] || 'ADMIN');
@@ -55360,6 +55376,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
   /* --- PASSWORD STAF & PASSWORD SANTRI --- */
   let _passStafCache = [];
+  let _passStafMode = 'password';
   let _passSantriCache = [];
   let _passStafLoaded = false;
   let _passSantriLoaded = false;
@@ -55397,6 +55414,71 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
   };
 
+  function _admNormPhone(raw) {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length < 9) return '';
+    if (digits.startsWith('0')) return '62' + digits.slice(1);
+    if (digits.startsWith('62')) return digits;
+    return '62' + digits;
+  }
+
+  window.adm_setPassStafMode = function(mode) {
+    _passStafMode = (mode === 'kode') ? 'kode' : 'password';
+    const btnPass = document.getElementById('adm_pst_btnPassword');
+    const btnKode = document.getElementById('adm_pst_btnKode');
+    if (btnPass) {
+      const act = _passStafMode === 'password';
+      btnPass.style.background = act ? '#ffffff' : 'rgba(255,255,255,0.16)';
+      btnPass.style.color = act ? '#0f766e' : '#ffffff';
+      btnPass.style.borderColor = act ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.45)';
+    }
+    if (btnKode) {
+      const act = _passStafMode === 'kode';
+      btnKode.style.background = act ? '#ffffff' : 'rgba(255,255,255,0.16)';
+      btnKode.style.color = act ? '#0f766e' : '#ffffff';
+      btnKode.style.borderColor = act ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.45)';
+    }
+    const titleEl = document.getElementById('ch_topbarTitle');
+    if (titleEl && _activeMenu === 'password-staf') {
+      titleEl.innerHTML = '<i class="fa-solid fa-user-shield"></i> ' + (_passStafMode === 'kode' ? 'KODE STAF' : 'PASSWORD STAF');
+    }
+    window.adm_renderPasswordStaf();
+  };
+
+  window.adm_waPassStaf = function(key) {
+    const it = _passStafCache.find(x => x.key === key);
+    if (!it) return;
+    const isKode = _passStafMode === 'kode';
+    const val = isKode ? it.kodeUstadz : it.password;
+    const msg = isKode
+      ? ("Assalamu'alaikum Wr. Wb.\nBerikut informasi *Kode Ustadz IZY*:\n\nNama: " + it.nama + "\nKode: " + (val || '-') + "\n\nTerima kasih.")
+      : ("Assalamu'alaikum Wr. Wb.\nBerikut informasi *Password Akun Staf IZY*:\n\nNama: " + it.nama + "\nPassword: " + (val || '-') + "\n\nHarap dijaga kerahasiaannya. Terima kasih.");
+    const url = 'https://wa.me/' + (it.phone || '') + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank', 'noopener');
+  };
+
+  window.adm_waAllPassStaf = function() {
+    const q = valOf('adm_pst_search').toLowerCase();
+    const isKode = _passStafMode === 'kode';
+    const list = _passStafCache.filter(it => {
+      const val = isKode ? it.kodeUstadz : it.password;
+      return !q || it.nama.toLowerCase().includes(q) || val.toLowerCase().includes(q);
+    });
+    if (!list.length) return;
+    const header = isKode
+      ? "Assalamu'alaikum Wr. Wb.\nBerikut daftar *Kode Ustadz/Staf IZY*:\n"
+      : "Assalamu'alaikum Wr. Wb.\nBerikut daftar *Password Akun Staf IZY*:\n";
+    const lines = list.map((it, i) => {
+      const val = isKode ? it.kodeUstadz : it.password;
+      return (i + 1) + ". " + it.nama + " : " + (val || 'Belum diatur');
+    });
+    const footer = isKode
+      ? "\n\nTerima kasih."
+      : "\n\nHarap dijaga kerahasiaannya. Terima kasih.";
+    const msg = header + "\n" + lines.join("\n") + footer;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  };
+
   window.adm_loadPasswordStaf = async function(force) {
     const countEl = document.getElementById('adm_pst_count');
     const listEl = document.getElementById('adm_pst_list');
@@ -55404,22 +55486,24 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (countEl) countEl.textContent = 'Database belum siap.';
       return;
     }
-    if (!force && _passStafLoaded) { window.adm_renderPasswordStaf(); return; }
-    if (countEl) countEl.textContent = 'Memuat password staf...';
+    if (!force && _passStafLoaded) { window.adm_setPassStafMode(_passStafMode); return; }
+    if (countEl) countEl.textContent = _passStafMode === 'kode' ? 'Memuat kode staf...' : 'Memuat password staf...';
     if (listEl) listEl.innerHTML = '';
     try {
       const snap = await window.dbBiodata.ref('identitas_staf').once('value').then(s => ({ exists: () => s.exists(), val: () => window.__izyNormStafMap(s.val()) }));
       const raw = snap.exists() && snap.val() ? snap.val() : {};
       _passStafCache = Object.entries(raw)
-        .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined)
+        .filter(([, v]) => v && typeof v === 'object')
         .map(([k, v]) => ({
           key: k,
           nama: String((v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
-          password: String(v.password || '')
+          password: String(v.password !== undefined && v.password !== null ? v.password : ''),
+          kodeUstadz: String(v.kodeUstadz !== undefined && v.kodeUstadz !== null ? v.kodeUstadz : (v.id || '')).trim(),
+          phone: _admNormPhone(v.noHp || v.hp || v.wa || v.nomorHp || v.telepon || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
       _passStafLoaded = true;
-      window.adm_renderPasswordStaf();
+      window.adm_setPassStafMode(_passStafMode);
     } catch (e) {
       if (countEl) countEl.textContent = 'Gagal memuat: ' + e.message;
     }
@@ -55429,24 +55513,37 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const q = valOf('adm_pst_search').toLowerCase();
     const listEl = document.getElementById('adm_pst_list');
     const countEl = document.getElementById('adm_pst_count');
-    const filtered = _passStafCache.filter(it => !q || it.nama.toLowerCase().includes(q) || it.password.toLowerCase().includes(q));
-    if (countEl) countEl.textContent = 'Total Akun Staf: ' + filtered.length + ' dari ' + _passStafCache.length;
+    const isKode = _passStafMode === 'kode';
+    const filtered = _passStafCache.filter(it => {
+      const val = isKode ? it.kodeUstadz : it.password;
+      return !q || it.nama.toLowerCase().includes(q) || val.toLowerCase().includes(q);
+    });
+    if (countEl) countEl.textContent = (isKode ? 'Total Kode Staf: ' : 'Total Akun Staf: ') + filtered.length + ' dari ' + _passStafCache.length;
     if (!listEl) return;
     if (!filtered.length) {
-      listEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#64748b;padding:16px;">Tidak ada data password staf.</div>';
+      listEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#64748b;padding:16px;">Tidak ada data ' + (isKode ? 'kode' : 'password') + ' staf.</div>';
       return;
     }
-    listEl.innerHTML = filtered.map((it, i) => `
-      <div class="adm-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    listEl.innerHTML = filtered.map((it, i) => {
+      const val = isKode ? it.kodeUstadz : it.password;
+      const safeVal = esc(val).replace(/'/g, "\\'");
+      const safeKey = esc(it.key).replace(/'/g, "\\'");
+      const valHtml = val
+        ? `<div style="display:flex;align-items:center;gap:6px;margin-top:2px;"><span style="font-size:12px;font-weight:700;color:${isKode ? '#0369a1' : '#0f766e'};font-family:monospace;letter-spacing:0.4px;">${esc(val)}</span></div>`
+        : `<div style="display:flex;align-items:center;gap:6px;margin-top:2px;"><span style="font-size:11px;font-weight:600;color:#94a3b8;font-style:italic;">Belum diatur</span></div>`;
+      return `
+      <div class="adm-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:none;border-bottom:1px solid #e2e8f0;border-radius:0;padding:10px 2px;box-shadow:none;background:transparent;">
         <div style="min-width:0;flex:1;">
-          <div style="font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i + 1}. ${esc(it.nama)}</div>
-          <div style="font-size:12px;font-weight:700;color:#0f766e;margin-top:2px;font-family:monospace;letter-spacing:0.3px;">${esc(it.password)}</div>
+          <div style="font-size:12.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i + 1}. ${esc(it.nama)}</div>
+          ${valHtml}
         </div>
-        <button type="button" class="adm-btn adm-btn-sec" style="padding:6px 10px;font-size:11px;width:auto;flex-shrink:0;" onclick="window.adm_copyPass('${esc(it.password).replace(/'/g, "\\'")}', this)">
-          <i class="fa-solid fa-copy"></i> Salin
-        </button>
-      </div>
-    `).join('');
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button type="button" class="adm-btn adm-btn-sec" style="padding:6px 10px;font-size:11px;width:auto;flex-shrink:0;" onclick="window.adm_copyPass('${safeVal}', this)">
+            <i class="fa-solid fa-copy"></i> Salin
+          </button>
+        </div>
+      </div>`;
+    }).join('');
   };
 
   window.adm_loadPasswordSantri = async function(force) {
