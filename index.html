@@ -411,13 +411,13 @@ window.__izyNormStafMap = function(raw) {
   Object.keys(raw).forEach(k => {
     const v = raw[k];
     if (!v || typeof v !== 'object') return;
-    const nama = String(v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || '').trim();
+    const nama = String(v.namaStaf || (v.namaAsli || v.namaStaf || '') || '').trim();
     const kode = String(v.kodeUstadz !== undefined ? v.kodeUstadz : (v.id || '')).trim();
     out[k] = Object.assign({}, v, {
       id: kode,
       kodeUstadz: kode,
       namaAsli: nama,
-      namaUstadz: nama,
+      namaStaf: nama,
       password: v.password !== undefined && v.password !== null ? String(v.password) : ''
     });
   });
@@ -430,7 +430,7 @@ window.__izyFindStafKey = function(raw, namaTarget) {
   for (const k of Object.keys(raw)) {
     const v = raw[k];
     if (!v || typeof v !== 'object') continue;
-    const nLow = String(v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || '').trim().toLowerCase();
+    const nLow = String(v.namaStaf || (v.namaAsli || v.namaStaf || '') || '').trim().toLowerCase();
     const nNorm = nLow.replace(/[^a-z0-9]/g, '');
     if (nLow && (nLow === targetLow || nNorm === targetNorm)) return k;
   }
@@ -24706,7 +24706,7 @@ body,
                 Object.keys(mapObj).forEach(k => {
                     const v = mapObj[k];
                     if (!v || typeof v !== 'object' || v.password === undefined) return;
-                    const display = String((v.namaAsli || v.namaUstadz || '') || k.replace(/_/g, '.')).trim();
+                    const display = String((v.namaAsli || v.namaStaf || '') || k.replace(/_/g, '.')).trim();
                     const low = display.toLowerCase();
                     if (display && !seen.has(peranKey + '::' + low)) {
                         seen.add(peranKey + '::' + low);
@@ -24737,7 +24737,7 @@ body,
         for (const k in mapData) {
             const v = mapData[k];
             if (!v || typeof v !== 'object' || v.password === undefined) continue;
-            const nAsli = String((v.namaAsli || v.namaUstadz || '') || k.replace(/_/g, '.')).trim();
+            const nAsli = String((v.namaAsli || v.namaStaf || '') || k.replace(/_/g, '.')).trim();
             if (norm(nAsli) === tNorm || norm(k.replace(/_/g, '.')) === tNorm) {
                 if (String(v.password).trim() === String(inputPass || '').trim()) {
                     return nAsli;
@@ -25143,7 +25143,7 @@ body,
             let authorized = false;
             if (snapshot.exists()) {
                 Object.entries(snapshot.val()).forEach(([key, staf]) => {
-                    if (staf.password === inputPass && (((staf.namaAsli || staf.namaUstadz || '') || key).includes("Suharman") || ((staf.namaAsli || staf.namaUstadz || '') || key).includes("Nur Walad"))) authorized = true;
+                    if (staf.password === inputPass && (((staf.namaAsli || staf.namaStaf || '') || key).includes("Suharman") || ((staf.namaAsli || staf.namaStaf || '') || key).includes("Nur Walad"))) authorized = true;
                 });
                 if (authorized) { closePasswordModal(); switchMainView('bendahara'); } 
                 else { errorMsg.textContent = 'Password salah!'; errorMsg.style.display = 'block'; }
@@ -25320,7 +25320,7 @@ body,
                 if (!st || typeof st !== 'object') return;
                 const stKerja = String(st.statusKerja || '').trim().toLowerCase();
                 if (stKerja === 'tidak aktif') {
-                    const nm = String(st.namaUstadz || st.nama || '').trim();
+                    const nm = String(st.namaStaf || st.nama || '').trim();
                     if (nm) next.add(window.__izyNormStafName(nm));
                 }
             });
@@ -25369,7 +25369,7 @@ body,
                             const umur = Math.max(0, sekarang.getFullYear() - parseInt(parts[0]));
                             const item = document.createElement("div");
                             item.className = "ultah-item";
-                            item.innerHTML = `<div class="ultah-num">${count}</div><div class="ultah-info"><div class="ultah-name">${ustadz.namaUstadz || '-'}</div><div class="ultah-date"><i class="far fa-calendar-alt"></i>${formatTanggalIndo(ustadz.tglLahir)}</div></div><span class="ultah-badge-umur">${umur} Thn</span>`;
+                            item.innerHTML = `<div class="ultah-num">${count}</div><div class="ultah-info"><div class="ultah-name">${ustadz.namaStaf || '-'}</div><div class="ultah-date"><i class="far fa-calendar-alt"></i>${formatTanggalIndo(ustadz.tglLahir)}</div></div><span class="ultah-badge-umur">${umur} Thn</span>`;
                             listEl.appendChild(item);
                         }
                     }
@@ -28720,7 +28720,7 @@ Ustadz/ah, saya mau tanya tentang :
             const nama = cleanStr(item.nama || item.namaSantri || item.nama_santri || item.siswa) || '-';
             const kelas = cleanStr(item.kelas || item.tingkat);
             const mapel = cleanStr(item.mapel || item.mataPelajaran || item.mata_pelajaran || item.pelajaran || item.namaMapel);
-            const ustadz = cleanStr(item.ustadz || item.guru || item.namaUstadz || item.namaGuru || item.guruMapel || item.pengajar);
+            const ustadz = cleanStr(item.ustadz || item.guru || item.namaStaf || item.namaGuru || item.guruMapel || item.pengajar);
             const scoreStr = cleanStr(item.score ?? item.nilai ?? item.skor ?? '');
 
             const refHasil = findLinkedRecord(hasilUjianMap, key, nama, kelas, mapel, scoreStr) || {};
@@ -28728,7 +28728,7 @@ Ustadz/ah, saya mau tanya tentang :
 
             const finalMapel = mapel || cleanStr(refHasil.mapel || refHasil.mataPelajaran || refHasil.mata_pelajaran || refHasil.pelajaran) || cleanStr(refKontrol.mapel || refKontrol.mataPelajaran || refKontrol.mata_pelajaran || refKontrol.pelajaran);
             const finalKelas = kelas || cleanStr(refHasil.kelas || refHasil.tingkat) || cleanStr(refKontrol.kelas || refKontrol.tingkat);
-            const finalUstadz = ustadz || cleanStr(refHasil.ustadz || refHasil.guru || refHasil.namaUstadz || refHasil.namaGuru || refHasil.guruMapel || refHasil.pengajar) || cleanStr(refKontrol.ustadz || refKontrol.guru || refKontrol.namaUstadz || refKontrol.namaGuru || refKontrol.guruMapel || refKontrol.pengajar);
+            const finalUstadz = ustadz || cleanStr(refHasil.ustadz || refHasil.guru || refHasil.namaStaf || refHasil.namaGuru || refHasil.guruMapel || refHasil.pengajar) || cleanStr(refKontrol.ustadz || refKontrol.guru || refKontrol.namaStaf || refKontrol.namaGuru || refKontrol.guruMapel || refKontrol.pengajar);
 
             const dateRaw = item.tanggal || item.tgl || item.date || item.tanggalUjian || item.tgl_ujian || item.timestamp || item.waktu || item.createdAt || item.waktuSelesai || refHasil.tanggal || refHasil.tgl || refHasil.date || refHasil.timestamp || refHasil.waktuSelesai || refKontrol.tanggal || refKontrol.tgl || refKontrol.date || refKontrol.timestamp || refKontrol.waktuSelesai;
             const dateObj = normalizeDate(dateRaw);
@@ -34571,7 +34571,7 @@ Ustadz/ah, saya mau tanya tentang :
                 for (const key in passData) {
                     const staf = passData[key];
                     const keyNormal = normalizeNameStr(key);
-                    const namaAsliNormal = normalizeNameStr((staf.namaAsli || staf.namaUstadz || ''));
+                    const namaAsliNormal = normalizeNameStr((staf.namaAsli || staf.namaStaf || ''));
 
                     if (guruNormal === keyNormal || guruNormal === namaAsliNormal) {
                         guruDitemukan = true;
@@ -36230,7 +36230,7 @@ async function initBebanTahfizhView() {
     for (const santriName in globalData) {
       const santri = globalData[santriName];
       const kelasNum = parseInt(santri.latest.kelas) || 7;
-      const namaUstadz = santri.latest.ustadz || "Tanpa Pembimbing";
+      const namaStaf = santri.latest.ustadz || "Tanpa Pembimbing";
       const targetList = kurikulum[kelasNum] && kurikulum[kelasNum][1] ? kurikulum[kelasNum][1] : kurikulum["7"][1];
       let statusTuntas = true;
       for (const item of targetList) {
@@ -36251,10 +36251,10 @@ async function initBebanTahfizhView() {
         }
         if (!isTercapai) { statusTuntas = false; break; }
       }
-      if (!ustadzRekap[namaUstadz]) ustadzRekap[namaUstadz] = { tuntas: 0, belumTuntas: 0, anggota: [] };
-      ustadzRekap[namaUstadz].anggota.push({ nama: santriName, status: statusTuntas, kelas: santri.latest.kelas });
-      if (statusTuntas) ustadzRekap[namaUstadz].tuntas++;
-      else ustadzRekap[namaUstadz].belumTuntas++;
+      if (!ustadzRekap[namaStaf]) ustadzRekap[namaStaf] = { tuntas: 0, belumTuntas: 0, anggota: [] };
+      ustadzRekap[namaStaf].anggota.push({ nama: santriName, status: statusTuntas, kelas: santri.latest.kelas });
+      if (statusTuntas) ustadzRekap[namaStaf].tuntas++;
+      else ustadzRekap[namaStaf].belumTuntas++;
     }
     loadingArea.classList.add("hidden");
     window.bt_switchView('rekap');
@@ -37999,7 +37999,7 @@ async function ma_checkPassword() {
       if (staffData) {
         for (const key in staffData) {
           if (staffData[key] && staffData[key].password === input) {
-            guruNama = (staffData[key].namaAsli || staffData[key].namaUstadz || '') || key;
+            guruNama = (staffData[key].namaAsli || staffData[key].namaStaf || '') || key;
             break;
           }
         }
@@ -39147,7 +39147,7 @@ async function initIdentitasView() {
         <div class="accordion-header" onclick="id_toggleAccordion(this)">
           <div class="avatar">${index + 1}</div>
           <div class="header-info">
-            <h3>${staf.namaUstadz || '-'}</h3>
+            <h3>${staf.namaStaf || '-'}</h3>
             <p class="${kelasWarnaUmur}">Umur Sekarang : ${infoUmur.teks}${ikonUltah}</p>
           </div>
           <i class="fas fa-chevron-down arrow-icon"></i>
@@ -39244,7 +39244,7 @@ async function initIdentitasView() {
   document.getElementById("id_searchGuru").addEventListener("input", (e) => {
     const kw = e.target.value.toLowerCase();
     renderGuru(masterGuru.filter(s =>
-      (s.namaUstadz && s.namaUstadz.toLowerCase().includes(kw)) ||
+      (s.namaStaf && s.namaStaf.toLowerCase().includes(kw)) ||
       (s.kabupaten && s.kabupaten.toLowerCase().includes(kw)) ||
       (s.desa && s.desa.toLowerCase().includes(kw))
     ));
@@ -39673,8 +39673,8 @@ async function initMapelView() {
           const pendidikRows = [];
           const seenGuru = new Set();
           Object.entries(dS).forEach(([k, v]) => {
-            if (!v || !v.namaUstadz) return;
-            const nama = String(v.namaUstadz).trim();
+            if (!v || !v.namaStaf) return;
+            const nama = String(v.namaStaf).trim();
             if (!nama) return;
             const j1 = String(v.statusJob1 || '').trim().toLowerCase();
             if (j1 !== 'pendidik') return; // Selain Pendidik jangan ditampilkan
@@ -40243,7 +40243,7 @@ async function initMapelView() {
     for (const k in pd) {
       const v = pd[k];
       if (!v || v.password === undefined) continue;
-      const nAsli = mpNormText((v.namaAsli || v.namaUstadz || '') || '');
+      const nAsli = mpNormText((v.namaAsli || v.namaStaf || '') || '');
       const kNorm = mpNormText(k.replace(/_/g, '.'));
       if (nAsli === targetNorm || kNorm === targetNorm) {
         return String(v.password).trim() === String(inputPass || '').trim();
@@ -40290,7 +40290,7 @@ async function initMapelView() {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            namaUstadz: existing.nama,
+            namaStaf: existing.nama,
             kelamin: jk,
             statusJob1: 'Pendidik',
             statusKerja: 'Aktif',
@@ -40441,8 +40441,8 @@ function initRekapJurnalView() {
         for (const key in data) {
           const val = data[key];
           if (val && val.password) {
-            if ((val.namaAsli || val.namaUstadz || '')) {
-              const namaTrim = (val.namaAsli || val.namaUstadz || '').trim();
+            if ((val.namaAsli || val.namaStaf || '')) {
+              const namaTrim = (val.namaAsli || val.namaStaf || '').trim();
               stafPasswords[namaTrim] = String(val.password).trim();
               if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(namaTrim)) {
                 daftarNamaStaf.push(namaTrim);
@@ -41153,8 +41153,8 @@ function initInputJurnalView() {
             for (let id in passwordStafObj) {
                 const stafData = passwordStafObj[id];
                 if (!stafData) continue;
-                if ((stafData.namaAsli || stafData.namaUstadz || '')) {
-                    const namaStaf = String((stafData.namaAsli || stafData.namaUstadz || '')).trim();
+                if ((stafData.namaAsli || stafData.namaStaf || '')) {
+                    const namaStaf = String((stafData.namaAsli || stafData.namaStaf || '')).trim();
                     daftarGuruMentah.push(namaStaf);
                     if (stafData.password !== undefined && stafData.password !== null && String(stafData.password).trim() !== '') {
                         globalPasswordStaf[namaStaf] = String(stafData.password).trim();
@@ -41635,8 +41635,8 @@ function initInputJurnalView() {
                 if (passObj && typeof passObj === 'object') {
                     for (let id in passObj) {
                         const stafData = passObj[id];
-                        if (stafData && (stafData.namaAsli || stafData.namaUstadz || '') && stafData.password !== undefined && stafData.password !== null) {
-                            globalPasswordStaf[String((stafData.namaAsli || stafData.namaUstadz || '')).trim()] = String(stafData.password).trim();
+                        if (stafData && (stafData.namaAsli || stafData.namaStaf || '') && stafData.password !== undefined && stafData.password !== null) {
+                            globalPasswordStaf[String((stafData.namaAsli || stafData.namaStaf || '')).trim()] = String(stafData.password).trim();
                         }
                     }
                     try {
@@ -42793,7 +42793,7 @@ async function initBankSoalView() {
         Object.keys(data).forEach(key => {
           const staf = data[key];
           if (staf) {
-            const nama = ((staf.namaAsli || staf.namaUstadz || '') || key).trim();
+            const nama = ((staf.namaAsli || staf.namaStaf || '') || key).trim();
             stafAuthMap[nama] = String(staf.password || '').trim();
             if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nama)) {
               daftarGuru.push(nama);
@@ -44037,9 +44037,9 @@ async function initAdabView() {
                         jenisKelamin: obj.kelamin || "" 
                     };
                 }
-                if (obj.hasOwnProperty('namaUstadz') && obj.namaUstadz) {
+                if (obj.hasOwnProperty('namaStaf') && obj.namaStaf) {
                     const stKerja = String(obj.statusKerja || '').trim().toLowerCase();
-                    const nmUst = obj.namaUstadz.trim();
+                    const nmUst = obj.namaStaf.trim();
                     if (stKerja !== 'tidak aktif' && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nmUst))) {
                         daftarUstadzMentah.push(nmUst);
                     }
@@ -44057,8 +44057,8 @@ async function initAdabView() {
             const _normS = window.__izyNormStafMap(dataBiodata.identitas_staf);
             for (let id in _normS) {
                 const stafData = _normS[id];
-                if ((stafData.namaAsli || stafData.namaUstadz || '') && stafData.password) {
-                    globalPasswordStaf[(stafData.namaAsli || stafData.namaUstadz || '').trim()] = stafData.password;
+                if ((stafData.namaAsli || stafData.namaStaf || '') && stafData.password) {
+                    globalPasswordStaf[(stafData.namaAsli || stafData.namaStaf || '').trim()] = stafData.password;
                 }
             }
         }
@@ -47562,8 +47562,8 @@ async function initAkunGuruView() {
                 }
                 snapIdentitas.forEach(child => {
                     const val = child.val();
-                    if (val.namaUstadz && val.tglLahir) {
-                        identitasMap[val.namaUstadz.trim().toLowerCase()] = val.tglLahir;
+                    if (val.namaStaf && val.tglLahir) {
+                        identitasMap[val.namaStaf.trim().toLowerCase()] = val.tglLahir;
                     }
                 });
             }
@@ -47573,12 +47573,12 @@ async function initAkunGuruView() {
                 const passData = window.__izyNormStafMap ? window.__izyNormStafMap(snapPass.val()) : snapPass.val();
                 for (let key in passData) {
                     let info = passData[key];
-                    if (!info || !info.namaUstadz) continue;
-                    const namaLow = (info.namaAsli || info.namaUstadz || "").trim().toLowerCase();
+                    if (!info || !info.namaStaf) continue;
+                    const namaLow = (info.namaAsli || info.namaStaf || "").trim().toLowerCase();
                     STAFF_DATA[key] = {
                         id: info.kodeUstadz || info.id || "N/A",
                         kodeUstadz: info.kodeUstadz || info.id || "",
-                        n: info.namaAsli || info.namaUstadz,
+                        n: info.namaAsli || info.namaStaf,
                         g: parseInt(info.gajiPokok) || 0,
                         p: info.password || "",
                         role: info.role || "staf",
@@ -48776,7 +48776,7 @@ async function sd_checkPassword() {
       if (staffData) {
         for (const key in staffData) {
           if (staffData[key] && String(staffData[key].password) === input) {
-            guruNama = (staffData[key].namaAsli || staffData[key].namaUstadz || '') || key;
+            guruNama = (staffData[key].namaAsli || staffData[key].namaStaf || '') || key;
             break;
           }
         }
@@ -49471,8 +49471,8 @@ async function kstf_loadBiodata() {
           window.__izyUpdateInactiveStafFromIdentitas(root.identitas_staf);
         }
         Object.values(root.identitas_staf).forEach(st => {
-          if (!st || !st.namaUstadz) return;
-          const nm = String(st.namaUstadz).trim();
+          if (!st || !st.namaStaf) return;
+          const nm = String(st.namaStaf).trim();
           const stKerja = String(st.statusKerja || '').trim().toLowerCase();
           if (stKerja === 'tidak aktif') {
             nonAktifStafNormSet.add(kstf_norm(nm));
@@ -52547,7 +52547,7 @@ window.initGajiStafView = async function() {
       Object.values(stafObj).forEach(v => {
         if (!v || typeof v !== "object") return;
         const kode = String(v.kodeUstadz || v.id || "").trim().toUpperCase();
-        const nama = String(v.namaUstadz || v.namaAsli || "").trim();
+        const nama = String(v.namaStaf || v.namaAsli || "").trim();
         if (!kode || !nama) return;
         STAFF_DATA[kode] = { n: nama, statusKerja: String(v.statusKerja || "").trim() };
       });
@@ -53002,7 +53002,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       // Prioritize Title Case namaSantri/namaAsli from identitas_santri
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const rawN = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const rawN = String((v && (v.namaAsli || v.namaSantri || v.namaStaf || '')) || '').trim().replace(/\s+/g, ' ');
           const n = window.__izyToTitleCase ? window.__izyToTitleCase(rawN) : rawN;
           if (n) santriMap.set(n.toLowerCase(), n);
         });
@@ -53011,7 +53011,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (idSnap.exists()) {
         Object.values(idSnap.val()).forEach(v => {
           if (!v) return;
-          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
+          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaStaf || '') || v.Nama || v['Nama Lengkap'] || '';
           const n = toTitleCase(raw);
           if (n) {
             const kLow = n.toLowerCase();
@@ -53027,7 +53027,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const stafMap = new Map();
       if (stSnap.exists()) {
         Object.entries(stSnap.val()).forEach(([k, v]) => {
-          const n = (v && (v.namaAsli || v.namaUstadz || '')) ? String((v.namaAsli || v.namaUstadz || '')).trim() : String(k).trim();
+          const n = (v && (v.namaAsli || v.namaStaf || '')) ? String((v.namaAsli || v.namaStaf || '')).trim() : String(k).trim();
           if (n && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(n)) && !stafMap.has(n.toLowerCase())) stafMap.set(n.toLowerCase(), n);
         });
       }
@@ -53129,7 +53129,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (!snap.exists()) return;
       Object.entries(snap.val()).forEach(([k, v]) => {
         if (!v) return;
-        const n = String(((v.namaAsli || v.namaUstadz || '') || (useKeyFallback ? k : ''))).trim().toLowerCase();
+        const n = String(((v.namaAsli || v.namaStaf || '') || (useKeyFallback ? k : ''))).trim().toLowerCase();
         if (n === target) {
           foundName = true;
           if (String(v.password) === pass) matched = true;
@@ -53746,7 +53746,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const santriMap = new Map();
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          const rawN = String((v && (v.namaAsli || v.namaSantri || v.namaUstadz || '')) || '').trim().replace(/\s+/g, ' ');
+          const rawN = String((v && (v.namaAsli || v.namaSantri || v.namaStaf || '')) || '').trim().replace(/\s+/g, ' ');
           const n = window.__izyToTitleCase ? window.__izyToTitleCase(rawN) : rawN;
           if (n) santriMap.set(n.toLowerCase(), n);
         });
@@ -53754,7 +53754,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (idSnap.exists()) {
         Object.values(idSnap.val()).forEach(v => {
           if (!v) return;
-          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
+          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaStaf || '') || v.Nama || v['Nama Lengkap'] || '';
           const n = toTitle(raw);
           if (n && !santriMap.has(n.toLowerCase())) santriMap.set(n.toLowerCase(), n);
         });
@@ -54473,7 +54473,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (snap.exists()) {
         Object.entries(snap.val()).forEach(([key, staf]) => {
           if (!staf) return;
-          const nama = String((staf.namaAsli || staf.namaUstadz || '') || key || '');
+          const nama = String((staf.namaAsli || staf.namaStaf || '') || key || '');
           const low = nama.toLowerCase();
           const isAllowedOwner = low.includes('nur walad');
           if (isAllowedOwner && String(staf.password) === String(pass)) {
@@ -54571,6 +54571,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   const KELAS_LIST = ['7', '8', '9', '10', '11', '12'];
   const TAHUN_MENGAJAR_LIST = [];
   for (let y = 2028; y >= 2010; y--) TAHUN_MENGAJAR_LIST.push(String(y));
+  const BULAN_KERJA_LIST = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
   let _activeMenu = 'control';
   let _santriCache = [];
@@ -54861,9 +54862,12 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (isEdit) _editStafStatus = statusKerja;
     const isPendidik = String(d.statusJob1 || '').toLowerCase() === 'pendidik';
     const isPengasuh = String(d.statusJob2 || '').toLowerCase() === 'pengasuh';
+    const isKaryawan = String(d.statusJob3 || '').toLowerCase() === 'karyawan';
     const kelOpts = opts(['Laki-laki', 'Perempuan'], d.kelamin || 'Laki-laki', '');
     const golOpts = opts(['A', 'B', 'AB', 'O', 'Tidak Tahu'], d.golonganDarah || 'Tidak Tahu', '');
     const kawinOpts = opts(['Sudah', 'Belum'], d.statusKawin || 'Belum', '');
+    const blnMulaiOpts = opts(BULAN_KERJA_LIST, d.bulanMulaiAktif || '', '-- Pilih Bulan --');
+    const blnNonOpts = opts(BULAN_KERJA_LIST, d.bulanTidakAktifBekerja || '', '-- Pilih Bulan --');
     const thnOpts = opts(TAHUN_MENGAJAR_LIST, d.tahunMulaiMengajar || '', '-- Pilih Tahun --');
     const thnNonOpts = opts(TAHUN_MENGAJAR_LIST, d.tahunTidakAktifBekerja || d.tahunTidakAktif || '', '-- Pilih Tahun --');
     const stOpts = opts(['Aktif', 'Tidak Aktif'], statusKerja, '');
@@ -54884,7 +54888,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         <div class="adm-grid">
           <div class="adm-field adm-col-2">
             <label class="adm-label">Nama Lengkap & Gelar *</label>
-            <input type="text" id="${prefix}_namaUstadz" class="adm-input" placeholder="Contoh: Ust. Ahmad, S.Pd." value="${esc(d.namaUstadz)}">
+            <input type="text" id="${prefix}_namaStaf" class="adm-input" placeholder="Contoh: Ust. Ahmad, S.Pd." value="${esc(d.namaStaf)}">
           </div>
           <div class="adm-field">
             <label class="adm-label">Jenis Kelamin</label>
@@ -54915,6 +54919,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
             <div class="adm-checks">
               <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob1"${isPendidik || !isEdit ? ' checked' : ''}> Pendidik</label>
               <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob2"${isPengasuh ? ' checked' : ''}> Pengasuh</label>
+              <label class="adm-check-lbl"><input type="checkbox" id="${prefix}_statusJob3"${isKaryawan ? ' checked' : ''}> Karyawan</label>
             </div>
           </div>
         </div>
@@ -54923,17 +54928,24 @@ window.akbmIn_tutupInfoAbsensi = function() {
       <div class="adm-card">
         <div class="adm-sec-title"><i class="fa-solid fa-briefcase"></i> Status Kerja Saat Ini</div>
         <div class="adm-grid">
-          <div class="adm-field adm-col-2">
+          <div class="adm-field">
             <label class="adm-label">Status Kerja Saat Ini</label>
             <select id="${prefix}_statusKerja" class="adm-select" onchange="window.adm_toggleTahunTidakAktif('${prefix}')">${stOpts}</select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Bulan Mulai Aktif</label>
+            <select id="${prefix}_bulanMulaiAktif" class="adm-select">${blnMulaiOpts}</select>
           </div>
           <div class="adm-field">
             <label class="adm-label">Tahun Mulai Aktif Bekerja</label>
             <select id="${prefix}_tahunMulaiMengajar" class="adm-select">${thnOpts}</select>
           </div>
           <div class="adm-field" id="${prefix}_wrapTahunNon" style="${statusKerja === 'Tidak Aktif' ? '' : 'opacity:0.65;'}">
-            <label class="adm-label">Tahun Tidak Aktif Bekerja</label>
-            <select id="${prefix}_tahunTidakAktifBekerja" class="adm-select">${thnNonOpts}</select>
+            <label class="adm-label">Bulan &amp; Tahun Tidak Aktif</label>
+            <div style="display:flex;gap:6px;">
+              <select id="${prefix}_bulanTidakAktifBekerja" class="adm-select" style="flex:1;min-width:0;">${blnNonOpts}</select>
+              <select id="${prefix}_tahunTidakAktifBekerja" class="adm-select" style="flex:1;min-width:0;">${thnNonOpts}</select>
+            </div>
           </div>
         </div>
       </div>
@@ -54970,19 +54982,24 @@ window.akbmIn_tutupInfoAbsensi = function() {
   function readStafForm(prefix, isEdit) {
     const j1 = document.getElementById(prefix + '_statusJob1');
     const j2 = document.getElementById(prefix + '_statusJob2');
+    const j3 = document.getElementById(prefix + '_statusJob3');
+    const isNon = valOf(prefix + '_statusKerja') === 'Tidak Aktif';
     return {
-      namaUstadz: valOf(prefix + '_namaUstadz'),
+      namaStaf: valOf(prefix + '_namaStaf'),
       kelamin: valOf(prefix + '_kelamin'),
       statusKawin: valOf(prefix + '_statusKawin'),
       tempatLahir: valOf(prefix + '_tempatLahir'),
       tglLahir: valOf(prefix + '_tglLahir'),
       golonganDarah: valOf(prefix + '_golonganDarah'),
       kodeUstadz: valOf(prefix + '_kodeUstadz').toUpperCase(),
+      bulanMulaiAktif: valOf(prefix + '_bulanMulaiAktif'),
       tahunMulaiMengajar: valOf(prefix + '_tahunMulaiMengajar'),
-      tahunTidakAktifBekerja: (valOf(prefix + '_statusKerja') === 'Tidak Aktif') ? valOf(prefix + '_tahunTidakAktifBekerja') : '',
+      bulanTidakAktifBekerja: isNon ? valOf(prefix + '_bulanTidakAktifBekerja') : '',
+      tahunTidakAktifBekerja: isNon ? valOf(prefix + '_tahunTidakAktifBekerja') : '',
       statusKerja: valOf(prefix + '_statusKerja') || 'Aktif',
       statusJob1: (j1 && j1.checked) ? 'Pendidik' : '',
       statusJob2: (j2 && j2.checked) ? 'Pengasuh' : '',
+      statusJob3: (j3 && j3.checked) ? 'Karyawan' : '',
       desa: valOf(prefix + '_desa'),
       kecamatan: valOf(prefix + '_kecamatan'),
       kabupaten: valOf(prefix + '_kabupaten'),
@@ -55215,7 +55232,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   /* --- TAMBAH STAF --- */
   window.adm_createStaf = async function() {
     const data = readStafForm('adm_tst', false);
-    if (!data.namaUstadz) { setMsg('adm_tst_msg', 'Nama lengkap staf/guru wajib diisi.', true); return; }
+    if (!data.namaStaf) { setMsg('adm_tst_msg', 'Nama lengkap staf/guru wajib diisi.', true); return; }
     if (!window.dbBiodata) { setMsg('adm_tst_msg', 'Database belum siap.', true); return; }
     const btn = document.getElementById('adm_tst_saveBtn');
     if (btn) btn.disabled = true;
@@ -55225,7 +55242,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       _stafLoaded = false;
       const wrap = document.getElementById('adm_tst_wrap');
       if (wrap) wrap.innerHTML = buildStafFormHtml('adm_tst', {}, false);
-      setMsg('adm_tst_msg', '✓ Staf ' + data.namaUstadz + ' berhasil ditambahkan!', false);
+      setMsg('adm_tst_msg', '✓ Staf ' + data.namaStaf + ' berhasil ditambahkan!', false);
     } catch (e) {
       setMsg('adm_tst_msg', 'Gagal menyimpan: ' + e.message, true);
     } finally {
@@ -55251,7 +55268,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       _stafCache = Object.entries(raw)
         .filter(([, v]) => v && typeof v === 'object')
         .map(([k, v]) => Object.assign({ _key: k }, v))
-        .sort((a, b) => String(a.namaUstadz || '').localeCompare(String(b.namaUstadz || ''), 'id'));
+        .sort((a, b) => String(a.namaStaf || '').localeCompare(String(b.namaStaf || ''), 'id'));
       _stafLoaded = true;
       window.adm_renderStafList();
     } catch (e) {
@@ -55268,7 +55285,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const filtered = _stafCache.filter(s => {
       const st = s.statusKerja || 'Aktif';
       if (fs && st !== fs) return false;
-      if (q && !String(s.namaUstadz || '').toLowerCase().includes(q)) return false;
+      if (q && !String(s.namaStaf || '').toLowerCase().includes(q)) return false;
       return true;
     });
     if (countEl) countEl.textContent = filtered.length + ' dari ' + _stafCache.length + ' staf';
@@ -55278,12 +55295,13 @@ window.akbmIn_tutupInfoAbsensi = function() {
     }
     listEl.innerHTML = filtered.map(s => {
       const st = s.statusKerja || 'Aktif';
-      const jobs = [s.statusJob1, s.statusJob2].filter(Boolean).join(', ');
-      const thn = s.tahunMulaiMengajar ? 'Mulai ' + s.tahunMulaiMengajar : 'Tahun mulai belum diisi';
+      const jobs = [s.statusJob1, s.statusJob2, s.statusJob3].filter(Boolean).join(', ');
+      const mulaiLbl = [s.bulanMulaiAktif, s.tahunMulaiMengajar].filter(Boolean).join(' ');
+      const thn = mulaiLbl ? 'Mulai ' + mulaiLbl : 'Mulai belum diisi';
       const sub = [jobs || '-', thn].join(' | ');
       return `<div class="adm-item" onclick="window.adm_openEditStaf('${esc(s._key)}')">
         <div class="adm-item-main">
-          <div class="adm-item-name">${esc(s.namaUstadz || '(Tanpa Nama)')}</div>
+          <div class="adm-item-name">${esc(s.namaStaf || '(Tanpa Nama)')}</div>
           <div class="adm-item-sub">${esc(sub)}</div>
         </div>
         <span class="adm-badge ${st === 'Tidak Aktif' ? 'adm-badge-off' : 'adm-badge-ok'}">${esc(st)}</span>
@@ -55344,7 +55362,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
   window.adm_updateStaf = async function() {
     if (!_editingStafKey || !window.dbBiodata) return;
     const data = readStafForm('adm_est', true);
-    if (!data.namaUstadz) { setMsg('adm_est_msg', 'Nama lengkap staf/guru wajib diisi.', true); return; }
+    if (!data.namaStaf) { setMsg('adm_est_msg', 'Nama lengkap staf/guru wajib diisi.', true); return; }
     const btn = document.getElementById('adm_est_saveBtn');
     if (btn) btn.disabled = true;
     setMsg('adm_est_msg', 'Menyimpan perubahan...', false);
@@ -55353,7 +55371,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const idx = _stafCache.findIndex(s => s._key === _editingStafKey);
       if (idx !== -1) _stafCache[idx] = Object.assign({}, _stafCache[idx], data);
       window.adm_renderStafList();
-      setMsg('adm_est_msg', '✓ Perubahan data ' + data.namaUstadz + ' berhasil disimpan!', false);
+      setMsg('adm_est_msg', '✓ Perubahan data ' + data.namaStaf + ' berhasil disimpan!', false);
     } catch (e) {
       setMsg('adm_est_msg', 'Gagal menyimpan: ' + e.message, true);
     } finally {
@@ -55365,12 +55383,16 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const st = valOf(prefix + '_statusKerja');
     const wrap = document.getElementById(prefix + '_wrapTahunNon');
     const sel = document.getElementById(prefix + '_tahunTidakAktifBekerja');
+    const selBln = document.getElementById(prefix + '_bulanTidakAktifBekerja');
     if (st === 'Tidak Aktif') {
       if (wrap) wrap.style.opacity = '1';
-      if (sel && !sel.value) sel.value = String(new Date().getFullYear());
+      const now = new Date();
+      if (sel && !sel.value) sel.value = String(now.getFullYear());
+      if (selBln && !selBln.value) selBln.value = BULAN_KERJA_LIST[now.getMonth()];
     } else {
       if (wrap) wrap.style.opacity = '0.65';
       if (sel) sel.value = '';
+      if (selBln) selBln.value = '';
     }
   };
 
@@ -55496,7 +55518,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         .filter(([, v]) => v && typeof v === 'object')
         .map(([k, v]) => ({
           key: k,
-          nama: String((v.namaAsli || v.namaUstadz || '') || k).replace(/_/g, '.').trim(),
+          nama: String((v.namaAsli || v.namaStaf || '') || k).replace(/_/g, '.').trim(),
           password: String(v.password !== undefined && v.password !== null ? v.password : ''),
           kodeUstadz: String(v.kodeUstadz !== undefined && v.kodeUstadz !== null ? v.kodeUstadz : (v.id || '')).trim(),
           phone: _admNormPhone(v.noHp || v.hp || v.wa || v.nomorHp || v.telepon || '')
@@ -55563,7 +55585,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         .filter(([, v]) => v && typeof v === 'object' && v.password !== undefined && String(v.password).trim() !== '')
         .map(([k, v]) => ({
           key: k,
-          nama: (window.__izyToTitleCase ? window.__izyToTitleCase(String((v.namaAsli || v.namaSantri || v.namaUstadz || '') || k).replace(/_/g, '.')) : String((v.namaAsli || v.namaSantri || v.namaUstadz || '') || k).replace(/_/g, '.').trim()),
+          nama: (window.__izyToTitleCase ? window.__izyToTitleCase(String((v.namaAsli || v.namaSantri || v.namaStaf || '') || k).replace(/_/g, '.')) : String((v.namaAsli || v.namaSantri || v.namaStaf || '') || k).replace(/_/g, '.').trim()),
           password: String(v.password || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
@@ -55645,7 +55667,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       if (idSnap.exists()) {
         Object.values(idSnap.val()).forEach(v => {
           if (!v) return;
-          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
+          const raw = v.namaSantri || v.nama || (v.namaAsli || v.namaStaf || '') || v.Nama || v['Nama Lengkap'] || '';
           const nama = toTitle(raw);
           if (!nama) return;
           const k = normKey(nama);
@@ -55660,8 +55682,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
       // Lengkapi Title Case dari identitas_santri jika ada
       if (psSnap.exists()) {
         Object.values(psSnap.val()).forEach(v => {
-          if (!v || !(v.namaAsli || v.namaUstadz || '')) return;
-          const nama = String((v.namaAsli || v.namaUstadz || '')).trim().replace(/\s+/g, ' ');
+          if (!v || !(v.namaAsli || v.namaStaf || '')) return;
+          const nama = String((v.namaAsli || v.namaStaf || '')).trim().replace(/\s+/g, ' ');
           const k = normKey(nama);
           if (map.has(k)) {
             map.get(k).nama = nama;
@@ -55863,10 +55885,10 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
     const rows = Object.keys(dataObj)
       .map(k => dataObj[k])
-      .filter(v => v && typeof v === 'object' && (v.namaUstadz || v.nama || v.ustadz || v.tanggal))
+      .filter(v => v && typeof v === 'object' && (v.namaStaf || v.nama || v.ustadz || v.tanggal))
       .map(v => ({
         tanggal: String(v.tanggal || '').trim(),
-        namaUstadz: String(v.namaUstadz || v.nama || v.ustadz || '-').trim()
+        namaStaf: String(v.namaStaf || v.nama || v.ustadz || '-').trim()
       }))
       .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
 
@@ -55885,7 +55907,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       const tglLabel = escHtml(formatTanggalIndo(r.tanggal));
       return '<tr' + rowStyle + '>' +
         '<td style="white-space:nowrap;">' + tglLabel + '</td>' +
-        '<td>' + escHtml(r.namaUstadz) + '</td>' +
+        '<td>' + escHtml(r.namaStaf) + '</td>' +
         '</tr>';
     }).join('');
 
@@ -55984,8 +56006,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
   function collectGuruNames(obj, out) {
     if (obj && typeof obj === 'object') {
-      if (Object.prototype.hasOwnProperty.call(obj, 'namaUstadz') && obj.namaUstadz) {
-        const nm = String(obj.namaUstadz).trim();
+      if (Object.prototype.hasOwnProperty.call(obj, 'namaStaf') && obj.namaStaf) {
+        const nm = String(obj.namaStaf).trim();
         if (nm && nm !== '-' && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(nm))) {
           out.push(nm);
         }
@@ -56036,14 +56058,14 @@ window.akbmIn_tutupInfoAbsensi = function() {
     for (const k in allData) {
       const v = allData[k];
       if (!v || typeof v !== 'object') continue;
-      const nLow = String(v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || '').trim().toLowerCase();
+      const nLow = String(v.namaStaf || (v.namaAsli || v.namaStaf || '') || '').trim().toLowerCase();
       const nNorm = nLow.replace(/[^a-z0-9]/g, '');
       if (nLow === targetLow || (nNorm && nNorm === targetNorm)) {
         return {
           key: k,
           data: Object.assign({}, v, {
             id: v.kodeUstadz || v.id || '',
-            namaAsli: v.namaUstadz || (v.namaAsli || v.namaUstadz || '') || ''
+            namaAsli: v.namaStaf || (v.namaAsli || v.namaStaf || '') || ''
           })
         };
       }
@@ -56713,7 +56735,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         if (!val || typeof val !== 'object') return;
         const job2 = String(val.statusJob2 || '').trim();
         const statusKerja = String(val.statusKerja || 'Aktif').trim().toLowerCase();
-        const nama = String(val.namaUstadz || '').trim();
+        const nama = String(val.namaStaf || '').trim();
         if (job2 !== '' && nama !== '' && statusKerja !== 'nonaktif' && statusKerja !== 'keluar' && statusKerja !== 'resign') {
           _stafJob2.push({ key, nama, statusJob2: job2, kelamin: String(val.kelamin || '').trim() });
         }
@@ -57344,7 +57366,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       let matched = null;
       Object.values(pwData).forEach(v => {
         if (!v || typeof v !== 'object') return;
-        if (normName((v.namaAsli || v.namaUstadz || '')) === targetNorm) matched = v;
+        if (normName((v.namaAsli || v.namaStaf || '')) === targetNorm) matched = v;
       });
       if (!matched) {
         showToast('Akun password untuk staf ini tidak ditemukan.', 'error');
@@ -57457,7 +57479,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const list = [];
     Object.values(rawObj).forEach(v => {
       if (!v || typeof v !== 'object') return;
-      const namaRaw = v.namaSantri || v.nama || (v.namaAsli || v.namaUstadz || '') || v.Nama || v['Nama Lengkap'] || '';
+      const namaRaw = v.namaSantri || v.nama || (v.namaAsli || v.namaStaf || '') || v.Nama || v['Nama Lengkap'] || '';
       const nama = angToTitle(namaRaw);
       if (!nama) return;
       const statusRaw = String(v.statusSantri || 'aktif').trim().toLowerCase();
@@ -57863,7 +57885,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         const v = pd[k];
         if (!v || v.password === undefined) return;
         const passStr = String(v.password).trim();
-        const namaAsli = String((v.namaAsli || v.namaUstadz || '') || "").trim();
+        const namaAsli = String((v.namaAsli || v.namaStaf || '') || "").trim();
         if (namaAsli) {
           sopGuruPassMap[sopNorm(namaAsli)] = passStr;
           if (!window.__izyIsStafInactive || !window.__izyIsStafInactive(namaAsli)) {
