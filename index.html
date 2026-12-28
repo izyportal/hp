@@ -1153,7 +1153,7 @@ window.__izyFindSantriKey = function(raw, namaTarget) {
 .chat-header-photo { width: 38px; height: 38px; background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 15px; overflow: hidden; flex-shrink: 0; }
 .chat-header-photo img { width: 100%; height: 100%; object-fit: cover; }
 .chat-santri-info { display: flex; flex-direction: column; }
-.chat-santri-name { font-size: 12.5px; font-weight: 800; color: var(--dark-green); text-transform: uppercase; line-height: 1.2; }
+.chat-santri-name { font-size: 12.5px; font-weight: 800; color: var(--dark-green); line-height: 1.2; }
 .chat-santri-nis { font-size: 9px; color: #14b8a6; font-weight: 600; }
 .btn-keluar-chat { background: none; border: none; color: #ef4444; font-size: 16px; cursor: pointer; padding: 5px; }
 .chat-messages-area { padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; background-color: #fcfcfc; min-height: 280px; max-height: 52vh; overflow-y: auto; }
@@ -5402,7 +5402,7 @@ html.sb-lock-ptr, body.sb-lock-ptr {
 #view-santri-berprestasi td { padding: 10px 2px; border-bottom: 0.5px solid #eee; text-align: center; word-wrap: break-word; }
 #view-santri-berprestasi th.col-nama-header { color: #fff !important; text-align: center; }
 #view-santri-berprestasi .col-no { width: 9%; font-size: 8px; font-weight: 600; }
-#view-santri-berprestasi .col-nama { width: 36%; padding-left: 8px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; color: #2c3e50; }
+#view-santri-berprestasi .col-nama { width: 36%; padding-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 600; color: #2c3e50; }
 #view-santri-berprestasi .col-pct { width: 13%; font-weight: bold; }
 #view-santri-berprestasi .col-total { width: 16%; background: #e6f2f2; color: var(--tosca-dark); font-weight: 800; border-left: 0.5px solid #d1e5e5; }
 #view-santri-berprestasi .scholarship-row td.col-nama, #view-santri-berprestasi .scholarship-row td.col-no { color: var(--blue-scholar) !important; }
@@ -9263,7 +9263,7 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-nilai-rata-akademik th { background: #f8faf9; color: #666; padding: 9px 4px; text-align: center; font-size: 10px; text-transform: uppercase; border-bottom: 1px solid #eee; }
 #view-nilai-rata-akademik td { padding: 10px 4px; border-bottom: 1px solid #eee; text-align: center; vertical-align: middle; }
 #view-nilai-rata-akademik .col-rank { width: 14%; font-weight: 800; color: #666; }
-#view-nilai-rata-akademik .col-nama { width: 50%; text-align: left; font-weight: 600; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-nilai-rata-akademik .col-nama { width: 50%; text-align: left; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #view-nilai-rata-akademik .col-jumlah { width: 18%; color: #444; font-size: 11px; }
 #view-nilai-rata-akademik .col-rata { width: 18%; font-weight: bold; background: #f0f8f8; color: var(--tosca-dark); font-size: 11px; }
 #view-nilai-rata-akademik .sub-kelas { display: block; font-size: 9.5px; color: #888; font-weight: normal; margin-top: 2px; text-transform: capitalize; }
@@ -12291,7 +12291,7 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 .hsa-card th { padding: 9px 8px; font-size: 9px; text-transform: uppercase; font-weight: 800; }
 .hsa-card td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; }
 .hsa-card tr:last-child td { border-bottom: none; }
-.hsa-nama { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #1a202c; line-height: 1.25; }
+.hsa-nama { font-size: 10.5px; font-weight: 800; color: #1a202c; line-height: 1.25; }
 .hsa-anak { font-size: 8.5px; font-weight: 600; color: #008080; font-style: italic; margin-top: 2px; }
 .hsa-waktu { font-size: 7.5px; color: #6b7280; font-weight: 500; margin-top: 2px; }
 .hsa-skor { font-size: 13px; font-weight: 900; color: #000; }
@@ -18728,7 +18728,7 @@ body,
 
     <div class="text-center mb-3 mt-1">
         <span style="font-size: 11px; color: #6c757d;">Guru Pengampu / Penginput:</span><br>
-        <span id="statGuru" style="color: var(--tosca-primary); font-weight: 800; font-size: 14px; text-transform: uppercase;">-</span>
+        <span id="statGuru" style="color: var(--tosca-primary); font-weight: 800; font-size: 14px;">-</span>
     </div>
 
     <div class="card mb-4">
@@ -36591,7 +36591,7 @@ async function initAbsensiHalaqohHariIniView() {
           daftarSantri.forEach(santri => {
             if (kategoriAbsen.includes(santri.ket)) {
               const pembimbing = mapPembimbing[buatKunci(santri.nama)] || "-";
-              const namaTampil = santri.nama ? santri.nama.toUpperCase().trim() : "";
+              const namaTampil = santri.nama ? santri.nama.trim() : "";
               rows.push(`
                 <tr>
                   <td>${no++}</td>
@@ -37642,7 +37642,7 @@ async function initJumlahInputNilaiView() {
         const records = bacaRecordsAka(snap.val());
         records.forEach(val => {
           if (!val) return;
-          const namaGuru = (val.nama_guru || val.guru || "TANPA NAMA GURU").trim().toUpperCase();
+          const namaGuru = (val.nama_guru || val.guru || "Tanpa Nama Guru").trim();
           const mapel = (val.mapel || "-").trim();
           const kelasRaw = String(val.kelas || "-").trim();
           const genderRaw = String(val.gender || val.jk || "").trim().toUpperCase();
@@ -54690,7 +54690,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         <div class="adm-grid">
           <div class="adm-field adm-col-2">
             <label class="adm-label">Nama Lengkap Santri *</label>
-            <input type="text" id="${prefix}_namaSantri" class="adm-input" placeholder="HURUF KAPITAL" value="${esc(d.namaSantri)}">
+            <input type="text" id="${prefix}_namaSantri" class="adm-input" placeholder="Contoh: Agung Kurniawan" value="${esc(d.namaSantri)}">
           </div>
           <div class="adm-field">
             <label class="adm-label">Jenis Kelamin</label>
@@ -54825,7 +54825,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       halaqoh: valOf(prefix + '_halaqoh'),
       asrama: valOf(prefix + '_asrama') || '-',
       kodeBarang: valOf(prefix + '_kodeBarang') || '-',
-      namaSantri: valOf(prefix + '_namaSantri').toUpperCase(),
+      namaSantri: valOf(prefix + '_namaSantri'),
       kelamin: valOf(prefix + '_kelamin'),
       statusYatim: valOf(prefix + '_statusYatim'),
       tempatLahir: valOf(prefix + '_tempatLahir'),
