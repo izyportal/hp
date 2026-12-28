@@ -52532,39 +52532,22 @@ window.initGajiStafView = async function() {
   if (gsInitDone) return;
   gsInitDone = true;
   const db = getBndDb();
-  const STAFF_DATA = {
-            "SH": { n: "Ust. Suharman, A.Md." },
-            "NW": { n: "Ust. Nur Walad, S.Pd.I., C.PQI., C.EQL." },
-            "SB": { n: "Ust. Sabta Bukhari Muslim, S.Pd.I." },
-            "VK": { n: "Ust. Vikki Sahputra, S.Pd." },
-            "KR": { n: "Ust. Krishna Ardian Fachroni" },
-            "AL": { n: "Ust. Alfi Fauzan" },
-            "AZ": { n: "Ust. Abdullah 'Azzam" },
-            "AB": { n: "Ust. Abdurrahman" },
-            "RS": { n: "Ust. Rahmat Saleh Siregar, S.Sos." },
-            "AR": { n: "Ust. Arbi Nur Jaka Lestari, S.Pd." },
-            "SY": { n: "Ust. Syamsul Rahman Siregar" },
-            "JS": { n: "Ust. Jaisyur Rahman" },
-            "WS": { n: "Wak Sabar" },
-            "UD": { n: "Bang Udin" },
-            "YS": { n: "Usth. Yusmiati" },
-            "AY": { n: "Usth. Rizky Alya Putri" },
-            "SK": { n: "Usth. Nursakynah" },
-            "AS": { n: "Usth. Nur Aisyah" },
-            "RD": { n: "Usth. Rodhiyah" },
-            "RM": { n: "Usth. Rakhmah Muta'aali Syahni Harahap" },
-            "LR": { n: "Usth. Laila Rahma Agustina Siregar, S.Pd.I." },
-            "YF": { n: "Ust. Yusuf, S.Pd." },
-            "AM": { n: "Ust. Moh Afik Mirza" },
-            "AF": { n: "Ust. Ahmad Afi Abdul Aziz" },
-            "AN": { n: "Ust. Muhammad Anas ZA" },
-            "MH": { n: "Usth. Junita Muharani Nst., S.Pd." },
-            "MT": { n: "Usth. Masitah, S.Pd." },
-            "NS": { n: "Usth. Naisyakila Ridhani, S.Pd." },
-            "SM": { n: "Usth. Siti Masitoh Marpaung" },
-            "WA": { n: "Usth. Willy Andriani, S.Pd." },
-            "LT": { n: "Usth. Luthfiyyah Kariimah" }
-        };
+  const STAFF_DATA = {};
+  try {
+    const stafSnap = await get(ref(getBioDb(), "identitas_staf"));
+    if (stafSnap.exists()) {
+      const stafObj = stafSnap.val() || {};
+      Object.values(stafObj).forEach(v => {
+        if (!v || typeof v !== "object") return;
+        const kode = String(v.kodeUstadz || v.id || "").trim().toUpperCase();
+        const nama = String(v.namaUstadz || v.namaAsli || "").trim();
+        if (!kode || !nama) return;
+        STAFF_DATA[kode] = { n: nama, statusKerja: String(v.statusKerja || "").trim() };
+      });
+    }
+  } catch (e) {
+    console.error("Gagal memuat identitas_staf untuk Gaji Staf:", e);
+  }
   const BULAN = ["Jul 2026", "Agu 2026", "Sep 2026", "Okt 2026", "Nov 2026", "Des 2026", "Jan 2027", "Feb 2027", "Mar 2027", "Apr 2027", "Mei 2027", "Jun 2027"];
   let rawData = {};
   const cekKode = (ur, kode) => ur ? new RegExp('\\b' + kode + '\\b').test(ur.toUpperCase()) : false;
