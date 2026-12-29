@@ -17282,6 +17282,112 @@ body,
             </div>
         </div>
 
+        <style>
+          #adabPoinPengasuhanWrap {
+            display: none;
+            margin: 10px 0 14px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1.5px solid #99f6e4;
+            background: #f0fdfa;
+          }
+          #adabPoinPengasuhanWrap.active { display: block; }
+          #adabPoinPengasuhanWrap .adab-pp-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+          }
+          #adabPoinPengasuhanWrap .adab-pp-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #115e59;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+          }
+          #adabPoinPengasuhanWrap .adab-pp-sub {
+            font-size: 10.5px;
+            color: #0f766e;
+            margin-top: 2px;
+            line-height: 1.35;
+          }
+          #adabPoinPengasuhanWrap .adab-pp-badge {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+            background: #0f766e;
+            padding: 3px 8px;
+            border-radius: 999px;
+          }
+          #adabPoinPengasuhanWrap .adab-pp-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+          }
+          @media (max-width: 360px) {
+            #adabPoinPengasuhanWrap .adab-pp-grid { grid-template-columns: 1fr; }
+          }
+          #adabPoinPengasuhanWrap .adab-pp-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1.5px solid #ccfbf1;
+            background: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e293b;
+            cursor: pointer;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: background .15s, border-color .15s;
+          }
+          #adabPoinPengasuhanWrap .adab-pp-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            flex-shrink: 0;
+            accent-color: #0f766e;
+          }
+          #adabPoinPengasuhanWrap .adab-pp-item.checked {
+            border-color: #0f766e;
+            background: #ccfbf1;
+            color: #134e4a;
+          }
+          #adabPoinPreview {
+            margin: 9px 0 0;
+            font-size: 11px;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.35;
+          }
+        </style>
+        <div id="adabPoinPengasuhanWrap">
+            <div class="adab-pp-head">
+                <div>
+                    <div class="adab-pp-title">Poin Adab dalam Pengasuhan</div>
+                    <div class="adab-pp-sub">Pilih 1 atau lebih. Nilai awal tiap poin 100 (9 &times; 100 = 900 &divide; 9 = 100).</div>
+                </div>
+                <span id="adabPoinCountBadge" class="adab-pp-badge">0 dipilih</span>
+            </div>
+            <div class="adab-pp-grid">
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Kedisiplinan"><span>1. Kedisiplinan</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Kebersihan"><span>2. Kebersihan</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Tanggungjawab"><span>3. Tanggungjawab</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Sopan Santun"><span>4. Sopan Santun</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Percaya Diri"><span>5. Percaya Diri</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Kompetitif"><span>6. Kompetitif</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Hubungan Sosial"><span>7. Hubungan Sosial</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Kejujuran"><span>8. Kejujuran</span></label>
+                <label class="adab-pp-item"><input type="checkbox" name="adabPoinPengasuhan" value="Pelaksanaan Ibadah"><span>9. Pelaksanaan Ibadah</span></label>
+            </div>
+            <p id="adabPoinPreview">Centang minimal 1 poin yang perlu dikurangi nilainya pada Rapor 3A.</p>
+        </div>
+
         <div class="form-group">
             <label>Yang Membuat Laporan</label>
             <select id="pelapor" required>
@@ -44114,17 +44220,66 @@ async function initAdabView() {
     };
 
     const formAdab = document.getElementById('adabForm');
+    const aspekAdabEl = document.getElementById('aspekAdab');
+    const skorNilaiEl = document.getElementById('skorNilai');
+
+    function adabUpdatePoinPengasuhanUI() {
+        const wrap = document.getElementById('adabPoinPengasuhanWrap');
+        const badge = document.getElementById('adabPoinCountBadge');
+        const preview = document.getElementById('adabPoinPreview');
+        if (!wrap || !aspekAdabEl) return;
+        const isPengasuhan = aspekAdabEl.value === 'Adab dalam Pengasuhan';
+        wrap.classList.toggle('active', isPengasuhan);
+        const cbs = wrap.querySelectorAll('input[name="adabPoinPengasuhan"]');
+        const checked = [];
+        cbs.forEach(cb => {
+            if (cb.parentElement) cb.parentElement.classList.toggle('checked', cb.checked);
+            if (cb.checked) checked.push(cb.value);
+        });
+        if (badge) badge.textContent = checked.length + ' dipilih';
+        const skorVal = parseInt(skorNilaiEl ? skorNilaiEl.value : '', 10) || 0;
+        if (preview) {
+            if (!isPengasuhan || checked.length === 0) {
+                preview.textContent = 'Centang minimal 1 poin yang perlu dikurangi nilainya pada Rapor 3A.';
+            } else if (skorVal > 0) {
+                preview.textContent = `Pengurangan: -${skorVal} pada masing-masing dari ${checked.length} poin terpilih (${checked.join(', ')}).`;
+            } else {
+                preview.textContent = `${checked.length} poin terpilih. Pilih skor pengurangan (1/2/3).`;
+            }
+        }
+    }
+    if (aspekAdabEl) {
+        aspekAdabEl.addEventListener('change', function() {
+            if (this.value !== 'Adab dalam Pengasuhan') {
+                document.querySelectorAll('#adabPoinPengasuhanWrap input[name="adabPoinPengasuhan"]').forEach(cb => { cb.checked = false; });
+            }
+            adabUpdatePoinPengasuhanUI();
+        });
+    }
+    if (skorNilaiEl) skorNilaiEl.addEventListener('change', adabUpdatePoinPengasuhanUI);
+    document.querySelectorAll('#adabPoinPengasuhanWrap input[name="adabPoinPengasuhan"]').forEach(cb => {
+        cb.addEventListener('change', adabUpdatePoinPengasuhanUI);
+    });
     
     formAdab.addEventListener('submit', function(e) {
         e.preventDefault();
         
         const namaPelapor = document.getElementById('pelapor').value;
         const tanggalTerpilih = document.getElementById('tanggalInput').value;
+        const aspekTerpilih = document.getElementById('aspekAdab').value;
         const errorMsgEl = document.getElementById("adabErrorMsg");
 
         const hariIni = new Date().toISOString().split('T')[0];
         if (tanggalTerpilih > hariIni) {
             alert("Tanggal kejadian tidak boleh di masa mendatang!");
+            return;
+        }
+
+        const poinPengasuhanTerpilih = aspekTerpilih === 'Adab dalam Pengasuhan'
+            ? Array.from(document.querySelectorAll('#adabPoinPengasuhanWrap input[name="adabPoinPengasuhan"]:checked')).map(cb => cb.value)
+            : [];
+        if (aspekTerpilih === 'Adab dalam Pengasuhan' && poinPengasuhanTerpilih.length === 0) {
+            alert("Pilih minimal 1 ceklis poin pada Adab dalam Pengasuhan!");
             return;
         }
 
@@ -44148,7 +44303,7 @@ async function initAdabView() {
         pendingPayload = {
             nama: document.getElementById('namaSantri').value,
             tanggal: tanggalTerpilih,
-            aspek: document.getElementById('aspekAdab').value,
+            aspek: aspekTerpilih,
             kelas: document.getElementById('kelasSantri').value,
             jenisKelamin: document.getElementById('jenisKelamin').value,
             skor: document.getElementById('skorNilai').value,
@@ -44156,6 +44311,9 @@ async function initAdabView() {
             catatan: document.getElementById('catatan').value.trim(),
             waktuSimpan: waktuSimpanIndo
         };
+        if (poinPengasuhanTerpilih.length > 0) {
+            pendingPayload.poinPengasuhan = poinPengasuhanTerpilih;
+        }
 
         document.getElementById('labelPelaporModal').innerText = `Pelapor: ${namaPelapor}`;
         document.getElementById("adabModalPassword").style.display = 'flex';
@@ -44199,6 +44357,8 @@ async function initAdabView() {
             document.getElementById('catatan').value = "";
             document.getElementById('aspekAdab').value = "";
             document.getElementById('skorNilai').value = "";
+            document.querySelectorAll('#adabPoinPengasuhanWrap input[name="adabPoinPengasuhan"]').forEach(cb => { cb.checked = false; });
+            adabUpdatePoinPengasuhanUI();
             
             setTimeout(() => {
                 overlay.classList.remove('active');
