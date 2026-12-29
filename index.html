@@ -17026,6 +17026,22 @@ body,
     <span>BELANJAKU</span>
   </div>
 
+  <!-- Menu Tarik Tunai (Khusus Ust. Nur Walad) -->
+  <div class="menu-item" onclick="switchMainView('tarik-tunai', event)" style="cursor:pointer;">
+    <span class="icon-3d" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
+        <rect x="8" y="14" width="48" height="36" rx="10" fill="url(#gTeal)"/>
+        <rect x="12" y="18" width="40" height="28" rx="7" fill="#ecfdf5"/>
+        <circle cx="32" cy="32" r="9" fill="#10b981"/>
+        <path d="M32 27V37M29 29.8C29 28.6 30.3 27.8 32 27.8C33.7 27.8 35 28.6 35 29.8C35 31 33.7 31.6 32 31.9C30.3 32.2 29 32.8 29 34.1C29 35.3 30.3 36.1 32 36.1C33.7 36.1 35 35.3 35 34.1" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17" cy="32" r="2.2" fill="#0f766e" opacity="0.45"/>
+        <circle cx="47" cy="32" r="2.2" fill="#0f766e" opacity="0.45"/>
+      </svg>
+    </span>
+    <span>TARIK TUNAI</span>
+  </div>
+
   <!-- Menu Kode QR Santri -->
   <div class="menu-item" onclick="window.ch_openAuth('kode-qr')" style="cursor:pointer;">
     <span class="icon-3d" aria-hidden="true">
@@ -26804,7 +26820,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'kode-qr', 'akun-guru', 'akun-wali', 'belanjaku', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'kode-qr', 'akun-guru', 'akun-wali', 'belanjaku', 'tarik-tunai', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         if (viewName === 'sop-kunjungan' && typeof window.sop_muatData === 'function') {
           window.sop_muatData(false);
@@ -27055,6 +27071,8 @@ body,
             if (window.initKodeQrView) window.initKodeQrView();
         } else if (viewName === 'belanjaku') {
             if (window.initBelanjakuView) window.initBelanjakuView();
+        } else if (viewName === 'tarik-tunai') {
+            if (window.initTarikTunaiView) window.initTarikTunaiView();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -60989,6 +61007,1122 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   };
 })();
 </script>
+
+<!-- ==================== CSS + VIEW + JS: TARIK TUNAI (KHUSUS UST. NUR WALAD) ==================== -->
+<style>
+#view-tarik-tunai { background: #f1f5f9; min-height: 100vh; padding-bottom: 92px; }
+#view-tarik-tunai .ttk-topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; background: linear-gradient(135deg, #065f46, #0f766e); color: #fff; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.16); }
+#view-tarik-tunai .ttk-topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+#view-tarik-tunai .ttk-topbar-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-tarik-tunai .ttk-topbar-sub { font-size: 11px; color: #ccfbf1; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+#view-tarik-tunai .ttk-topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+#view-tarik-tunai .ttk-icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.14); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; transition: background 0.15s; flex-shrink: 0; }
+#view-tarik-tunai .ttk-icon-btn:active { background: rgba(255,255,255,0.28); }
+#view-tarik-tunai .ttk-wrap { max-width: 480px; margin: 0 auto; padding: 14px 12px 20px; }
+#view-tarik-tunai .ttk-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+#view-tarik-tunai .ttk-login-card { margin-top: 18px; text-align: center; padding: 24px 18px; }
+#view-tarik-tunai .ttk-login-badge { width: 62px; height: 62px; border-radius: 18px; margin: 0 auto 12px; background: linear-gradient(135deg, #059669, #0f766e); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 10px 22px rgba(15, 118, 110, 0.28); }
+#view-tarik-tunai .ttk-login-title { margin: 0 0 4px; font-size: 19px; font-weight: 900; color: #0f172a; }
+#view-tarik-tunai .ttk-login-desc { margin: 0 0 16px; font-size: 12.5px; color: #64748b; line-height: 1.45; }
+#view-tarik-tunai .ttk-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+#view-tarik-tunai .ttk-stat-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 13px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+#view-tarik-tunai .ttk-stat-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: #64748b; text-transform: uppercase; margin-bottom: 3px; }
+#view-tarik-tunai .ttk-stat-val { font-size: 18px; font-weight: 900; color: #0f766e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+#view-tarik-tunai .ttk-field { margin-bottom: 13px; text-align: left; }
+#view-tarik-tunai .ttk-label { display: block; font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+#view-tarik-tunai .ttk-input, #view-tarik-tunai .ttk-select { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 13.5px; font-weight: 600; outline: none; transition: border-color 0.15s, background 0.15s; }
+#view-tarik-tunai .ttk-input:focus, #view-tarik-tunai .ttk-select:focus { border-color: #0f766e; background: #fff; }
+#view-tarik-tunai .ttk-pass-wrap { position: relative; }
+#view-tarik-tunai .ttk-pass-wrap .ttk-input { padding-right: 42px; }
+#view-tarik-tunai .ttk-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: none; background: transparent; color: #64748b; cursor: pointer; font-size: 14px; }
+#view-tarik-tunai .ttk-btn-primary { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; background: linear-gradient(135deg, #059669, #0f766e); color: #fff; font-size: 14.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25); transition: opacity 0.15s, transform 0.1s; }
+#view-tarik-tunai .ttk-btn-primary:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; opacity: 0.78; }
+#view-tarik-tunai .ttk-quick-qr-row { display: flex; gap: 8px; align-items: stretch; }
+#view-tarik-tunai .ttk-auto-wrap { position: relative; flex: 1; min-width: 0; }
+#view-tarik-tunai .ttk-auto-clear { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border: none; border-radius: 50%; background: #e2e8f0; color: #475569; display: none; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; }
+#view-tarik-tunai .ttk-btn-scan-sm { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 13px; border-radius: 11px; border: 1.5px solid #0f766e; background: #fff; color: #0f766e; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+#view-tarik-tunai .ttk-btn-scan-sm:active { background: #f0fdfa; }
+#view-tarik-tunai .ttk-suggest-list { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); max-height: 220px; overflow-y: auto; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; box-shadow: 0 10px 26px rgba(15,23,42,0.14); z-index: 50; }
+#view-tarik-tunai .ttk-suggest-item { width: 100%; border: none; border-bottom: 1px solid #f1f5f9; background: #fff; color: #0f172a; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+#view-tarik-tunai .ttk-suggest-item:last-child { border-bottom: none; }
+#view-tarik-tunai .ttk-suggest-item:hover, #view-tarik-tunai .ttk-suggest-item:active { background: #f0fdfa; color: #0f766e; }
+#view-tarik-tunai .ttk-suggest-empty { padding: 12px; font-size: 12px; color: #64748b; text-align: center; }
+#view-tarik-tunai .ttk-saldo-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 12px; background: linear-gradient(135deg, #ecfdf5, #f0fdfa); border: 1px solid #99f6e4; margin-bottom: 13px; }
+#view-tarik-tunai .ttk-saldo-name { font-size: 13.5px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-tarik-tunai .ttk-saldo-sub { font-size: 11px; color: #475569; margin-top: 1px; }
+#view-tarik-tunai .ttk-saldo-num { font-size: 15.5px; font-weight: 900; color: #0f766e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; flex-shrink: 0; }
+#view-tarik-tunai .ttk-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+#view-tarik-tunai .ttk-chip { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 10px; padding: 8px 4px; font-size: 12px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; text-align: center; transition: all 0.12s; }
+#view-tarik-tunai .ttk-chip:active, #view-tarik-tunai .ttk-chip.active { border-color: #0f766e; background: #ccfbf1; color: #065f46; }
+#view-tarik-tunai .ttk-alert { display: none; border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 700; margin-bottom: 11px; line-height: 1.4; }
+#view-tarik-tunai .ttk-alert.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+#view-tarik-tunai .ttk-alert.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+#view-tarik-tunai .ttk-alert.warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+#view-tarik-tunai .ttk-verif-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+#view-tarik-tunai .ttk-verif-tab { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+#view-tarik-tunai .ttk-verif-tab.active { border-color: #0f766e; background: #ccfbf1; color: #065f46; }
+#view-tarik-tunai .ttk-qr-row { display: flex; gap: 8px; align-items: stretch; }
+#view-tarik-tunai .ttk-btn-qr-cam { flex-shrink: 0; border: none; border-radius: 11px; padding: 0 13px; background: #0f766e; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+#view-tarik-tunai .ttk-qr-badge { display: none; margin-top: 7px; padding: 7px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700; line-height: 1.35; }
+#view-tarik-tunai .ttk-qr-badge.ok { display: block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+#view-tarik-tunai .ttk-qr-badge.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+#view-tarik-tunai .ttk-qr-badge.info { display: block; background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+#view-tarik-tunai .ttk-modal-bg, #view-tarik-tunai .ttk-qr-modal-bg { display: none; position: fixed; inset: 0; z-index: 1200; background: rgba(15, 23, 42, 0.58); align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+#view-tarik-tunai .ttk-modal { width: 100%; max-width: 360px; background: #fff; border-radius: 20px; padding: 22px 18px 18px; text-align: center; box-shadow: 0 20px 44px rgba(15,23,42,0.28); }
+#view-tarik-tunai .ttk-modal-ok { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 10px; background: #dcfce7; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+#view-tarik-tunai .ttk-receipt-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 5px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12px; }
+#view-tarik-tunai .ttk-receipt-row:last-child { border-bottom: none; }
+#view-tarik-tunai .ttk-qr-modal { width: 100%; max-width: 380px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 44px rgba(15,23,42,0.34); }
+#view-tarik-tunai .ttk-qr-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #0f766e; color: #fff; }
+#view-tarik-tunai .ttk-qr-video-box { position: relative; background: #0f172a; aspect-ratio: 1 / 1; overflow: hidden; }
+#view-tarik-tunai .ttk-qr-video-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#view-tarik-tunai .ttk-qr-frame { position: absolute; inset: 16%; border: 3px solid rgba(45, 212, 191, 0.9); border-radius: 16px; box-shadow: 0 0 0 999px rgba(15,23,42,0.36); pointer-events: none; }
+</style>
+
+<div id="view-tarik-tunai" class="spa-view">
+  <div class="ttk-topbar">
+    <div class="ttk-topbar-left">
+      <button type="button" class="ttk-icon-btn" onclick="ttk_kembali()" title="Kembali">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div style="min-width:0;">
+        <div class="ttk-topbar-title" id="ttk_topbarTitle">Tarik Tunai</div>
+        <div class="ttk-topbar-sub" id="ttk_topbarSub">Penarikan Tunai Tabungan Santri</div>
+      </div>
+    </div>
+    <div class="ttk-topbar-actions">
+      <button type="button" class="ttk-icon-btn" id="ttk_btnRefresh" onclick="ttk_refreshData()" title="Refresh Data" style="display:none;">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <button type="button" class="ttk-icon-btn" id="ttk_btnLogout" onclick="ttk_logout()" title="Keluar Akun" style="display:none;">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 1: LOGIN KHUSUS UST. NUR WALAD -->
+  <div id="ttk_loginPanel" class="ttk-wrap">
+    <div class="ttk-card ttk-login-card">
+      <div class="ttk-login-badge"><i class="fa-solid fa-money-bill-wave"></i></div>
+      <h2 class="ttk-login-title">Tarik Tunai</h2>
+      <p class="ttk-login-desc">Khusus akun <strong>Ust. Nur Walad</strong> untuk memproses penarikan tunai tabungan santri.</p>
+
+      <div id="ttk_loginErr" class="ttk-alert err" style="text-align:left;"></div>
+
+      <div class="ttk-field">
+        <label class="ttk-label" for="ttk_stafSelect">Akun Pengelola</label>
+        <select id="ttk_stafSelect" class="ttk-select">
+          <option value="">Memuat akun Ust. Nur Walad...</option>
+        </select>
+      </div>
+
+      <div class="ttk-field">
+        <label class="ttk-label" for="ttk_stafPass">Password</label>
+        <div class="ttk-pass-wrap">
+          <input type="password" id="ttk_stafPass" class="ttk-input" placeholder="Masukkan password Ust. Nur Walad..." autocomplete="off" onkeydown="if(event.key==='Enter') ttk_login()">
+          <button type="button" class="ttk-eye" onclick="ttk_toggleEye('ttk_stafPass', this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+
+      <button type="button" id="ttk_btnLogin" class="ttk-btn-primary" onclick="ttk_login()">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk Tarik Tunai
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 2: TRANSAKSI TARIK TUNAI SANTRI -->
+  <div id="ttk_kasirPanel" class="ttk-wrap" style="display:none;">
+    <div class="ttk-stats-row">
+      <div class="ttk-stat-box">
+        <div class="ttk-stat-label">Transaksi Hari Ini</div>
+        <div class="ttk-stat-val" id="ttk_statCountToday">0</div>
+      </div>
+      <div class="ttk-stat-box">
+        <div class="ttk-stat-label">Total Hari Ini</div>
+        <div class="ttk-stat-val" id="ttk_statTotalToday">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="ttk-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f1f5f9;">
+        <div style="width:36px;height:36px;border-radius:10px;background:#ccfbf1;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:16px;">
+          <i class="fa-solid fa-money-bill-wave"></i>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#0f172a;">Penarikan Tunai Tabungan</div>
+          <div style="font-size:11.5px;color:#64748b;">Saldo tabungan santri terpotong otomatis</div>
+        </div>
+      </div>
+
+      <div class="ttk-field">
+        <label class="ttk-label" for="ttk_santriSearch">Cari Nama Santri atau Scan QR</label>
+        <div class="ttk-quick-qr-row">
+          <div class="ttk-auto-wrap">
+            <input type="text" id="ttk_santriSearch" class="ttk-input" placeholder="Ketik nama santri..." autocomplete="off" oninput="ttk_filterSantriOptions()" onfocus="ttk_filterSantriOptions()" style="padding:10px 38px 10px 12px;font-size:13.5px;">
+            <button type="button" id="ttk_santriClear" class="ttk-auto-clear" onclick="ttk_clearSantri()" aria-label="Hapus pilihan santri"><i class="fa-solid fa-xmark"></i></button>
+            <input type="hidden" id="ttk_santriSelectedKey" value="">
+            <div id="ttk_santriSuggest" class="ttk-suggest-list"></div>
+          </div>
+          <button type="button" id="ttk_btnQuickScan" class="ttk-btn-scan-sm" onclick="ttk_bukaScannerQr('quick')" title="Scan QR Santri">
+            <i class="fa-solid fa-qrcode"></i> <span>Scan QR</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ttk_saldoCard" class="ttk-saldo-card" style="display:none;">
+        <div style="min-width:0;">
+          <div class="ttk-saldo-name" id="ttk_saldoNama">-</div>
+          <div class="ttk-saldo-sub">Sisa Saldo Tabungan Saat Ini</div>
+        </div>
+        <div class="ttk-saldo-num" id="ttk_saldoNominal">Rp 0</div>
+      </div>
+
+      <div class="ttk-field">
+        <label class="ttk-label" for="ttk_nominalInput">Jumlah Penarikan (Rp)</label>
+        <input type="text" inputmode="numeric" id="ttk_nominalInput" class="ttk-input" placeholder="Contoh: 150.000" oninput="ttk_onNominalInput(this)" style="font-weight:800;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+        <div class="ttk-chips" id="ttk_nominalChips">
+          <button type="button" class="ttk-chip" data-nom="50000" onclick="ttk_setNominal(50000)">50.000</button>
+          <button type="button" class="ttk-chip" data-nom="150000" onclick="ttk_setNominal(150000)">150.000</button>
+          <button type="button" class="ttk-chip" data-nom="200000" onclick="ttk_setNominal(200000)">200.000</button>
+          <button type="button" class="ttk-chip" data-nom="250000" onclick="ttk_setNominal(250000)">250.000</button>
+          <button type="button" class="ttk-chip" data-nom="300000" onclick="ttk_setNominal(300000)">300.000</button>
+          <button type="button" class="ttk-chip" data-nom="350000" onclick="ttk_setNominal(350000)">350.000</button>
+          <button type="button" class="ttk-chip" data-nom="400000" onclick="ttk_setNominal(400000)">400.000</button>
+          <button type="button" class="ttk-chip" data-nom="450000" onclick="ttk_setNominal(450000)">450.000</button>
+          <button type="button" class="ttk-chip" data-nom="500000" onclick="ttk_setNominal(500000)">500.000</button>
+          <button type="button" class="ttk-chip" data-nom="550000" onclick="ttk_setNominal(550000)">550.000</button>
+          <button type="button" class="ttk-chip" data-nom="600000" onclick="ttk_setNominal(600000)">600.000</button>
+          <button type="button" class="ttk-chip" data-nom="650000" onclick="ttk_setNominal(650000)">650.000</button>
+        </div>
+      </div>
+
+      <div class="ttk-field">
+        <label class="ttk-label" for="ttk_catatanInput">Keterangan Penarikan (boleh dikosongkan)</label>
+        <input type="text" id="ttk_catatanInput" class="ttk-input" placeholder="Contoh: Uang saku, kebutuhan pribadi..." autocomplete="off">
+      </div>
+
+      <div id="ttk_saldoStatus" class="ttk-alert"></div>
+      <div id="ttk_txError" class="ttk-alert err"></div>
+
+      <div class="ttk-field" id="ttk_santriPassWrap" style="display:none;">
+        <label class="ttk-label">Verifikasi Santri (Pilih Salah Satu)</label>
+        <div class="ttk-verif-tabs">
+          <button type="button" id="ttk_tabQr" class="ttk-verif-tab active" onclick="ttk_setVerifMode('qr')">
+            <i class="fa-solid fa-qrcode"></i> Kode QR
+          </button>
+          <button type="button" id="ttk_tabPass" class="ttk-verif-tab" onclick="ttk_setVerifMode('password')">
+            <i class="fa-solid fa-lock"></i> Password
+          </button>
+        </div>
+        <div id="ttk_verifQrBox">
+          <div class="ttk-qr-row">
+            <input type="text" id="ttk_qrTokenInput" class="ttk-input" placeholder="IZY-XXXX-XXXX" autocomplete="off" oninput="ttk_onQrTokenInput(this)" onkeydown="if(event.key==='Enter') ttk_prosesTarik()">
+            <button type="button" class="ttk-btn-qr-cam" onclick="ttk_bukaScannerQr('verify')" title="Scan Kamera QR">
+              <i class="fa-solid fa-camera"></i> Scan
+            </button>
+          </div>
+          <div id="ttk_qrMatchBadge" class="ttk-qr-badge"></div>
+        </div>
+        <div id="ttk_verifPassBox" style="display:none;">
+          <div class="ttk-pass-wrap">
+            <input type="password" id="ttk_santriPass" class="ttk-input" placeholder="Minta santri memasukkan passwordnya..." autocomplete="off" onkeydown="if(event.key==='Enter') ttk_prosesTarik()">
+            <button type="button" class="ttk-eye" onclick="ttk_toggleEye('ttk_santriPass', this)"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="ttk_btnTarik" class="ttk-btn-primary" onclick="ttk_prosesTarik()" disabled>
+        <i class="fa-solid fa-money-bill-transfer"></i> Tarik Tunai
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL STRUK SUKSES -->
+  <div id="ttk_modalSukses" class="ttk-modal-bg" onclick="if(event.target===this) ttk_tutupModalSukses()">
+    <div class="ttk-modal">
+      <div class="ttk-modal-ok"><i class="fa-solid fa-check"></i></div>
+      <h3 style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0f172a;">Penarikan Berhasil!</h3>
+      <p style="margin:0 0 14px;font-size:12.5px;color:#64748b;">Saldo tabungan santri telah terpotong otomatis.</p>
+      <div id="ttk_modalDetail" style="text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:14px;"></div>
+      <button type="button" class="ttk-btn-primary" onclick="ttk_tutupModalSukses()">Selesai</button>
+    </div>
+  </div>
+
+  <!-- MODAL SCANNER KODE QR SANTRI -->
+  <div id="ttk_qrModal" class="ttk-qr-modal-bg" onclick="if(event.target===this) ttk_tutupScannerQr()">
+    <div class="ttk-qr-modal">
+      <div class="ttk-qr-modal-head">
+        <div style="font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px;">
+          <i class="fa-solid fa-qrcode"></i> Scan Kode QR Santri
+        </div>
+        <button type="button" class="ttk-icon-btn" onclick="ttk_tutupScannerQr()" title="Tutup" style="width:32px;height:32px;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="ttk-qr-video-box">
+        <video id="ttk_qrVideo" autoplay playsinline muted></video>
+        <div class="ttk-qr-frame"></div>
+      </div>
+      <div style="padding:12px 14px;">
+        <div id="ttk_qrScanStatus" style="font-size:12px;font-weight:700;color:#475569;text-align:center;margin-bottom:10px;">
+          Arahkan kamera ke Kode QR santri...
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label style="flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">
+            <i class="fa-solid fa-image"></i> Pilih Foto QR
+            <input type="file" id="ttk_qrFileInput" accept="image/*" style="display:none;" onchange="ttk_scanQrDariFile(this)">
+          </label>
+          <button type="button" onclick="ttk_tutupScannerQr()" style="flex:1;min-width:100px;padding:9px 10px;border-radius:10px;border:none;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  let dbBio = null;
+  let dbBen = null;
+  let allowedStafList = []; // ONLY Ust. Nur Walad
+  let santriList = [];      // [{ key, nama, namaAsli, norm, password, qrToken }]
+  let saldoMap = {};        // norm -> number
+  let currentStaf = null;   // { key, nama, norm }
+  let isInitBusy = false;
+  let verifMode = "qr";     // 'qr' | 'password'
+  let qrStream = null;
+  let qrScanRaf = null;
+  let qrScanMode = "quick"; // 'quick' | 'verify'
+  let qrScanBusy = false;
+  let qrJsLoader = null;
+
+  const normName = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  const normKey = (s) => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normQrToken = (s) => String(s || "").trim().toUpperCase().replace(/\s+/g, "");
+  const toTitle = (s) => String(s || "").trim().toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  const fmtRp = (n) => {
+    const val = Math.round(Number(n) || 0);
+    return (val < 0 ? "-Rp " : "Rp ") + Math.abs(val).toLocaleString("id-ID");
+  };
+  const parseRp = (s) => parseInt(String(s || "").replace(/[^0-9]/g, ""), 10) || 0;
+  const escHtml = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const isNurWalad = (nama) => normKey(nama).includes("nurwalad");
+
+  function getTodayWIB() {
+    const now = new Date();
+    try {
+      const sv = now.toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" });
+      const [tgl, jam] = sv.split(" ");
+      return { tanggal: tgl, jam: jam || "00:00:00", full: `${tgl} ${jam || ""} WIB`.trim() };
+    } catch (e) {
+      const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,"0"), d = String(now.getDate()).padStart(2,"0");
+      const hh = String(now.getHours()).padStart(2,"0"), mm = String(now.getMinutes()).padStart(2,"0"), ss = String(now.getSeconds()).padStart(2,"0");
+      return { tanggal: `${y}-${m}-${d}`, jam: `${hh}:${mm}:${ss}`, full: `${y}-${m}-${d} ${hh}:${mm}:${ss} WIB` };
+    }
+  }
+
+  function ensureDB() {
+    if (!dbBio) {
+      const appBio = window.__izyProxy.initializeApp({ databaseURL: "https://__izy_proxy__/biodata", projectId: "data-guru-santri" }, "biodataTarikTunaiApp");
+      dbBio = window.__izyProxy.getDatabase(appBio);
+    }
+    if (!dbBen) {
+      const appBen = window.__izyProxy.initializeApp({ databaseURL: "https://__izy_proxy__/bendahara", projectId: "bendahara-f505e" }, "bendaharaTarikTunaiApp");
+      dbBen = window.__izyProxy.getDatabase(appBen);
+    }
+  }
+
+  function showAlert(id, msg, type) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+    el.className = "ttk-alert " + (type || "err");
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+
+  function setQrBadge(msg, type) {
+    const el = document.getElementById("ttk_qrMatchBadge");
+    if (!el) return;
+    if (!msg) { el.style.display = "none"; el.className = "ttk-qr-badge"; el.textContent = ""; return; }
+    el.className = "ttk-qr-badge " + (type || "info");
+    el.innerHTML = (type === "ok" ? '<i class="fa-solid fa-circle-check"></i> ' : (type === "err" ? '<i class="fa-solid fa-circle-exclamation"></i> ' : '<i class="fa-solid fa-circle-info"></i> ')) + escHtml(msg);
+  }
+
+  window.ttk_toggleEye = function(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    const ic = btn.querySelector("i");
+    if (ic) { ic.classList.toggle("fa-eye", !isPass); ic.classList.toggle("fa-eye-slash", isPass); }
+  };
+
+  async function loadStafData() {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const snap = await get(ref(dbBio, "identitas_staf"));
+    const raw = snap.exists() ? (window.__izyNormStafMap ? window.__izyNormStafMap(snap.val()) : snap.val()) : {};
+    const list = [];
+    Object.keys(raw || {}).forEach(k => {
+      const v = raw[k];
+      if (!v || typeof v !== "object") return;
+      const nama = String(v.namaUstadz || v.namaAsli || "").trim();
+      if (!nama || !isNurWalad(nama)) return;
+      list.push({
+        key: k,
+        nama,
+        norm: normKey(nama),
+        password: v.password !== undefined && v.password !== null ? String(v.password) : ""
+      });
+    });
+    allowedStafList = list;
+
+    const sel = document.getElementById("ttk_stafSelect");
+    if (sel) {
+      sel.innerHTML = "";
+      if (list.length === 0) {
+        sel.innerHTML = '<option value="">Akun Ust. Nur Walad tidak ditemukan</option>';
+      } else {
+        list.forEach((s, idx) => {
+          const opt = document.createElement("option");
+          opt.value = s.key;
+          opt.textContent = s.nama;
+          if (idx === 0) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+    }
+  }
+
+  async function loadSantriAndSaldo() {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const [snapId, snapMasuk, snapKeluar] = await Promise.all([
+      get(ref(dbBio, "identitas_santri")),
+      get(ref(dbBen, "pemasukan")),
+      get(ref(dbBen, "pengeluaran"))
+    ]);
+
+    const rawId = snapId.exists() ? (window.__izyNormSantriPassMap ? window.__izyNormSantriPassMap(snapId.val()) : snapId.val()) : {};
+    const list = [];
+    const seen = new Set();
+    const newSaldo = {};
+
+    Object.keys(rawId || {}).forEach(k => {
+      const v = rawId[k];
+      if (!v || typeof v !== "object") return;
+      const namaRaw = String(v.namaSantri || v.namaAsli || "").trim();
+      if (!namaRaw) return;
+      const nk = normName(namaRaw);
+      if (seen.has(nk)) return;
+      seen.add(nk);
+      newSaldo[nk] = 0;
+      list.push({
+        key: k,
+        nama: toTitle(namaRaw),
+        namaAsli: namaRaw,
+        norm: nk,
+        password: v.password !== undefined && v.password !== null ? String(v.password) : "",
+        qrToken: v.qrToken ? String(v.qrToken).trim().toUpperCase() : ""
+      });
+    });
+
+    if (snapMasuk.exists()) {
+      Object.values(snapMasuk.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const uraian = String(item.uraian || "").toLowerCase();
+        const nm = normName(item.namaSantri || item.nama || "");
+        if (uraian.includes("tabungan") && newSaldo[nm] !== undefined) {
+          newSaldo[nm] += (parseInt(item.jumlah || item.total || 0, 10) || 0);
+        }
+      });
+    }
+
+    if (snapKeluar.exists()) {
+      Object.values(snapKeluar.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const sumber = String(item.sumber || item.uraian || "").toLowerCase();
+        const nm = normName(item.namaSantri || item.nama || "");
+        if (sumber.includes("tabungan") && newSaldo[nm] !== undefined) {
+          newSaldo[nm] -= Math.abs(parseInt(item.total || item.jumlah || 0, 10) || 0);
+        }
+      });
+    }
+
+    list.sort((a, b) => a.nama.localeCompare(b.nama, "id-ID"));
+    santriList = list;
+    saldoMap = newSaldo;
+    window.ttk_filterSantriOptions();
+    window.ttk_onSelectSantri();
+  }
+
+  async function fetchFreshSaldoForSantri(nk) {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const [snapMasuk, snapKeluar] = await Promise.all([
+      get(ref(dbBen, "pemasukan")),
+      get(ref(dbBen, "pengeluaran"))
+    ]);
+    let saldo = 0;
+    if (snapMasuk.exists()) {
+      Object.values(snapMasuk.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        if (String(item.uraian || "").toLowerCase().includes("tabungan") && normName(item.namaSantri || item.nama || "") === nk) {
+          saldo += (parseInt(item.jumlah || item.total || 0, 10) || 0);
+        }
+      });
+    }
+    if (snapKeluar.exists()) {
+      Object.values(snapKeluar.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        if (String(item.sumber || item.uraian || "").toLowerCase().includes("tabungan") && normName(item.namaSantri || item.nama || "") === nk) {
+          saldo -= Math.abs(parseInt(item.total || item.jumlah || 0, 10) || 0);
+        }
+      });
+    }
+    saldoMap[nk] = saldo;
+    return saldo;
+  }
+
+  async function loadTodayStats() {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const today = getTodayWIB().tanggal;
+    let count = 0;
+    let sum = 0;
+    try {
+      const snap = await get(ref(dbBen, "tarik_tunai"));
+      if (snap.exists()) {
+        Object.values(snap.val() || {}).forEach(v => {
+          if (!v || typeof v !== "object") return;
+          if (String(v.tanggal || "").trim() === today) {
+            count += 1;
+            sum += (Number(v.nominal) || 0);
+          }
+        });
+      }
+    } catch (_) {}
+    const cEl = document.getElementById("ttk_statCountToday");
+    const tEl = document.getElementById("ttk_statTotalToday");
+    if (cEl) cEl.textContent = String(count);
+    if (tEl) tEl.textContent = fmtRp(sum);
+  }
+
+  function updateChipActive(nom) {
+    document.querySelectorAll("#ttk_nominalChips .ttk-chip").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-nom")) === nom);
+    });
+  }
+
+  function updateTarikValidation() {
+    const nk = (document.getElementById("ttk_santriSelectedKey") || {}).value || "";
+    const nom = parseRp((document.getElementById("ttk_nominalInput") || {}).value || "");
+    const btn = document.getElementById("ttk_btnTarik");
+    const passWrap = document.getElementById("ttk_santriPassWrap");
+
+    updateChipActive(nom);
+
+    if (!nk) {
+      showAlert("ttk_saldoStatus", "");
+      if (passWrap) passWrap.style.display = "none";
+      if (btn) btn.disabled = true;
+      return;
+    }
+
+    const saldo = Number(saldoMap[nk]) || 0;
+    if (nom <= 0) {
+      showAlert("ttk_saldoStatus", "");
+      if (passWrap) passWrap.style.display = "none";
+      if (btn) btn.disabled = true;
+      return;
+    }
+
+    if (saldo <= 0 || nom > saldo) {
+      showAlert("ttk_saldoStatus", `Saldo santri belum cukup. Sisa saldo: ${fmtRp(saldo)}.`, "err");
+      if (passWrap) passWrap.style.display = "none";
+      if (btn) btn.disabled = true;
+      return;
+    }
+
+    showAlert("ttk_saldoStatus", `Saldo mencukupi. Sisa saldo setelah ditarik: ${fmtRp(saldo - nom)}.`, "ok");
+    if (passWrap) passWrap.style.display = "block";
+    if (btn) btn.disabled = false;
+  }
+
+  window.ttk_onSelectSantri = function() {
+    const nk = (document.getElementById("ttk_santriSelectedKey") || {}).value || "";
+    const card = document.getElementById("ttk_saldoCard");
+    const nameEl = document.getElementById("ttk_saldoNama");
+    const numEl = document.getElementById("ttk_saldoNominal");
+    if (!nk) {
+      if (card) card.style.display = "none";
+      updateTarikValidation();
+      return;
+    }
+    const santri = santriList.find(s => s.norm === nk);
+    const saldo = Number(saldoMap[nk]) || 0;
+    if (nameEl) nameEl.textContent = santri ? santri.nama : "-";
+    if (numEl) numEl.textContent = fmtRp(saldo);
+    if (card) card.style.display = "flex";
+    updateTarikValidation();
+  };
+
+  window.ttk_filterSantriOptions = function() {
+    const inp = document.getElementById("ttk_santriSearch");
+    const hid = document.getElementById("ttk_santriSelectedKey");
+    const box = document.getElementById("ttk_santriSuggest");
+    const clr = document.getElementById("ttk_santriClear");
+    const rawVal = inp ? inp.value : "";
+    const q = normName(rawVal);
+
+    if (clr) clr.style.display = rawVal.trim() ? "flex" : "none";
+
+    if (hid && hid.value) {
+      const curObj = santriList.find(s => s.norm === hid.value);
+      if (!curObj || normName(curObj.nama) !== q) {
+        hid.value = "";
+        window.ttk_onSelectSantri();
+      }
+    }
+
+    if (!box) return;
+    if (!q) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    const filtered = santriList.filter(s => s.norm.includes(q)).slice(0, 25);
+    if (filtered.length === 0) {
+      box.innerHTML = '<div class="ttk-suggest-empty">Nama santri tidak ditemukan</div>';
+      box.style.display = "block";
+      return;
+    }
+    box.innerHTML = filtered.map(s => {
+      const safeKey = escHtml(s.norm).replace(/'/g, "&#39;");
+      return `<button type="button" class="ttk-suggest-item" onmousedown="event.preventDefault(); ttk_pickSantri('${safeKey}')" onclick="ttk_pickSantri('${safeKey}')"><span>${escHtml(s.nama)}</span></button>`;
+    }).join("");
+    box.style.display = "block";
+  };
+
+  window.ttk_pickSantri = function(nk) {
+    const santri = santriList.find(s => s.norm === nk);
+    const inp = document.getElementById("ttk_santriSearch");
+    const hid = document.getElementById("ttk_santriSelectedKey");
+    const box = document.getElementById("ttk_santriSuggest");
+    const clr = document.getElementById("ttk_santriClear");
+    if (!santri) return;
+    if (inp) inp.value = santri.nama;
+    if (hid) hid.value = santri.norm;
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+    if (clr) clr.style.display = "flex";
+    showAlert("ttk_txError", "");
+    window.ttk_onSelectSantri();
+  };
+
+  window.ttk_clearSantri = function() {
+    const inp = document.getElementById("ttk_santriSearch");
+    const hid = document.getElementById("ttk_santriSelectedKey");
+    const box = document.getElementById("ttk_santriSuggest");
+    const clr = document.getElementById("ttk_santriClear");
+    const qrInp = document.getElementById("ttk_qrTokenInput");
+    if (inp) inp.value = "";
+    if (hid) hid.value = "";
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+    if (clr) clr.style.display = "none";
+    if (qrInp) qrInp.value = "";
+    setQrBadge("", "");
+    showAlert("ttk_txError", "");
+    window.ttk_onSelectSantri();
+  };
+
+  window.ttk_onNominalInput = function(inp) {
+    if (!inp) return;
+    const val = parseRp(inp.value);
+    inp.value = val > 0 ? val.toLocaleString("id-ID") : "";
+    showAlert("ttk_txError", "");
+    updateTarikValidation();
+  };
+
+  window.ttk_setNominal = function(val) {
+    const inp = document.getElementById("ttk_nominalInput");
+    if (!inp) return;
+    inp.value = (Number(val) || 0).toLocaleString("id-ID");
+    showAlert("ttk_txError", "");
+    updateTarikValidation();
+  };
+
+  window.ttk_setVerifMode = function(mode) {
+    verifMode = mode === "password" ? "password" : "qr";
+    const tabP = document.getElementById("ttk_tabPass");
+    const tabQ = document.getElementById("ttk_tabQr");
+    const boxP = document.getElementById("ttk_verifPassBox");
+    const boxQ = document.getElementById("ttk_verifQrBox");
+    if (tabP) tabP.classList.toggle("active", verifMode === "password");
+    if (tabQ) tabQ.classList.toggle("active", verifMode === "qr");
+    if (boxP) boxP.style.display = verifMode === "password" ? "block" : "none";
+    if (boxQ) boxQ.style.display = verifMode === "qr" ? "block" : "none";
+    showAlert("ttk_txError", "");
+    if (verifMode === "qr") window.ttk_onQrTokenInput(document.getElementById("ttk_qrTokenInput"));
+  };
+
+  window.ttk_onQrTokenInput = function(inp) {
+    if (!inp) return;
+    const token = normQrToken(inp.value);
+    if (inp.value !== token) inp.value = token;
+    const nk = (document.getElementById("ttk_santriSelectedKey") || {}).value || "";
+    if (!token) { setQrBadge("", ""); return; }
+    if (!nk) {
+      const hit = santriList.find(s => s.qrToken && normQrToken(s.qrToken) === token);
+      if (hit) setQrBadge("Token cocok dengan " + hit.nama, "ok");
+      else setQrBadge("Token belum cocok dengan santri mana pun.", "err");
+      return;
+    }
+    const santri = santriList.find(s => s.norm === nk);
+    if (!santri) { setQrBadge("", ""); return; }
+    if (!santri.qrToken) {
+      setQrBadge("Santri ini belum memiliki Kode QR. Buat di menu Kode QR.", "err");
+    } else if (normQrToken(santri.qrToken) === token) {
+      setQrBadge("Kode QR terverifikasi untuk " + santri.nama, "ok");
+    } else {
+      setQrBadge("Token tidak cocok dengan " + santri.nama + ".", "err");
+    }
+  };
+
+  function updateUIState() {
+    const loginP = document.getElementById("ttk_loginPanel");
+    const kasirP = document.getElementById("ttk_kasirPanel");
+    const titleEl = document.getElementById("ttk_topbarTitle");
+    const subEl = document.getElementById("ttk_topbarSub");
+    const btnRef = document.getElementById("ttk_btnRefresh");
+    const btnOut = document.getElementById("ttk_btnLogout");
+
+    if (!currentStaf) {
+      if (loginP) loginP.style.display = "block";
+      if (kasirP) kasirP.style.display = "none";
+      if (titleEl) titleEl.textContent = "Tarik Tunai";
+      if (subEl) subEl.textContent = "Penarikan Tunai Tabungan Santri";
+      if (btnRef) btnRef.style.display = "none";
+      if (btnOut) btnOut.style.display = "none";
+      return;
+    }
+
+    if (loginP) loginP.style.display = "none";
+    if (kasirP) kasirP.style.display = "block";
+    if (btnRef) btnRef.style.display = "inline-flex";
+    if (btnOut) btnOut.style.display = "inline-flex";
+    if (titleEl) titleEl.textContent = currentStaf.nama;
+    if (subEl) subEl.textContent = "Tarik Tunai — Akun Pengelola";
+  }
+
+  window.ttk_login = async function() {
+    showAlert("ttk_loginErr", "");
+    const sel = document.getElementById("ttk_stafSelect");
+    const passInp = document.getElementById("ttk_stafPass");
+    const btn = document.getElementById("ttk_btnLogin");
+    const stafKey = sel ? sel.value : "";
+    const pass = passInp ? passInp.value.trim() : "";
+
+    if (!stafKey) return showAlert("ttk_loginErr", "Akun Ust. Nur Walad belum tersedia.", "err");
+    if (!pass) return showAlert("ttk_loginErr", "Masukkan password terlebih dahulu.", "err");
+
+    const staf = allowedStafList.find(s => s.key === stafKey);
+    if (!staf || !isNurWalad(staf.nama)) {
+      return showAlert("ttk_loginErr", "Akses ditolak. Hanya Ust. Nur Walad yang berhak masuk ke menu Tarik Tunai.", "err");
+    }
+    if (!staf.password) {
+      return showAlert("ttk_loginErr", "Password Ust. Nur Walad belum diatur di identitas_staf.", "err");
+    }
+    if (String(staf.password) !== pass) {
+      return showAlert("ttk_loginErr", "Password salah!", "err");
+    }
+
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memuat data...'; }
+    try {
+      currentStaf = { key: staf.key, nama: staf.nama, norm: staf.norm };
+      if (passInp) passInp.value = "";
+      updateUIState();
+      await Promise.all([loadSantriAndSaldo(), loadTodayStats()]);
+    } catch (e) {
+      currentStaf = null;
+      updateUIState();
+      showAlert("ttk_loginErr", "Gagal memuat data: " + (e.message || e), "err");
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Tarik Tunai'; }
+    }
+  };
+
+  window.ttk_logout = function() {
+    currentStaf = null;
+    window.ttk_clearSantri();
+    const inpN = document.getElementById("ttk_nominalInput");
+    const inpC = document.getElementById("ttk_catatanInput");
+    const inpP = document.getElementById("ttk_santriPass");
+    if (inpN) inpN.value = "";
+    if (inpC) inpC.value = "";
+    if (inpP) inpP.value = "";
+    showAlert("ttk_txError", "");
+    showAlert("ttk_saldoStatus", "");
+    ttk_tutupScannerQr();
+    window.ttk_setVerifMode("qr");
+    updateUIState();
+  };
+
+  window.ttk_refreshData = async function() {
+    const ic = document.querySelector("#ttk_btnRefresh i");
+    if (ic) ic.classList.add("fa-spin");
+    try {
+      await Promise.all([loadSantriAndSaldo(), loadTodayStats()]);
+    } catch (e) {
+      alert("Gagal menyegarkan data: " + (e.message || e));
+    } finally {
+      if (ic) ic.classList.remove("fa-spin");
+    }
+  };
+
+  window.ttk_kembali = function() {
+    ttk_tutupScannerQr();
+    if (window.switchMainView) window.switchMainView("akun");
+  };
+
+  window.ttk_tutupModalSukses = function() {
+    const m = document.getElementById("ttk_modalSukses");
+    if (m) m.style.display = "none";
+  };
+
+  function ensureJsQrLoaded() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (qrJsLoader) return qrJsLoader;
+    qrJsLoader = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+      s.async = true;
+      s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error("jsQR gagal dimuat"));
+      s.onerror = () => { qrJsLoader = null; reject(new Error("Gagal memuat library scanner QR")); };
+      document.head.appendChild(s);
+    });
+    return qrJsLoader;
+  }
+
+  function handleDecodedQr(rawText) {
+    const token = normQrToken(rawText);
+    if (!token) return false;
+    showAlert("ttk_txError", "");
+
+    const matchedSantri = santriList.find(s => s.qrToken && normQrToken(s.qrToken) === token);
+    if (!matchedSantri) {
+      setQrBadge('Kode QR "' + token + '" tidak terdaftar di identitas_santri.', "err");
+      showAlert("ttk_txError", 'Kode QR "' + token + '" tidak ditemukan pada data santri.', "err");
+      ttk_tutupScannerQr();
+      return true;
+    }
+
+    const hid = document.getElementById("ttk_santriSelectedKey");
+    const curNk = hid ? hid.value : "";
+
+    if (qrScanMode === "verify" && curNk && curNk !== matchedSantri.norm) {
+      const curSantri = santriList.find(s => s.norm === curNk);
+      const msg = "Kode QR ini milik " + matchedSantri.nama + ", bukan " + (curSantri ? curSantri.nama : "santri terpilih") + "!";
+      setQrBadge(msg, "err");
+      showAlert("ttk_txError", msg, "err");
+      ttk_tutupScannerQr();
+      return true;
+    }
+
+    window.ttk_pickSantri(matchedSantri.norm);
+    const qrInp = document.getElementById("ttk_qrTokenInput");
+    if (qrInp) qrInp.value = token;
+    window.ttk_setVerifMode("qr");
+    setQrBadge("Kode QR terverifikasi untuk " + matchedSantri.nama, "ok");
+    ttk_tutupScannerQr();
+    return true;
+  }
+
+  function stopQrCamera() {
+    if (qrScanRaf) { cancelAnimationFrame(qrScanRaf); qrScanRaf = null; }
+    if (qrStream) {
+      try { qrStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      qrStream = null;
+    }
+    const video = document.getElementById("ttk_qrVideo");
+    if (video) { try { video.srcObject = null; } catch (_) {} }
+    qrScanBusy = false;
+  }
+
+  window.ttk_tutupScannerQr = function() {
+    stopQrCamera();
+    const modal = document.getElementById("ttk_qrModal");
+    if (modal) modal.style.display = "none";
+  };
+
+  window.ttk_bukaScannerQr = async function(mode) {
+    qrScanMode = mode === "verify" ? "verify" : "quick";
+    const modal = document.getElementById("ttk_qrModal");
+    const video = document.getElementById("ttk_qrVideo");
+    const statusEl = document.getElementById("ttk_qrScanStatus");
+    if (!modal || !video) return;
+
+    modal.style.display = "flex";
+    if (statusEl) statusEl.textContent = "Membuka kamera...";
+    stopQrCamera();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan tombol Pilih Foto QR atau input token manual.";
+      return;
+    }
+
+    try {
+      qrStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = qrStream;
+      await video.play();
+      if (statusEl) statusEl.textContent = "Arahkan kamera ke Kode QR santri...";
+
+      const hasNative = "BarcodeDetector" in window;
+      const detector = hasNative ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+      if (!detector) {
+        try { await ensureJsQrLoaded(); } catch (e) {
+          if (statusEl) statusEl.textContent = e.message || "Gagal memuat scanner QR.";
+          return;
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+      const tick = async () => {
+        if (!qrStream) return;
+        if (!qrScanBusy && video.readyState >= 2) {
+          qrScanBusy = true;
+          try {
+            let decoded = "";
+            if (detector) {
+              const codes = await detector.detect(video);
+              if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+            }
+            if (!decoded && window.jsQR) {
+              const w = Math.min(480, video.videoWidth || 320);
+              const h = Math.min(480, video.videoHeight || 320);
+              if (w > 0 && h > 0) {
+                canvas.width = w; canvas.height = h;
+                ctx.drawImage(video, 0, 0, w, h);
+                const imgData = ctx.getImageData(0, 0, w, h);
+                const res = window.jsQR(imgData.data, w, h, { inversionAttempts: "dontInvert" });
+                if (res && res.data) decoded = res.data;
+              }
+            }
+            if (decoded && handleDecodedQr(decoded)) return;
+          } catch (_) {}
+          qrScanBusy = false;
+        }
+        qrScanRaf = requestAnimationFrame(tick);
+      };
+      qrScanRaf = requestAnimationFrame(tick);
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "Izin kamera ditolak atau tidak tersedia. Gunakan tombol Pilih Foto QR.";
+    }
+  };
+
+  window.ttk_scanQrDariFile = async function(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById("ttk_qrScanStatus");
+    if (statusEl) statusEl.textContent = "Membaca gambar Kode QR...";
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error("Gambar tidak valid"));
+          im.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file"));
+        reader.readAsDataURL(file);
+      });
+
+      let decoded = "";
+      if ("BarcodeDetector" in window) {
+        try {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const codes = await detector.detect(img);
+          if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+        } catch (_) {}
+      }
+      if (!decoded) {
+        await ensureJsQrLoaded();
+        const canvas = document.createElement("canvas");
+        const maxDim = 900;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        canvas.width = Math.max(1, Math.floor(img.width * scale));
+        canvas.height = Math.max(1, Math.floor(img.height * scale));
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = window.jsQR(data.data, data.width, data.height, { inversionAttempts: "attemptBoth" });
+        if (res && res.data) decoded = res.data;
+      }
+
+      if (decoded) handleDecodedQr(decoded);
+      else if (statusEl) statusEl.textContent = "Kode QR tidak terdeteksi pada gambar tersebut. Coba foto yang lebih jelas.";
+    } catch (e) {
+      if (statusEl) statusEl.textContent = "Gagal membaca gambar: " + (e.message || e);
+    } finally {
+      input.value = "";
+    }
+  };
+
+  window.ttk_prosesTarik = async function() {
+    showAlert("ttk_txError", "");
+    if (!currentStaf || !isNurWalad(currentStaf.nama)) {
+      return showAlert("ttk_txError", "Sesi berakhir atau tidak berhak. Silakan login ulang dengan akun Ust. Nur Walad.", "err");
+    }
+
+    const nk = (document.getElementById("ttk_santriSelectedKey") || {}).value || "";
+    const nom = parseRp((document.getElementById("ttk_nominalInput") || {}).value || "");
+    const catatan = ((document.getElementById("ttk_catatanInput") || {}).value || "").trim();
+    const santriPass = ((document.getElementById("ttk_santriPass") || {}).value || "").trim();
+    const btn = document.getElementById("ttk_btnTarik");
+
+    if (!nk) return showAlert("ttk_txError", "Pilih atau scan nama santri terlebih dahulu.", "err");
+    if (nom <= 0) return showAlert("ttk_txError", "Pilih atau masukkan nominal penarikan yang valid.", "err");
+
+    const santri = santriList.find(s => s.norm === nk);
+    if (!santri) return showAlert("ttk_txError", "Data santri tidak ditemukan.", "err");
+
+    if (verifMode === "qr") {
+      const qrTokenIn = normQrToken((document.getElementById("ttk_qrTokenInput") || {}).value || "");
+      if (!santri.qrToken) {
+        return showAlert("ttk_txError", `Kode QR untuk ${santri.nama} belum dibuat. Silakan buat di menu Kode QR atau gunakan Password.`, "err");
+      }
+      if (!qrTokenIn) {
+        return showAlert("ttk_txError", "Scan Kode QR atau masukkan token QR santri sebelum klik Tarik Tunai!", "err");
+      }
+      if (normQrToken(santri.qrToken) !== qrTokenIn) {
+        return showAlert("ttk_txError", `Token Kode QR tidak cocok untuk ${santri.nama}!`, "err");
+      }
+    } else {
+      if (!santri.password) {
+        return showAlert("ttk_txError", `Password untuk ${santri.nama} belum terdaftar. Gunakan Kode QR atau atur password santri.`, "err");
+      }
+      if (!santriPass) {
+        return showAlert("ttk_txError", "Wajib memasukkan password santri atau scan Kode QR sebelum klik Tarik Tunai!", "err");
+      }
+      if (String(santri.password) !== santriPass) {
+        return showAlert("ttk_txError", `Password santri salah untuk ${santri.nama}!`, "err");
+      }
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+    try {
+      const saldoTerbaru = await fetchFreshSaldoForSantri(nk);
+      const numEl = document.getElementById("ttk_saldoNominal");
+      if (numEl) numEl.textContent = fmtRp(saldoTerbaru);
+
+      if (nom > saldoTerbaru || saldoTerbaru <= 0) {
+        updateTarikValidation();
+        showAlert("ttk_txError", "Saldo santri belum cukup.", "err");
+        return;
+      }
+
+      const sisaSaldoBaru = saldoTerbaru - nom;
+      const wkt = getTodayWIB();
+      const ts = Date.now();
+      const noTx = "TTK-" + wkt.tanggal.replace(/-/g, "") + "-" + String(ts).slice(-5);
+      const uraian = "Tarik Tunai via " + currentStaf.nama + (catatan ? " (" + catatan + ")" : "");
+
+      const { ref, push } = window.__izyProxy;
+      // 1. Potong saldo Tabungan Santri di bendahara/pengeluaran
+      await push(ref(dbBen, "pengeluaran"), {
+        noTransaksi: noTx,
+        tanggal: wkt.tanggal,
+        sumber: "Tabungan Santri",
+        kategori: "Tarik Tunai",
+        uraian,
+        namaSantri: santri.namaAsli || santri.nama,
+        jumlahSatuan: "1",
+        kode: "TTK",
+        harga: String(nom),
+        total: String(nom),
+        waktu: new Date().toISOString()
+      });
+
+      // 2. Simpan log tarik_tunai agar counter & total hari ini tetap akurat setelah refresh
+      await push(ref(dbBen, "tarik_tunai"), {
+        noTransaksi: noTx,
+        stafKey: currentStaf.key,
+        stafNama: currentStaf.nama,
+        santriKey: santri.key,
+        santriNama: santri.nama,
+        santriNorm: santri.norm,
+        nominal: nom,
+        saldoSebelum: saldoTerbaru,
+        saldoSesudah: sisaSaldoBaru,
+        catatan,
+        tanggal: wkt.tanggal,
+        jam: wkt.jam,
+        waktuWib: wkt.full,
+        timestamp: ts,
+        metodeVerifikasi: verifMode === "qr" ? "QR" : "Password"
+      });
+
+      saldoMap[nk] = sisaSaldoBaru;
+      const inpN = document.getElementById("ttk_nominalInput");
+      const inpC = document.getElementById("ttk_catatanInput");
+      const inpP = document.getElementById("ttk_santriPass");
+      const inpQr = document.getElementById("ttk_qrTokenInput");
+      if (inpN) inpN.value = "";
+      if (inpC) inpC.value = "";
+      if (inpP) inpP.value = "";
+      if (inpQr) inpQr.value = "";
+      setQrBadge("", "");
+      window.ttk_onSelectSantri();
+      await loadTodayStats();
+
+      const det = document.getElementById("ttk_modalDetail");
+      if (det) {
+        det.innerHTML = `
+          <div class="ttk-receipt-row"><span style="color:#64748b;">No. Transaksi</span><strong>${escHtml(noTx)}</strong></div>
+          <div class="ttk-receipt-row"><span style="color:#64748b;">Pengelola</span><strong>${escHtml(currentStaf.nama)}</strong></div>
+          <div class="ttk-receipt-row"><span style="color:#64748b;">Santri</span><strong>${escHtml(santri.nama)}</strong></div>
+          <div class="ttk-receipt-row"><span style="color:#64748b;">Nominal</span><strong style="color:#0f766e;">${fmtRp(nom)}</strong></div>
+          <div class="ttk-receipt-row"><span style="color:#64748b;">Sisa Saldo</span><strong>${fmtRp(sisaSaldoBaru)}</strong></div>
+          <div class="ttk-receipt-row"><span style="color:#64748b;">Waktu</span><span>${escHtml(wkt.full)}</span></div>
+        `;
+      }
+      const m = document.getElementById("ttk_modalSukses");
+      if (m) m.style.display = "flex";
+    } catch (e) {
+      showAlert("ttk_txError", "Gagal memproses penarikan: " + (e.message || e), "err");
+    } finally {
+      btn.innerHTML = '<i class="fa-solid fa-money-bill-transfer"></i> Tarik Tunai';
+      updateTarikValidation();
+    }
+  };
+
+  window.initTarikTunaiView = async function() {
+    updateUIState();
+    if (isInitBusy) return;
+    isInitBusy = true;
+    try {
+      await loadStafData();
+      if (currentStaf) {
+        await Promise.all([loadSantriAndSaldo(), loadTodayStats()]);
+      }
+    } catch (e) {
+      console.error("initTarikTunaiView error:", e);
+      showAlert("ttk_loginErr", "Gagal memuat akun Ust. Nur Walad: " + (e.message || e), "err");
+    } finally {
+      isInitBusy = false;
+    }
+  };
+})();
+</script>
+
 
 
 <script>
