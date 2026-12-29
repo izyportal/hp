@@ -14070,6 +14070,515 @@ body,
 .ay-suggest-item:hover, .ay-suggest-item:active { background: #ecfdf5; color: #0f766e; }
 .ay-suggest-empty { padding: 10px 12px; font-size: 12.5px; color: #64748b; text-align: center; }
 </style>
+
+<style id="belanjaku-styles">
+#view-belanjaku {
+  background: #f1f5f9;
+  min-height: 100vh;
+  padding-bottom: 92px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+}
+#view-belanjaku * { box-sizing: border-box; }
+#view-belanjaku .blj-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(135deg, #00695c 0%, #008080 100%);
+  color: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(0, 105, 92, 0.25);
+}
+#view-belanjaku .blj-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+#view-belanjaku .blj-topbar-title {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.2px;
+}
+#view-belanjaku .blj-topbar-sub {
+  font-size: 10.5px;
+  opacity: 0.85;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view-belanjaku .blj-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+#view-belanjaku .blj-icon-btn {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+#view-belanjaku .blj-icon-btn:hover { background: rgba(255,255,255,0.28); }
+#view-belanjaku .blj-pill-btn {
+  background: #ffffff;
+  color: #00695c;
+  border: none;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  white-space: nowrap;
+}
+#view-belanjaku .blj-pill-btn:hover { background: #f0fdfa; }
+#view-belanjaku .blj-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+}
+#view-belanjaku .blj-wrap-wide {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 12px 28px;
+}
+#view-belanjaku .blj-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+#view-belanjaku .blj-login-card {
+  max-width: 440px;
+  margin: 22px auto 0;
+  padding: 24px 20px;
+  text-align: center;
+}
+#view-belanjaku .blj-login-badge {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0d9488, #00695c);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
+}
+#view-belanjaku .blj-login-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f766e;
+  margin: 0 0 4px;
+}
+#view-belanjaku .blj-login-desc {
+  font-size: 12.5px;
+  color: #64748b;
+  margin: 0 0 18px;
+  line-height: 1.45;
+}
+#view-belanjaku .blj-field {
+  margin-bottom: 14px;
+  text-align: left;
+}
+#view-belanjaku .blj-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  margin-bottom: 6px;
+}
+#view-belanjaku .blj-input,
+#view-belanjaku .blj-select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 11px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+#view-belanjaku .blj-input:focus,
+#view-belanjaku .blj-select:focus {
+  border-color: #008080;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.14);
+}
+#view-belanjaku .blj-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+#view-belanjaku .blj-pass-wrap .blj-input { padding-right: 42px; }
+#view-belanjaku .blj-eye {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 15px;
+}
+#view-belanjaku .blj-eye:hover { color: #008080; }
+#view-belanjaku .blj-btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, #0d9488 0%, #00695c 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 105, 92, 0.28);
+  transition: transform 0.1s, opacity 0.15s;
+}
+#view-belanjaku .blj-btn-primary:active { transform: scale(0.99); }
+#view-belanjaku .blj-btn-primary:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+#view-belanjaku .blj-btn-wa {
+  width: 100%;
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 13px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.3);
+  transition: transform 0.1s, opacity 0.15s;
+}
+#view-belanjaku .blj-btn-wa:hover { opacity: 0.96; }
+#view-belanjaku .blj-btn-wa:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+#view-belanjaku .blj-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#view-belanjaku .blj-stat-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 13px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+#view-belanjaku .blj-stat-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+#view-belanjaku .blj-stat-val {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f766e;
+  margin-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+#view-belanjaku .blj-saldo-card {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+  border: 1.5px solid #5eead4;
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#view-belanjaku .blj-saldo-card.neg {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border-color: #fda4af;
+}
+#view-belanjaku .blj-saldo-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+#view-belanjaku .blj-saldo-sub {
+  font-size: 11px;
+  color: #475569;
+  margin-top: 2px;
+}
+#view-belanjaku .blj-saldo-num {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f766e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+#view-belanjaku .blj-saldo-card.neg .blj-saldo-num { color: #e11d48; }
+#view-belanjaku .blj-alert {
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: none;
+  line-height: 1.4;
+}
+#view-belanjaku .blj-alert.err {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1.5px solid #fca5a5;
+}
+#view-belanjaku .blj-alert.ok {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1.5px solid #6ee7b7;
+}
+#view-belanjaku .blj-alert.info {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+#view-belanjaku .blj-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+#view-belanjaku .blj-auto-wrap {
+  position: relative;
+}
+#view-belanjaku .blj-auto-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+#view-belanjaku .blj-suggest-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 40;
+  display: none;
+}
+#view-belanjaku .blj-suggest-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+}
+#view-belanjaku .blj-suggest-item:last-child {
+  border-bottom: none;
+}
+#view-belanjaku .blj-suggest-item:hover,
+#view-belanjaku .blj-suggest-item:active {
+  background: #f0fdfa;
+  color: #0f766e;
+}
+#view-belanjaku .blj-suggest-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  white-space: nowrap;
+}
+#view-belanjaku .blj-suggest-empty {
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #64748b;
+  text-align: center;
+}
+#view-belanjaku .blj-chip {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#view-belanjaku .blj-chip:hover {
+  background: #ccfbf1;
+  border-color: #0d9488;
+  color: #0f766e;
+}
+#view-belanjaku .blj-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 520px) {
+  #view-belanjaku .blj-filter-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  #view-belanjaku .blj-filter-grid .blj-select { font-size: 12.5px; padding: 9px 7px; }
+}
+#view-belanjaku .blj-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+#view-belanjaku .blj-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12.5px;
+}
+#view-belanjaku .blj-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 11px 12px;
+  border-bottom: 1.5px solid #e2e8f0;
+  white-space: nowrap;
+}
+#view-belanjaku .blj-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+#view-belanjaku .blj-table tbody tr:hover { background: #f0fdfa; }
+#view-belanjaku .blj-table tfoot td {
+  background: #0d9488;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 11px 12px;
+  font-size: 12.5px;
+}
+#view-belanjaku .blj-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+#view-belanjaku .blj-reset-btn {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#view-belanjaku .blj-reset-btn:hover { background: #e2e8f0; }
+#view-belanjaku .blj-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#view-belanjaku .blj-modal {
+  background: #fff;
+  border-radius: 18px;
+  max-width: 380px;
+  width: 100%;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+}
+#view-belanjaku .blj-modal-ok {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+#view-belanjaku .blj-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 13px;
+}
+#view-belanjaku .blj-receipt-row:last-child { border-bottom: none; }
+</style>
 </head>
 <body>
 <div class="sticky-wrapper">
@@ -16001,6 +16510,22 @@ body,
       </svg>
     </span>
     <span>ADMIN</span>
+  </div>
+
+  <!-- Menu Belanjaku (Jualan Staf / Jajan Santri) -->
+  <div class="menu-item" onclick="switchMainView('belanjaku', event)" style="cursor:pointer;">
+    <span class="icon-3d" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
+        <path d="M22 25V19C22 13.5 26.5 9 32 9C37.5 9 42 13.5 42 19V25" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M13 24C13 21.8 14.8 20 17 20H47C49.2 20 51 21.8 51 24L54 49C54 51.8 51.8 54 49 54H15C12.2 54 10 51.8 10 49L13 24Z" fill="url(#gOrg)"/>
+        <path d="M13 24C13 21.8 14.8 20 17 20H47C49.2 20 51 21.8 51 24L51.8 30H12.2L13 24Z" fill="#fdba74" opacity="0.55"/>
+        <circle cx="32" cy="39" r="9.5" fill="url(#gGold)"/>
+        <circle cx="32" cy="39" r="6.8" fill="#fef08a" opacity="0.45"/>
+        <path d="M32 33.5V44.5M28.8 37C28.8 35.6 30.2 34.7 32 34.7C33.8 34.7 35 35.5 35 36.8C35 38.2 33.6 38.7 32 39C30.4 39.3 29 39.9 29 41.3C29 42.6 30.3 43.4 32 43.4C33.8 43.4 35.1 42.5 35.1 41.1" stroke="#854d0e" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span>BELANJAKU</span>
   </div>
 
         </div>
@@ -25666,7 +26191,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'belanjaku', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         if (viewName === 'sop-kunjungan' && typeof window.sop_muatData === 'function') {
           window.sop_muatData(false);
@@ -25909,6 +26434,8 @@ body,
             if (window.initControlHome) window.initControlHome();
         } else if (viewName === 'password-santri') {
             if (window.initPasswordSantri) window.initPasswordSantri();
+        } else if (viewName === 'belanjaku') {
+            if (window.initBelanjakuView) window.initBelanjakuView();
         } else if (viewName === 'akun-guru') {
             initAkunGuruView();
         } else if (viewName === 'akun-wali') {
@@ -58327,5 +58854,1173 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   };
 })();
 </script>
+
+<!-- ==================== VIEW: BELANJAKU (JUALAN STAF / JAJAN SANTRI) ==================== -->
+<div id="view-belanjaku" class="spa-view">
+  <div class="blj-topbar">
+    <div class="blj-topbar-left">
+      <button type="button" class="blj-icon-btn" onclick="blj_kembali()" title="Kembali">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div style="min-width:0;">
+        <div class="blj-topbar-title" id="blj_topbarTitle">Belanjaku</div>
+        <div class="blj-topbar-sub" id="blj_topbarSub">Pembayaran Jajan Santri Non-Tunai</div>
+      </div>
+    </div>
+    <div class="blj-topbar-actions">
+      <button type="button" class="blj-icon-btn" id="blj_btnRefresh" onclick="blj_refreshData()" title="Refresh Data" style="display:none;">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <button type="button" class="blj-pill-btn" id="blj_btnRekap" onclick="blj_toggleRekap()" style="display:none;">
+        <i class="fa-solid fa-table-list"></i> <span>Rekap</span>
+      </button>
+      <button type="button" class="blj-icon-btn" id="blj_btnLogout" onclick="blj_logout()" title="Keluar Akun Staf" style="display:none;">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 1: LOGIN STAF -->
+  <div id="blj_loginPanel" class="blj-wrap">
+    <div class="blj-card blj-login-card">
+      <div class="blj-login-badge"><i class="fa-solid fa-store"></i></div>
+      <h2 class="blj-login-title">Belanjaku</h2>
+      <p class="blj-login-desc">Khusus staf penjual. Masuk menggunakan nama dan password staf untuk memproses jajan santri dari saldo tabungan.</p>
+
+      <div id="blj_loginErr" class="blj-alert err" style="text-align:left;"></div>
+
+      <div class="blj-field">
+        <label class="blj-label" for="blj_stafSelect">Nama Staf / Penjual</label>
+        <select id="blj_stafSelect" class="blj-select">
+          <option value="">Memuat daftar staf...</option>
+        </select>
+      </div>
+
+      <div class="blj-field">
+        <label class="blj-label" for="blj_stafPass">Password Staf</label>
+        <div class="blj-pass-wrap">
+          <input type="password" id="blj_stafPass" class="blj-input" placeholder="Masukkan password staf..." autocomplete="off" onkeydown="if(event.key==='Enter') blj_loginStaf()">
+          <button type="button" class="blj-eye" onclick="blj_toggleEye('blj_stafPass', this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+
+      <button type="button" id="blj_btnLogin" class="blj-btn-primary" onclick="blj_loginStaf()">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk Belanjaku
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 2: TRANSAKSI BELANJA SANTRI -->
+  <div id="blj_kasirPanel" class="blj-wrap" style="display:none;">
+    <div class="blj-stats-row">
+      <div class="blj-stat-box">
+        <div class="blj-stat-label">Transaksi Hari Ini</div>
+        <div class="blj-stat-val" id="blj_statCountToday">0</div>
+      </div>
+      <div class="blj-stat-box">
+        <div class="blj-stat-label">Total Hari Ini</div>
+        <div class="blj-stat-val" id="blj_statTotalToday">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="blj-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f1f5f9;">
+        <div style="width:36px;height:36px;border-radius:10px;background:#ccfbf1;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:16px;">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#0f172a;">Pembayaran Jajan Santri</div>
+          <div style="font-size:11.5px;color:#64748b;">Saldo tabungan santri terpotong otomatis</div>
+        </div>
+      </div>
+
+      <div class="blj-field">
+        <label class="blj-label" for="blj_santriSearch">Cari Nama Santri</label>
+        <div class="blj-auto-wrap">
+          <input type="text" id="blj_santriSearch" class="blj-input" placeholder="Ketik nama santri..." autocomplete="off" oninput="blj_filterSantriOptions()" onfocus="blj_filterSantriOptions()" style="padding:10px 38px 10px 12px;font-size:13.5px;">
+          <button type="button" id="blj_santriClear" class="blj-auto-clear" onclick="blj_clearSantri()" aria-label="Hapus pilihan santri"><i class="fa-solid fa-xmark"></i></button>
+          <input type="hidden" id="blj_santriSelectedKey" value="">
+          <div id="blj_santriSuggest" class="blj-suggest-list"></div>
+        </div>
+      </div>
+
+      <div id="blj_saldoCard" class="blj-saldo-card" style="display:none;">
+        <div style="min-width:0;">
+          <div class="blj-saldo-name" id="blj_saldoNama">-</div>
+          <div class="blj-saldo-sub">Sisa Saldo Tabungan Saat Ini</div>
+        </div>
+        <div class="blj-saldo-num" id="blj_saldoNominal">Rp 0</div>
+      </div>
+
+      <div class="blj-field">
+        <label class="blj-label" for="blj_nominalInput">Jumlah Belanja (Rp)</label>
+        <input type="text" inputmode="numeric" id="blj_nominalInput" class="blj-input" placeholder="Contoh: 10.000" oninput="blj_onNominalInput(this)" style="font-weight:800;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+        <div class="blj-chips">
+          <button type="button" class="blj-chip" onclick="blj_setNominal(1000)">1.000</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(1500)">1.500</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(2000)">2.000</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(2500)">2.500</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(3000)">3.000</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(3500)">3.500</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(4000)">4.000</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(4500)">4.500</button>
+          <button type="button" class="blj-chip" onclick="blj_setNominal(5000)">5.000</button>
+        </div>
+      </div>
+
+      <div class="blj-field">
+        <label class="blj-label" for="blj_catatanInput">Keterangan Belanja (boleh tidak di-isi)</label>
+        <div class="blj-auto-wrap">
+          <input type="text" id="blj_catatanInput" class="blj-input" placeholder="Contoh: Roti, susu, alat tulis..." autocomplete="off" oninput="blj_filterCatatanSuggest()" onfocus="blj_filterCatatanSuggest()">
+          <div id="blj_catatanSuggest" class="blj-suggest-list"></div>
+        </div>
+      </div>
+
+      <div id="blj_saldoStatus" class="blj-alert"></div>
+      <div id="blj_txError" class="blj-alert err"></div>
+
+      <div class="blj-field" id="blj_santriPassWrap" style="display:none;">
+        <label class="blj-label" for="blj_santriPass">Password Santri (Wajib Verifikasi)</label>
+        <div class="blj-pass-wrap">
+          <input type="password" id="blj_santriPass" class="blj-input" placeholder="Minta santri memasukkan passwordnya..." autocomplete="off" onkeydown="if(event.key==='Enter') blj_prosesBelanja()">
+          <button type="button" class="blj-eye" onclick="blj_toggleEye('blj_santriPass', this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+
+      <button type="button" id="blj_btnBelanja" class="blj-btn-primary" onclick="blj_prosesBelanja()" disabled>
+        <i class="fa-solid fa-cart-shopping"></i> Belanja
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 3: REKAP PENJUALAN STAF -->
+  <div id="blj_rekapPanel" class="blj-wrap-wide" style="display:none;">
+    <div class="blj-card" style="padding:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <div style="font-size:14.5px;font-weight:800;color:#0f766e;">Rekap Penjualan</div>
+          <div style="font-size:11.5px;color:#64748b;" id="blj_rekapOwnerLabel">-</div>
+        </div>
+        <button type="button" class="blj-reset-btn" onclick="blj_resetRekapFilter()">
+          <i class="fa-solid fa-filter-circle-xmark"></i> Semua Data
+        </button>
+      </div>
+
+      <div class="blj-filter-grid">
+        <div>
+          <label class="blj-label" for="blj_fTanggal">Tanggal</label>
+          <select id="blj_fTanggal" class="blj-select" onchange="blj_renderRekap()">
+            <option value="">Semua Tanggal</option>
+          </select>
+        </div>
+        <div>
+          <label class="blj-label" for="blj_fBulan">Bulan</label>
+          <select id="blj_fBulan" class="blj-select" onchange="blj_onFilterBulanTahun()">
+            <option value="">Semua Bulan</option>
+          </select>
+        </div>
+        <div>
+          <label class="blj-label" for="blj_fTahun">Tahun</label>
+          <select id="blj_fTahun" class="blj-select" onchange="blj_onFilterBulanTahun()">
+            <option value="">Semua Tahun</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="blj-stats-row" style="margin-bottom:0;">
+        <div class="blj-stat-box" style="background:#f8fafc;">
+          <div class="blj-stat-label">Jumlah Transaksi</div>
+          <div class="blj-stat-val" id="blj_rekapCount">0</div>
+        </div>
+        <div class="blj-stat-box" style="background:#f0fdfa;border-color:#99f6e4;">
+          <div class="blj-stat-label">Total Belanja</div>
+          <div class="blj-stat-val" id="blj_rekapTotal">Rp 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blj-table-wrap" style="margin-bottom:14px;">
+      <table class="blj-table">
+        <thead>
+          <tr>
+            <th style="text-align:center;width:48px;">No</th>
+            <th>Tanggal &amp; Jam</th>
+            <th>Nama Santri</th>
+            <th>Keterangan</th>
+            <th style="text-align:right;">Nominal</th>
+            <th style="text-align:right;">Sisa Saldo</th>
+          </tr>
+        </thead>
+        <tbody id="blj_rekapBody">
+          <tr><td colspan="6" style="text-align:center;padding:24px;color:#64748b;">Memuat data rekap...</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" style="text-align:right;">TOTAL PENGAJUAN</td>
+            <td class="blj-mono" style="text-align:right;" id="blj_rekapFootTotal">Rp 0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <button type="button" id="blj_btnCairkan" class="blj-btn-wa" onclick="blj_ajukanPencairan()" disabled>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/></svg>
+      <span>Ajukan Pencairan ke WA Bendahara (085270455277)</span>
+    </button>
+  </div>
+
+  <!-- MODAL STRUK SUKSES -->
+  <div id="blj_modalSukses" class="blj-modal-bg" onclick="if(event.target===this) blj_tutupModalSukses()">
+    <div class="blj-modal">
+      <div class="blj-modal-ok"><i class="fa-solid fa-check"></i></div>
+      <h3 style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0f172a;">Transaksi Berhasil!</h3>
+      <p style="margin:0 0 14px;font-size:12.5px;color:#64748b;">Saldo tabungan santri telah terpotong otomatis.</p>
+      <div id="blj_modalDetail" style="text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:14px;"></div>
+      <button type="button" class="blj-btn-primary" onclick="blj_tutupModalSukses()">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const WA_BENDAHARA = "6285270455277";
+  const NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+  let dbBio = null;
+  let dbBen = null;
+  let staffList = [];       // [{ key, nama, norm, password }]
+  let santriList = [];      // [{ key, nama, norm, password }]
+  let saldoMap = {};        // norm -> number
+  const CATATAN_CACHE_KEY = "blj_catatan_hist_v1";
+  let allBelanjaku = [];    // array of transactions belonging to logged-in staf
+  let filteredRekap = [];   // currently displayed rows in rekap table
+  let allCatatanHistory = []; // [{ text, norm, ts, count }] global history from all users
+  let currentStaf = null;   // { key, nama, norm }
+  let modeRekap = false;
+  let isInitBusy = false;
+
+  const normName = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  const normKey = (s) => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const toTitle = (s) => String(s || "").trim().toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  const fmtRp = (n) => {
+    const val = Math.round(Number(n) || 0);
+    return (val < 0 ? "-Rp " : "Rp ") + Math.abs(val).toLocaleString("id-ID");
+  };
+  const parseRp = (s) => parseInt(String(s || "").replace(/[^0-9]/g, ""), 10) || 0;
+  const escHtml = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  function getTodayWIB() {
+    const now = new Date();
+    try {
+      const sv = now.toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" }); // YYYY-MM-DD HH:MM:SS
+      const [tgl, jam] = sv.split(" ");
+      return { tanggal: tgl, jam: jam || "00:00:00", full: `${tgl} ${jam || ""} WIB`.trim() };
+    } catch (e) {
+      const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,"0"), d = String(now.getDate()).padStart(2,"0");
+      const hh = String(now.getHours()).padStart(2,"0"), mm = String(now.getMinutes()).padStart(2,"0"), ss = String(now.getSeconds()).padStart(2,"0");
+      return { tanggal: `${y}-${m}-${d}`, jam: `${hh}:${mm}:${ss}`, full: `${y}-${m}-${d} ${hh}:${mm}:${ss} WIB` };
+    }
+  }
+
+  function ensureDB() {
+    if (!dbBio) {
+      const appBio = window.__izyProxy.initializeApp({ databaseURL: "https://__izy_proxy__/biodata", projectId: "data-guru-santri" }, "biodataBelanjakuApp");
+      dbBio = window.__izyProxy.getDatabase(appBio);
+    }
+    if (!dbBen) {
+      const appBen = window.__izyProxy.initializeApp({ databaseURL: "https://__izy_proxy__/bendahara", projectId: "bendahara-f505e" }, "bendaharaBelanjakuApp");
+      dbBen = window.__izyProxy.getDatabase(appBen);
+    }
+  }
+
+  function showAlert(id, msg, type) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+    el.className = "blj-alert " + (type || "err");
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+
+  window.blj_toggleEye = function(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    const ic = btn.querySelector("i");
+    if (ic) { ic.classList.toggle("fa-eye", !isPass); ic.classList.toggle("fa-eye-slash", isPass); }
+  };
+
+  async function loadStafData() {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const snap = await get(ref(dbBio, "identitas_staf"));
+    const raw = snap.exists() ? (window.__izyNormStafMap ? window.__izyNormStafMap(snap.val()) : snap.val()) : {};
+    const inactiveSet = new Set();
+    if (window.__izyEnsureInactiveStafLoaded) {
+      try { await window.__izyEnsureInactiveStafLoaded(); } catch (_) {}
+    }
+    const list = [];
+    Object.keys(raw || {}).forEach(k => {
+      const v = raw[k];
+      if (!v || typeof v !== "object") return;
+      const nama = String(v.namaUstadz || v.namaAsli || "").trim();
+      if (!nama) return;
+      if (window.__izyIsStafInactive && window.__izyIsStafInactive(nama)) return;
+      if (inactiveSet.has(normKey(nama))) return;
+      list.push({
+        key: k,
+        nama,
+        norm: normKey(nama),
+        password: v.password !== undefined && v.password !== null ? String(v.password) : ""
+      });
+    });
+    list.sort((a, b) => a.nama.localeCompare(b.nama, "id-ID"));
+    staffList = list;
+
+    const sel = document.getElementById("blj_stafSelect");
+    if (sel) {
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Pilih Nama Staf --</option>';
+      staffList.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.key;
+        opt.textContent = s.nama;
+        if (s.key === prev) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+  }
+
+  async function loadSantriAndSaldo() {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const [snapId, snapMasuk, snapKeluar] = await Promise.all([
+      get(ref(dbBio, "identitas_santri")),
+      get(ref(dbBen, "pemasukan")),
+      get(ref(dbBen, "pengeluaran"))
+    ]);
+
+    const rawId = snapId.exists() ? (window.__izyNormSantriPassMap ? window.__izyNormSantriPassMap(snapId.val()) : snapId.val()) : {};
+    const list = [];
+    const seen = new Set();
+    const newSaldo = {};
+
+    Object.keys(rawId || {}).forEach(k => {
+      const v = rawId[k];
+      if (!v || typeof v !== "object") return;
+      const namaRaw = String(v.namaSantri || v.namaAsli || "").trim();
+      if (!namaRaw) return;
+      const nk = normName(namaRaw);
+      if (seen.has(nk)) return;
+      seen.add(nk);
+      const display = toTitle(namaRaw);
+      newSaldo[nk] = 0;
+      list.push({
+        key: k,
+        nama: display,
+        namaAsli: namaRaw,
+        norm: nk,
+        password: v.password !== undefined && v.password !== null ? String(v.password) : ""
+      });
+    });
+
+    if (snapMasuk.exists()) {
+      Object.values(snapMasuk.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const uraian = String(item.uraian || "").toLowerCase();
+        const nm = normName(item.namaSantri || item.nama || "");
+        if (uraian.includes("tabungan") && newSaldo[nm] !== undefined) {
+          newSaldo[nm] += (parseInt(item.jumlah || item.total || 0, 10) || 0);
+        }
+      });
+    }
+
+    if (snapKeluar.exists()) {
+      Object.values(snapKeluar.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const sumber = String(item.sumber || item.uraian || "").toLowerCase();
+        const nm = normName(item.namaSantri || item.nama || "");
+        if (sumber.includes("tabungan") && newSaldo[nm] !== undefined) {
+          newSaldo[nm] -= Math.abs(parseInt(item.total || item.jumlah || 0, 10) || 0);
+        }
+      });
+    }
+
+    list.sort((a, b) => a.nama.localeCompare(b.nama, "id-ID"));
+    santriList = list;
+    saldoMap = newSaldo;
+    window.blj_filterSantriOptions();
+    window.blj_onSelectSantri();
+  }
+
+  async function fetchFreshSaldoForSantri(normTarget) {
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const [snapMasuk, snapKeluar] = await Promise.all([
+      get(ref(dbBen, "pemasukan")),
+      get(ref(dbBen, "pengeluaran"))
+    ]);
+    let s = 0;
+    if (snapMasuk.exists()) {
+      Object.values(snapMasuk.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const uraian = String(item.uraian || "").toLowerCase();
+        const nm = normName(item.namaSantri || item.nama || "");
+        if (uraian.includes("tabungan") && nm === normTarget) {
+          s += (parseInt(item.jumlah || item.total || 0, 10) || 0);
+        }
+      });
+    }
+    if (snapKeluar.exists()) {
+      Object.values(snapKeluar.val() || {}).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const sumber = String(item.sumber || item.uraian || "").toLowerCase();
+        const nm = normName(item.namaSantri || item.nama || "");
+        if (sumber.includes("tabungan") && nm === normTarget) {
+          s -= Math.abs(parseInt(item.total || item.jumlah || 0, 10) || 0);
+        }
+      });
+    }
+    saldoMap[normTarget] = s;
+    return s;
+  }
+
+  function mergeCatatanItems(rawItems) {
+    const map = new Map();
+    const pushItem = (text, ts, count) => {
+      const clean = String(text || "").trim().replace(/\s+/g, " ");
+      if (!clean) return;
+      const nk = clean.toLowerCase();
+      const prev = map.get(nk);
+      const t = Number(ts) || 0;
+      const c = Number(count) || 1;
+      if (!prev) {
+        map.set(nk, { text: clean, norm: nk, ts: t, count: c });
+      } else {
+        prev.count = Math.max(prev.count, c);
+        if (t >= prev.ts) {
+          prev.ts = t;
+          prev.text = clean;
+        }
+      }
+    };
+    (allCatatanHistory || []).forEach(x => pushItem(x.text, x.ts, x.count));
+    (rawItems || []).forEach(x => pushItem(x.text, x.ts, x.count));
+    allCatatanHistory = [...map.values()].sort((a, b) => (b.ts - a.ts) || (b.count - a.count) || a.text.localeCompare(b.text, "id-ID"));
+    try { localStorage.setItem(CATATAN_CACHE_KEY, JSON.stringify(allCatatanHistory.slice(0, 300))); } catch (_) {}
+  }
+
+  function loadCatatanCacheLocal() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CATATAN_CACHE_KEY) || "[]");
+      if (Array.isArray(raw) && raw.length) mergeCatatanItems(raw);
+    } catch (_) {}
+  }
+  loadCatatanCacheLocal();
+
+  async function saveGlobalCatatan(text, ts) {
+    const clean = String(text || "").trim().replace(/\s+/g, " ");
+    if (!clean) return;
+    const nk = clean.toLowerCase();
+    const existing = allCatatanHistory.find(x => x.norm === nk);
+    const nextCount = existing ? (existing.count + 1) : 1;
+    mergeCatatanItems([{ text: clean, ts: ts || Date.now(), count: nextCount }]);
+    try {
+      ensureDB();
+      const { ref, set } = window.__izyProxy;
+      const safeKey = nk.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80) || ("ket_" + Date.now());
+      await set(ref(dbBen, "belanjaku_keterangan/" + safeKey), {
+        text: clean,
+        ts: ts || Date.now(),
+        count: nextCount
+      });
+    } catch (_) {}
+  }
+
+  async function loadBelanjakuHistory() {
+    if (!currentStaf) return;
+    ensureDB();
+    const { ref, get } = window.__izyProxy;
+    const [snap, snapKet] = await Promise.all([
+      get(ref(dbBen, "belanjaku")),
+      get(ref(dbBen, "belanjaku_keterangan")).catch(() => ({ exists: () => false, val: () => null }))
+    ]);
+    const rows = [];
+    const globalNotes = [];
+    const noteCountMap = new Map();
+    if (snap.exists()) {
+      Object.entries(snap.val() || {}).forEach(([k, v]) => {
+        if (!v || typeof v !== "object") return;
+        const cat = String(v.catatan || "").trim().replace(/\s+/g, " ");
+        if (cat) {
+          const nk = cat.toLowerCase();
+          const prev = noteCountMap.get(nk);
+          const vTs = Number(v.timestamp) || 0;
+          if (!prev) {
+            noteCountMap.set(nk, { text: cat, ts: vTs, count: 1 });
+          } else {
+            prev.count += 1;
+            if (vTs >= prev.ts) { prev.ts = vTs; prev.text = cat; }
+          }
+        }
+        const matchKey = v.stafKey && v.stafKey === currentStaf.key;
+        const matchNorm = v.stafNorm && v.stafNorm === currentStaf.norm;
+        if (!matchKey && !matchNorm) return;
+        const tgl = String(v.tanggal || "").trim(); // YYYY-MM-DD
+        const parts = tgl.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        rows.push(Object.assign({ id: k }, v, {
+          tahun: parts ? parts[1] : "",
+          bulan: parts ? parts[2] : "",
+          hari: parts ? parts[3] : "",
+          nominal: Number(v.nominal) || 0,
+          saldoSebelum: Number(v.saldoSebelum) || 0,
+          saldoSesudah: Number(v.saldoSesudah) || 0
+        }));
+      });
+    }
+    noteCountMap.forEach(item => globalNotes.push(item));
+    if (snapKet && snapKet.exists()) {
+      Object.values(snapKet.val() || {}).forEach(item => {
+        if (item && typeof item === "object" && item.text) {
+          globalNotes.push({ text: item.text, ts: Number(item.ts) || 0, count: Number(item.count) || 1 });
+        }
+      });
+    }
+    mergeCatatanItems(globalNotes);
+    rows.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    allBelanjaku = rows;
+
+    const today = getTodayWIB().tanggal;
+    const todayRows = allBelanjaku.filter(r => r.tanggal === today);
+    const todaySum = todayRows.reduce((acc, r) => acc + r.nominal, 0);
+    const cEl = document.getElementById("blj_statCountToday");
+    const tEl = document.getElementById("blj_statTotalToday");
+    if (cEl) cEl.textContent = String(todayRows.length);
+    if (tEl) tEl.textContent = fmtRp(todaySum);
+
+    populateRekapFilters();
+    window.blj_renderRekap();
+  }
+
+  function populateRekapFilters() {
+    const fTh = document.getElementById("blj_fTahun");
+    const fBl = document.getElementById("blj_fBulan");
+    const fTg = document.getElementById("blj_fTanggal");
+    if (!fTh || !fBl || !fTg) return;
+
+    const prevTh = fTh.value;
+    const prevBl = fBl.value;
+    const prevTg = fTg.value;
+
+    // Tahun unik yang ada transaksi
+    const tahunSet = [...new Set(allBelanjaku.map(r => r.tahun).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+    fTh.innerHTML = '<option value="">Semua Tahun</option>';
+    tahunSet.forEach(y => {
+      const o = document.createElement("option");
+      o.value = y; o.textContent = y;
+      if (y === prevTh) o.selected = true;
+      fTh.appendChild(o);
+    });
+    const selTh = fTh.value;
+
+    // Bulan unik yang ada transaksi (tersaring tahun jika dipilih)
+    const rowsForBl = selTh ? allBelanjaku.filter(r => r.tahun === selTh) : allBelanjaku;
+    const bulanSet = [...new Set(rowsForBl.map(r => r.bulan).filter(Boolean))].sort();
+    fBl.innerHTML = '<option value="">Semua Bulan</option>';
+    bulanSet.forEach(m => {
+      const idx = parseInt(m, 10) - 1;
+      const o = document.createElement("option");
+      o.value = m; o.textContent = NAMA_BULAN[idx] || m;
+      if (m === prevBl) o.selected = true;
+      fBl.appendChild(o);
+    });
+    const selBl = fBl.value;
+
+    // Tanggal unik yang ada transaksi (tersaring bulan & tahun jika dipilih)
+    let rowsForTg = rowsForBl;
+    if (selBl) rowsForTg = rowsForTg.filter(r => r.bulan === selBl);
+    const hariSet = [...new Set(rowsForTg.map(r => r.hari).filter(Boolean))].sort((a, b) => parseInt(a,10) - parseInt(b,10));
+    fTg.innerHTML = '<option value="">Semua Tanggal</option>';
+    hariSet.forEach(d => {
+      const o = document.createElement("option");
+      o.value = d; o.textContent = String(parseInt(d, 10));
+      if (d === prevTg) o.selected = true;
+      fTg.appendChild(o);
+    });
+  }
+
+  window.blj_onFilterBulanTahun = function() {
+    populateRekapFilters();
+    window.blj_renderRekap();
+  };
+
+  window.blj_resetRekapFilter = function() {
+    const fTh = document.getElementById("blj_fTahun");
+    const fBl = document.getElementById("blj_fBulan");
+    const fTg = document.getElementById("blj_fTanggal");
+    if (fTh) fTh.value = "";
+    if (fBl) fBl.value = "";
+    if (fTg) fTg.value = "";
+    populateRekapFilters();
+    window.blj_renderRekap();
+  };
+
+  window.blj_renderRekap = function() {
+    const selTh = (document.getElementById("blj_fTahun") || {}).value || "";
+    const selBl = (document.getElementById("blj_fBulan") || {}).value || "";
+    const selTg = (document.getElementById("blj_fTanggal") || {}).value || "";
+
+    const rows = allBelanjaku.filter(r => {
+      if (selTh && r.tahun !== selTh) return false;
+      if (selBl && r.bulan !== selBl) return false;
+      if (selTg && r.hari !== selTg) return false;
+      return true;
+    });
+    filteredRekap = rows;
+
+    const total = rows.reduce((acc, r) => acc + r.nominal, 0);
+    const cntEl = document.getElementById("blj_rekapCount");
+    const totEl = document.getElementById("blj_rekapTotal");
+    const ftEl = document.getElementById("blj_rekapFootTotal");
+    const btnWa = document.getElementById("blj_btnCairkan");
+    const tbody = document.getElementById("blj_rekapBody");
+
+    if (cntEl) cntEl.textContent = String(rows.length);
+    if (totEl) totEl.textContent = fmtRp(total);
+    if (ftEl) ftEl.textContent = fmtRp(total);
+    if (btnWa) btnWa.disabled = rows.length === 0;
+
+    if (!tbody) return;
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#64748b;">Belum ada transaksi belanja santri pada pilihan ini.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r, i) => {
+      const tglDisp = r.hari && r.bulan && r.tahun ? `${r.hari}-${r.bulan}-${r.tahun}` : (r.tanggal || "-");
+      const jamDisp = r.jam ? `<div style="font-size:10.5px;color:#64748b;">${escHtml(r.jam)} WIB</div>` : "";
+      const ket = r.catatan ? escHtml(r.catatan) : '<span style="color:#94a3b8;">Jajan santri</span>';
+      return `<tr>
+        <td style="text-align:center;color:#64748b;font-weight:700;">${i + 1}</td>
+        <td class="blj-mono"><strong>${escHtml(tglDisp)}</strong>${jamDisp}</td>
+        <td style="font-weight:700;color:#0f172a;">${escHtml(r.santriNama || "-")}</td>
+        <td>${ket}</td>
+        <td class="blj-mono" style="text-align:right;font-weight:800;color:#0f766e;">${fmtRp(r.nominal)}</td>
+        <td class="blj-mono" style="text-align:right;color:#475569;">${fmtRp(r.saldoSesudah)}</td>
+      </tr>`;
+    }).join("");
+  };
+
+  window.blj_filterSantriOptions = function() {
+    const inp = document.getElementById("blj_santriSearch");
+    const hid = document.getElementById("blj_santriSelectedKey");
+    const box = document.getElementById("blj_santriSuggest");
+    const clr = document.getElementById("blj_santriClear");
+    const rawVal = inp ? inp.value : "";
+    const q = normName(rawVal);
+
+    if (clr) clr.style.display = rawVal.trim() ? "flex" : "none";
+
+    // Jika teks berubah dan tidak sama lagi dengan santri terpilih, reset pilihan
+    if (hid && hid.value) {
+      const curObj = santriList.find(s => s.norm === hid.value);
+      if (!curObj || normName(curObj.nama) !== q) {
+        hid.value = "";
+        window.blj_onSelectSantri();
+      }
+    }
+
+    if (!box) return;
+    if (!q) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+
+    const filtered = santriList.filter(s => s.norm.includes(q)).slice(0, 25);
+    if (filtered.length === 0) {
+      box.innerHTML = '<div class="blj-suggest-empty">Nama santri tidak ditemukan</div>';
+      box.style.display = "block";
+      return;
+    }
+
+    box.innerHTML = filtered.map(s => {
+      const safeKey = escHtml(s.norm).replace(/'/g, "&#39;");
+      return `<button type="button" class="blj-suggest-item" onmousedown="event.preventDefault(); blj_pickSantri('${safeKey}')" onclick="blj_pickSantri('${safeKey}')"><span>${escHtml(s.nama)}</span></button>`;
+    }).join("");
+    box.style.display = "block";
+  };
+
+  window.blj_pickSantri = function(nk) {
+    const obj = santriList.find(s => s.norm === nk);
+    const inp = document.getElementById("blj_santriSearch");
+    const hid = document.getElementById("blj_santriSelectedKey");
+    const box = document.getElementById("blj_santriSuggest");
+    const clr = document.getElementById("blj_santriClear");
+    if (hid) hid.value = nk || "";
+    if (inp && obj) inp.value = obj.nama;
+    if (clr) clr.style.display = (inp && inp.value.trim()) ? "flex" : "none";
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+    window.blj_onSelectSantri();
+  };
+
+  window.blj_clearSantri = function() {
+    const inp = document.getElementById("blj_santriSearch");
+    const hid = document.getElementById("blj_santriSelectedKey");
+    const box = document.getElementById("blj_santriSuggest");
+    const clr = document.getElementById("blj_santriClear");
+    if (inp) { inp.value = ""; inp.focus(); }
+    if (hid) hid.value = "";
+    if (clr) clr.style.display = "none";
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+    window.blj_onSelectSantri();
+  };
+
+  window.blj_filterCatatanSuggest = function() {
+    const inp = document.getElementById("blj_catatanInput");
+    const box = document.getElementById("blj_catatanSuggest");
+    if (!inp || !box) return;
+    const q = String(inp.value || "").trim().toLowerCase();
+    const list = q
+      ? allCatatanHistory.filter(x => x.norm.includes(q)).slice(0, 15)
+      : allCatatanHistory.slice(0, 15);
+    if (!list.length) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = list.map((x, idx) => {
+      const encoded = encodeURIComponent(x.text);
+      return `<button type="button" class="blj-suggest-item" onmousedown="event.preventDefault(); blj_pickCatatan(decodeURIComponent('${encoded}'))" onclick="blj_pickCatatan(decodeURIComponent('${encoded}'))"><span>${escHtml(x.text)}</span><span class="blj-suggest-meta"><i class="fa-solid fa-clock-rotate-left"></i></span></button>`;
+    }).join("");
+    box.style.display = "block";
+  };
+
+  window.blj_pickCatatan = function(text) {
+    const inp = document.getElementById("blj_catatanInput");
+    const box = document.getElementById("blj_catatanSuggest");
+    if (inp) inp.value = String(text || "");
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const target = ev.target;
+    const sBox = document.getElementById("blj_santriSuggest");
+    const sInp = document.getElementById("blj_santriSearch");
+    if (sBox && sInp && !sBox.contains(target) && target !== sInp) {
+      sBox.style.display = "none";
+    }
+    const cBox = document.getElementById("blj_catatanSuggest");
+    const cInp = document.getElementById("blj_catatanInput");
+    if (cBox && cInp && !cBox.contains(target) && target !== cInp) {
+      cBox.style.display = "none";
+    }
+  });
+
+  window.blj_onSelectSantri = function() {
+    const hid = document.getElementById("blj_santriSelectedKey");
+    const card = document.getElementById("blj_saldoCard");
+    const nmEl = document.getElementById("blj_saldoNama");
+    const numEl = document.getElementById("blj_saldoNominal");
+    showAlert("blj_txError", "");
+
+    const nk = hid ? hid.value : "";
+    if (!nk) {
+      if (card) card.style.display = "none";
+      updateBelanjaValidation();
+      return;
+    }
+    const obj = santriList.find(s => s.norm === nk);
+    const saldo = saldoMap[nk] !== undefined ? saldoMap[nk] : 0;
+    if (card) {
+      card.style.display = "flex";
+      card.classList.toggle("neg", saldo <= 0);
+    }
+    if (nmEl) nmEl.textContent = obj ? obj.nama : toTitle(nk);
+    if (numEl) numEl.textContent = fmtRp(saldo);
+    updateBelanjaValidation();
+  };
+
+  window.blj_onNominalInput = function(inp) {
+    const val = parseRp(inp.value);
+    inp.value = val > 0 ? val.toLocaleString("id-ID") : "";
+    updateBelanjaValidation();
+  };
+
+  window.blj_setNominal = function(num) {
+    const inp = document.getElementById("blj_nominalInput");
+    if (!inp) return;
+    inp.value = Number(num).toLocaleString("id-ID");
+    updateBelanjaValidation();
+  };
+
+  function updateBelanjaValidation() {
+    const nk = (document.getElementById("blj_santriSelectedKey") || {}).value || "";
+    const nom = parseRp((document.getElementById("blj_nominalInput") || {}).value || "");
+    const passWrap = document.getElementById("blj_santriPassWrap");
+    const btn = document.getElementById("blj_btnBelanja");
+
+    if (!nk) {
+      showAlert("blj_saldoStatus", "");
+      if (passWrap) passWrap.style.display = "none";
+      if (btn) btn.disabled = true;
+      return;
+    }
+
+    const saldo = saldoMap[nk] !== undefined ? saldoMap[nk] : 0;
+    if (nom <= 0) {
+      if (saldo <= 0) {
+        showAlert("blj_saldoStatus", "Saldo Anda Belum Cukup", "err");
+      } else {
+        showAlert("blj_saldoStatus", "");
+      }
+      if (passWrap) passWrap.style.display = "none";
+      if (btn) btn.disabled = true;
+      return;
+    }
+
+    if (nom > saldo || saldo <= 0) {
+      const kurang = nom - saldo;
+      showAlert("blj_saldoStatus", `Saldo Anda Belum Cukup (Kurang ${fmtRp(kurang)})`, "err");
+      if (passWrap) passWrap.style.display = "none";
+      if (btn) btn.disabled = true;
+      return;
+    }
+
+    const sisa = saldo - nom;
+    showAlert("blj_saldoStatus", `Saldo cukup! Estimasi sisa saldo setelah belanja: ${fmtRp(sisa)}`, "info");
+    if (passWrap) passWrap.style.display = "block";
+    if (btn) btn.disabled = false;
+  }
+
+  window.blj_loginStaf = async function() {
+    showAlert("blj_loginErr", "");
+    const sel = document.getElementById("blj_stafSelect");
+    const passEl = document.getElementById("blj_stafPass");
+    const btn = document.getElementById("blj_btnLogin");
+    const key = sel ? sel.value : "";
+    const pass = passEl ? passEl.value.trim() : "";
+
+    if (!key) return showAlert("blj_loginErr", "Pilih nama staf terlebih dahulu.", "err");
+    if (!pass) return showAlert("blj_loginErr", "Masukkan password staf.", "err");
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
+    try {
+      await loadStafData();
+      const staf = staffList.find(s => s.key === key);
+      if (!staf) return showAlert("blj_loginErr", "Data staf tidak ditemukan.", "err");
+      if (!staf.password) return showAlert("blj_loginErr", "Password staf ini belum terdaftar di sistem.", "err");
+      if (String(staf.password) !== pass) return showAlert("blj_loginErr", "Password staf salah!", "err");
+
+      currentStaf = { key: staf.key, nama: staf.nama, norm: staf.norm };
+      if (passEl) passEl.value = "";
+      modeRekap = false;
+      updateUIState();
+      await Promise.all([loadSantriAndSaldo(), loadBelanjakuHistory()]);
+    } catch (e) {
+      showAlert("blj_loginErr", "Gagal memuat data: " + (e.message || e), "err");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Belanjaku';
+    }
+  };
+
+  window.blj_logout = function() {
+    currentStaf = null;
+    modeRekap = false;
+    allBelanjaku = [];
+    filteredRekap = [];
+    const inpP = document.getElementById("blj_santriPass");
+    const inpN = document.getElementById("blj_nominalInput");
+    const inpC = document.getElementById("blj_catatanInput");
+    const inpS = document.getElementById("blj_santriSearch");
+    const hidS = document.getElementById("blj_santriSelectedKey");
+    const clrS = document.getElementById("blj_santriClear");
+    const boxS = document.getElementById("blj_santriSuggest");
+    const boxC = document.getElementById("blj_catatanSuggest");
+    if (inpP) inpP.value = "";
+    if (inpN) inpN.value = "";
+    if (inpC) inpC.value = "";
+    if (inpS) inpS.value = "";
+    if (hidS) hidS.value = "";
+    if (clrS) clrS.style.display = "none";
+    if (boxS) boxS.style.display = "none";
+    if (boxC) boxC.style.display = "none";
+    showAlert("blj_txError", "");
+    showAlert("blj_saldoStatus", "");
+    updateUIState();
+  };
+
+  function updateUIState() {
+    const loginP = document.getElementById("blj_loginPanel");
+    const kasirP = document.getElementById("blj_kasirPanel");
+    const rekapP = document.getElementById("blj_rekapPanel");
+    const titleEl = document.getElementById("blj_topbarTitle");
+    const subEl = document.getElementById("blj_topbarSub");
+    const btnRekap = document.getElementById("blj_btnRekap");
+    const btnRef = document.getElementById("blj_btnRefresh");
+    const btnOut = document.getElementById("blj_btnLogout");
+    const ownerLbl = document.getElementById("blj_rekapOwnerLabel");
+
+    if (!currentStaf) {
+      if (loginP) loginP.style.display = "block";
+      if (kasirP) kasirP.style.display = "none";
+      if (rekapP) rekapP.style.display = "none";
+      if (titleEl) titleEl.textContent = "Belanjaku";
+      if (subEl) subEl.textContent = "Pembayaran Jajan Santri Non-Tunai";
+      if (btnRekap) btnRekap.style.display = "none";
+      if (btnRef) btnRef.style.display = "none";
+      if (btnOut) btnOut.style.display = "none";
+      return;
+    }
+
+    if (loginP) loginP.style.display = "none";
+    if (btnRekap) btnRekap.style.display = "inline-flex";
+    if (btnRef) btnRef.style.display = "inline-flex";
+    if (btnOut) btnOut.style.display = "inline-flex";
+    if (titleEl) titleEl.textContent = currentStaf.nama;
+    if (ownerLbl) ownerLbl.textContent = "Penjual: " + currentStaf.nama;
+
+    if (modeRekap) {
+      if (kasirP) kasirP.style.display = "none";
+      if (rekapP) rekapP.style.display = "block";
+      if (subEl) subEl.textContent = "Rekap Penjualan & Pencairan";
+      if (btnRekap) btnRekap.innerHTML = '<i class="fa-solid fa-basket-shopping"></i> <span>Belanja</span>';
+    } else {
+      if (kasirP) kasirP.style.display = "block";
+      if (rekapP) rekapP.style.display = "none";
+      if (subEl) subEl.textContent = "Belanjaku — Akun Penjual";
+      if (btnRekap) btnRekap.innerHTML = '<i class="fa-solid fa-table-list"></i> <span>Rekap</span>';
+    }
+  }
+
+  window.blj_toggleRekap = function() {
+    if (!currentStaf) return;
+    modeRekap = !modeRekap;
+    updateUIState();
+    if (modeRekap) {
+      loadBelanjakuHistory().catch(() => {});
+    }
+  };
+
+  window.blj_refreshData = async function() {
+    const ic = document.querySelector("#blj_btnRefresh i");
+    if (ic) ic.classList.add("fa-spin");
+    try {
+      await Promise.all([loadSantriAndSaldo(), loadBelanjakuHistory()]);
+    } catch (e) {
+      alert("Gagal menyegarkan data: " + (e.message || e));
+    } finally {
+      if (ic) ic.classList.remove("fa-spin");
+    }
+  };
+
+  window.blj_kembali = function() {
+    if (currentStaf && modeRekap) {
+      modeRekap = false;
+      updateUIState();
+      return;
+    }
+    if (window.switchMainView) window.switchMainView("akun");
+  };
+
+  window.blj_prosesBelanja = async function() {
+    showAlert("blj_txError", "");
+    if (!currentStaf) return showAlert("blj_txError", "Sesi staf berakhir, silakan login ulang.", "err");
+
+    const nk = (document.getElementById("blj_santriSelectedKey") || {}).value || "";
+    const nom = parseRp((document.getElementById("blj_nominalInput") || {}).value || "");
+    const catatan = ((document.getElementById("blj_catatanInput") || {}).value || "").trim();
+    const santriPass = ((document.getElementById("blj_santriPass") || {}).value || "").trim();
+    const btn = document.getElementById("blj_btnBelanja");
+
+    if (!nk) return showAlert("blj_txError", "Pilih nama santri terlebih dahulu.", "err");
+    if (nom <= 0) return showAlert("blj_txError", "Masukkan jumlah belanja yang valid.", "err");
+
+    const santri = santriList.find(s => s.norm === nk);
+    if (!santri) return showAlert("blj_txError", "Data santri tidak ditemukan.", "err");
+
+    if (!santri.password) {
+      return showAlert("blj_txError", `Password untuk ${santri.nama} belum terdaftar. Silakan atur di menu Setting Password terlebih dahulu.`, "err");
+    }
+    if (!santriPass) {
+      return showAlert("blj_txError", "Wajib memasukkan password santri sebelum klik tombol Belanja!", "err");
+    }
+    if (String(santri.password) !== santriPass) {
+      return showAlert("blj_txError", `Password santri salah untuk ${santri.nama}!`, "err");
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+    try {
+      // Ambil ulang saldo terbaru langsung dari Firebase agar tidak minus / double spend
+      const saldoTerbaru = await fetchFreshSaldoForSantri(nk);
+      const numEl = document.getElementById("blj_saldoNominal");
+      if (numEl) numEl.textContent = fmtRp(saldoTerbaru);
+
+      if (nom > saldoTerbaru || saldoTerbaru <= 0) {
+        updateBelanjaValidation();
+        showAlert("blj_txError", "Saldo Anda Belum Cukup", "err");
+        return;
+      }
+
+      const sisaSaldoBaru = saldoTerbaru - nom;
+      const wkt = getTodayWIB();
+      const ts = Date.now();
+      const noTx = "BLJ-" + wkt.tanggal.replace(/-/g, "") + "-" + String(ts).slice(-5);
+      const uraian = "Belanjaku di " + currentStaf.nama + (catatan ? " (" + catatan + ")" : "");
+
+      const { ref, push } = window.__izyProxy;
+      // 1. Catat ke bendahara/pengeluaran agar saldo Tabungan Santri otomatis terpotong
+      await push(ref(dbBen, "pengeluaran"), {
+        noTransaksi: noTx,
+        tanggal: wkt.tanggal,
+        sumber: "Tabungan Santri",
+        kategori: "Belanjaku",
+        uraian,
+        namaSantri: santri.namaAsli || santri.nama,
+        jumlahSatuan: "1",
+        kode: "BLJ",
+        harga: String(nom),
+        total: String(nom),
+        waktu: new Date().toISOString()
+      });
+
+      // 2. Catat ke bendahara/belanjaku untuk rekap penjualan & pencairan staf
+      await push(ref(dbBen, "belanjaku"), {
+        noTransaksi: noTx,
+        stafKey: currentStaf.key,
+        stafNama: currentStaf.nama,
+        stafNorm: currentStaf.norm,
+        santriKey: santri.key,
+        santriNama: santri.nama,
+        santriNorm: santri.norm,
+        nominal: nom,
+        saldoSebelum: saldoTerbaru,
+        saldoSesudah: sisaSaldoBaru,
+        catatan,
+        tanggal: wkt.tanggal,
+        jam: wkt.jam,
+        waktuWib: wkt.full,
+        timestamp: ts,
+        status: "belum_cair"
+      });
+
+      // Simpan histori keterangan belanja global (jika diisi)
+      if (catatan) {
+        saveGlobalCatatan(catatan, ts);
+      }
+
+      // Update cache lokal & UI
+      saldoMap[nk] = sisaSaldoBaru;
+      const inpN = document.getElementById("blj_nominalInput");
+      const inpC = document.getElementById("blj_catatanInput");
+      const inpP = document.getElementById("blj_santriPass");
+      const boxC = document.getElementById("blj_catatanSuggest");
+      if (inpN) inpN.value = "";
+      if (inpC) inpC.value = "";
+      if (inpP) inpP.value = "";
+      if (boxC) boxC.style.display = "none";
+      window.blj_onSelectSantri();
+      await loadBelanjakuHistory();
+
+      // Tampilkan modal struk sukses
+      const det = document.getElementById("blj_modalDetail");
+      if (det) {
+        det.innerHTML = `
+          <div class="blj-receipt-row"><span style="color:#64748b;">No. Transaksi</span><strong>${escHtml(noTx)}</strong></div>
+          <div class="blj-receipt-row"><span style="color:#64748b;">Penjual</span><strong>${escHtml(currentStaf.nama)}</strong></div>
+          <div class="blj-receipt-row"><span style="color:#64748b;">Santri</span><strong>${escHtml(santri.nama)}</strong></div>
+          <div class="blj-receipt-row"><span style="color:#64748b;">Nominal</span><strong style="color:#0f766e;">${fmtRp(nom)}</strong></div>
+          <div class="blj-receipt-row"><span style="color:#64748b;">Sisa Saldo</span><strong>${fmtRp(sisaSaldoBaru)}</strong></div>
+          <div class="blj-receipt-row"><span style="color:#64748b;">Waktu</span><span>${escHtml(wkt.full)}</span></div>
+        `;
+      }
+      const m = document.getElementById("blj_modalSukses");
+      if (m) m.style.display = "flex";
+    } catch (e) {
+      showAlert("blj_txError", "Gagal memproses transaksi: " + (e.message || e), "err");
+    } finally {
+      btn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> Belanja';
+      updateBelanjaValidation();
+    }
+  };
+
+  window.blj_tutupModalSukses = function() {
+    const m = document.getElementById("blj_modalSukses");
+    if (m) m.style.display = "none";
+  };
+
+  window.blj_ajukanPencairan = function() {
+    if (!currentStaf || filteredRekap.length === 0) {
+      return alert("Belum ada data transaksi untuk diajukan pencairan.");
+    }
+    const selTh = (document.getElementById("blj_fTahun") || {}).value || "";
+    const selBl = (document.getElementById("blj_fBulan") || {}).value || "";
+    const selTg = (document.getElementById("blj_fTanggal") || {}).value || "";
+
+    let periode = "Semua Tanggal, Bulan & Tahun";
+    if (selTg || selBl || selTh) {
+      const parts = [];
+      if (selTg) parts.push("Tanggal " + parseInt(selTg, 10));
+      if (selBl) parts.push(NAMA_BULAN[parseInt(selBl, 10) - 1] || selBl);
+      if (selTh) parts.push(selTh);
+      periode = parts.join(" ");
+    }
+
+    const total = filteredRekap.reduce((a, r) => a + r.nominal, 0);
+    // Kelompokkan per tanggal agar pesan WA ringkas & jelas
+    const byDate = {};
+    filteredRekap.forEach(r => {
+      const d = r.hari && r.bulan && r.tahun ? `${r.hari}-${r.bulan}-${r.tahun}` : (r.tanggal || "-");
+      if (!byDate[d]) byDate[d] = { count: 0, sum: 0 };
+      byDate[d].count++;
+      byDate[d].sum += r.nominal;
+    });
+
+    const lines = [
+      "*PENGAJUAN PENCAIRAN BELANJAKU*",
+      "Assalamu'alaikum Bendahara,",
+      "",
+      `Nama Penjual : *${currentStaf.nama}*`,
+      `Periode      : ${periode}`,
+      `Total Trx    : ${filteredRekap.length} transaksi`,
+      "",
+      "*Rincian per Tanggal:*"
+    ];
+    Object.keys(byDate).sort().forEach(d => {
+      lines.push(`• ${d} (${byDate[d].count} trx): ${fmtRp(byDate[d].sum)}`);
+    });
+    lines.push("");
+    lines.push(`*TOTAL PENCAIRAN: ${fmtRp(total)}*`);
+    lines.push("");
+    lines.push("Mohon dibantu transfer pembayarannya. Jazakallahu khairan.");
+
+    const url = `https://wa.me/${WA_BENDAHARA}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank");
+  };
+
+  window.initBelanjakuView = async function() {
+    updateUIState();
+    if (isInitBusy) return;
+    isInitBusy = true;
+    try {
+      await loadStafData();
+      if (currentStaf) {
+        await Promise.all([loadSantriAndSaldo(), loadBelanjakuHistory()]);
+      }
+    } catch (e) {
+      console.error("initBelanjakuView error:", e);
+      showAlert("blj_loginErr", "Gagal memuat daftar staf: " + (e.message || e), "err");
+    } finally {
+      isInitBusy = false;
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
