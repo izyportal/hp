@@ -15305,10 +15305,10 @@ body,
         <div class="hijri-date-val" id="hijriText">Memuat Tanggal...</div>
         <div class="ramadhan-countdown-val" id="countdownRamadhan">Memuat Event...</div>
     </div>
-    <a href="https://i.ibb.co.com/p6nm4wmg/Whats-App-Image-2026-08-06-at-07-55-17.jpg" target="_blank" class="scan-apk-btn">
+    <button type="button" class="scan-apk-btn" onclick="window.scanTab_bukaScanner()" title="Scan QR Cek Saldo Tabungan Santri">
         <span class="scan-text">SCAN</span>
-        <span class="apk-text">APK.</span>
-    </a>
+        <span class="apk-text" style="font-size:10px;letter-spacing:0.3px;">TABUNGAN</span>
+    </button>
 </div>
 
 <div class="khotib-container" id="khotibBox">
@@ -61575,6 +61575,623 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       return;
     }
     window.kqr_muatData(false);
+  };
+})();
+</script>
+
+<style id="scan-tabungan-style">
+  .scantab-modal-bg {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 99980;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+    backdrop-filter: blur(3px);
+  }
+  .scantab-modal {
+    width: 100%; max-width: 440px; background: #ffffff; border-radius: 18px;
+    overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: flex; flex-direction: column; max-height: 92vh;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  .scantab-head {
+    background: linear-gradient(135deg, #00695c 0%, #008080 100%);
+    color: #ffffff; padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .scantab-head-title {
+    font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 8px;
+  }
+  .scantab-icon-btn {
+    width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.16); color: #fff; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  .scantab-icon-btn:active { transform: scale(0.94); }
+  .scantab-video-box {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 320px;
+    background: #0f172a; overflow: hidden;
+  }
+  .scantab-video-box video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .scantab-qr-frame {
+    position: absolute; top: 50%; left: 50%; width: 66%; height: 66%;
+    transform: translate(-50%, -50%);
+    border: 3px solid #2dd4bf; border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.45);
+    pointer-events: none;
+  }
+  .scantab-body {
+    padding: 12px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .scantab-saldo-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    border: 1px solid #99f6e4; border-radius: 14px; padding: 12px 14px;
+    margin-bottom: 10px; text-align: center;
+  }
+  .scantab-santri-nama {
+    font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.25;
+  }
+  .scantab-santri-meta {
+    font-size: 11px; font-weight: 600; color: #475569; margin-top: 2px;
+  }
+  .scantab-saldo-label {
+    font-size: 10.5px; font-weight: 700; color: #0f766e; text-transform: uppercase;
+    letter-spacing: 0.6px; margin-top: 10px;
+  }
+  .scantab-saldo-val {
+    font-size: 24px; font-weight: 900; color: #00695c; margin-top: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .scantab-saldo-val.minus { color: #e11d48; }
+  .scantab-sum-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .scantab-sum-box {
+    border-radius: 10px; padding: 8px 10px; text-align: center;
+    border: 1px solid #e2e8f0; background: #f8fafc;
+  }
+  .scantab-sum-box.in { background: #ecfdf5; border-color: #a7f3d0; }
+  .scantab-sum-box.out { background: #fff1f2; border-color: #fecdd3; }
+  .scantab-sum-lbl {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b;
+  }
+  .scantab-sum-val {
+    font-size: 12.5px; font-weight: 800; margin-top: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .scantab-sum-box.in .scantab-sum-val { color: #059669; }
+  .scantab-sum-box.out .scantab-sum-val { color: #e11d48; }
+  .scantab-table-wrap {
+    border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff;
+  }
+  .scantab-table-scroll { overflow-x: auto; max-height: 290px; overflow-y: auto; }
+  .scantab-table {
+    width: 100%; border-collapse: collapse; text-align: left; font-size: 11px;
+  }
+  .scantab-table thead th {
+    position: sticky; top: 0; background: #f1f5f9; color: #475569;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
+    padding: 8px 7px; border-bottom: 1px solid #e2e8f0; white-space: nowrap;
+  }
+  .scantab-table tbody td {
+    padding: 8px 7px; border-bottom: 1px solid #f1f5f9; color: #334155;
+    vertical-align: top; white-space: nowrap;
+  }
+  .scantab-table tbody tr:last-child td { border-bottom: none; }
+  .scantab-table tfoot td {
+    background: #0d9488; color: #ffffff; font-weight: 700; padding: 8px 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap;
+  }
+  .scantab-right { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .scantab-in { color: #059669; font-weight: 700; }
+  .scantab-out { color: #e11d48; font-weight: 700; }
+  .scantab-minus { color: #e11d48; font-weight: 700; }
+  .scantab-actions {
+    display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc;
+  }
+  .scantab-btn {
+    flex: 1; padding: 9px 10px; border-radius: 10px; border: none; font-size: 12px;
+    font-weight: 800; cursor: pointer; display: inline-flex; align-items: center;
+    justify-content: center; gap: 6px;
+  }
+  .scantab-btn-primary { background: #008080; color: #ffffff; }
+  .scantab-btn-secondary { background: #e2e8f0; color: #334155; }
+  .scantab-manual-row {
+    display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
+  }
+  .scantab-manual-input {
+    flex: 1; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; outline: none;
+  }
+  .scantab-manual-input:focus { border-color: #008080; }
+</style>
+
+<!-- MODAL SCANNER QR TABUNGAN SANTRI (HOME) -->
+<div id="scanTab_qrModal" class="scantab-modal-bg" onclick="if(event.target===this) window.scanTab_tutupScanner()">
+  <div class="scantab-modal">
+    <div class="scantab-head">
+      <div class="scantab-head-title">
+        <i class="fa-solid fa-qrcode"></i> Scan QR Tabungan Santri
+      </div>
+      <button type="button" class="scantab-icon-btn" onclick="window.scanTab_tutupScanner()" title="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="scantab-video-box">
+      <video id="scanTab_qrVideo" autoplay playsinline muted></video>
+      <div class="scantab-qr-frame"></div>
+    </div>
+    <div class="scantab-body">
+      <div id="scanTab_status" style="font-size:12px;font-weight:700;color:#475569;text-align:center;margin-bottom:10px;">
+        Arahkan kamera ke Kode QR santri...
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <label style="flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">
+          <i class="fa-solid fa-image"></i> Pilih Foto QR
+          <input type="file" id="scanTab_fileInput" accept="image/*" style="display:none;" onchange="window.scanTab_scanDariFile(this)">
+        </label>
+        <button type="button" class="scantab-btn scantab-btn-secondary" onclick="window.scanTab_tutupScanner()" style="min-width:100px;">
+          Tutup
+        </button>
+      </div>
+      <div class="scantab-manual-row">
+        <input type="text" id="scanTab_manualToken" class="scantab-manual-input" placeholder="Atau ketik token QR..." onkeydown="if(event.key==='Enter') window.scanTab_cekManual()">
+        <button type="button" class="scantab-btn scantab-btn-primary" style="flex:0 0 auto;padding:8px 14px;" onclick="window.scanTab_cekManual()">
+          Cek
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HASIL CEK TABUNGAN SANTRI (KHUSUS 1 SANTRI) -->
+<div id="scanTab_hasilModal" class="scantab-modal-bg" onclick="if(event.target===this) window.scanTab_tutupHasil()">
+  <div class="scantab-modal">
+    <div class="scantab-head">
+      <div class="scantab-head-title">
+        <i class="fa-solid fa-wallet"></i> Tabungan Santri
+      </div>
+      <div style="display:inline-flex;gap:6px;">
+        <button type="button" class="scantab-icon-btn" onclick="window.scanTab_refreshHasil()" title="Refresh Saldo">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button type="button" class="scantab-icon-btn" onclick="window.scanTab_tutupHasil()" title="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div class="scantab-body">
+      <div class="scantab-saldo-card">
+        <div class="scantab-santri-nama" id="scanTab_resNama">-</div>
+        <div class="scantab-santri-meta" id="scanTab_resMeta">-</div>
+        <div class="scantab-saldo-label">Sisa Saldo Tabungan</div>
+        <div class="scantab-saldo-val" id="scanTab_resSaldo">Rp 0</div>
+      </div>
+
+      <div class="scantab-sum-grid">
+        <div class="scantab-sum-box in">
+          <div class="scantab-sum-lbl">Total Masuk</div>
+          <div class="scantab-sum-val" id="scanTab_resMasuk">Rp 0</div>
+        </div>
+        <div class="scantab-sum-box out">
+          <div class="scantab-sum-lbl">Total Keluar</div>
+          <div class="scantab-sum-val" id="scanTab_resKeluar">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="scantab-table-wrap">
+        <div class="scantab-table-scroll">
+          <table class="scantab-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th class="scantab-right">Masuk</th>
+                <th class="scantab-right">Keluar</th>
+                <th class="scantab-right">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="scanTab_resBody">
+              <tr><td colspan="4" style="text-align:center;padding:16px;color:#64748b;">Memuat rincian transaksi...</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>TOTAL</td>
+                <td class="scantab-right" id="scanTab_footMasuk">Rp 0</td>
+                <td class="scantab-right" id="scanTab_footKeluar">Rp 0</td>
+                <td class="scantab-right" id="scanTab_footSaldo">Rp 0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="scantab-actions">
+      <button type="button" class="scantab-btn scantab-btn-primary" onclick="window.scanTab_scanUlang()">
+        <i class="fa-solid fa-qrcode"></i> Scan Ulang
+      </button>
+      <button type="button" class="scantab-btn scantab-btn-secondary" onclick="window.scanTab_tutupHasil()">
+        Tutup
+      </button>
+    </div>
+  </div>
+</div>
+
+<script id="scan-tabungan-script">
+(function() {
+  let _stream = null;
+  let _raf = null;
+  let _busy = false;
+  let _jsQrPromise = null;
+  let _lastSantri = null;
+
+  function normToken(raw) {
+    return String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+  }
+
+  function toTitle(str) {
+    if (!str) return "";
+    return String(str).toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  }
+
+  function fmtRp(num) {
+    const n = Number(num) || 0;
+    const abs = Math.abs(Math.round(n)).toLocaleString("id-ID");
+    return (n < 0 ? "-Rp " : "Rp ") + abs;
+  }
+
+  function fmtTgl(tglRaw) {
+    if (!tglRaw) return "-";
+    const s = String(tglRaw).trim();
+    const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return `${iso[3]}-${iso[2]}-${iso[1]}`;
+    return s;
+  }
+
+  function getRawTgl(item) {
+    return String((item && (item.tanggal || item.tgl || item.date || item.timestamp)) || "").trim();
+  }
+
+  function setStatus(msg, color) {
+    const el = document.getElementById("scanTab_status");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = color || "#475569";
+  }
+
+  function ensureJsQr() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (_jsQrPromise) return _jsQrPromise;
+    _jsQrPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+      s.async = true;
+      s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error("jsQR gagal dimuat"));
+      s.onerror = () => { _jsQrPromise = null; reject(new Error("Gagal memuat library scanner QR")); };
+      document.head.appendChild(s);
+    });
+    return _jsQrPromise;
+  }
+
+  function stopCamera() {
+    if (_raf) { cancelAnimationFrame(_raf); _raf = null; }
+    if (_stream) {
+      try { _stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      _stream = null;
+    }
+    const video = document.getElementById("scanTab_qrVideo");
+    if (video) { try { video.srcObject = null; } catch (_) {} }
+    _busy = false;
+  }
+
+  function getDbRefs() {
+    const proxy = window.__izyProxy;
+    if (!proxy) throw new Error("Koneksi database belum siap.");
+    const appBio = proxy.initializeApp({ databaseURL: "https://__izy_proxy__/biodata", projectId: "data-guru-santri" }, "scanTabBiodataApp");
+    const appBen = proxy.initializeApp({ databaseURL: "https://__izy_proxy__/bendahara", projectId: "bendahara-f505e" }, "scanTabBendaharaApp");
+    return {
+      get: proxy.get,
+      ref: proxy.ref,
+      dbBio: proxy.getDatabase(appBio),
+      dbBen: proxy.getDatabase(appBen)
+    };
+  }
+
+  async function cariDanTampilkanSantri(rawToken) {
+    const token = normToken(rawToken);
+    if (!token) {
+      setStatus("Masukkan atau scan Kode QR terlebih dahulu.", "#dc2626");
+      return false;
+    }
+    setStatus("Mencari data santri...", "#0f766e");
+    try {
+      const { get, ref, dbBio } = getDbRefs();
+      const snapBio = await get(ref(dbBio, "identitas_santri"));
+      const dataBio = snapBio.exists() ? (snapBio.val() || {}) : {};
+      let found = null;
+      Object.values(dataBio).forEach(v => {
+        if (!v || typeof v !== "object" || found) return;
+        const qt = normToken(v.qrToken);
+        const nama = String(v.namaSantri || v.namaAsli || v.nama || "").trim();
+        if (qt && qt === token && nama) {
+          found = {
+            namaAsli: nama,
+            namaTampil: toTitle(nama),
+            norm: nama.toLowerCase(),
+            kelas: String(v.sekarangKelas || v.kelas || "-").trim(),
+            qrToken: qt
+          };
+        }
+      });
+      if (!found) {
+        setStatus(`Kode QR "${token}" tidak terdaftar pada data santri.`, "#dc2626");
+        return false;
+      }
+
+      _lastSantri = found;
+      window.scanTab_tutupScanner();
+      await tampilkanRincianTabungan(found);
+      return true;
+    } catch (err) {
+      setStatus("Gagal memeriksa QR: " + (err && err.message ? err.message : err), "#dc2626");
+      return false;
+    }
+  }
+
+  async function tampilkanRincianTabungan(santri) {
+    const modal = document.getElementById("scanTab_hasilModal");
+    const namaEl = document.getElementById("scanTab_resNama");
+    const metaEl = document.getElementById("scanTab_resMeta");
+    const saldoEl = document.getElementById("scanTab_resSaldo");
+    const masukEl = document.getElementById("scanTab_resMasuk");
+    const keluarEl = document.getElementById("scanTab_resKeluar");
+    const bodyEl = document.getElementById("scanTab_resBody");
+    const fMasukEl = document.getElementById("scanTab_footMasuk");
+    const fKeluarEl = document.getElementById("scanTab_footKeluar");
+    const fSaldoEl = document.getElementById("scanTab_footSaldo");
+    if (!modal || !santri) return;
+
+    modal.style.display = "flex";
+    if (namaEl) namaEl.textContent = santri.namaTampil;
+    if (metaEl) metaEl.textContent = `Kelas: ${santri.kelas || "-"} • Token: ${santri.qrToken}`;
+    if (saldoEl) { saldoEl.textContent = "Memuat..."; saldoEl.classList.remove("minus"); }
+    if (masukEl) masukEl.textContent = "...";
+    if (keluarEl) keluarEl.textContent = "...";
+    if (bodyEl) bodyEl.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:16px;color:#64748b;">Menghitung saldo & rincian transaksi...</td></tr>';
+
+    try {
+      const { get, ref, dbBen } = getDbRefs();
+      const [snapMasuk, snapKeluar] = await Promise.all([
+        get(ref(dbBen, "pemasukan")),
+        get(ref(dbBen, "pengeluaran"))
+      ]);
+
+      const trx = [];
+      const targetNorm = santri.norm;
+
+      if (snapMasuk.exists()) {
+        Object.values(snapMasuk.val() || {}).forEach(item => {
+          if (!item || typeof item !== "object") return;
+          const uraian = String(item.uraian || "").toLowerCase();
+          const namaDB = String(item.namaSantri || item.nama || "").trim().toLowerCase();
+          if (uraian.includes("tabungan") && namaDB === targetNorm) {
+            const nom = parseInt(item.jumlah || item.total || 0, 10) || 0;
+            trx.push({ tanggalRaw: getRawTgl(item), masuk: nom, keluar: 0 });
+          }
+        });
+      }
+
+      if (snapKeluar.exists()) {
+        Object.values(snapKeluar.val() || {}).forEach(item => {
+          if (!item || typeof item !== "object") return;
+          const sumber = String(item.sumber || item.uraian || "").toLowerCase();
+          const namaDB = String(item.namaSantri || item.nama || "").trim().toLowerCase();
+          if (sumber.includes("tabungan") && namaDB === targetNorm) {
+            const nom = Math.abs(parseInt(item.total || item.jumlah || 0, 10) || 0);
+            trx.push({ tanggalRaw: getRawTgl(item), masuk: 0, keluar: nom });
+          }
+        });
+      }
+
+      trx.sort((a, b) => String(a.tanggalRaw || "").localeCompare(String(b.tanggalRaw || "")));
+
+      let sumMasuk = 0;
+      let sumKeluar = 0;
+      let runSaldo = 0;
+
+      if (trx.length === 0) {
+        if (bodyEl) bodyEl.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:16px;color:#64748b;">Belum ada riwayat transaksi tabungan.</td></tr>';
+      } else {
+        if (bodyEl) bodyEl.innerHTML = "";
+        trx.forEach(t => {
+          const m = t.masuk || 0;
+          const k = t.keluar || 0;
+          sumMasuk += m;
+          sumKeluar += k;
+          runSaldo += (m - k);
+          if (bodyEl) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${fmtTgl(t.tanggalRaw)}</td>
+              <td class="scantab-right scantab-in">${m > 0 ? fmtRp(m) : "-"}</td>
+              <td class="scantab-right scantab-out">${k > 0 ? fmtRp(k) : "-"}</td>
+              <td class="scantab-right ${runSaldo < 0 ? "scantab-minus" : ""}" style="font-weight:700;">${fmtRp(runSaldo)}</td>
+            `;
+            bodyEl.appendChild(tr);
+          }
+        });
+      }
+
+      if (saldoEl) {
+        saldoEl.textContent = fmtRp(runSaldo);
+        saldoEl.classList.toggle("minus", runSaldo < 0);
+      }
+      if (masukEl) masukEl.textContent = fmtRp(sumMasuk);
+      if (keluarEl) keluarEl.textContent = fmtRp(sumKeluar);
+      if (fMasukEl) fMasukEl.textContent = fmtRp(sumMasuk);
+      if (fKeluarEl) fKeluarEl.textContent = fmtRp(sumKeluar);
+      if (fSaldoEl) fSaldoEl.textContent = fmtRp(runSaldo);
+    } catch (err) {
+      if (saldoEl) saldoEl.textContent = "Error";
+      if (bodyEl) bodyEl.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:16px;color:#dc2626;">Gagal memuat data tabungan.</td></tr>';
+    }
+  }
+
+  window.scanTab_tutupScanner = function() {
+    stopCamera();
+    const modal = document.getElementById("scanTab_qrModal");
+    if (modal) modal.style.display = "none";
+  };
+
+  window.scanTab_tutupHasil = function() {
+    const modal = document.getElementById("scanTab_hasilModal");
+    if (modal) modal.style.display = "none";
+  };
+
+  window.scanTab_refreshHasil = function() {
+    if (_lastSantri) tampilkanRincianTabungan(_lastSantri);
+  };
+
+  window.scanTab_scanUlang = function() {
+    window.scanTab_tutupHasil();
+    window.scanTab_bukaScanner();
+  };
+
+  window.scanTab_cekManual = function() {
+    const inp = document.getElementById("scanTab_manualToken");
+    const val = inp ? inp.value : "";
+    cariDanTampilkanSantri(val);
+  };
+
+  window.scanTab_bukaScanner = async function() {
+    const modal = document.getElementById("scanTab_qrModal");
+    const video = document.getElementById("scanTab_qrVideo");
+    const inp = document.getElementById("scanTab_manualToken");
+    if (!modal || !video) return;
+
+    if (inp) inp.value = "";
+    modal.style.display = "flex";
+    setStatus("Membuka kamera...");
+    stopCamera();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("Kamera tidak didukung di browser ini. Gunakan Pilih Foto QR atau ketik token.");
+      return;
+    }
+
+    try {
+      _stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = _stream;
+      await video.play();
+    } catch (err) {
+      setStatus("Izin kamera ditolak / kamera tidak tersedia. Gunakan Pilih Foto QR atau ketik token.");
+      return;
+    }
+
+    let detector = null;
+    if ("BarcodeDetector" in window) {
+      try { detector = new BarcodeDetector({ formats: ["qr_code"] }); } catch (_) { detector = null; }
+    }
+    if (!detector) {
+      try {
+        setStatus("Menyiapkan pembaca QR...");
+        await ensureJsQr();
+      } catch (e) {
+        setStatus("Gagal memuat scanner QR. Gunakan ketik token manual.", "#dc2626");
+        return;
+      }
+    }
+
+    setStatus("Arahkan kamera ke Kode QR santri...");
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    const tick = async () => {
+      if (!_stream || modal.style.display !== "flex") return;
+      if (video.readyState >= 2 && !_busy) {
+        _busy = true;
+        try {
+          let decoded = "";
+          if (detector) {
+            const codes = await detector.detect(video);
+            if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+          } else if (window.jsQR) {
+            const vw = video.videoWidth || 320;
+            const vh = video.videoHeight || 320;
+            const scale = Math.min(1, 480 / Math.max(vw, vh));
+            canvas.width = Math.max(1, Math.floor(vw * scale));
+            canvas.height = Math.max(1, Math.floor(vh * scale));
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+            if (res && res.data) decoded = res.data;
+          }
+          if (decoded) {
+            stopCamera();
+            await cariDanTampilkanSantri(decoded);
+            return;
+          }
+        } catch (_) {
+        } finally {
+          _busy = false;
+        }
+      }
+      _raf = requestAnimationFrame(tick);
+    };
+    _raf = requestAnimationFrame(tick);
+  };
+
+  window.scanTab_scanDariFile = async function(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    setStatus("Membaca gambar Kode QR...");
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error("Gambar tidak valid"));
+          i.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file"));
+        reader.readAsDataURL(file);
+      });
+
+      let decoded = "";
+      if ("BarcodeDetector" in window) {
+        try {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const codes = await detector.detect(img);
+          if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+        } catch (_) {}
+      }
+      if (!decoded) {
+        await ensureJsQr();
+        const canvas = document.createElement("canvas");
+        const maxDim = 900;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        canvas.width = Math.max(1, Math.floor(img.width * scale));
+        canvas.height = Math.max(1, Math.floor(img.height * scale));
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = window.jsQR(data.data, data.width, data.height, { inversionAttempts: "attemptBoth" });
+        if (res && res.data) decoded = res.data;
+      }
+
+      if (decoded) {
+        stopCamera();
+        await cariDanTampilkanSantri(decoded);
+      } else {
+        setStatus("Kode QR tidak terdeteksi pada gambar tersebut. Coba foto yang lebih jelas.", "#dc2626");
+      }
+    } catch (e) {
+      setStatus("Gagal membaca gambar: " + (e && e.message ? e.message : e), "#dc2626");
+    } finally {
+      input.value = "";
+    }
   };
 })();
 </script>
