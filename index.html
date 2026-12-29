@@ -412,10 +412,10 @@ window.__izyNormStafMap = function(raw) {
     const v = raw[k];
     if (!v || typeof v !== 'object') return;
     const nama = String(v.namaStaf || (v.namaAsli || v.namaStaf || '') || '').trim();
-    const kode = String(v.kodeUstadz !== undefined ? v.kodeUstadz : (v.id || '')).trim();
+    const kode = String(v.kodeStaf !== undefined && v.kodeStaf !== null ? v.kodeStaf : (v.kodeUstadz !== undefined && v.kodeUstadz !== null ? v.kodeUstadz : (v.id || ''))).trim();
     out[k] = Object.assign({}, v, {
       id: kode,
-      kodeUstadz: kode,
+      kodeStaf: kode,
       namaAsli: nama,
       namaStaf: nama,
       password: v.password !== undefined && v.password !== null ? String(v.password) : ''
@@ -47576,8 +47576,8 @@ async function initAkunGuruView() {
                     if (!info || !info.namaStaf) continue;
                     const namaLow = (info.namaAsli || info.namaStaf || "").trim().toLowerCase();
                     STAFF_DATA[key] = {
-                        id: info.kodeUstadz || info.id || "N/A",
-                        kodeUstadz: info.kodeUstadz || info.id || "",
+                        id: info.kodeStaf || info.kodeUstadz || info.id || "N/A",
+                        kodeStaf: info.kodeStaf || info.kodeUstadz || info.id || "",
                         n: info.namaAsli || info.namaStaf,
                         g: parseInt(info.gajiPokok) || 0,
                         p: info.password || "",
@@ -52546,7 +52546,7 @@ window.initGajiStafView = async function() {
       const stafObj = stafSnap.val() || {};
       Object.values(stafObj).forEach(v => {
         if (!v || typeof v !== "object") return;
-        const kode = String(v.kodeUstadz || v.id || "").trim().toUpperCase();
+        const kode = String(v.kodeStaf || v.kodeUstadz || v.id || "").trim().toUpperCase();
         const nama = String(v.namaStaf || v.namaAsli || "").trim();
         if (!kode || !nama) return;
         STAFF_DATA[kode] = { n: nama, statusKerja: String(v.statusKerja || "").trim() };
@@ -54911,8 +54911,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
             <select id="${prefix}_golonganDarah" class="adm-select">${golOpts}</select>
           </div>
           <div class="adm-field">
-            <label class="adm-label">Kode Ustadz</label>
-            <input type="text" id="${prefix}_kodeUstadz" class="adm-input" maxlength="10" placeholder="Contoh: NW" value="${esc(d.kodeUstadz || '')}" style="text-transform:uppercase;">
+            <label class="adm-label">Kode Staf</label>
+            <input type="text" id="${prefix}_kodeStaf" class="adm-input" maxlength="10" placeholder="Contoh: NW" value="${esc(d.kodeStaf || d.kodeUstadz || '')}" style="text-transform:uppercase;">
           </div>
           <div class="adm-field adm-col-2">
             <label class="adm-label">Tugas / Jabatan</label>
@@ -54991,7 +54991,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       tempatLahir: valOf(prefix + '_tempatLahir'),
       tglLahir: valOf(prefix + '_tglLahir'),
       golonganDarah: valOf(prefix + '_golonganDarah'),
-      kodeUstadz: valOf(prefix + '_kodeUstadz').toUpperCase(),
+      kodeStaf: valOf(prefix + '_kodeStaf').toUpperCase(),
       bulanMulaiAktif: valOf(prefix + '_bulanMulaiAktif'),
       tahunMulaiMengajar: valOf(prefix + '_tahunMulaiMengajar'),
       bulanTidakAktifBekerja: isNon ? valOf(prefix + '_bulanTidakAktifBekerja') : '',
@@ -55471,9 +55471,9 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const it = _passStafCache.find(x => x.key === key);
     if (!it) return;
     const isKode = _passStafMode === 'kode';
-    const val = isKode ? it.kodeUstadz : it.password;
+    const val = isKode ? it.kodeStaf : it.password;
     const msg = isKode
-      ? ("Assalamu'alaikum Wr. Wb.\nBerikut informasi *Kode Ustadz IZY*:\n\nNama: " + it.nama + "\nKode: " + (val || '-') + "\n\nTerima kasih.")
+      ? ("Assalamu'alaikum Wr. Wb.\nBerikut informasi *Kode Staf IZY*:\n\nNama: " + it.nama + "\nKode: " + (val || '-') + "\n\nTerima kasih.")
       : ("Assalamu'alaikum Wr. Wb.\nBerikut informasi *Password Akun Staf IZY*:\n\nNama: " + it.nama + "\nPassword: " + (val || '-') + "\n\nHarap dijaga kerahasiaannya. Terima kasih.");
     const url = 'https://wa.me/' + (it.phone || '') + '?text=' + encodeURIComponent(msg);
     window.open(url, '_blank', 'noopener');
@@ -55483,15 +55483,15 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const q = valOf('adm_pst_search').toLowerCase();
     const isKode = _passStafMode === 'kode';
     const list = _passStafCache.filter(it => {
-      const val = isKode ? it.kodeUstadz : it.password;
+      const val = isKode ? it.kodeStaf : it.password;
       return !q || it.nama.toLowerCase().includes(q) || val.toLowerCase().includes(q);
     });
     if (!list.length) return;
     const header = isKode
-      ? "Assalamu'alaikum Wr. Wb.\nBerikut daftar *Kode Ustadz/Staf IZY*:\n"
+      ? "Assalamu'alaikum Wr. Wb.\nBerikut daftar *Kode Staf IZY*:\n"
       : "Assalamu'alaikum Wr. Wb.\nBerikut daftar *Password Akun Staf IZY*:\n";
     const lines = list.map((it, i) => {
-      const val = isKode ? it.kodeUstadz : it.password;
+      const val = isKode ? it.kodeStaf : it.password;
       return (i + 1) + ". " + it.nama + " : " + (val || 'Belum diatur');
     });
     const footer = isKode
@@ -55520,7 +55520,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
           key: k,
           nama: String((v.namaAsli || v.namaStaf || '') || k).replace(/_/g, '.').trim(),
           password: String(v.password !== undefined && v.password !== null ? v.password : ''),
-          kodeUstadz: String(v.kodeUstadz !== undefined && v.kodeUstadz !== null ? v.kodeUstadz : (v.id || '')).trim(),
+          kodeStaf: String(v.kodeStaf !== undefined && v.kodeStaf !== null ? v.kodeStaf : (v.kodeUstadz !== undefined && v.kodeUstadz !== null ? v.kodeUstadz : (v.id || ''))).trim(),
           phone: _admNormPhone(v.noHp || v.hp || v.wa || v.nomorHp || v.telepon || '')
         }))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
@@ -55537,7 +55537,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
     const countEl = document.getElementById('adm_pst_count');
     const isKode = _passStafMode === 'kode';
     const filtered = _passStafCache.filter(it => {
-      const val = isKode ? it.kodeUstadz : it.password;
+      const val = isKode ? it.kodeStaf : it.password;
       return !q || it.nama.toLowerCase().includes(q) || val.toLowerCase().includes(q);
     });
     if (countEl) countEl.textContent = (isKode ? 'Total Kode Staf: ' : 'Total Akun Staf: ') + filtered.length + ' dari ' + _passStafCache.length;
@@ -55547,7 +55547,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       return;
     }
     listEl.innerHTML = filtered.map((it, i) => {
-      const val = isKode ? it.kodeUstadz : it.password;
+      const val = isKode ? it.kodeStaf : it.password;
       const safeVal = esc(val).replace(/'/g, "\\'");
       const safeKey = esc(it.key).replace(/'/g, "\\'");
       const valHtml = val
@@ -56064,7 +56064,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
         return {
           key: k,
           data: Object.assign({}, v, {
-            id: v.kodeUstadz || v.id || '',
+            id: v.kodeStaf || v.kodeUstadz || v.id || '',
             namaAsli: v.namaStaf || (v.namaAsli || v.namaStaf || '') || ''
           })
         };
