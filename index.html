@@ -52539,6 +52539,37 @@ window.initGajiStafView = async function() {
   if (gsInitDone) return;
   gsInitDone = true;
   const db = getBndDb();
+  const BULAN_MAP_GAJI = {
+    jan: 1, januari: 1, january: 1,
+    feb: 2, februari: 2, february: 2,
+    mar: 3, maret: 3, march: 3,
+    apr: 4, april: 4,
+    mei: 5, may: 5,
+    jun: 6, juni: 6, june: 6,
+    jul: 7, juli: 7, july: 7,
+    agu: 8, ags: 8, agustus: 8, aug: 8, august: 8,
+    sep: 9, sept: 9, september: 9,
+    okt: 10, oktober: 10, oct: 10, october: 10,
+    nov: 11, november: 11,
+    des: 12, desember: 12, dec: 12, december: 12
+  };
+  const parseBulanNum = raw => {
+    if (raw === undefined || raw === null) return 0;
+    const s = String(raw).trim().toLowerCase();
+    if (!s) return 0;
+    const n = parseInt(s, 10);
+    if (!isNaN(n) && n >= 1 && n <= 12 && /^\d+$/.test(s)) return n;
+    return BULAN_MAP_GAJI[s] || 0;
+  };
+  const parsePeriodYM = label => {
+    if (!label) return 0;
+    const m = String(label).trim().match(/^([A-Za-z]+|\d{1,2})\s+(\d{4})$/);
+    if (!m) return 0;
+    const bln = parseBulanNum(m[1]);
+    const thn = parseInt(m[2], 10);
+    if (!bln || !thn) return 0;
+    return thn * 100 + bln;
+  };
   const STAFF_DATA = {};
   try {
     const stafSnap = await get(ref(getBioDb(), "identitas_staf"));
@@ -52549,7 +52580,20 @@ window.initGajiStafView = async function() {
         const kode = String(v.kodeStaf || v.kodeUstadz || v.id || "").trim().toUpperCase();
         const nama = String(v.namaStaf || v.namaAsli || "").trim();
         if (!kode || !nama) return;
-        STAFF_DATA[kode] = { n: nama, statusKerja: String(v.statusKerja || "").trim() };
+
+        const statusKerja = String(v.statusKerja || "").trim();
+        const statusLow = statusKerja.toLowerCase();
+        const isTidakAktif = statusLow === "tidak aktif" || statusLow === "nonaktif" || statusLow === "keluar" || statusLow === "resign";
+
+        const thnMulai = parseInt(String(v.tahunMulaiMengajar || v.tahunMulaiAktif || "").trim(), 10) || 0;
+        const blnMulai = parseBulanNum(v.bulanMulaiAktif || v.bulanMulaiMengajar || "");
+        const startYM = thnMulai ? (thnMulai * 100 + (blnMulai || 1)) : 0;
+
+        const thnNon = parseInt(String(v.tahunTidakAktifBekerja || v.tahunTidakAktif || "").trim(), 10) || 0;
+        const blnNon = parseBulanNum(v.bulanTidakAktifBekerja || v.bulanTidakAktif || "");
+        const endYM = (isTidakAktif && thnNon) ? (thnNon * 100 + (blnNon || 12)) : 0;
+
+        STAFF_DATA[kode] = { n: nama, statusKerja, startYM, endYM };
       });
     }
   } catch (e) {
@@ -52559,6 +52603,14 @@ window.initGajiStafView = async function() {
   let rawData = {};
   const cekKode = (ur, kode) => ur ? new RegExp('\\b' + kode + '\\b').test(ur.toUpperCase()) : false;
   const fmtRp = v => v.toLocaleString('id-ID');
+
+  const isStaffVisibleForPeriod = (staff, blnLabel) => {
+    if (!staff) return false;
+    const targetYM = parsePeriodYM(blnLabel);
+    if (targetYM && staff.startYM && targetYM < staff.startYM) return false;
+    if (targetYM && staff.endYM && targetYM > staff.endYM) return false;
+    return true;
+  };
 
   const snap = await get(ref(db, "pengeluaran"));
   rawData = snap.exists() ? snap.val() : {};
@@ -52608,6 +52660,7 @@ window.initGajiStafView = async function() {
     let p = `*REKAP GAJI STAF IBNUL JAUZY*\n*Periode:* ${blnText}\n\nNo | Nama Staf | Gaji Yang Diterima\n-----------------------------------------------\n`;
     let i = 1, tot = 0;
     for (const kode in STAFF_DATA) {
+      if (!isStaffVisibleForPeriod(STAFF_DATA[kode], blnText)) continue;
       let tarik = 0;
       for (const k in rawData) {
         const it = rawData[k], ur = (it.uraian || "").toUpperCase();
@@ -52621,11 +52674,13 @@ window.initGajiStafView = async function() {
   };
 
   function render() {
-    const bln = sel.value.toUpperCase();
+    const blnText = sel.value;
+    const bln = blnText.toUpperCase();
     const tbody = document.getElementById("gs_mainTable");
     tbody.innerHTML = "";
     let i = 1, grand = 0;
     for (const kode in STAFF_DATA) {
+      if (!isStaffVisibleForPeriod(STAFF_DATA[kode], blnText)) continue;
       let tarik = 0;
       for (const k in rawData) {
         const it = rawData[k], ur = (it.uraian || "").toUpperCase();
