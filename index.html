@@ -10697,6 +10697,333 @@ body.full-page-view #view-monitoring-ujian .wrap {
 }
 #view-password-santri .ps-btn-submit:hover { background: var(--ps-tosca-dark); }
 #view-password-santri .ps-btn-submit:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
+/* ==================== VIEW: KODE QR SANTRI ==================== */
+#view-kode-qr {
+  min-height: 100vh;
+  background: #f0fdfa;
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  padding-bottom: 100px;
+}
+#view-kode-qr * { box-sizing: border-box; }
+#view-kode-qr .kqr-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, #0f766e, #036c6c);
+  color: #fff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(3, 108, 108, 0.22);
+}
+#view-kode-qr .kqr-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#view-kode-qr .kqr-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+#view-kode-qr .kqr-icon-btn:active { transform: scale(0.95); }
+#view-kode-qr .kqr-topbar-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+}
+#view-kode-qr .kqr-topbar-sub {
+  font-size: 11px;
+  color: #ccfbf1;
+  font-weight: 600;
+}
+#view-kode-qr .kqr-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#view-kode-qr .kqr-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+#view-kode-qr .kqr-stat-box {
+  background: #fff;
+  border: 1px solid #ccfbf1;
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+#view-kode-qr .kqr-stat-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f766e;
+  line-height: 1.1;
+}
+#view-kode-qr .kqr-stat-box.warn .kqr-stat-val { color: #d97706; }
+#view-kode-qr .kqr-stat-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+#view-kode-qr .kqr-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+#view-kode-qr .kqr-row {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#view-kode-qr .kqr-input, #view-kode-qr .kqr-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+}
+#view-kode-qr .kqr-input:focus, #view-kode-qr .kqr-select:focus {
+  border-color: #0f766e;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+#view-kode-qr .kqr-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 5px;
+}
+#view-kode-qr .kqr-preview-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+  border: 2px solid #0f766e;
+  border-radius: 18px;
+  padding: 16px 14px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(3, 108, 108, 0.1);
+}
+#view-kode-qr .kqr-badge-school {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #0f766e;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  background: #ccfbf1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+#view-kode-qr .kqr-santri-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.25;
+}
+#view-kode-qr .kqr-santri-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 3px;
+}
+#view-kode-qr .kqr-qr-box {
+  width: 216px;
+  height: 216px;
+  margin: 14px auto 12px;
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+#view-kode-qr .kqr-qr-box canvas {
+  width: 196px;
+  height: 196px;
+  image-rendering: pixelated;
+  display: block;
+}
+#view-kode-qr .kqr-qr-empty {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 12px;
+  line-height: 1.4;
+}
+#view-kode-qr .kqr-token-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  color: #fde047;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 7px 14px;
+  border-radius: 10px;
+}
+#view-kode-qr .kqr-token-pill.empty {
+  background: #fef3c7;
+  color: #b45309;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+#view-kode-qr .kqr-status-note {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 8px;
+  font-weight: 600;
+}
+#view-kode-qr .kqr-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+#view-kode-qr .kqr-btn {
+  border: none;
+  border-radius: 11px;
+  padding: 11px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s, opacity 0.15s;
+}
+#view-kode-qr .kqr-btn:active { transform: scale(0.97); }
+#view-kode-qr .kqr-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+#view-kode-qr .kqr-btn-primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #0f766e, #036c6c);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(3, 108, 108, 0.25);
+}
+#view-kode-qr .kqr-btn-gold {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.24);
+}
+#view-kode-qr .kqr-btn-soft {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+#view-kode-qr .kqr-btn-teal {
+  background: #ccfbf1;
+  color: #0f766e;
+  border: 1px solid #5eead4;
+}
+#view-kode-qr .kqr-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+#view-kode-qr .kqr-list-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+#view-kode-qr .kqr-list {
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#view-kode-qr .kqr-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+}
+#view-kode-qr .kqr-item.active {
+  background: #f0fdfa;
+  border-color: #0f766e;
+}
+#view-kode-qr .kqr-item-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+#view-kode-qr .kqr-item-sub {
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+#view-kode-qr .kqr-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#view-kode-qr .kqr-pill.ok { background: #dcfce7; color: #15803d; }
+#view-kode-qr .kqr-pill.no { background: #fef3c7; color: #b45309; }
+#kqr_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+  max-width: 90vw;
+  text-align: center;
+}
+#kqr_toast.err { background: #dc2626; }
+
 #ps_toast {
   visibility: hidden;
   min-width: 250px;
@@ -14587,6 +14914,168 @@ body,
   font-size: 13px;
 }
 #view-belanjaku .blj-receipt-row:last-child { border-bottom: none; }
+#view-belanjaku .blj-quick-qr-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+#view-belanjaku .blj-quick-qr-row .blj-auto-wrap { flex: 1; min-width: 0; }
+#view-belanjaku .blj-btn-scan-sm {
+  border: 1.5px solid #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+  border-radius: 11px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#view-belanjaku .blj-btn-scan-sm:hover { background: #ccfbf1; }
+#view-belanjaku .blj-verif-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 11px;
+  margin-bottom: 10px;
+}
+#view-belanjaku .blj-verif-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+#view-belanjaku .blj-verif-tab.active {
+  background: #0f766e;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(15,118,110,0.22);
+}
+#view-belanjaku .blj-qr-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+#view-belanjaku .blj-qr-row .blj-input {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+#view-belanjaku .blj-btn-qr-cam {
+  border: none;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #fff;
+  border-radius: 11px;
+  padding: 0 13px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#view-belanjaku .blj-btn-qr-cam:hover { opacity: 0.94; }
+#view-belanjaku .blj-qr-badge {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+#view-belanjaku .blj-qr-badge.ok {
+  display: flex;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+#view-belanjaku .blj-qr-badge.err {
+  display: flex;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+#view-belanjaku .blj-qr-badge.info {
+  display: flex;
+  background: #f0f9ff;
+  color: #0c4a6e;
+  border: 1px solid #bae6fd;
+}
+#view-belanjaku .blj-qr-modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#view-belanjaku .blj-qr-modal {
+  width: 100%;
+  max-width: 390px;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+}
+#view-belanjaku .blj-qr-modal-head {
+  background: linear-gradient(135deg, #004d40, #00796b);
+  color: #fff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#view-belanjaku .blj-qr-video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0f172a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#view-belanjaku .blj-qr-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#view-belanjaku .blj-qr-frame {
+  position: absolute;
+  width: 66%;
+  height: 66%;
+  border: 3px solid rgba(45, 212, 191, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.42);
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -16535,6 +17024,31 @@ body,
       </svg>
     </span>
     <span>BELANJAKU</span>
+  </div>
+
+  <!-- Menu Kode QR Santri -->
+  <div class="menu-item" onclick="switchMainView('kode-qr', event)" style="cursor:pointer;">
+    <span class="icon-3d" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
+        <rect x="10" y="9" width="44" height="44" rx="11" fill="url(#gTeal)"/>
+        <rect x="13" y="12" width="38" height="38" rx="8" fill="#ffffff"/>
+        <rect x="17" y="16" width="12" height="12" rx="2.5" fill="#0f766e"/>
+        <rect x="20" y="19" width="6" height="6" rx="1" fill="#ffffff"/>
+        <rect x="21.5" y="20.5" width="3" height="3" rx="0.5" fill="#0f766e"/>
+        <rect x="35" y="16" width="12" height="12" rx="2.5" fill="#0f766e"/>
+        <rect x="38" y="19" width="6" height="6" rx="1" fill="#ffffff"/>
+        <rect x="39.5" y="20.5" width="3" height="3" rx="0.5" fill="#0f766e"/>
+        <rect x="17" y="34" width="12" height="12" rx="2.5" fill="#0f766e"/>
+        <rect x="20" y="37" width="6" height="6" rx="1" fill="#ffffff"/>
+        <rect x="21.5" y="38.5" width="3" height="3" rx="0.5" fill="#0f766e"/>
+        <rect x="35" y="34" width="5" height="5" rx="1" fill="#f59e0b"/>
+        <rect x="42" y="34" width="5" height="5" rx="1" fill="#0f766e"/>
+        <rect x="35" y="41" width="5" height="5" rx="1" fill="#0f766e"/>
+        <rect x="42" y="41" width="5" height="5" rx="1" fill="#f59e0b"/>
+      </svg>
+    </span>
+    <span>KODE QR</span>
   </div>
 
         </div>
@@ -20261,6 +20775,96 @@ body,
   </div>
 </div>
 <div id="ps_toast"></div>
+
+<!-- ==================== VIEW: KODE QR SANTRI ==================== -->
+<div id="view-kode-qr" class="spa-view">
+  <div class="kqr-topbar">
+    <div class="kqr-topbar-left">
+      <button type="button" class="kqr-icon-btn" onclick="switchMainView('akun', event)" title="Kembali ke Akun">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div>
+        <div class="kqr-topbar-title"><i class="fas fa-qrcode"></i> KODE QR SANTRI</div>
+        <div class="kqr-topbar-sub">Token tersimpan di identitas_santri</div>
+      </div>
+    </div>
+    <button type="button" class="kqr-icon-btn" onclick="window.kqr_muatData(true)" title="Refresh Data">
+      <i class="fas fa-rotate-right" id="kqr_refreshIcon"></i>
+    </button>
+  </div>
+
+  <div class="kqr-wrap">
+    <div class="kqr-stats">
+      <div class="kqr-stat-box">
+        <div class="kqr-stat-val" id="kqr_statTotal">0</div>
+        <div class="kqr-stat-lbl">Total Santri</div>
+      </div>
+      <div class="kqr-stat-box">
+        <div class="kqr-stat-val" id="kqr_statAda">0</div>
+        <div class="kqr-stat-lbl">Punya QR</div>
+      </div>
+      <div class="kqr-stat-box warn">
+        <div class="kqr-stat-val" id="kqr_statBelum">0</div>
+        <div class="kqr-stat-lbl">Belum Ada</div>
+      </div>
+    </div>
+
+    <div class="kqr-card">
+      <div class="kqr-row">
+        <input type="text" id="kqr_search" class="kqr-input" placeholder="Cari nama santri..." oninput="window.kqr_renderFilter()">
+        <select id="kqr_filterKelas" class="kqr-select" onchange="window.kqr_renderFilter()">
+          <option value="">Semua Kelas</option>
+        </select>
+      </div>
+      <label class="kqr-label" for="kqr_selectSantri">Pilih Santri</label>
+      <select id="kqr_selectSantri" class="kqr-select" onchange="window.kqr_selectChanged(this.value)">
+        <option value="">Memuat data santri...</option>
+      </select>
+    </div>
+
+    <div class="kqr-preview-card" id="kqr_previewCard">
+      <div class="kqr-badge-school">PONDOK PESANTREN IBNUL JAUZY</div>
+      <h2 class="kqr-santri-name" id="kqr_prevNama">Pilih Santri</h2>
+      <div class="kqr-santri-meta" id="kqr_prevMeta">Kelas: - &bull; NIS: -</div>
+
+      <div class="kqr-qr-box" id="kqr_qrBox">
+        <div class="kqr-qr-empty" id="kqr_qrEmpty">Pilih santri untuk melihat atau membuat Kode QR</div>
+        <canvas id="kqr_canvas" width="216" height="216" style="display:none;"></canvas>
+      </div>
+
+      <div id="kqr_tokenBadge" class="kqr-token-pill empty">Belum Ada Token</div>
+      <div class="kqr-status-note" id="kqr_statusNote">Token akan disimpan di field qrToken pada identitas_santri.</div>
+
+      <div class="kqr-actions">
+        <button type="button" class="kqr-btn kqr-btn-primary" id="kqr_btnGenerate" onclick="window.kqr_buatAtauRegenerasi()" disabled>
+          <i class="fas fa-qrcode"></i> Buat Kode QR
+        </button>
+        <button type="button" class="kqr-btn kqr-btn-soft" id="kqr_btnCopy" onclick="window.kqr_salinToken()" disabled>
+          <i class="fas fa-copy"></i> Salin Token
+        </button>
+        <button type="button" class="kqr-btn kqr-btn-teal" id="kqr_btnDownload" onclick="window.kqr_unduhPng()" disabled>
+          <i class="fas fa-download"></i> Unduh PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="kqr-card">
+      <button type="button" class="kqr-btn kqr-btn-gold" id="kqr_btnBatch" onclick="window.kqr_buatSemuaBelumAda()" style="width:100%;" disabled>
+        <i class="fas fa-wand-magic-sparkles"></i> Buat Token untuk Semua yang Belum Ada
+      </button>
+    </div>
+
+    <div class="kqr-card">
+      <div class="kqr-list-head">
+        <div class="kqr-list-title">Daftar Santri (<span id="kqr_listCount">0</span>)</div>
+      </div>
+      <div class="kqr-list" id="kqr_list">
+        <div style="text-align:center;color:#94a3b8;font-size:12px;padding:16px;">Memuat...</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="kqr_toast"></div>
 
 <!-- ==================== VIEW: ADMIN (CONTROL HOME + SANTRI + STAF) ==================== -->
 <div id="view-control-home" class="spa-view">
@@ -26200,7 +26804,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'akun-guru', 'akun-wali', 'belanjaku', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'kode-qr', 'akun-guru', 'akun-wali', 'belanjaku', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         if (viewName === 'sop-kunjungan' && typeof window.sop_muatData === 'function') {
           window.sop_muatData(false);
@@ -26443,6 +27047,8 @@ body,
             if (window.initControlHome) window.initControlHome();
         } else if (viewName === 'password-santri') {
             if (window.initPasswordSantri) window.initPasswordSantri();
+        } else if (viewName === 'kode-qr') {
+            if (window.initKodeQrView) window.initKodeQrView();
         } else if (viewName === 'belanjaku') {
             if (window.initBelanjakuView) window.initBelanjakuView();
         } else if (viewName === 'akun-guru') {
@@ -58944,12 +59550,17 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       </div>
 
       <div class="blj-field">
-        <label class="blj-label" for="blj_santriSearch">Cari Nama Santri</label>
-        <div class="blj-auto-wrap">
-          <input type="text" id="blj_santriSearch" class="blj-input" placeholder="Ketik nama santri..." autocomplete="off" oninput="blj_filterSantriOptions()" onfocus="blj_filterSantriOptions()" style="padding:10px 38px 10px 12px;font-size:13.5px;">
-          <button type="button" id="blj_santriClear" class="blj-auto-clear" onclick="blj_clearSantri()" aria-label="Hapus pilihan santri"><i class="fa-solid fa-xmark"></i></button>
-          <input type="hidden" id="blj_santriSelectedKey" value="">
-          <div id="blj_santriSuggest" class="blj-suggest-list"></div>
+        <label class="blj-label" for="blj_santriSearch">Cari Nama Santri atau Scan QR</label>
+        <div class="blj-quick-qr-row">
+          <div class="blj-auto-wrap">
+            <input type="text" id="blj_santriSearch" class="blj-input" placeholder="Ketik nama santri..." autocomplete="off" oninput="blj_filterSantriOptions()" onfocus="blj_filterSantriOptions()" style="padding:10px 38px 10px 12px;font-size:13.5px;">
+            <button type="button" id="blj_santriClear" class="blj-auto-clear" onclick="blj_clearSantri()" aria-label="Hapus pilihan santri"><i class="fa-solid fa-xmark"></i></button>
+            <input type="hidden" id="blj_santriSelectedKey" value="">
+            <div id="blj_santriSuggest" class="blj-suggest-list"></div>
+          </div>
+          <button type="button" id="blj_btnQuickScan" class="blj-btn-scan-sm" onclick="blj_bukaScannerQr('quick')" title="Scan QR Santri">
+            <i class="fa-solid fa-qrcode"></i> <span>Scan QR</span>
+          </button>
         </div>
       </div>
 
@@ -58990,10 +59601,29 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       <div id="blj_txError" class="blj-alert err"></div>
 
       <div class="blj-field" id="blj_santriPassWrap" style="display:none;">
-        <label class="blj-label" for="blj_santriPass">Password Santri (Wajib Verifikasi)</label>
-        <div class="blj-pass-wrap">
-          <input type="password" id="blj_santriPass" class="blj-input" placeholder="Minta santri memasukkan passwordnya..." autocomplete="off" onkeydown="if(event.key==='Enter') blj_prosesBelanja()">
-          <button type="button" class="blj-eye" onclick="blj_toggleEye('blj_santriPass', this)"><i class="fa-solid fa-eye"></i></button>
+        <label class="blj-label">Verifikasi Santri (Pilih Salah Satu)</label>
+        <div class="blj-verif-tabs">
+          <button type="button" id="blj_tabPass" class="blj-verif-tab active" onclick="blj_setVerifMode('password')">
+            <i class="fa-solid fa-lock"></i> Password
+          </button>
+          <button type="button" id="blj_tabQr" class="blj-verif-tab" onclick="blj_setVerifMode('qr')">
+            <i class="fa-solid fa-qrcode"></i> Kode QR
+          </button>
+        </div>
+        <div id="blj_verifPassBox">
+          <div class="blj-pass-wrap">
+            <input type="password" id="blj_santriPass" class="blj-input" placeholder="Minta santri memasukkan passwordnya..." autocomplete="off" onkeydown="if(event.key==='Enter') blj_prosesBelanja()">
+            <button type="button" class="blj-eye" onclick="blj_toggleEye('blj_santriPass', this)"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="blj_verifQrBox" style="display:none;">
+          <div class="blj-qr-row">
+            <input type="text" id="blj_qrTokenInput" class="blj-input" placeholder="IZY-XXXX-XXXX" autocomplete="off" oninput="blj_onQrTokenInput(this)" onkeydown="if(event.key==='Enter') blj_prosesBelanja()">
+            <button type="button" class="blj-btn-qr-cam" onclick="blj_bukaScannerQr('verify')" title="Scan Kamera QR">
+              <i class="fa-solid fa-camera"></i> Scan
+            </button>
+          </div>
+          <div id="blj_qrMatchBadge" class="blj-qr-badge"></div>
         </div>
       </div>
 
@@ -59090,6 +59720,38 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       <button type="button" class="blj-btn-primary" onclick="blj_tutupModalSukses()">Selesai</button>
     </div>
   </div>
+
+  <!-- MODAL SCANNER KODE QR SANTRI -->
+  <div id="blj_qrModal" class="blj-qr-modal-bg" onclick="if(event.target===this) blj_tutupScannerQr()">
+    <div class="blj-qr-modal">
+      <div class="blj-qr-modal-head">
+        <div style="font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px;">
+          <i class="fa-solid fa-qrcode"></i> Scan Kode QR Santri
+        </div>
+        <button type="button" class="blj-icon-btn" onclick="blj_tutupScannerQr()" title="Tutup" style="width:32px;height:32px;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="blj-qr-video-box">
+        <video id="blj_qrVideo" autoplay playsinline muted></video>
+        <div class="blj-qr-frame"></div>
+      </div>
+      <div style="padding:12px 14px;">
+        <div id="blj_qrScanStatus" style="font-size:12px;font-weight:700;color:#475569;text-align:center;margin-bottom:10px;">
+          Arahkan kamera ke Kode QR santri...
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label style="flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">
+            <i class="fa-solid fa-image"></i> Pilih Foto QR
+            <input type="file" id="blj_qrFileInput" accept="image/*" style="display:none;" onchange="blj_scanQrDariFile(this)">
+          </label>
+          <button type="button" onclick="blj_tutupScannerQr()" style="flex:1;min-width:100px;padding:9px 10px;border-radius:10px;border:none;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -59109,6 +59771,12 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   let currentStaf = null;   // { key, nama, norm }
   let modeRekap = false;
   let isInitBusy = false;
+  let verifMode = "password"; // 'password' | 'qr'
+  let qrStream = null;
+  let qrScanRaf = null;
+  let qrScanMode = "verify"; // 'quick' | 'verify'
+  let qrScanBusy = false;
+  let qrJsLoader = null;
 
   const normName = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
   const normKey = (s) => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -59232,7 +59900,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         nama: display,
         namaAsli: namaRaw,
         norm: nk,
-        password: v.password !== undefined && v.password !== null ? String(v.password) : ""
+        password: v.password !== undefined && v.password !== null ? String(v.password) : "",
+        qrToken: v.qrToken ? String(v.qrToken).trim().toUpperCase() : ""
       });
     });
 
@@ -59585,6 +60254,9 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     if (hid) hid.value = "";
     if (clr) clr.style.display = "none";
     if (box) { box.style.display = "none"; box.innerHTML = ""; }
+    const qrInp = document.getElementById("blj_qrTokenInput");
+    if (qrInp) qrInp.value = "";
+    setQrBadge("", "");
     window.blj_onSelectSantri();
   };
 
@@ -59761,6 +60433,11 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     if (boxC) boxC.style.display = "none";
     showAlert("blj_txError", "");
     showAlert("blj_saldoStatus", "");
+    const qrInpOut = document.getElementById("blj_qrTokenInput");
+    if (qrInpOut) qrInpOut.value = "";
+    setQrBadge("", "");
+    blj_tutupScannerQr();
+    window.blj_setVerifMode("password");
     updateUIState();
   };
 
@@ -59829,12 +60506,261 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   };
 
   window.blj_kembali = function() {
+    blj_tutupScannerQr();
     if (currentStaf && modeRekap) {
       modeRekap = false;
       updateUIState();
       return;
     }
     if (window.switchMainView) window.switchMainView("akun");
+  };
+
+  function setQrBadge(msg, type) {
+    const el = document.getElementById("blj_qrMatchBadge");
+    if (!el) return;
+    if (!msg) { el.style.display = "none"; el.className = "blj-qr-badge"; el.textContent = ""; return; }
+    el.className = "blj-qr-badge " + (type || "info");
+    el.innerHTML = (type === "ok" ? '<i class="fa-solid fa-circle-check"></i> ' : (type === "err" ? '<i class="fa-solid fa-circle-exclamation"></i> ' : '<i class="fa-solid fa-circle-info"></i> ')) + escHtml(msg);
+  }
+
+  function normQrToken(raw) {
+    return String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+  }
+
+  window.blj_setVerifMode = function(mode) {
+    verifMode = mode === "qr" ? "qr" : "password";
+    const tabP = document.getElementById("blj_tabPass");
+    const tabQ = document.getElementById("blj_tabQr");
+    const boxP = document.getElementById("blj_verifPassBox");
+    const boxQ = document.getElementById("blj_verifQrBox");
+    if (tabP) tabP.classList.toggle("active", verifMode === "password");
+    if (tabQ) tabQ.classList.toggle("active", verifMode === "qr");
+    if (boxP) boxP.style.display = verifMode === "password" ? "block" : "none";
+    if (boxQ) boxQ.style.display = verifMode === "qr" ? "block" : "none";
+    showAlert("blj_txError", "");
+    if (verifMode === "qr") window.blj_onQrTokenInput(document.getElementById("blj_qrTokenInput"));
+  };
+
+  window.blj_onQrTokenInput = function(inp) {
+    if (!inp) return;
+    const token = normQrToken(inp.value);
+    if (inp.value !== token) inp.value = token;
+    const nk = (document.getElementById("blj_santriSelectedKey") || {}).value || "";
+    if (!token) { setQrBadge("", ""); return; }
+    if (!nk) {
+      const hit = santriList.find(s => s.qrToken && normQrToken(s.qrToken) === token);
+      if (hit) setQrBadge("Token cocok dengan " + hit.nama, "ok");
+      else setQrBadge("Token belum cocok dengan santri mana pun.", "err");
+      return;
+    }
+    const santri = santriList.find(s => s.norm === nk);
+    if (!santri) { setQrBadge("", ""); return; }
+    if (!santri.qrToken) {
+      setQrBadge("Santri ini belum memiliki Kode QR. Buat di menu Kode QR.", "err");
+    } else if (normQrToken(santri.qrToken) === token) {
+      setQrBadge("Kode QR terverifikasi untuk " + santri.nama, "ok");
+    } else {
+      setQrBadge("Token tidak cocok dengan " + santri.nama + ".", "err");
+    }
+  };
+
+  function ensureJsQrLoaded() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (qrJsLoader) return qrJsLoader;
+    qrJsLoader = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+      s.async = true;
+      s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error("jsQR gagal dimuat"));
+      s.onerror = () => { qrJsLoader = null; reject(new Error("Gagal memuat library scanner QR")); };
+      document.head.appendChild(s);
+    });
+    return qrJsLoader;
+  }
+
+  function handleDecodedQr(rawText) {
+    const token = normQrToken(rawText);
+    if (!token) return false;
+    showAlert("blj_txError", "");
+
+    const matchedSantri = santriList.find(s => s.qrToken && normQrToken(s.qrToken) === token);
+    if (!matchedSantri) {
+      setQrBadge('Kode QR "' + token + '" tidak terdaftar di identitas_santri.', "err");
+      showAlert("blj_txError", 'Kode QR "' + token + '" tidak ditemukan pada data santri.', "err");
+      blj_tutupScannerQr();
+      return true;
+    }
+
+    const hid = document.getElementById("blj_santriSelectedKey");
+    const curNk = hid ? hid.value : "";
+
+    if (qrScanMode === "verify" && curNk && curNk !== matchedSantri.norm) {
+      const curSantri = santriList.find(s => s.norm === curNk);
+      const msg = "Kode QR ini milik " + matchedSantri.nama + ", bukan " + (curSantri ? curSantri.nama : "santri terpilih") + "!";
+      setQrBadge(msg, "err");
+      showAlert("blj_txError", msg, "err");
+      blj_tutupScannerQr();
+      return true;
+    }
+
+    window.blj_pickSantri(matchedSantri.norm);
+    const qrInp = document.getElementById("blj_qrTokenInput");
+    if (qrInp) qrInp.value = token;
+    window.blj_setVerifMode("qr");
+    setQrBadge("Kode QR terverifikasi untuk " + matchedSantri.nama, "ok");
+    blj_tutupScannerQr();
+
+    const nomInp = document.getElementById("blj_nominalInput");
+    if (nomInp && !parseRp(nomInp.value)) {
+      setTimeout(() => { try { nomInp.focus(); } catch (_) {} }, 120);
+    }
+    return true;
+  }
+
+  function stopQrCamera() {
+    if (qrScanRaf) { cancelAnimationFrame(qrScanRaf); qrScanRaf = null; }
+    if (qrStream) {
+      try { qrStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      qrStream = null;
+    }
+    const video = document.getElementById("blj_qrVideo");
+    if (video) { try { video.srcObject = null; } catch (_) {} }
+    qrScanBusy = false;
+  }
+
+  window.blj_tutupScannerQr = function() {
+    stopQrCamera();
+    const modal = document.getElementById("blj_qrModal");
+    if (modal) modal.style.display = "none";
+  };
+
+  window.blj_bukaScannerQr = async function(mode) {
+    qrScanMode = mode === "quick" ? "quick" : "verify";
+    const modal = document.getElementById("blj_qrModal");
+    const video = document.getElementById("blj_qrVideo");
+    const statusEl = document.getElementById("blj_qrScanStatus");
+    if (!modal || !video) return;
+
+    modal.style.display = "flex";
+    if (statusEl) statusEl.textContent = "Membuka kamera...";
+    stopQrCamera();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan tombol Pilih Foto QR atau input token manual.";
+      return;
+    }
+
+    try {
+      qrStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = qrStream;
+      await video.play();
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "Izin kamera ditolak / kamera tidak tersedia. Gunakan Pilih Foto QR atau input token manual.";
+      return;
+    }
+
+    let detector = null;
+    if ("BarcodeDetector" in window) {
+      try { detector = new BarcodeDetector({ formats: ["qr_code"] }); } catch (_) { detector = null; }
+    }
+    if (!detector) {
+      try {
+        if (statusEl) statusEl.textContent = "Menyiapkan pembaca QR...";
+        await ensureJsQrLoaded();
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "Gagal memuat scanner QR. Gunakan input token manual.";
+        return;
+      }
+    }
+
+    if (statusEl) statusEl.textContent = "Arahkan kamera ke Kode QR santri...";
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    const tick = async () => {
+      if (!qrStream || modal.style.display !== "flex") return;
+      if (video.readyState >= 2 && !qrScanBusy) {
+        qrScanBusy = true;
+        try {
+          let decoded = "";
+          if (detector) {
+            const codes = await detector.detect(video);
+            if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+          } else if (window.jsQR) {
+            const vw = video.videoWidth || 320;
+            const vh = video.videoHeight || 320;
+            const scale = Math.min(1, 480 / Math.max(vw, vh));
+            canvas.width = Math.max(1, Math.floor(vw * scale));
+            canvas.height = Math.max(1, Math.floor(vh * scale));
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+            if (res && res.data) decoded = res.data;
+          }
+          if (decoded && handleDecodedQr(decoded)) return;
+        } catch (_) {
+        } finally {
+          qrScanBusy = false;
+        }
+      }
+      qrScanRaf = requestAnimationFrame(tick);
+    };
+    qrScanRaf = requestAnimationFrame(tick);
+  };
+
+  window.blj_scanQrDariFile = async function(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById("blj_qrScanStatus");
+    if (statusEl) statusEl.textContent = "Membaca gambar Kode QR...";
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error("Gambar tidak valid"));
+          i.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file"));
+        reader.readAsDataURL(file);
+      });
+
+      let decoded = "";
+      if ("BarcodeDetector" in window) {
+        try {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const codes = await detector.detect(img);
+          if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+        } catch (_) {}
+      }
+      if (!decoded) {
+        await ensureJsQrLoaded();
+        const canvas = document.createElement("canvas");
+        const maxDim = 900;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        canvas.width = Math.max(1, Math.floor(img.width * scale));
+        canvas.height = Math.max(1, Math.floor(img.height * scale));
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = window.jsQR(data.data, data.width, data.height, { inversionAttempts: "attemptBoth" });
+        if (res && res.data) decoded = res.data;
+      }
+
+      if (decoded) {
+        handleDecodedQr(decoded);
+      } else {
+        if (statusEl) statusEl.textContent = "Kode QR tidak terdeteksi pada gambar tersebut. Coba foto yang lebih jelas.";
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = "Gagal membaca gambar: " + (e.message || e);
+    } finally {
+      input.value = "";
+    }
   };
 
   window.blj_prosesBelanja = async function() {
@@ -59853,14 +60779,27 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const santri = santriList.find(s => s.norm === nk);
     if (!santri) return showAlert("blj_txError", "Data santri tidak ditemukan.", "err");
 
-    if (!santri.password) {
-      return showAlert("blj_txError", `Password untuk ${santri.nama} belum terdaftar. Silakan atur di menu Setting Password terlebih dahulu.`, "err");
-    }
-    if (!santriPass) {
-      return showAlert("blj_txError", "Wajib memasukkan password santri sebelum klik tombol Belanja!", "err");
-    }
-    if (String(santri.password) !== santriPass) {
-      return showAlert("blj_txError", `Password santri salah untuk ${santri.nama}!`, "err");
+    if (verifMode === "qr") {
+      const qrTokenIn = normQrToken((document.getElementById("blj_qrTokenInput") || {}).value || "");
+      if (!santri.qrToken) {
+        return showAlert("blj_txError", `Kode QR untuk ${santri.nama} belum dibuat. Silakan buat di menu Kode QR terlebih dahulu atau gunakan Password.`, "err");
+      }
+      if (!qrTokenIn) {
+        return showAlert("blj_txError", "Scan Kode QR atau masukkan token QR santri sebelum klik tombol Belanja!", "err");
+      }
+      if (normQrToken(santri.qrToken) !== qrTokenIn) {
+        return showAlert("blj_txError", `Token Kode QR tidak cocok untuk ${santri.nama}!`, "err");
+      }
+    } else {
+      if (!santri.password) {
+        return showAlert("blj_txError", `Password untuk ${santri.nama} belum terdaftar. Silakan atur di menu Setting Password atau gunakan Kode QR.`, "err");
+      }
+      if (!santriPass) {
+        return showAlert("blj_txError", "Wajib memasukkan password santri atau verifikasi Kode QR sebelum klik tombol Belanja!", "err");
+      }
+      if (String(santri.password) !== santriPass) {
+        return showAlert("blj_txError", `Password santri salah untuk ${santri.nama}!`, "err");
+      }
     }
 
     btn.disabled = true;
@@ -59916,6 +60855,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         jam: wkt.jam,
         waktuWib: wkt.full,
         timestamp: ts,
+        metodeVerifikasi: verifMode === "qr" ? "QR" : "Password",
         status: "belum_cair"
       });
 
@@ -59933,6 +60873,9 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       if (inpN) inpN.value = "";
       if (inpC) inpC.value = "";
       if (inpP) inpP.value = "";
+      const inpQrDone = document.getElementById("blj_qrTokenInput");
+      if (inpQrDone) inpQrDone.value = "";
+      setQrBadge("", "");
       if (boxC) boxC.style.display = "none";
       window.blj_onSelectSantri();
       await loadBelanjakuHistory();
@@ -60032,5 +60975,588 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 })();
 </script>
 
+
+<script>
+(function() {
+  let _kqrRaw = {};
+  let _kqrList = [];
+  let _kqrSelectedKey = '';
+  let _kqrLoaded = false;
+  let _kqrToastTimer = null;
+
+  function showToast(msg, isErr) {
+    const el = document.getElementById('kqr_toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = isErr ? 'err' : '';
+    el.style.display = 'block';
+    clearTimeout(_kqrToastTimer);
+    _kqrToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+  }
+
+  function getWaktuWib() {
+    try {
+      return new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+    } catch (e) {
+      return new Date().toLocaleString('id-ID');
+    }
+  }
+
+  function generateUniqueToken(usedSet) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let token = '';
+    let tries = 0;
+    do {
+      let part1 = '';
+      let part2 = '';
+      for (let i = 0; i < 4; i++) part1 += chars[Math.floor(Math.random() * chars.length)];
+      for (let i = 0; i < 4; i++) part2 += chars[Math.floor(Math.random() * chars.length)];
+      token = 'IZY-' + part1 + '-' + part2;
+      tries++;
+    } while (usedSet.has(token) && tries < 200);
+    usedSet.add(token);
+    return token;
+  }
+
+  // Pure-JS ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M, Versions 1-4)
+  function generateQrMatrix(text) {
+    const bytes = Array.from(new TextEncoder().encode(String(text)));
+    const SPECS = {
+      1: { data: 16, ec: 10, blocks: 1, align: [] },
+      2: { data: 28, ec: 16, blocks: 1, align: [6, 18] },
+      3: { data: 44, ec: 26, blocks: 1, align: [6, 22] },
+      4: { data: 64, ec: 18, blocks: 2, align: [6, 26] }
+    };
+    let ver = 0;
+    for (let v = 1; v <= 4; v++) {
+      if (bytes.length + 2 <= SPECS[v].data) { ver = v; break; }
+    }
+    if (!ver) throw new Error('Data terlalu panjang untuk QR');
+    const spec = SPECS[ver];
+    const size = 17 + 4 * ver;
+
+    const EXP = new Uint8Array(512);
+    const LOG = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+    function rsGenPoly(deg) {
+      let p = [1];
+      for (let i = 0; i < deg; i++) {
+        const next = new Array(p.length + 1).fill(0);
+        const factor = EXP[i];
+        for (let j = 0; j < p.length; j++) {
+          next[j] ^= p[j];
+          next[j + 1] ^= gfMul(p[j], factor);
+        }
+        p = next;
+      }
+      return p;
+    }
+    function rsEncode(data, ecLen) {
+      const gen = rsGenPoly(ecLen);
+      const res = new Uint8Array(ecLen);
+      for (let i = 0; i < data.length; i++) {
+        const factor = data[i] ^ res[0];
+        for (let j = 0; j < ecLen - 1; j++) res[j] = res[j + 1] ^ gfMul(gen[j + 1], factor);
+        res[ecLen - 1] = gfMul(gen[ecLen], factor);
+      }
+      return Array.from(res);
+    }
+
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    bytes.forEach(b => pushBits(b, 8));
+    const maxBits = spec.data * 8;
+    for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      codewords.push(b);
+    }
+    const padBytes = [0xec, 0x11];
+    let pi = 0;
+    while (codewords.length < spec.data) codewords.push(padBytes[pi++ & 1]);
+
+    const blkLen = spec.data / spec.blocks;
+    const dataBlocks = [], ecBlocks = [];
+    for (let b = 0; b < spec.blocks; b++) {
+      const db = codewords.slice(b * blkLen, (b + 1) * blkLen);
+      dataBlocks.push(db);
+      ecBlocks.push(rsEncode(db, spec.ec));
+    }
+    const finalBytes = [];
+    for (let i = 0; i < blkLen; i++) for (let b = 0; b < spec.blocks; b++) finalBytes.push(dataBlocks[b][i]);
+    for (let i = 0; i < spec.ec; i++) for (let b = 0; b < spec.blocks; b++) finalBytes.push(ecBlocks[b][i]);
+    const finalBits = [];
+    finalBytes.forEach(byte => { for (let i = 7; i >= 0; i--) finalBits.push((byte >>> i) & 1); });
+
+    const mat = Array.from({ length: size }, () => new Array(size).fill(null));
+    const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setMod = (r, c, v) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; isFunc[r][c] = true; }
+    };
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr, c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setMod(r, c, on);
+        }
+      }
+    };
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+    for (let i = 8; i < size - 8; i++) {
+      setMod(6, i, i % 2 === 0);
+      setMod(i, 6, i % 2 === 0);
+    }
+    setMod(4 * ver + 9, 8, 1);
+    if (spec.align.length) {
+      for (const ar of spec.align) {
+        for (const ac of spec.align) {
+          if (isFunc[ar][ac]) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) === 2 || (dr === 0 && dc === 0));
+            }
+          }
+        }
+      }
+    }
+    for (let i = 0; i < 9; i++) {
+      if (!isFunc[8][i]) setMod(8, i, 0);
+      if (!isFunc[i][8]) setMod(i, 8, 0);
+    }
+    for (let i = 0; i < 8; i++) {
+      if (!isFunc[8][size - 1 - i]) setMod(8, size - 1 - i, 0);
+      if (i < 7 && !isFunc[size - 1 - i][8]) setMod(size - 1 - i, 8, 0);
+    }
+
+    let bi = 0, up = true;
+    for (let c = size - 1; c > 0; c -= 2) {
+      if (c === 6) c--;
+      for (let i = 0; i < size; i++) {
+        const r = up ? size - 1 - i : i;
+        for (let dc = 0; dc < 2; dc++) {
+          const col = c - dc;
+          if (!isFunc[r][col]) mat[r][col] = bi < finalBits.length ? finalBits[bi++] : 0;
+        }
+      }
+      up = !up;
+    }
+
+    const calcFmt = (mask) => {
+      const data = (0b00 << 3) | mask;
+      let rem = data << 10;
+      for (let i = 14; i >= 10; i--) if ((rem >>> i) & 1) rem ^= (0x537 << (i - 10));
+      return ((data << 10) | rem) ^ 0x5412;
+    };
+    const applyMask = (mask) => {
+      const m = mat.map(row => row.slice());
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFunc[r][c]) continue;
+          let flip = false;
+          if (mask === 0) flip = (r + c) % 2 === 0;
+          else if (mask === 1) flip = r % 2 === 0;
+          else if (mask === 2) flip = c % 3 === 0;
+          else if (mask === 3) flip = (r + c) % 3 === 0;
+          else if (mask === 4) flip = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          else if (mask === 5) flip = ((r * c) % 2) + ((r * c) % 3) === 0;
+          else if (mask === 6) flip = (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          else if (mask === 7) flip = (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          if (flip) m[r][c] ^= 1;
+        }
+      }
+      const fmt = calcFmt(mask);
+      for (let i = 0; i <= 5; i++) m[8][i] = (fmt >>> (14 - i)) & 1;
+      m[8][7] = (fmt >>> 8) & 1;
+      m[8][8] = (fmt >>> 7) & 1;
+      m[7][8] = (fmt >>> 6) & 1;
+      for (let i = 0; i <= 5; i++) m[5 - i][8] = (fmt >>> (5 - i)) & 1;
+      for (let i = 0; i < 8; i++) m[8][size - 1 - i] = (fmt >>> i) & 1;
+      for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fmt >>> (14 - i)) & 1;
+      return m;
+    };
+
+    let best = null, bestPen = Infinity;
+    for (let mask = 0; mask < 8; mask++) {
+      const m = applyMask(mask);
+      let pen = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (m[r][c] === m[r][c - 1]) run++;
+          else { if (run >= 5) pen += run - 2; run = 1; }
+        }
+        if (run >= 5) pen += run - 2;
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (m[r][c] === m[r - 1][c]) run++;
+          else { if (run >= 5) pen += run - 2; run = 1; }
+        }
+        if (run >= 5) pen += run - 2;
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          const s = m[r][c] + m[r][c + 1] + m[r + 1][c] + m[r + 1][c + 1];
+          if (s === 0 || s === 4) pen += 3;
+        }
+      }
+      if (pen < bestPen) { bestPen = pen; best = m; }
+    }
+    return best;
+  }
+
+  function drawQrToCanvas(canvas, text, pxSize) {
+    const mat = generateQrMatrix(text);
+    const n = mat.length;
+    const quiet = 3;
+    const total = n + quiet * 2;
+    const cell = Math.max(2, Math.floor(pxSize / total));
+    const drawSize = cell * total;
+    canvas.width = drawSize;
+    canvas.height = drawSize;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, drawSize, drawSize);
+    ctx.fillStyle = '#0f172a';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (mat[r][c]) {
+          ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+        }
+      }
+    }
+  }
+
+  function buildListFromRaw() {
+    _kqrList = Object.entries(_kqrRaw || {})
+      .filter(([, v]) => v && typeof v === 'object')
+      .map(([key, v]) => ({
+        key,
+        nama: String(v.namaSantri || v.namaAsli || v.nama || '').trim(),
+        kelas: String(v.sekarangKelas || v.kelas || '-').trim().replace(/^kelas\s*/i, '') || '-',
+        nis: String(v.nis || '-').trim() || '-',
+        qrToken: v.qrToken ? String(v.qrToken).trim() : '',
+        qrTokenUpdatedAt: v.qrTokenUpdatedAt ? String(v.qrTokenUpdatedAt).trim() : ''
+      }))
+      .filter(s => s.nama)
+      .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+
+    // Update stats
+    const total = _kqrList.length;
+    const ada = _kqrList.filter(s => s.qrToken).length;
+    const belum = total - ada;
+    document.getElementById('kqr_statTotal').textContent = total;
+    document.getElementById('kqr_statAda').textContent = ada;
+    document.getElementById('kqr_statBelum').textContent = belum;
+    const btnBatch = document.getElementById('kqr_btnBatch');
+    btnBatch.disabled = belum === 0;
+    btnBatch.innerHTML = belum === 0
+      ? '<i class="fas fa-check-circle"></i> Semua Santri Sudah Punya Token QR'
+      : `<i class="fas fa-wand-magic-sparkles"></i> Buat Token untuk ${belum} Santri yang Belum Ada`;
+
+    // Populate kelas filter
+    const kelasSel = document.getElementById('kqr_filterKelas');
+    const prevKelas = kelasSel.value;
+    const kelasSet = Array.from(new Set(_kqrList.map(s => s.kelas).filter(k => k && k !== '-'))).sort((a, b) => a.localeCompare(b, 'id-ID', { numeric: true }));
+    kelasSel.innerHTML = '<option value="">Semua Kelas</option>' + kelasSet.map(k => `<option value="${k}">Kelas ${k}</option>`).join('');
+    if (prevKelas && kelasSet.includes(prevKelas)) kelasSel.value = prevKelas;
+  }
+
+  window.kqr_renderFilter = function() {
+    const q = (document.getElementById('kqr_search').value || '').trim().toLowerCase();
+    const kf = document.getElementById('kqr_filterKelas').value;
+    const filtered = _kqrList.filter(s => {
+      if (kf && s.kelas !== kf) return false;
+      if (q && !s.nama.toLowerCase().includes(q) && !s.qrToken.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const sel = document.getElementById('kqr_selectSantri');
+    sel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>' + filtered.map(s => {
+      const mark = s.qrToken ? '✓ ' : '';
+      return `<option value="${s.key}" ${s.key === _kqrSelectedKey ? 'selected' : ''}>${mark}${s.nama} (Kls ${s.kelas})</option>`;
+    }).join('');
+
+    document.getElementById('kqr_listCount').textContent = filtered.length;
+    const listEl = document.getElementById('kqr_list');
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:12px;padding:16px;">Tidak ada santri cocok.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(s => {
+      const activeCls = s.key === _kqrSelectedKey ? ' active' : '';
+      const pill = s.qrToken
+        ? `<span class="kqr-pill ok">${s.qrToken}</span>`
+        : `<span class="kqr-pill no">Belum Ada</span>`;
+      return `<div class="kqr-item${activeCls}" onclick="window.kqr_selectChanged('${s.key}')">
+        <div>
+          <div class="kqr-item-name">${s.nama}</div>
+          <div class="kqr-item-sub">Kelas ${s.kelas} &bull; NIS ${s.nis}</div>
+        </div>
+        ${pill}
+      </div>`;
+    }).join('');
+  };
+
+  window.kqr_selectChanged = function(key) {
+    _kqrSelectedKey = key || '';
+    const sel = document.getElementById('kqr_selectSantri');
+    if (sel && sel.value !== _kqrSelectedKey) sel.value = _kqrSelectedKey;
+    renderPreview();
+    window.kqr_renderFilter();
+  };
+
+  function renderPreview() {
+    const s = _kqrList.find(item => item.key === _kqrSelectedKey);
+    const prevNama = document.getElementById('kqr_prevNama');
+    const prevMeta = document.getElementById('kqr_prevMeta');
+    const canvas = document.getElementById('kqr_canvas');
+    const emptyEl = document.getElementById('kqr_qrEmpty');
+    const badge = document.getElementById('kqr_tokenBadge');
+    const note = document.getElementById('kqr_statusNote');
+    const btnGen = document.getElementById('kqr_btnGenerate');
+    const btnCopy = document.getElementById('kqr_btnCopy');
+    const btnDl = document.getElementById('kqr_btnDownload');
+
+    if (!s) {
+      prevNama.textContent = 'Pilih Santri';
+      prevMeta.textContent = 'Kelas: - • NIS: -';
+      canvas.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.textContent = 'Pilih santri untuk melihat atau membuat Kode QR';
+      badge.className = 'kqr-token-pill empty';
+      badge.textContent = 'Belum Ada Token';
+      note.textContent = 'Token akan disimpan di field qrToken pada identitas_santri.';
+      btnGen.disabled = true;
+      btnGen.innerHTML = '<i class="fas fa-qrcode"></i> Buat Kode QR';
+      btnCopy.disabled = true;
+      btnDl.disabled = true;
+      return;
+    }
+
+    prevNama.textContent = s.nama;
+    prevMeta.textContent = `Kelas: ${s.kelas} • NIS: ${s.nis}`;
+    btnGen.disabled = false;
+
+    if (s.qrToken) {
+      try {
+        drawQrToCanvas(canvas, s.qrToken, 200);
+        canvas.style.display = 'block';
+        emptyEl.style.display = 'none';
+      } catch (err) {
+        canvas.style.display = 'none';
+        emptyEl.style.display = 'block';
+        emptyEl.textContent = 'Gagal merender QR: ' + err.message;
+      }
+      badge.className = 'kqr-token-pill';
+      badge.textContent = s.qrToken;
+      note.textContent = s.qrTokenUpdatedAt
+        ? `Tersimpan di identitas_santri • Update: ${s.qrTokenUpdatedAt}`
+        : 'Tersimpan di identitas_santri';
+      btnGen.innerHTML = '<i class="fas fa-rotate"></i> Regenerasi Token Baru';
+      btnCopy.disabled = false;
+      btnDl.disabled = false;
+    } else {
+      canvas.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.textContent = 'Santri ini belum memiliki token QR. Tekan "Buat Kode QR" di bawah.';
+      badge.className = 'kqr-token-pill empty';
+      badge.textContent = 'Belum Ada Token';
+      note.textContent = 'Tekan "Buat Kode QR" untuk membuat token unik & simpan ke identitas_santri.';
+      btnGen.innerHTML = '<i class="fas fa-qrcode"></i> Buat Kode QR';
+      btnCopy.disabled = true;
+      btnDl.disabled = true;
+    }
+  }
+
+  window.kqr_muatData = async function(force) {
+    if (!window.dbBiodata) {
+      showToast('Database biodata belum siap, coba beberapa saat lagi.', true);
+      return;
+    }
+    if (!force && _kqrLoaded) return;
+    const icon = document.getElementById('kqr_refreshIcon');
+    if (icon) icon.classList.add('fa-spin');
+    try {
+      const snap = await window.dbBiodata.ref('identitas_santri').once('value');
+      _kqrRaw = snap.exists() && snap.val() ? snap.val() : {};
+      _kqrLoaded = true;
+      buildListFromRaw();
+      window.kqr_renderFilter();
+      renderPreview();
+      if (force) showToast('Data identitas_santri berhasil diperbarui.');
+    } catch (e) {
+      showToast('Gagal memuat data: ' + e.message, true);
+    } finally {
+      if (icon) icon.classList.remove('fa-spin');
+    }
+  };
+
+  window.kqr_buatAtauRegenerasi = async function() {
+    const s = _kqrList.find(item => item.key === _kqrSelectedKey);
+    if (!s) return;
+    if (s.qrToken) {
+      const ok = confirm(`Santri "${s.nama}" sudah punya token (${s.qrToken}).
+
+Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
+      if (!ok) return;
+    }
+    const btn = document.getElementById('kqr_btnGenerate');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+    try {
+      const used = new Set(_kqrList.map(x => x.qrToken).filter(Boolean));
+      const newToken = generateUniqueToken(used);
+      const updatedAt = getWaktuWib();
+      await window.dbBiodata.ref('identitas_santri/' + s.key).update({
+        qrToken: newToken,
+        qrTokenUpdatedAt: updatedAt
+      });
+      if (_kqrRaw[s.key]) {
+        _kqrRaw[s.key].qrToken = newToken;
+        _kqrRaw[s.key].qrTokenUpdatedAt = updatedAt;
+      }
+      buildListFromRaw();
+      window.kqr_renderFilter();
+      renderPreview();
+      showToast(`Token ${newToken} disimpan ke identitas_santri!`);
+    } catch (e) {
+      showToast('Gagal menyimpan token: ' + e.message, true);
+      renderPreview();
+    }
+  };
+
+  window.kqr_buatSemuaBelumAda = async function() {
+    const missing = _kqrList.filter(s => !s.qrToken);
+    if (missing.length === 0) return;
+    const ok = confirm(`Buat token QR unik untuk ${missing.length} santri yang belum memiliki token dan simpan ke identitas_santri?`);
+    if (!ok) return;
+    const btn = document.getElementById('kqr_btnBatch');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat & menyimpan...';
+    try {
+      const used = new Set(_kqrList.map(x => x.qrToken).filter(Boolean));
+      const updatedAt = getWaktuWib();
+      const patch = {};
+      missing.forEach(s => {
+        const t = generateUniqueToken(used);
+        patch[s.key + '/qrToken'] = t;
+        patch[s.key + '/qrTokenUpdatedAt'] = updatedAt;
+        if (_kqrRaw[s.key]) {
+          _kqrRaw[s.key].qrToken = t;
+          _kqrRaw[s.key].qrTokenUpdatedAt = updatedAt;
+        }
+      });
+      await window.dbBiodata.ref('identitas_santri').update(patch);
+      buildListFromRaw();
+      window.kqr_renderFilter();
+      renderPreview();
+      showToast(`${missing.length} token QR berhasil disimpan ke identitas_santri!`);
+    } catch (e) {
+      showToast('Gagal batch simpan: ' + e.message, true);
+      buildListFromRaw();
+    }
+  };
+
+  window.kqr_salinToken = async function() {
+    const s = _kqrList.find(item => item.key === _kqrSelectedKey);
+    if (!s || !s.qrToken) return;
+    try {
+      await navigator.clipboard.writeText(s.qrToken);
+      showToast(`Token disalin: ${s.qrToken}`);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = s.qrToken;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Token disalin: ${s.qrToken}`);
+    }
+  };
+
+  window.kqr_unduhPng = function() {
+    const s = _kqrList.find(item => item.key === _kqrSelectedKey);
+    if (!s || !s.qrToken) return;
+    const out = document.createElement('canvas');
+    out.width = 600;
+    out.height = 760;
+    const ctx = out.getContext('2d');
+
+    ctx.fillStyle = '#f0fdfa';
+    ctx.fillRect(0, 0, out.width, out.height);
+
+    // Header band
+    ctx.fillStyle = '#036c6c';
+    ctx.fillRect(0, 0, out.width, 120);
+    ctx.fillStyle = '#ccfbf1';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('PONDOK PESANTREN IBNUL JAUZY', 300, 52);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText('KARTU KODE QR SANTRI', 300, 94);
+
+    // QR frame
+    const qrCanvas = document.createElement('canvas');
+    drawQrToCanvas(qrCanvas, s.qrToken, 380);
+    const qSize = qrCanvas.width;
+    const qx = Math.round((600 - qSize) / 2);
+    const qy = 160;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(qx - 18, qy - 18, qSize + 36, qSize + 36);
+    ctx.strokeStyle = '#0f766e';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(qx - 18, qy - 18, qSize + 36, qSize + 36);
+    ctx.drawImage(qrCanvas, qx, qy);
+
+    // Student info
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText(s.nama.slice(0, 32), 300, qy + qSize + 68);
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 20px sans-serif';
+    ctx.fillText(`Kelas: ${s.kelas}  •  NIS: ${s.nis}`, 300, qy + qSize + 104);
+
+    // Token pill
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(150, qy + qSize + 128, 300, 52);
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 26px monospace';
+    ctx.fillText(s.qrToken, 300, qy + qSize + 163);
+
+    const a = document.createElement('a');
+    const safeName = s.nama.replace(/[^a-zA-Z0-9]+/g, '_');
+    a.download = `QR_${safeName}_${s.qrToken}.png`;
+    a.href = out.toDataURL('image/png');
+    a.click();
+    showToast('Gambar PNG Kode QR berhasil diunduh.');
+  };
+
+  window.initKodeQrView = function() {
+    window.kqr_muatData(false);
+  };
+})();
+</script>
 </body>
 </html>
