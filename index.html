@@ -17027,7 +17027,7 @@ body,
   </div>
 
   <!-- Menu Kode QR Santri -->
-  <div class="menu-item" onclick="switchMainView('kode-qr', event)" style="cursor:pointer;">
+  <div class="menu-item" onclick="window.ch_openAuth('kode-qr')" style="cursor:pointer;">
     <span class="icon-3d" aria-hidden="true">
       <svg viewBox="0 0 64 64" fill="none">
         <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#0f172a" opacity="0.14"/>
@@ -27048,6 +27048,10 @@ body,
         } else if (viewName === 'password-santri') {
             if (window.initPasswordSantri) window.initPasswordSantri();
         } else if (viewName === 'kode-qr') {
+            if (typeof window.__izyIsAdminAuthOk === 'function' && !window.__izyIsAdminAuthOk()) {
+                if (typeof window.ch_openAuth === 'function') window.ch_openAuth('kode-qr');
+                return;
+            }
             if (window.initKodeQrView) window.initKodeQrView();
         } else if (viewName === 'belanjaku') {
             if (window.initBelanjakuView) window.initBelanjakuView();
@@ -55790,10 +55794,20 @@ window.akbmIn_tutupInfoAbsensi = function() {
     if (isHome) applyHomeVisibility();
   };
 
-  window.ch_openAuth = function() {
+  let _chAuthTarget = 'control-home';
+  window.__izyIsAdminAuthOk = function() { return !!_authOk; };
+
+  window.ch_openAuth = function(targetView) {
+    _chAuthTarget = targetView || 'control-home';
     if (_authOk) {
-      if (typeof switchMainView === 'function') switchMainView('control-home');
+      if (typeof switchMainView === 'function') switchMainView(_chAuthTarget);
       return;
+    }
+    const titleEl = document.querySelector('#ch_modalAuth .ch-auth-head-title');
+    if (titleEl) {
+      titleEl.innerHTML = _chAuthTarget === 'kode-qr'
+        ? '<i class="fa-solid fa-qrcode"></i> Otorisasi Kode QR'
+        : '<i class="fa-solid fa-user-shield"></i> Otorisasi Admin';
     }
     const errEl = document.getElementById('ch_authErr');
     const inp = document.getElementById('ch_authPass');
@@ -55839,7 +55853,8 @@ window.akbmIn_tutupInfoAbsensi = function() {
         });
       }
       if (!allowedName) {
-        errEl.textContent = 'Akses ditolak. Hanya Ust. Nur Walad yang berhak masuk menu Admin.';
+        const namaMenu = _chAuthTarget === 'kode-qr' ? 'Kode QR' : 'Admin';
+        errEl.textContent = 'Akses ditolak. Hanya Ust. Nur Walad yang berhak masuk menu ' + namaMenu + '.';
         errEl.style.display = 'block';
         return;
       }
@@ -55848,7 +55863,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
       window.ch_closeAuth();
       const lbl = document.getElementById('ch_adminLabel');
       if (lbl) lbl.textContent = 'Ust. Nur Walad';
-      if (typeof switchMainView === 'function') switchMainView('control-home');
+      if (typeof switchMainView === 'function') switchMainView(_chAuthTarget || 'control-home');
     } catch (e) {
       errEl.textContent = 'Gagal memverifikasi password.';
       errEl.style.display = 'block';
@@ -61554,6 +61569,11 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   };
 
   window.initKodeQrView = function() {
+    if (typeof window.__izyIsAdminAuthOk === 'function' && !window.__izyIsAdminAuthOk()) {
+      if (typeof switchMainView === 'function') switchMainView('akun');
+      if (typeof window.ch_openAuth === 'function') window.ch_openAuth('kode-qr');
+      return;
+    }
     window.kqr_muatData(false);
   };
 })();
