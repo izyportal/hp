@@ -17067,6 +17067,34 @@ body,
     <span>KODE QR</span>
   </div>
 
+  <!-- Menu Ingatkan (Notifikasi Broadcast Khusus Staf) -->
+  <div class="menu-item" onclick="window.ing_openModal()" style="cursor:pointer;">
+    <span class="icon-3d" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="gBellIng" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="55%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+          <linearGradient id="gBgIng" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#fde68a"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+        <rect x="8" y="8" width="48" height="46" rx="14" fill="url(#gBgIng)"/>
+        <path d="M32 14C24.8 14 19 19.8 19 27V35L15 41H49L45 35V27C45 19.8 39.2 14 32 14Z" fill="url(#gBellIng)"/>
+        <circle cx="32" cy="14" r="3.2" fill="#b45309"/>
+        <path d="M27.5 41C27.5 43.8 29.5 46 32 46C34.5 46 36.5 43.8 36.5 41H27.5Z" fill="#b45309"/>
+        <circle cx="46" cy="17" r="6" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+        <path d="M46 14.2V17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="46" cy="19.8" r="0.9" fill="#ffffff"/>
+      </svg>
+    </span>
+    <span>INGATKAN</span>
+  </div>
+
         </div>
     </div>
 </div>
@@ -63329,5 +63357,905 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   };
 })();
 </script>
+
+<!-- ==================== FITUR INGATKAN (NOTIFIKASI STAF) ==================== -->
+<style>
+  #ingatkanModal .ing-card {
+    background: #ffffff;
+    border-radius: 20px;
+    width: 92%;
+    max-width: 400px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px 18px 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    position: relative;
+    text-align: left;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+  #ingatkanModal .ing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  #ingatkanModal .ing-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f766e;
+  }
+  #ingatkanModal .ing-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #ingatkanModal .ing-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin: 0 0 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  #ingatkanModal .ing-input,
+  #ingatkanModal .ing-select,
+  #ingatkanModal .ing-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 13px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #0f172a;
+    background: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  #ingatkanModal .ing-input:focus,
+  #ingatkanModal .ing-select:focus,
+  #ingatkanModal .ing-textarea:focus {
+    border-color: #0f766e;
+    background: #ffffff;
+  }
+  #ingatkanModal .ing-textarea {
+    resize: none;
+    line-height: 1.45;
+  }
+  #ingatkanModal .ing-field {
+    margin-bottom: 11px;
+    position: relative;
+  }
+  #ingatkanModal .ing-eye-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 14px;
+  }
+  #ingatkanModal .ing-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13.5px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+  }
+  #ingatkanModal .ing-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  #ingatkanModal .ing-btn-amber {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+  }
+  #ingatkanModal .ing-err {
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    display: none;
+  }
+  #ingatkanModal .ing-user-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #0f766e;
+  }
+  #ingatkanModal .ing-link-btn {
+    border: none;
+    background: transparent;
+    color: #0f766e;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 2px 4px;
+    white-space: nowrap;
+  }
+  #ingatkanModal .ing-perm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-bottom: 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  #ingatkanModal .ing-perm-ok {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+  }
+  #ingatkanModal .ing-perm-warn {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+  }
+  #ingatkanModal .ing-perm-btn {
+    border: none;
+    border-radius: 8px;
+    background: #d97706;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #ingatkanModal .ing-counter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #64748b;
+  }
+  #ingatkanModal .ing-note {
+    font-size: 11px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+  #ingatkanModal .ing-history {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+  }
+  #ingatkanModal .ing-hist-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 12px;
+  }
+  #ingatkanModal .ing-hist-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    color: #64748b;
+    margin-bottom: 3px;
+  }
+  #ingatkanModal .ing-del-btn {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Banner notifikasi mengambang di perangkat penerima */
+  #izyIngatkanBanner {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-160%);
+    width: calc(100% - 24px);
+    max-width: 420px;
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32);
+    z-index: 99999;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  #izyIngatkanBanner.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  #izyIngatkanBanner .ing-bn-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #fde047;
+    flex-shrink: 0;
+  }
+  #izyIngatkanBanner .ing-bn-body {
+    flex: 1;
+    min-width: 0;
+  }
+  #izyIngatkanBanner .ing-bn-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #fef08a;
+    margin-bottom: 2px;
+  }
+  #izyIngatkanBanner .ing-bn-text {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #ffffff;
+    word-break: break-word;
+  }
+  #izyIngatkanBanner .ing-bn-meta {
+    font-size: 10px;
+    color: #ccfbf1;
+    margin-top: 4px;
+  }
+  #izyIngatkanBanner .ing-bn-close {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tombol ringkas aktifkan notifikasi (sekali saja jika permission default) */
+  #izyNotifPermPill {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9990;
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 7px 8px 7px 14px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+    font-size: 11.5px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    white-space: nowrap;
+  }
+  #izyNotifPermPill .pill-act {
+    border: none;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  #izyNotifPermPill .pill-close {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 6px;
+  }
+</style>
+
+<div id="ingatkanModal" class="modal-overlay" onclick="window.ing_closeModal()">
+  <div class="ing-card" onclick="event.stopPropagation()">
+    <div class="ing-header">
+      <div class="ing-title"><i class="fas fa-bell" style="color:#d97706;"></i> Ingatkan Semua Perangkat</div>
+      <button type="button" class="ing-close" onclick="window.ing_closeModal()" aria-label="Tutup">&times;</button>
+    </div>
+
+    <!-- Step 1: Login Staf -->
+    <div id="ingAuthStep">
+      <div style="font-size:12px;color:#475569;margin-bottom:12px;line-height:1.45;">
+        Khusus <strong>Staf / Guru</strong>. Pilih nama dan masukkan password untuk mengirim notifikasi pengingat.
+      </div>
+      <div class="ing-field">
+        <label class="ing-label" for="ingStafSelect">Nama Staf / Guru</label>
+        <select id="ingStafSelect" class="ing-select">
+          <option value="">Memuat daftar staf...</option>
+        </select>
+      </div>
+      <div class="ing-field">
+        <label class="ing-label" for="ingStafPass">Password Staf</label>
+        <input type="password" id="ingStafPass" class="ing-input" placeholder="Masukkan password..." autocomplete="off" style="padding-right:36px;" onkeypress="if(event.key==='Enter') window.ing_verifyStaff()">
+        <button type="button" class="ing-eye-btn" onclick="window.ing_togglePass()" aria-label="Lihat password">
+          <i id="ingEyeIcon" class="fas fa-eye"></i>
+        </button>
+      </div>
+      <div id="ingAuthErr" class="ing-err"></div>
+      <button type="button" id="ingLoginBtn" class="ing-btn" onclick="window.ing_verifyStaff()">
+        <i class="fas fa-sign-in-alt"></i> Masuk sebagai Staf
+      </button>
+    </div>
+
+    <!-- Step 2: Form Kirim Pengingat -->
+    <div id="ingComposeStep" style="display:none;">
+      <div class="ing-user-bar">
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <i class="fas fa-user-check"></i> <strong id="ingLoggedName">-</strong>
+        </span>
+        <button type="button" class="ing-link-btn" onclick="window.ing_logout()">Ganti Akun</button>
+      </div>
+
+      <div id="ingPermBar" class="ing-perm-bar ing-perm-warn">
+        <span id="ingPermText">Izin notifikasi perangkat ini belum aktif.</span>
+        <button type="button" id="ingPermBtn" class="ing-perm-btn" onclick="window.ing_requestPermission()">Aktifkan</button>
+      </div>
+
+      <div class="ing-field">
+        <label class="ing-label" for="ingMessage">Pesan Notifikasi</label>
+        <textarea id="ingMessage" class="ing-textarea" rows="4" maxlength="175" placeholder="Tulis pesan pengingat singkat untuk semua perangkat (maks. 175 karakter)..." oninput="window.ing_updateCounter()"></textarea>
+        <div class="ing-counter-row">
+          <span>Hanya tampil sebagai notifikasi</span>
+          <span id="ingCharCounter" style="font-weight:700;">0 / 175 karakter</span>
+        </div>
+      </div>
+
+      <div id="ingSendErr" class="ing-err"></div>
+      <button type="button" id="ingSendBtn" class="ing-btn ing-btn-amber" onclick="window.ing_sendReminder()">
+        <i class="fas fa-paper-plane"></i> Kirim Notifikasi
+      </button>
+
+      <div class="ing-note">
+        Notifikasi dikirim ke semua perangkat yang membuka/menginstal IZY Portal (tampil sebagai notifikasi browser/HP jika izin aktif, serta banner di dalam aplikasi).
+      </div>
+
+      <div class="ing-history">
+        <div style="font-size:11.5px;font-weight:800;color:#334155;display:flex;align-items:center;justify-content:space-between;">
+          <span>Riwayat Terakhir</span>
+          <button type="button" class="ing-link-btn" onclick="window.ing_loadHistory()">Muat ulang</button>
+        </div>
+        <div id="ingHistoryList" style="margin-top:6px;font-size:12px;color:#64748b;">Memuat riwayat...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Banner notifikasi mengambang -->
+<div id="izyIngatkanBanner" role="alert" aria-live="polite">
+  <div class="ing-bn-icon"><i class="fas fa-bell"></i></div>
+  <div class="ing-bn-body">
+    <div class="ing-bn-title">Pengingat IZY Portal</div>
+    <div id="izyIngBnText" class="ing-bn-text"></div>
+    <div id="izyIngBnMeta" class="ing-bn-meta"></div>
+  </div>
+  <button type="button" class="ing-bn-close" onclick="window.ing_hideBanner()" aria-label="Tutup">&times;</button>
+</div>
+
+<!-- Pill izin notifikasi perangkat -->
+<div id="izyNotifPermPill">
+  <span><i class="fas fa-bell" style="color:#fbbf24;margin-right:4px;"></i>Aktifkan notif pengingat</span>
+  <button type="button" class="pill-act" onclick="window.ing_requestPermission(true)">Aktifkan</button>
+  <button type="button" class="pill-close" onclick="window.ing_dismissPermPill()" aria-label="Tutup">&times;</button>
+</div>
+
+<script>
+(function() {
+  const LS_LAST_ID = 'izy_last_ingatkan_id_v1';
+  const LS_PERM_DISMISSED = 'izy_ingatkan_perm_dismissed_v1';
+  const NODE_PATH = 'notifikasi_ingatkan';
+  const POLL_MS = 25000;
+
+  let _stafMap = {};
+  let _stafLoaded = false;
+  let _loggedStaffName = '';
+  let _bannerTimer = null;
+  let _pollTimer = null;
+
+  function normNama(s) {
+    return String(s || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function formatWaktuWib(dateObj) {
+    try {
+      return (dateObj || new Date()).toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' }) + ' WIB';
+    } catch (e) {
+      return (dateObj || new Date()).toISOString();
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function updatePermUI() {
+    const bar = document.getElementById('ingPermBar');
+    const txt = document.getElementById('ingPermText');
+    const btn = document.getElementById('ingPermBtn');
+    const pill = document.getElementById('izyNotifPermPill');
+
+    if (!('Notification' in window)) {
+      if (bar) { bar.className = 'ing-perm-bar ing-perm-warn'; }
+      if (txt) txt.textContent = 'Browser ini tidak mendukung notifikasi OS (banner dalam aplikasi tetap aktif).';
+      if (btn) btn.style.display = 'none';
+      if (pill) pill.style.display = 'none';
+      return;
+    }
+
+    const perm = Notification.permission;
+    if (perm === 'granted') {
+      if (bar) bar.className = 'ing-perm-bar ing-perm-ok';
+      if (txt) txt.innerHTML = '<i class="fas fa-check-circle"></i> Notifikasi perangkat ini sudah aktif.';
+      if (btn) btn.style.display = 'none';
+      if (pill) pill.style.display = 'none';
+    } else if (perm === 'denied') {
+      if (bar) bar.className = 'ing-perm-bar ing-perm-warn';
+      if (txt) txt.textContent = 'Izin notifikasi diblokir di pengaturan browser (banner dalam aplikasi tetap aktif).';
+      if (btn) btn.style.display = 'none';
+      if (pill) pill.style.display = 'none';
+    } else {
+      if (bar) bar.className = 'ing-perm-bar ing-perm-warn';
+      if (txt) txt.textContent = 'Aktifkan izin notifikasi agar muncul di layar perangkat ini.';
+      if (btn) btn.style.display = 'inline-block';
+      const dismissed = (() => { try { return localStorage.getItem(LS_PERM_DISMISSED) === '1'; } catch (e) { return false; } })();
+      if (pill) pill.style.display = dismissed ? 'none' : 'flex';
+    }
+  }
+
+  window.ing_dismissPermPill = function() {
+    try { localStorage.setItem(LS_PERM_DISMISSED, '1'); } catch (e) {}
+    const pill = document.getElementById('izyNotifPermPill');
+    if (pill) pill.style.display = 'none';
+  };
+
+  window.ing_requestPermission = async function(fromPill) {
+    if (!('Notification' in window)) {
+      if (typeof window.showToast === 'function') window.showToast('Browser tidak mendukung notifikasi sistem.');
+      return;
+    }
+    try {
+      const res = await Notification.requestPermission();
+      updatePermUI();
+      if (res === 'granted') {
+        try { localStorage.removeItem(LS_PERM_DISMISSED); } catch (e) {}
+        if (typeof window.showToast === 'function') window.showToast('Notifikasi pengingat diaktifkan!');
+      } else if (res === 'denied' && fromPill) {
+        if (typeof window.showToast === 'function') window.showToast('Izin notifikasi ditolak di browser.', true);
+      }
+    } catch (e) {
+      console.warn('Permission request error:', e);
+    }
+  };
+
+  async function showSystemNotification(item, idKey) {
+    const title = 'Pengingat IZY Portal';
+    const body = String(item.pesan || '').trim();
+    const meta = item.pengirim ? ('Dari: ' + item.pengirim) : '';
+    const fullBody = meta ? (body + '\n' + meta) : body;
+
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const opts = {
+      body: fullBody,
+      icon: 'https://i.ibb.co.com/Vchj5f62/Logo-IZY.png',
+      badge: 'https://i.ibb.co.com/Vchj5f62/Logo-IZY.png',
+      tag: 'izy-ingatkan-' + (idKey || Date.now()),
+      renotify: true,
+      vibrate: [150, 80, 150],
+      data: { url: './' }
+    };
+
+    try {
+      if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && typeof reg.showNotification === 'function') {
+          await reg.showNotification(title, opts);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    try {
+      new Notification(title, opts);
+    } catch (e) {}
+  }
+
+  function showInAppBanner(item) {
+    const banner = document.getElementById('izyIngatkanBanner');
+    const txt = document.getElementById('izyIngBnText');
+    const meta = document.getElementById('izyIngBnMeta');
+    if (!banner || !txt || !meta) return;
+
+    txt.textContent = String(item.pesan || '').trim();
+    const parts = [];
+    if (item.pengirim) parts.push('Dari: ' + item.pengirim);
+    if (item.waktu_wib) parts.push(item.waktu_wib);
+    meta.textContent = parts.join(' • ');
+
+    banner.classList.add('show');
+    clearTimeout(_bannerTimer);
+    _bannerTimer = setTimeout(() => {
+      banner.classList.remove('show');
+    }, 9000);
+  }
+
+  window.ing_hideBanner = function() {
+    const banner = document.getElementById('izyIngatkanBanner');
+    if (banner) banner.classList.remove('show');
+    clearTimeout(_bannerTimer);
+  };
+
+  async function loadStafList(force) {
+    const sel = document.getElementById('ingStafSelect');
+    if (!sel) return;
+    if (_stafLoaded && !force && Object.keys(_stafMap).length > 0) return;
+    sel.innerHTML = '<option value="">Memuat daftar staf...</option>';
+    try {
+      if (!window.dbBiodata) {
+        sel.innerHTML = '<option value="">Database belum siap</option>';
+        return;
+      }
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value');
+      const raw = snap && snap.exists() ? (snap.val() || {}) : {};
+      _stafMap = window.__izyNormStafMap ? window.__izyNormStafMap(raw) : raw;
+      const list = [];
+      const seen = new Set();
+      Object.keys(_stafMap).forEach(k => {
+        const v = _stafMap[k];
+        if (!v || typeof v !== 'object') return;
+        const nama = String(v.namaUstadz || v.namaAsli || '').trim();
+        const pass = v.password !== undefined && v.password !== null ? String(v.password).trim() : '';
+        if (!nama || !pass) return;
+        const nk = normNama(nama);
+        if (!nk || seen.has(nk)) return;
+        seen.add(nk);
+        list.push(nama);
+      });
+      list.sort((a, b) => a.localeCompare(b, 'id-ID'));
+      sel.innerHTML = '<option value="">-- Pilih Nama Staf --</option>' +
+        list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      _stafLoaded = true;
+    } catch (e) {
+      sel.innerHTML = '<option value="">Gagal memuat daftar staf</option>';
+    }
+  }
+
+  window.ing_openModal = function() {
+    const modal = document.getElementById('ingatkanModal');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    const errA = document.getElementById('ingAuthErr');
+    const errS = document.getElementById('ingSendErr');
+    if (errA) errA.style.display = 'none';
+    if (errS) errS.style.display = 'none';
+    updatePermUI();
+
+    if (_loggedStaffName) {
+      document.getElementById('ingAuthStep').style.display = 'none';
+      document.getElementById('ingComposeStep').style.display = 'block';
+      document.getElementById('ingLoggedName').textContent = _loggedStaffName;
+      window.ing_loadHistory();
+    } else {
+      document.getElementById('ingAuthStep').style.display = 'block';
+      document.getElementById('ingComposeStep').style.display = 'none';
+      loadStafList(false);
+    }
+  };
+
+  window.ing_closeModal = function() {
+    const modal = document.getElementById('ingatkanModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.ing_togglePass = function() {
+    const inp = document.getElementById('ingStafPass');
+    const ic = document.getElementById('ingEyeIcon');
+    if (!inp) return;
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      if (ic) { ic.classList.remove('fa-eye'); ic.classList.add('fa-eye-slash'); }
+    } else {
+      inp.type = 'password';
+      if (ic) { ic.classList.remove('fa-eye-slash'); ic.classList.add('fa-eye'); }
+    }
+  };
+
+  window.ing_logout = function() {
+    _loggedStaffName = '';
+    const passInp = document.getElementById('ingStafPass');
+    if (passInp) passInp.value = '';
+    document.getElementById('ingComposeStep').style.display = 'none';
+    document.getElementById('ingAuthStep').style.display = 'block';
+    loadStafList(false);
+  };
+
+  window.ing_verifyStaff = async function() {
+    const sel = document.getElementById('ingStafSelect');
+    const passInp = document.getElementById('ingStafPass');
+    const errEl = document.getElementById('ingAuthErr');
+    const btn = document.getElementById('ingLoginBtn');
+
+    const nama = (sel && sel.value || '').trim();
+    const pass = (passInp && passInp.value || '').trim();
+    if (!nama || !pass) {
+      errEl.textContent = 'Pilih nama staf dan masukkan password!';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
+    errEl.style.display = 'none';
+
+    try {
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value');
+      const raw = snap && snap.exists() ? (snap.val() || {}) : {};
+      _stafMap = window.__izyNormStafMap ? window.__izyNormStafMap(raw) : raw;
+
+      let verified = null;
+      const targetNorm = normNama(nama);
+      Object.keys(_stafMap).forEach(k => {
+        const v = _stafMap[k];
+        if (!v || typeof v !== 'object') return;
+        const n = String(v.namaUstadz || v.namaAsli || '').trim();
+        if (normNama(n) === targetNorm && v.password !== undefined && String(v.password) === pass) {
+          verified = n;
+        }
+      });
+
+      if (!verified) {
+        errEl.textContent = 'Password salah untuk ' + nama + '!';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      _loggedStaffName = verified;
+      if (passInp) passInp.value = '';
+      document.getElementById('ingLoggedName').textContent = _loggedStaffName;
+      document.getElementById('ingAuthStep').style.display = 'none';
+      document.getElementById('ingComposeStep').style.display = 'block';
+      updatePermUI();
+      window.ing_updateCounter();
+      window.ing_loadHistory();
+    } catch (e) {
+      errEl.textContent = 'Gagal memverifikasi: ' + (e.message || e);
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Masuk sebagai Staf';
+    }
+  };
+
+  window.ing_updateCounter = function() {
+    const ta = document.getElementById('ingMessage');
+    const c = document.getElementById('ingCharCounter');
+    if (!ta || !c) return;
+    if (ta.value.length > 175) ta.value = ta.value.slice(0, 175);
+    const len = ta.value.length;
+    c.textContent = len + ' / 175 karakter';
+    c.style.color = len >= 150 ? '#dc2626' : '#64748b';
+  };
+
+  window.ing_sendReminder = async function() {
+    const ta = document.getElementById('ingMessage');
+    const errEl = document.getElementById('ingSendErr');
+    const btn = document.getElementById('ingSendBtn');
+
+    if (!_loggedStaffName) {
+      window.ing_logout();
+      return;
+    }
+    let pesan = (ta && ta.value || '').trim();
+    if (!pesan) {
+      errEl.textContent = 'Pesan pengingat tidak boleh kosong!';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (pesan.length > 175) pesan = pesan.slice(0, 175);
+
+    if (!window.dbQuotesizy) {
+      errEl.textContent = 'Database notifikasi belum siap.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+    errEl.style.display = 'none';
+
+    try {
+      const now = new Date();
+      const payload = {
+        pesan: pesan,
+        pengirim: _loggedStaffName,
+        waktu_wib: formatWaktuWib(now),
+        timestamp: now.getTime()
+      };
+      const newRef = window.dbQuotesizy.ref(NODE_PATH).push();
+      await newRef.set(payload);
+
+      try {
+        if (newRef && newRef.key) localStorage.setItem(LS_LAST_ID, newRef.key);
+      } catch (e) {}
+
+      if (ta) ta.value = '';
+      window.ing_updateCounter();
+      showInAppBanner(payload);
+      showSystemNotification(payload, newRef && newRef.key);
+      if (typeof window.showToast === 'function') {
+        window.showToast('Notifikasi pengingat berhasil dikirim!');
+      }
+      window.ing_loadHistory();
+    } catch (e) {
+      errEl.textContent = 'Gagal mengirim notifikasi: ' + (e.message || e);
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Notifikasi';
+    }
+  };
+
+  window.ing_loadHistory = async function() {
+    const listEl = document.getElementById('ingHistoryList');
+    if (!listEl) return;
+    if (!window.dbQuotesizy) {
+      listEl.textContent = 'Database belum siap.';
+      return;
+    }
+    listEl.textContent = 'Memuat riwayat...';
+    try {
+      const snap = await window.dbQuotesizy.ref(NODE_PATH).once('value');
+      if (!snap || !snap.exists()) {
+        listEl.textContent = 'Belum ada pengingat yang dikirim.';
+        return;
+      }
+      const raw = snap.val() || {};
+      const items = Object.entries(raw)
+        .filter(([, v]) => v && typeof v === 'object' && v.pesan)
+        .map(([k, v]) => Object.assign({ key: k }, v))
+        .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
+        .slice(0, 5);
+
+      if (!items.length) {
+        listEl.textContent = 'Belum ada pengingat yang dikirim.';
+        return;
+      }
+      listEl.innerHTML = items.map(it => `
+        <div class="ing-hist-item">
+          <div class="ing-hist-meta">
+            <span><strong>${escapeHtml(it.pengirim || 'Staf')}</strong> • ${escapeHtml(it.waktu_wib || '')}</span>
+            <button type="button" class="ing-del-btn" onclick="window.ing_deleteReminder('${escapeHtml(it.key)}')">Hapus</button>
+          </div>
+          <div style="color:#1e293b;line-height:1.4;word-break:break-word;">${escapeHtml(it.pesan)}</div>
+        </div>
+      `).join('');
+    } catch (e) {
+      listEl.textContent = 'Gagal memuat riwayat.';
+    }
+  };
+
+  window.ing_deleteReminder = async function(key) {
+    if (!key || !window.dbQuotesizy || !_loggedStaffName) return;
+    if (!confirm('Hapus pengingat ini dari riwayat?')) return;
+    try {
+      await window.dbQuotesizy.ref(NODE_PATH + '/' + key).remove();
+      window.ing_loadHistory();
+    } catch (e) {
+      if (typeof window.showToast === 'function') window.showToast('Gagal menghapus pengingat.', true);
+    }
+  };
+
+  async function checkIncomingReminders() {
+    if (!window.dbQuotesizy) return;
+    try {
+      const snap = await window.dbQuotesizy.ref(NODE_PATH).once('value');
+      if (!snap || !snap.exists()) return;
+      const raw = snap.val() || {};
+      const items = Object.entries(raw)
+        .filter(([, v]) => v && typeof v === 'object' && v.pesan)
+        .map(([k, v]) => Object.assign({ key: k }, v))
+        .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+      if (!items.length) return;
+
+      const latest = items[0];
+      let lastSeenId = null;
+      try { lastSeenId = localStorage.getItem(LS_LAST_ID); } catch (e) {}
+
+      if (lastSeenId === latest.key) return;
+
+      // Jika kunjungan pertama kali dan pesan sudah > 24 jam, tandai saja tanpa spam popup
+      const ageMs = Date.now() - Number(latest.timestamp || 0);
+      if (!lastSeenId && ageMs > 24 * 60 * 60 * 1000) {
+        try { localStorage.setItem(LS_LAST_ID, latest.key); } catch (e) {}
+        return;
+      }
+
+      try { localStorage.setItem(LS_LAST_ID, latest.key); } catch (e) {}
+      showInAppBanner(latest);
+      showSystemNotification(latest, latest.key);
+    } catch (e) {
+      // Diamkan error jaringan sementara saat polling
+    }
+  }
+
+  function startIngatkanWatcher() {
+    updatePermUI();
+    setTimeout(checkIncomingReminders, 2800);
+    if (_pollTimer) clearInterval(_pollTimer);
+    _pollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') checkIncomingReminders();
+    }, POLL_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkIncomingReminders();
+    });
+    window.addEventListener('focus', () => {
+      checkIncomingReminders();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startIngatkanWatcher);
+  } else {
+    startIngatkanWatcher();
+  }
+})();
+</script>
+
 </body>
 </html>
