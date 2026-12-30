@@ -63708,9 +63708,6 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 
     <!-- Step 1: Login Staf -->
     <div id="ingAuthStep">
-      <div style="font-size:12px;color:#475569;margin-bottom:12px;line-height:1.45;">
-        Khusus <strong>Staf / Guru</strong>. Pilih nama dan masukkan password untuk mengirim notifikasi pengingat.
-      </div>
       <div class="ing-field">
         <label class="ing-label" for="ingStafSelect">Nama Staf / Guru</label>
         <select id="ingStafSelect" class="ing-select">
@@ -63746,21 +63743,22 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 
       <div class="ing-field">
         <label class="ing-label" for="ingMessage">Pesan Notifikasi</label>
-        <textarea id="ingMessage" class="ing-textarea" rows="4" maxlength="175" placeholder="Tulis pesan pengingat singkat untuk semua perangkat (maks. 175 karakter)..." oninput="window.ing_updateCounter()"></textarea>
+        <textarea id="ingMessage" class="ing-textarea" rows="4" maxlength="175" placeholder="maksimal 175 karakter..." oninput="window.ing_updateCounter()"></textarea>
         <div class="ing-counter-row">
           <span>Hanya tampil sebagai notifikasi</span>
           <span id="ingCharCounter" style="font-weight:700;">0 / 175 karakter</span>
         </div>
       </div>
 
+      <div class="ing-field">
+        <label class="ing-label" for="ingSenderName">Nama Pengirim</label>
+        <input type="text" id="ingSenderName" class="ing-input" maxlength="60" placeholder="Masukkan nama pengirim..." autocomplete="off">
+      </div>
+
       <div id="ingSendErr" class="ing-err"></div>
       <button type="button" id="ingSendBtn" class="ing-btn ing-btn-amber" onclick="window.ing_sendReminder()">
         <i class="fas fa-paper-plane"></i> Kirim Notifikasi
       </button>
-
-      <div class="ing-note">
-        Notifikasi dikirim ke semua perangkat yang membuka/menginstal IZY Portal (tampil sebagai notifikasi browser/HP jika izin aktif, serta banner di dalam aplikasi).
-      </div>
 
       <div class="ing-history">
         <div style="font-size:11.5px;font-weight:800;color:#334155;display:flex;align-items:center;justify-content:space-between;">
@@ -63777,7 +63775,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 <div id="izyIngatkanBanner" role="alert" aria-live="polite">
   <div class="ing-bn-icon"><i class="fas fa-bell"></i></div>
   <div class="ing-bn-body">
-    <div class="ing-bn-title">Pengingat IZY Portal</div>
+    <div class="ing-bn-title">Mengingatkan</div>
     <div id="izyIngBnText" class="ing-bn-text"></div>
     <div id="izyIngBnMeta" class="ing-bn-meta"></div>
   </div>
@@ -63885,7 +63883,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   };
 
   async function showSystemNotification(item, idKey) {
-    const title = 'Pengingat IZY Portal';
+    const title = 'Mengingatkan';
     const body = String(item.pesan || '').trim();
     const meta = item.pengirim ? ('Dari: ' + item.pengirim) : '';
     const fullBody = meta ? (body + '\n' + meta) : body;
@@ -63893,8 +63891,8 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     const opts = {
       body: fullBody,
-      icon: 'https://i.ibb.co.com/Vchj5f62/Logo-IZY.png',
-      badge: 'https://i.ibb.co.com/Vchj5f62/Logo-IZY.png',
+      icon: (function(){ try { return new URL('./icon-192.png', location.href).href; } catch(e) { return './icon-192.png'; } })(),
+      badge: (function(){ try { return new URL('./icon-192.png', location.href).href; } catch(e) { return './icon-192.png'; } })(),
       tag: 'izy-ingatkan-' + (idKey || Date.now()),
       renotify: true,
       vibrate: [150, 80, 150],
@@ -64094,6 +64092,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 
   window.ing_sendReminder = async function() {
     const ta = document.getElementById('ingMessage');
+    const senderInp = document.getElementById('ingSenderName');
     const errEl = document.getElementById('ingSendErr');
     const btn = document.getElementById('ingSendBtn');
 
@@ -64108,6 +64107,13 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       return;
     }
     if (pesan.length > 175) pesan = pesan.slice(0, 175);
+    const namaPengirim = (senderInp && senderInp.value || '').trim();
+    if (!namaPengirim) {
+      errEl.textContent = 'Nama pengirim tidak boleh kosong!';
+      errEl.style.display = 'block';
+      if (senderInp) senderInp.focus();
+      return;
+    }
 
     if (!window.dbQuotesizy) {
       errEl.textContent = 'Database notifikasi belum siap.';
@@ -64123,7 +64129,8 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       const now = new Date();
       const payload = {
         pesan: pesan,
-        pengirim: _loggedStaffName,
+        pengirim: namaPengirim,
+        akun: _loggedStaffName,
         waktu_wib: formatWaktuWib(now),
         timestamp: now.getTime()
       };
@@ -64135,6 +64142,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       } catch (e) {}
 
       if (ta) ta.value = '';
+      if (senderInp) senderInp.value = '';
       window.ing_updateCounter();
       showInAppBanner(payload);
       showSystemNotification(payload, newRef && newRef.key);

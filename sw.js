@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
 // Siap menerima Web Push dari server/worker VAPID di masa depan
 self.addEventListener('push', event => {
   let payload = {
-    title: 'Pengingat IZY Portal',
+    title: 'Mengingatkan',
     body: 'Ada pengingat baru dari staf.',
     tag: 'izy-ingatkan',
     url: './'
@@ -38,7 +38,7 @@ self.addEventListener('push', event => {
     }
   }
   event.waitUntil(
-    self.registration.showNotification(payload.title || 'Pengingat IZY Portal', {
+    self.registration.showNotification(payload.title || 'Mengingatkan', {
       body: payload.body || '',
       icon: 'https://i.ibb.co.com/Vchj5f62/Logo-IZY.png',
       badge: 'https://i.ibb.co.com/Vchj5f62/Logo-IZY.png',
