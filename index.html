@@ -11692,28 +11692,28 @@ html:not(.ch-hide-piket_jaga_pondok) #piketJagaPondokBox {
 
 /* === VIEW: ABSENSI KBM HARI INI === */
 #view-absensi-kbm-hari-ini {
-  background: #f8fafc; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
-  font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 13px;
+  background: #f4f7f6; min-height: 100vh; padding: 0 0 90px; color: #1e293b;
+  font-family: 'Segoe UI', sans-serif; font-size: 13px;
 }
 #view-absensi-kbm-hari-ini * { box-sizing: border-box; }
-#view-absensi-kbm-hari-ini .akbm-wrap { max-width: 520px; margin: 0 auto; background: #fff; min-height: calc(100vh - 46px); box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-#view-absensi-kbm-hari-ini .akbm-header {
-  background: linear-gradient(135deg, #008080, #006666); color: #fff;
-  padding: 16px 15px; border-radius: 0 0 22px 22px; margin-bottom: 18px;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+#view-absensi-kbm-hari-ini .akbm-wrap { max-width: 560px; margin: 0 auto; padding: 8px; }
+#view-absensi-kbm-hari-ini .akbm-filter-card {
+  background: #fff; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom: 10px; padding: 10px;
 }
-#view-absensi-kbm-hari-ini .akbm-title { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
-#view-absensi-kbm-hari-ini .akbm-logo { height: 42px; width: auto; object-fit: contain; flex-shrink: 0; }
+#view-absensi-kbm-hari-ini .akbm-filter-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
 #view-absensi-kbm-hari-ini .akbm-date {
-  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-  color: #fff; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 8px; outline: none; cursor: pointer;
+  flex: 1; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-size: 12px; background: #fff; color: #1e293b; outline: none; cursor: pointer;
 }
-#view-absensi-kbm-hari-ini .akbm-date::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
-#view-absensi-kbm-hari-ini .akbm-body { padding: 0 14px 16px; }
-#view-absensi-kbm-hari-ini .akbm-summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
-#view-absensi-kbm-hari-ini .akbm-summary-label { font-weight: 700; color: #64748b; font-size: 12.5px; }
-#view-absensi-kbm-hari-ini .akbm-count-badge { background: #f1f5f9; color: #0f172a; font-weight: 700; font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid #e2e8f0; }
-#view-absensi-kbm-hari-ini .akbm-card { background: #fff; border-radius: 14px; border: 1px solid #f1f5f9; box-shadow: 0 4px 8px rgba(0,0,0,0.04); overflow: hidden; }
+#view-absensi-kbm-hari-ini .akbm-date:focus { border-color: #008080; box-shadow: 0 0 0 2px rgba(0,128,128,0.14); }
+#view-absensi-kbm-hari-ini .akbm-count-badge {
+  background: #f0fdfa; color: #0f766e; font-weight: 800; font-size: 11px;
+  padding: 6px 10px; border-radius: 8px; border: 1px solid #99f6e4; white-space: nowrap; flex-shrink: 0;
+}
+#view-absensi-kbm-hari-ini .akbm-card { background: #fff; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; }
 #view-absensi-kbm-hari-ini .akbm-item { padding: 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 #view-absensi-kbm-hari-ini .akbm-item:last-child { border-bottom: none; }
 #view-absensi-kbm-hari-ini .akbm-nama { font-weight: 700; color: #1e293b; font-size: 13.5px; display: block; }
@@ -16257,6 +16257,23 @@ body,
       <span>Yang Belum Setoran Hari Ini</span>
     </div>
 
+    <!-- 11. Anggota Halaqoh -->
+    <div class="menu-item" onclick="switchMainView('anggota-halaqoh', event)">
+      <span class="icon-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
+          <circle cx="32" cy="31" r="21" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.4"/>
+          <circle cx="32" cy="31" r="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+          <path d="M21 25C25 23.5 29 24.5 32 27C35 24.5 39 23.5 43 25V39C39 37.5 35 38.5 32 41C29 38.5 25 37.5 21 39V25Z" fill="url(#gTeal)"/>
+          <line x1="32" y1="27" x2="32" y2="41" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="32" cy="14" r="4.5" fill="url(#gOrg)"/>
+          <circle cx="15" cy="37" r="4" fill="url(#gBlue)"/>
+          <circle cx="49" cy="37" r="4" fill="url(#gGreen)"/>
+        </svg>
+      </span>
+      <span>Anggota Halaqoh</span>
+    </div>
+
   </div>
     </div>
 </div>
@@ -16388,23 +16405,6 @@ body,
         </svg>
       </span>
       <span>Anggota Asrama</span>
-    </div>
-
-    <!-- 10. Anggota Halaqoh -->
-    <div class="menu-item" onclick="switchMainView('anggota-halaqoh', event)">
-      <span class="icon-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#0f172a" opacity="0.14"/>
-          <circle cx="32" cy="31" r="21" fill="url(#gPaper)" stroke="#cbd5e1" stroke-width="1.4"/>
-          <circle cx="32" cy="31" r="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3 2.5"/>
-          <path d="M21 25C25 23.5 29 24.5 32 27C35 24.5 39 23.5 43 25V39C39 37.5 35 38.5 32 41C29 38.5 25 37.5 21 39V25Z" fill="url(#gTeal)"/>
-          <line x1="32" y1="27" x2="32" y2="41" stroke="#fff" stroke-width="1.6"/>
-          <circle cx="32" cy="14" r="4.5" fill="url(#gOrg)"/>
-          <circle cx="15" cy="37" r="4" fill="url(#gBlue)"/>
-          <circle cx="49" cy="37" r="4" fill="url(#gGreen)"/>
-        </svg>
-      </span>
-      <span>Anggota Halaqoh</span>
     </div>
 
   </div>
@@ -17405,7 +17405,7 @@ body,
         <div class="card mb-2">
             <div class="card-body py-2 px-2">
                 <div class="header-controls">
-                    <select id="inFilterKelas" class="form-select form-select-sm sel-kls" onchange="in_updateJKOptions(); in_loadDaftarSantri();">
+                    <select id="inFilterKelas" class="form-select form-select-sm sel-kls" onchange="in_updateJKOptions(); in_loadDaftarSantri(); in_updateMapelByKelasJK();">
                         <option value="" disabled selected>KLS</option>
                         <option value="Kelas 7">Kelas 7</option>
                         <option value="Kelas 8">Kelas 8</option>
@@ -17415,13 +17415,13 @@ body,
                         <option value="Kelas 12">Kelas 12</option>
                     </select>
 
-                    <select id="inFilterJK" class="form-select form-select-sm sel-jk" onchange="in_loadDaftarSantri();">
+                    <select id="inFilterJK" class="form-select form-select-sm sel-jk" onchange="in_loadDaftarSantri(); in_updateMapelByKelasJK();">
                         <option value="" disabled selected>JK</option>
                         <option value="L">L</option>
                         <option value="P">P</option>
                     </select>
 
-                    <select id="headerMapel" class="form-select form-select-sm sel-mapel">
+                    <select id="headerMapel" class="form-select form-select-sm sel-mapel" onchange="window.in_autoSelectGuruFromStruktur();">
                         <option value="">Mapel</option>
                     </select>
 
@@ -17436,6 +17436,7 @@ body,
                         <option value="Lisan">Lisan</option>
                         <option value="Tulis">Tulis</option>
                         <option value="Praktek">Praktek</option>
+                        <option value="Online">Online</option>
                     </select>
 
                     <input type="text" id="inputJudulTugas" class="form-control form-control-sm input-judul-tugas flex-grow-1" placeholder="Tuliskan Judul Tugas Anda.." oninput="this.style.border=''; this.style.backgroundColor='';">
@@ -22263,26 +22264,25 @@ body,
   <div class="jurnal-nav-topbar" style="gap:6px;">
     
     <span style="font-weight:800;font-size:11.5px;white-space:nowrap;">ABSEN KBM</span>
-    <button type="button" class="jurnal-nav-back" style="background:rgba(255,255,255,0.25);white-space:nowrap;" onclick="switchMainView('absensi-kbm-hari-ini', event)"><i class="fa-solid fa-clipboard-list"></i> Hasil Absensi Hari Ini</button>
+    <button type="button" class="jurnal-nav-back" style="background:rgba(255,255,255,0.25);white-space:nowrap;border-radius:2px !important;padding:6px 10px;" onclick="switchMainView('absensi-kbm-hari-ini', event)"><i class="fa-solid fa-clipboard-list"></i> Hasil Absensi Hari Ini</button>
   </div>
   <div class="akbmIn-wrap">
-    <div class="akbmIn-titlebar"><i class="fa-solid fa-user-check" style="margin-right:6px;"></i>ABSENSI KETIDAKHADIRAN KBM SANTRI</div>
     <div class="akbmIn-card">
       <div class="akbmIn-card-body">
         <div class="akbmIn-row">
           <input type="date" id="akbmIn_inputTanggal" class="akbmIn-input akbmIn-tgl">
-          <select id="akbmIn_filterKelas" class="akbmIn-input akbmIn-kls" onchange="window.akbmIn_updateJKOptions(); window.akbmIn_loadDaftarSantri();">
+          <select id="akbmIn_filterKelas" class="akbmIn-input akbmIn-kls" onchange="window.akbmIn_updateJKOptions(); window.akbmIn_updateMapelByKelasJK(); window.akbmIn_loadDaftarSantri();">
             <option value="" disabled selected>KLS</option>
             <option value="Kelas 7">7</option><option value="Kelas 8">8</option><option value="Kelas 9">9</option><option value="Kelas 10">10</option><option value="Kelas 11">11</option><option value="Kelas 12">12</option>
           </select>
-          <select id="akbmIn_filterJK" class="akbmIn-input akbmIn-jk" onchange="window.akbmIn_loadDaftarSantri();">
+          <select id="akbmIn_filterJK" class="akbmIn-input akbmIn-jk" onchange="window.akbmIn_updateMapelByKelasJK(); window.akbmIn_loadDaftarSantri();">
             <option value="" disabled selected>JK</option>
             <option value="L">L</option>
             <option value="P">P</option>
           </select>
         </div>
         <div class="akbmIn-row">
-          <select id="akbmIn_headerMapel" class="akbmIn-input akbmIn-full">
+          <select id="akbmIn_headerMapel" class="akbmIn-input akbmIn-full" onchange="window.akbmIn_autoSelectGuruFromStruktur();">
             <option value="" disabled selected>Memuat Mapel...</option>
           </select>
           <select id="akbmIn_headerGuru" class="akbmIn-input akbmIn-full">
@@ -22365,24 +22365,17 @@ body,
   <div class="jurnal-nav-topbar" style="gap:6px;">
     
     <span style="font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ABSENSI KBM HARI INI</span>
-    <button type="button" class="jurnal-nav-back" style="background:rgba(255,255,255,0.25);white-space:nowrap;" onclick="switchMainView('absensi-kbm', event)"><i class="fa-solid fa-plus"></i> Input Absensi KBM</button>
+    <button type="button" class="jurnal-nav-back" style="background:rgba(255,255,255,0.25);white-space:nowrap;border-radius:2px !important;padding:6px 10px;" onclick="switchMainView('absensi-kbm', event)"><i class="fa-solid fa-plus"></i> Input Absensi KBM</button>
   </div>
   <div class="akbm-wrap">
-    <div class="akbm-header">
-      <div>
-        <h5 class="akbm-title"><i class="fas fa-book-open" style="margin-right:6px;"></i>Absensi KBM Santri Saat ini</h5>
+    <div class="akbm-filter-card">
+      <div class="akbm-filter-row">
         <input type="date" id="akbm_currentDateInput" class="akbm-date" onchange="akbm_fetchData()">
-      </div>
-      <img src="https://i.ibb.co.com/Vchj5f62/Logo-IZY.png" alt="Logo IZY" class="akbm-logo">
-    </div>
-    <div class="akbm-body">
-      <div class="akbm-summary">
-        <span class="akbm-summary-label">Ringkasan Data Absensi</span>
         <span class="akbm-count-badge" id="akbm_totalCount">0 Data</span>
       </div>
-      <div class="akbm-card" id="akbm_containerHasil">
-        <div class="akbm-empty">Memuat data absensi...</div>
-      </div>
+    </div>
+    <div class="akbm-card" id="akbm_containerHasil">
+      <div class="akbm-empty">Memuat data absensi...</div>
     </div>
   </div>
 </div>
@@ -43707,7 +43700,7 @@ async function initInputNilaiView() {
     // Gunakan REST API langsung (tanpa WebSocket SDK) + Cache Lokal agar hemat kuota & cepat
     const DB_KBM_URL = "https://__izy_proxy__/nilai_kbm";
     const DB_BIO_URL = "https://__izy_proxy__/biodata";
-    const BIO_CACHE_KEY = "izy_input_kbm_master_v2";
+    const BIO_CACHE_KEY = "izy_input_kbm_master_v6";
     const BIO_CACHE_TTL_MS = 30 * 60 * 1000; // Cache 30 menit di localStorage
 
     let currentType = 'PH';
@@ -43788,7 +43781,7 @@ async function initInputNilaiView() {
             aktifGuruList.map(g => `<option value="${g.id}">${g.namaAsli}</option>`).join('');
         if (prevGuru) mainGuruSelect.value = prevGuru;
 
-        window.loadMapelHeader();
+        window.in_updateMapelByKelasJK();
         window.in_loadDaftarSantri();
     }
 
@@ -43830,34 +43823,65 @@ async function initInputNilaiView() {
         }
 
         let guruJadwalRelasi = {};
+        let guruMapelRelasi = {};
+        let guruMapFromJamMapel = new Map();
         if (jamMapelRaw) {
             for (let key in jamMapelRaw) {
                 let jadwal = jamMapelRaw[key];
-                if (jadwal && jadwal.namaGuru && jadwal.namaMapel && jadwal.kelas && jadwal.jenisKelamin) {
-                    let namaG = jadwal.namaGuru.trim();
-                    let namaM = jadwal.namaMapel.trim().toLowerCase();
+                if (!jadwal || !jadwal.namaGuru) continue;
+                let namaG = String(jadwal.namaGuru).trim();
+                if (!namaG) continue;
+                let normG = namaG.toLowerCase();
+                if (!guruMapFromJamMapel.has(normG)) {
+                    guruMapFromJamMapel.set(normG, namaG);
+                }
+                if (jadwal.namaMapel) {
+                    let mapelTitle = toTitleCase(String(jadwal.namaMapel).trim());
+                    if (mapelTitle) {
+                        if (!guruMapelRelasi[normG]) guruMapelRelasi[normG] = new Set();
+                        guruMapelRelasi[normG].add(mapelTitle);
+                    }
+                }
+                if (jadwal.namaMapel && jadwal.kelas && jadwal.jenisKelamin) {
+                    let namaM = String(jadwal.namaMapel).trim().toLowerCase();
                     let kls = String(jadwal.kelas).trim().toLowerCase();
-                    let jk = jadwal.jenisKelamin.trim().toLowerCase();
+                    let jk = String(jadwal.jenisKelamin).trim().toLowerCase();
                     let comboKey = `${namaM}|${kls}|${jk}`;
-                    if (!guruJadwalRelasi[namaG]) guruJadwalRelasi[namaG] = new Set();
-                    guruJadwalRelasi[namaG].add(comboKey);
+                    if (!guruJadwalRelasi[normG]) guruJadwalRelasi[normG] = new Set();
+                    guruJadwalRelasi[normG].add(comboKey);
                 }
             }
         }
 
+        const passStafByNorm = {};
         if (passStafRaw) {
             for (let key in passStafRaw) {
-                if (!passStafRaw[key] || !passStafRaw[key].namaAsli) continue;
-                let namaAsliGuru = passStafRaw[key].namaAsli.trim();
-                let allowedJadwals = guruJadwalRelasi[namaAsliGuru] ? Array.from(guruJadwalRelasi[namaAsliGuru]) : [];
-                daftarGuruAuth.push({
-                    id: key,
-                    namaAsli: namaAsliGuru,
-                    password: passStafRaw[key].password,
-                    jadwalAllowed: allowedJadwals
-                });
+                const st = passStafRaw[key];
+                if (!st || typeof st !== 'object') continue;
+                const rawNama = st.namaAsli || st.namaUstadz || '';
+                const normNama = String(rawNama).trim().toLowerCase();
+                if (normNama) {
+                    passStafByNorm[normNama] = {
+                        id: key,
+                        password: st.password !== undefined && st.password !== null ? String(st.password) : ''
+                    };
+                }
             }
         }
+
+        // Sumber daftar nama guru diambil strictly dari node jam_mapel -> namaGuru saja
+        guruMapFromJamMapel.forEach((namaAsliGuru, normG) => {
+            const authInfo = passStafByNorm[normG];
+            let allowedJadwals = guruJadwalRelasi[normG] ? Array.from(guruJadwalRelasi[normG]) : [];
+            let allowedMapels = guruMapelRelasi[normG] ? Array.from(guruMapelRelasi[normG]).sort((a, b) => a.localeCompare(b)) : [];
+            daftarGuruAuth.push({
+                id: authInfo ? authInfo.id : namaAsliGuru,
+                namaAsli: namaAsliGuru,
+                password: authInfo ? authInfo.password : '',
+                jadwalAllowed: allowedJadwals,
+                mapelAllowed: allowedMapels
+            });
+        });
 
         daftarGuruAuth.sort((a, b) => a.namaAsli.localeCompare(b.namaAsli));
 
@@ -43886,7 +43910,7 @@ async function initInputNilaiView() {
             const cachedStr = localStorage.getItem(BIO_CACHE_KEY);
             if (cachedStr) {
                 const cached = JSON.parse(cachedStr);
-                if (cached && cached.data && (Date.now() - cached.ts) < BIO_CACHE_TTL_MS) {
+                if (cached && cached.data && Array.isArray(cached.data.daftarGuruAuth) && cached.data.daftarGuruAuth.length > 0 && (Date.now() - cached.ts) < BIO_CACHE_TTL_MS) {
                     applyMasterDataToUI(cached.data);
                     hasValidCache = true;
                 }
@@ -43907,7 +43931,7 @@ async function initInputNilaiView() {
             let finalSantri = santriNode;
             let finalMapel = mapelNode;
             let finalJamMapel = jamMapelNode;
-            let finalPassStaf = passStafNode;
+            let finalPassStaf = window.__izyNormStafMap ? window.__izyNormStafMap(passStafNode) : passStafNode;
 
             // Fallback ke root jika struktur data-guru-santri berbeda
             if (!finalSantri) {
@@ -43931,13 +43955,186 @@ async function initInputNilaiView() {
         }
     }
 
+    function in_normKelasVal(klsRaw) {
+        return String(klsRaw || '').replace(/^kelas\s*/i, '').trim().toLowerCase();
+    }
+
+    function in_jkMatchesStruktur(itemJkRaw, selectedJkRaw) {
+        const item = String(itemJkRaw || '').trim().toLowerCase();
+        const sel = String(selectedJkRaw || '').trim().toLowerCase();
+        if (!sel || !item) return false;
+        if (sel === 'l') {
+            return item === 'putra' || item === 'l' || item === 'laki-laki' || item === 'laki' || item === 'ikhwan';
+        }
+        if (sel === 'p') {
+            return item === 'putri' || item === 'p' || item === 'perempuan' || item === 'akhwat';
+        }
+        if (sel === 'bergabung') {
+            return item.includes('gabung') || item.includes('putra & putri') || item.includes('putra/putri') || item.includes('l & p');
+        }
+        return item === sel;
+    }
+
+    function in_getActiveGurus() {
+        return (window.globalAuthGuru || []).filter(g => !window.__izyIsStafInactive || !window.__izyIsStafInactive(g.namaAsli));
+    }
+
+    window.in_updateMapelByKelasJK = function() {
+        const hMapel = document.getElementById('headerMapel');
+        if (!hMapel) return;
+        const klsRaw = document.getElementById('inFilterKelas')?.value || '';
+        const jkRaw = document.getElementById('inFilterJK')?.value || '';
+        const targetKls = in_normKelasVal(klsRaw);
+        const prevVal = hMapel.value;
+
+        let listMapel = [];
+        const aktifGurus = in_getActiveGurus();
+
+        if (targetKls && jkRaw) {
+            const seen = new Set();
+            const collect = (allowAnyJkForGabung) => {
+                aktifGurus.forEach(g => {
+                    (g.jadwalAllowed || []).forEach(combo => {
+                        const parts = String(combo || '').split('|');
+                        if (parts.length < 3) return;
+                        const rawM = parts[0].trim();
+                        const k = in_normKelasVal(parts[1]);
+                        const j = parts[2].trim().toLowerCase();
+                        if (!rawM || k !== targetKls) return;
+                        const jkOk = allowAnyJkForGabung ? true : in_jkMatchesStruktur(j, jkRaw);
+                        if (!jkOk) return;
+                        const matchGlobal = (window.globalMapel || []).find(gm => gm.toLowerCase() === rawM.toLowerCase());
+                        const label = matchGlobal || toTitleCase(rawM);
+                        const low = label.toLowerCase();
+                        if (label && !seen.has(low)) {
+                            seen.add(low);
+                            listMapel.push(label);
+                        }
+                    });
+                });
+            };
+            collect(false);
+            if (listMapel.length === 0 && jkRaw.toLowerCase() === 'bergabung') {
+                collect(true);
+            }
+            listMapel.sort((a, b) => a.localeCompare(b));
+        }
+
+        if (listMapel.length === 0) {
+            listMapel = [...(window.globalMapel || [])];
+        }
+
+        if (listMapel.length > 0) {
+            hMapel.innerHTML = '<option value="" disabled selected>Mapel</option>' +
+                listMapel.map(m => `<option value="${m}">${m}</option>`).join('');
+            const matchPrev = prevVal && listMapel.find(m => m.toLowerCase() === prevVal.toLowerCase());
+            if (matchPrev) {
+                hMapel.value = matchPrev;
+            } else {
+                hMapel.value = '';
+            }
+        } else {
+            hMapel.innerHTML = '<option value="">(Kosong)</option>';
+        }
+
+        window.in_autoSelectGuruFromStruktur();
+    };
+
+    window.in_autoSelectGuruFromStruktur = function() {
+        const hGuru = document.getElementById('headerGuru');
+        if (!hGuru) return;
+        const klsRaw = document.getElementById('inFilterKelas')?.value || '';
+        const jkRaw = document.getElementById('inFilterJK')?.value || '';
+        const mapelRaw = document.getElementById('headerMapel')?.value || '';
+        const targetKls = in_normKelasVal(klsRaw);
+        const targetMapel = String(mapelRaw || '').trim().toLowerCase();
+        const aktifGurus = in_getActiveGurus();
+
+        const renderGuruOptions = (list, selectedId) => {
+            hGuru.innerHTML = '<option value="" disabled ' + (selectedId ? '' : 'selected') + '>Guru</option>' +
+                list.map(g => `<option value="${g.id}"${selectedId && g.id === selectedId ? ' selected' : ''}>${g.namaAsli}</option>`).join('');
+            hGuru.value = selectedId || '';
+        };
+
+        if (!targetKls || !jkRaw || !targetMapel) {
+            renderGuruOptions(aktifGurus, '');
+            return;
+        }
+
+        const findMatches = (allowAnyJkForGabung) => aktifGurus.filter(g =>
+            (g.jadwalAllowed || []).some(combo => {
+                const parts = String(combo || '').split('|');
+                if (parts.length < 3) return false;
+                const m = parts[0].trim().toLowerCase();
+                const k = in_normKelasVal(parts[1]);
+                const j = parts[2].trim().toLowerCase();
+                if (m !== targetMapel || k !== targetKls) return false;
+                return allowAnyJkForGabung ? true : in_jkMatchesStruktur(j, jkRaw);
+            })
+        );
+
+        let matched = findMatches(false);
+        if (matched.length === 0 && jkRaw.toLowerCase() === 'bergabung') {
+            matched = findMatches(true);
+        }
+
+        if (matched.length === 1) {
+            renderGuruOptions(aktifGurus, matched[0].id);
+        } else if (matched.length > 1) {
+            renderGuruOptions(matched, '');
+        } else {
+            renderGuruOptions(aktifGurus, '');
+        }
+    };
+
     window.loadMapelHeader = function() {
         const hMapel = document.getElementById('headerMapel');
+        const hGuru = document.getElementById('headerGuru');
+        const selectedGuruId = hGuru ? hGuru.value : '';
         const prevVal = hMapel.value;
+
+        let listMapel = [];
+        if (selectedGuruId) {
+            const guruData = (window.globalAuthGuru || []).find(g => g.id === selectedGuruId);
+            if (guruData) {
+                if (Array.isArray(guruData.mapelAllowed) && guruData.mapelAllowed.length > 0) {
+                    listMapel = [...guruData.mapelAllowed];
+                } else if (Array.isArray(guruData.jadwalAllowed) && guruData.jadwalAllowed.length > 0) {
+                    const seen = new Set();
+                    guruData.jadwalAllowed.forEach(item => {
+                        const rawM = String(item || '').split('|')[0].trim();
+                        if (!rawM) return;
+                        const matchGlobal = (window.globalMapel || []).find(gm => gm.toLowerCase() === rawM.toLowerCase());
+                        const label = matchGlobal || toTitleCase(rawM);
+                        if (label && !seen.has(label.toLowerCase())) {
+                            seen.add(label.toLowerCase());
+                            listMapel.push(label);
+                        }
+                    });
+                    listMapel.sort((a, b) => a.localeCompare(b));
+                }
+            }
+            if (listMapel.length > 0) {
+                hMapel.innerHTML = '<option value="" disabled selected>Mapel</option>' +
+                    listMapel.map(m => `<option value="${m}">${m}</option>`).join('');
+                if (listMapel.length === 1) {
+                    hMapel.value = listMapel[0];
+                } else if (prevVal && listMapel.some(m => m.toLowerCase() === prevVal.toLowerCase())) {
+                    hMapel.value = listMapel.find(m => m.toLowerCase() === prevVal.toLowerCase());
+                } else {
+                    hMapel.value = '';
+                }
+            } else {
+                hMapel.innerHTML = '<option value="" disabled selected>(Belum ada mapel)</option>';
+                hMapel.value = '';
+            }
+            return;
+        }
+
         if (window.globalMapel.length > 0) {
             hMapel.innerHTML = '<option value="" disabled selected>Mapel</option>' +
                 window.globalMapel.map(m => `<option value="${m}">${m}</option>`).join('');
-            if (prevVal) hMapel.value = prevVal;
+            if (prevVal && window.globalMapel.includes(prevVal)) hMapel.value = prevVal;
         } else {
             hMapel.innerHTML = '<option value="">(Kosong)</option>';
         }
@@ -44016,7 +44213,7 @@ async function initInputNilaiView() {
         if(!kategoriNilai) {
             selectKategoriEl.style.border = "2px solid red";
             selectKategoriEl.style.backgroundColor = "#ffe6e6";
-            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Harap pilih Kategori (Lisan, Tulis, atau Praktek) terlebih dahulu!', confirmButtonColor: '#008080' });
+            Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Harap pilih Kategori (Lisan, Tulis, Praktek, atau Online) terlebih dahulu!', confirmButtonColor: '#008080' });
             return;
         } else {
             selectKategoriEl.style.border = "";
@@ -53097,30 +53294,46 @@ window.initAbsensiKbmView = function() {
     if (data.identitas_staf && window.__izyUpdateInactiveStafFromIdentitas) {
       window.__izyUpdateInactiveStafFromIdentitas(data.identitas_staf);
     }
+    const guruJadwalRelasi = {};
+    const guruMapelFromJam = [];
+    if (data.jam_mapel && typeof data.jam_mapel === 'object') {
+      for (let key in data.jam_mapel) {
+        const j = data.jam_mapel[key];
+        if (!j || !j.namaGuru) continue;
+        const normG = String(j.namaGuru).trim().toLowerCase();
+        if (!normG) continue;
+        if (j.namaMapel) {
+          guruMapelFromJam.push(toTitleCase(String(j.namaMapel).trim()));
+        }
+        if (j.namaMapel && j.kelas && j.jenisKelamin) {
+          const namaM = String(j.namaMapel).trim().toLowerCase();
+          const kls = String(j.kelas).trim().toLowerCase();
+          const jk = String(j.jenisKelamin).trim().toLowerCase();
+          const comboKey = `${namaM}|${kls}|${jk}`;
+          if (!guruJadwalRelasi[normG]) guruJadwalRelasi[normG] = new Set();
+          guruJadwalRelasi[normG].add(comboKey);
+        }
+      }
+    }
+
     if (data.identitas_staf) {
       const _normG = window.__izyNormStafMap(data.identitas_staf);
       for (let key in _normG) {
         const s = _normG[key];
         if (s && s.namaAsli && (!window.__izyIsStafInactive || !window.__izyIsStafInactive(s.namaAsli))) {
-          daftarGuruAuth.push({ id: key, namaAsli: s.namaAsli, password: s.password });
+          const normS = String(s.namaAsli).trim().toLowerCase();
+          const allowed = guruJadwalRelasi[normS] ? Array.from(guruJadwalRelasi[normS]) : [];
+          daftarGuruAuth.push({ id: key, namaAsli: s.namaAsli, password: s.password, jadwalAllowed: allowed });
         }
       }
     }
+    daftarGuruAuth.sort((a, b) => a.namaAsli.localeCompare(b.namaAsli));
     window.akbmIn_globalAuthGuru = daftarGuruAuth;
 
-    headerGuru.innerHTML = '<option value="" disabled selected>Pilih Guru</option>';
-    daftarGuruAuth.sort((a, b) => a.namaAsli.localeCompare(b.namaAsli)).forEach(g => {
-      const opt = document.createElement('option');
-      opt.value = g.id;
-      opt.textContent = g.namaAsli;
-      headerGuru.appendChild(opt);
-    });
-    if (daftarGuruAuth.length === 0) headerGuru.innerHTML = '<option value="" disabled selected>Data Kosong</option>';
+    const uniqueMapel = [...new Set([...daftarMapelMentah, ...guruMapelFromJam])].filter(Boolean).sort((a, b) => a.localeCompare(b));
+    window.akbmIn_globalMapel = uniqueMapel;
 
-    const uniqueMapel = [...new Set(daftarMapelMentah)].sort((a, b) => a.localeCompare(b));
-    headerMapel.innerHTML = '<option value="" disabled selected>Pilih Mapel</option>';
-    uniqueMapel.forEach(m => headerMapel.appendChild(new Option(m, m)));
-    if (uniqueMapel.length === 0) headerMapel.innerHTML = '<option value="" disabled selected>Tidak ada mapel</option>';
+    window.akbmIn_updateMapelByKelasJK();
 
     const uniqueSantri = [];
     const seen = new Set();
@@ -53139,6 +53352,139 @@ window.initAbsensiKbmView = function() {
     headerMapel.innerHTML = '<option value="">Gagal memuat</option>';
     document.getElementById('akbmIn_tabelBody').innerHTML = '<tr><td colspan="7" style="padding:18px;color:#dc2626;">Gagal sinkronisasi data santri</td></tr>';
   });
+
+  function akbmIn_normKelasVal(klsRaw) {
+    return String(klsRaw || '').replace(/^kelas\s*/i, '').trim().toLowerCase();
+  }
+
+  function akbmIn_jkMatchesStruktur(itemJkRaw, selectedJkRaw) {
+    const item = String(itemJkRaw || '').trim().toLowerCase();
+    const sel = String(selectedJkRaw || '').trim().toLowerCase();
+    if (!sel || !item) return false;
+    if (sel === 'l') {
+      return item === 'putra' || item === 'l' || item === 'laki-laki' || item === 'laki' || item === 'ikhwan';
+    }
+    if (sel === 'p') {
+      return item === 'putri' || item === 'p' || item === 'perempuan' || item === 'akhwat';
+    }
+    if (sel === 'bergabung') {
+      return item.includes('gabung') || item.includes('putra & putri') || item.includes('putra/putri') || item.includes('l & p');
+    }
+    return item === sel;
+  }
+
+  function akbmIn_getActiveGurus() {
+    return (window.akbmIn_globalAuthGuru || []).filter(g => !window.__izyIsStafInactive || !window.__izyIsStafInactive(g.namaAsli));
+  }
+
+  window.akbmIn_updateMapelByKelasJK = function() {
+    const hMapel = document.getElementById('akbmIn_headerMapel');
+    if (!hMapel) return;
+    const klsRaw = document.getElementById('akbmIn_filterKelas')?.value || '';
+    const jkRaw = document.getElementById('akbmIn_filterJK')?.value || '';
+    const targetKls = akbmIn_normKelasVal(klsRaw);
+    const prevVal = hMapel.value;
+
+    let listMapel = [];
+    const aktifGurus = akbmIn_getActiveGurus();
+    const allMapel = window.akbmIn_globalMapel || [];
+
+    if (targetKls && jkRaw) {
+      const seen = new Set();
+      const collect = (allowAnyJkForGabung) => {
+        aktifGurus.forEach(g => {
+          (g.jadwalAllowed || []).forEach(combo => {
+            const parts = String(combo || '').split('|');
+            if (parts.length < 3) return;
+            const rawM = parts[0].trim();
+            const k = akbmIn_normKelasVal(parts[1]);
+            const j = parts[2].trim().toLowerCase();
+            if (!rawM || k !== targetKls) return;
+            const jkOk = allowAnyJkForGabung ? true : akbmIn_jkMatchesStruktur(j, jkRaw);
+            if (!jkOk) return;
+            const matchGlobal = allMapel.find(gm => gm.toLowerCase() === rawM.toLowerCase());
+            const label = matchGlobal || toTitleCase(rawM);
+            const low = label.toLowerCase();
+            if (label && !seen.has(low)) {
+              seen.add(low);
+              listMapel.push(label);
+            }
+          });
+        });
+      };
+      collect(false);
+      if (listMapel.length === 0 && jkRaw.toLowerCase() === 'bergabung') {
+        collect(true);
+      }
+      listMapel.sort((a, b) => a.localeCompare(b));
+    }
+
+    if (listMapel.length === 0) {
+      listMapel = [...allMapel];
+    }
+
+    if (listMapel.length > 0) {
+      hMapel.innerHTML = '<option value="" disabled selected>Pilih Mapel</option>' +
+        listMapel.map(m => `<option value="${m}">${m}</option>`).join('');
+      const matchPrev = prevVal && listMapel.find(m => m.toLowerCase() === prevVal.toLowerCase());
+      hMapel.value = matchPrev || '';
+    } else {
+      hMapel.innerHTML = '<option value="" disabled selected>Tidak ada mapel</option>';
+    }
+
+    window.akbmIn_autoSelectGuruFromStruktur();
+  };
+
+  window.akbmIn_autoSelectGuruFromStruktur = function() {
+    const hGuru = document.getElementById('akbmIn_headerGuru');
+    if (!hGuru) return;
+    const klsRaw = document.getElementById('akbmIn_filterKelas')?.value || '';
+    const jkRaw = document.getElementById('akbmIn_filterJK')?.value || '';
+    const mapelRaw = document.getElementById('akbmIn_headerMapel')?.value || '';
+    const targetKls = akbmIn_normKelasVal(klsRaw);
+    const targetMapel = String(mapelRaw || '').trim().toLowerCase();
+    const aktifGurus = akbmIn_getActiveGurus();
+
+    const renderGuruOptions = (list, selectedId) => {
+      if (list.length === 0) {
+        hGuru.innerHTML = '<option value="" disabled selected>Data Kosong</option>';
+        return;
+      }
+      hGuru.innerHTML = '<option value="" disabled ' + (selectedId ? '' : 'selected') + '>Pilih Guru</option>' +
+        list.map(g => `<option value="${g.id}"${selectedId && g.id === selectedId ? ' selected' : ''}>${g.namaAsli}</option>`).join('');
+      hGuru.value = selectedId || '';
+    };
+
+    if (!targetKls || !jkRaw || !targetMapel) {
+      renderGuruOptions(aktifGurus, '');
+      return;
+    }
+
+    const findMatches = (allowAnyJkForGabung) => aktifGurus.filter(g =>
+      (g.jadwalAllowed || []).some(combo => {
+        const parts = String(combo || '').split('|');
+        if (parts.length < 3) return false;
+        const m = parts[0].trim().toLowerCase();
+        const k = akbmIn_normKelasVal(parts[1]);
+        const j = parts[2].trim().toLowerCase();
+        if (m !== targetMapel || k !== targetKls) return false;
+        return allowAnyJkForGabung ? true : akbmIn_jkMatchesStruktur(j, jkRaw);
+      })
+    );
+
+    let matched = findMatches(false);
+    if (matched.length === 0 && jkRaw.toLowerCase() === 'bergabung') {
+      matched = findMatches(true);
+    }
+
+    if (matched.length === 1) {
+      renderGuruOptions(aktifGurus, matched[0].id);
+    } else if (matched.length > 1) {
+      renderGuruOptions(matched, '');
+    } else {
+      renderGuruOptions(aktifGurus, '');
+    }
+  };
 
   window.akbmIn_loadDaftarSantri = function() {
     const kls = document.getElementById('akbmIn_filterKelas').value;
