@@ -11010,6 +11010,20 @@ body.full-page-view #view-monitoring-ujian .wrap {
   color: #fff;
   box-shadow: 0 4px 10px rgba(217, 119, 6, 0.24);
 }
+#view-kode-qr .kqr-btn-pdf {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(190, 18, 60, 0.24);
+}
+#view-kode-qr .kqr-btn-copy-full {
+  grid-column: 1 / -1;
+}
+#view-kode-qr .kqr-size-note {
+  font-size: 10.5px;
+  color: #0f766e;
+  font-weight: 700;
+  margin-top: 6px;
+}
 #view-kode-qr .kqr-btn-soft {
   background: #f1f5f9;
   color: #0f172a;
@@ -19560,11 +19574,18 @@ body,
             </table>
         </div>
         
-        <!-- Bagian SPP 2026 -->
+        <!-- Bagian SPP 2026 / 2027 -->
         <div class="border border-gray-300 bg-white mb-4 card-shadow overflow-x-auto rounded-lg">
-            <div class="flex items-center gap-3 p-3 border-b border-gray-300 bg-gray-50">
-                <div class="p-1.5 bg-amber-100 text-amber-700 font-bold text-xs rounded">📅</div>
-                <h2 class="font-extrabold text-gray-800 text-xs tracking-wide">STATUS PEMBAYARAN SPP 2026</h2>
+            <div class="flex items-center justify-between flex-wrap gap-2 p-3 border-b border-gray-300 bg-gray-50">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="p-1.5 bg-amber-100 text-amber-700 font-bold text-xs rounded">📅</div>
+                    <h2 class="font-extrabold text-gray-800 text-xs tracking-wide">STATUS PEMBAYARAN SPP :</h2>
+                    <div class="inline-flex items-center gap-1.5" style="margin-left: 10px;">
+                        <button type="button" id="aws_sppBtn2026" onclick="aws_setSppYear('2026')" class="px-2.5 py-1 text-[11px] font-extrabold rounded border border-emerald-600 bg-emerald-600 text-white shadow-sm transition cursor-pointer">2026</button>
+                        <span class="text-gray-400 font-bold text-xs">-</span>
+                        <button type="button" id="aws_sppBtn2027" onclick="aws_setSppYear('2027')" class="px-2.5 py-1 text-[11px] font-extrabold rounded border border-gray-300 bg-white text-gray-600 transition cursor-pointer">2027</button>
+                    </div>
+                </div>
             </div>
             <table class="w-full text-center border-collapse text-xs">
                 <tbody id="aws_sppTableBody">
@@ -19572,11 +19593,20 @@ body,
             </table>
         </div>
 
-        <!-- Bagian Grafik PH (Horizontal) -->
+        <!-- Bagian Grafik PH / PTS / PAS (Horizontal) -->
         <div class="border border-gray-300 bg-white mb-4 card-shadow rounded-lg overflow-hidden">
-            <div class="flex items-center gap-3 p-3 border-b border-gray-300 bg-gray-50">
-                <div class="p-1.5 bg-indigo-100 text-indigo-700 font-bold text-xs rounded">📈</div>
-                <h2 class="font-extrabold text-gray-800 text-xs tracking-wide">RATA-RATA PENILAIAN HARIAN (PH)</h2>
+            <div class="flex items-center justify-between flex-wrap gap-2 p-3 border-b border-gray-300 bg-gray-50">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="p-1.5 bg-indigo-100 text-indigo-700 font-bold text-xs rounded">📈</div>
+                    <h2 class="font-extrabold text-gray-800 text-xs tracking-wide">RATA-RATA PENILAIAN HARIAN :</h2>
+                    <div class="inline-flex items-center gap-1.5" style="margin-left: 10px;">
+                        <button type="button" id="aws_akaBtnPH" onclick="aws_setAkademikMode('PH')" class="px-2.5 py-1 text-[11px] font-extrabold rounded border border-emerald-600 bg-emerald-600 text-white shadow-sm transition cursor-pointer">PH</button>
+                        <span class="text-gray-400 font-bold text-xs">-</span>
+                        <button type="button" id="aws_akaBtnPTS" onclick="aws_setAkademikMode('PTS')" class="px-2.5 py-1 text-[11px] font-extrabold rounded border border-gray-300 bg-white text-gray-600 transition cursor-pointer">PTS</button>
+                        <span class="text-gray-400 font-bold text-xs">-</span>
+                        <button type="button" id="aws_akaBtnPAS" onclick="aws_setAkademikMode('PAS')" class="px-2.5 py-1 text-[11px] font-extrabold rounded border border-gray-300 bg-white text-gray-600 transition cursor-pointer">PAS</button>
+                    </div>
+                </div>
             </div>
             <div class="p-4 w-full">
                 <div id="aws_chartContainerWrapper" style="position: relative; width: 100%;">
@@ -19585,50 +19615,317 @@ body,
             </div>
         </div>
 
-        <div class="border border-gray-300 bg-white p-5 card-shadow rounded-lg">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="p-1.5 bg-teal-50 text-teal-600 font-bold text-xs rounded">🪪</div>
-                <h2 class="font-extrabold text-gray-800 text-xs tracking-wide uppercase">Kartu Tanda Siswa</h2>
-            </div>
-            <p class="text-[10px] text-gray-400 mb-3 text-center">💡 Ketuk kartu di bawah untuk memperbesar tampilan</p>
+        <style>
+            .aws-card-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 14px; }
+            .aws-card-tab-btn { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; border: none; cursor: pointer; background: transparent; color: #4b5563; transition: all 0.2s ease; }
+            .aws-card-tab-btn.is-active { background: #ffffff; color: #ea580c !important; border: 1px solid #fed7aa; box-shadow: 0 2px 6px rgba(234,88,12,0.16); }
+            .aws-card-tab-btn.is-active-barcode { background: #ffffff; color: #ea580c !important; border: 1px solid #fed7aa; box-shadow: 0 2px 6px rgba(234,88,12,0.16); }
+            .aws-card-tab-btn.is-active i, .aws-card-tab-btn.is-active-barcode i { color: #ea580c !important; }
+            .aws-card-badge { font-size: 10px; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+            .aws-card-hint { font-size: 10.5px; color: #94a3b8; margin: 0 0 10px; text-align: center; }
 
-            <div id="aws_print-area" onclick="aws_bukaModalKartu()" class="w-full max-w-[340px] mx-auto bg-gradient-to-br from-[#0a9898] to-[#036c6c] shadow-lg relative overflow-hidden text-white aspect-[1.58] border border-[#036c6c]/20 pb-1 cursor-pointer transform hover:scale-[1.02] transition-all duration-300 rounded-xl">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-xl -mr-10 -mt-10 pointer-events-none"></div>
-                <div class="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full blur-xl -ml-10 -mb-10 pointer-events-none"></div>
-                
-                <div class="px-4 py-3 flex items-center gap-3 border-b border-white/20 bg-white/5 backdrop-blur-sm">
-                    <img src="https://i.ibb.co.com/Vchj5f62/Logo-IZY.png" class="w-8 h-8 object-contain brightness-0 invert" alt="Logo">
-                    <div>
-                        <h4 class="text-[9px] font-bold uppercase tracking-[0.1em] text-emerald-100">Kartu Tanda Siswa</h4>
-                        <h3 class="text-[13px] font-black uppercase tracking-wider text-amber-300">PP. Ibnul Jauzy</h3>
-                    </div>
+            /* KTS Landscape Preview (85,60 x 53,98 mm) */
+            .aws-kts-card {
+                width: 100%;
+                max-width: 340px;
+                aspect-ratio: 856 / 540;
+                margin: 0 auto;
+                background: linear-gradient(135deg, #0a9898 0%, #036c6c 100%);
+                border-radius: 12px;
+                border: 1px solid rgba(3,108,108,0.35);
+                box-shadow: 0 10px 24px rgba(3,108,108,0.22);
+                position: relative;
+                overflow: hidden;
+                color: #ffffff;
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                box-sizing: border-box;
+                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            }
+            .aws-kts-card * { box-sizing: border-box; }
+            .aws-kts-glow-tr { position: absolute; top: -48px; right: -42px; width: 128px; height: 128px; border-radius: 50%; background: rgba(255,255,255,0.09); pointer-events: none; }
+            .aws-kts-glow-bl { position: absolute; bottom: -46px; left: -38px; width: 120px; height: 120px; border-radius: 50%; background: rgba(0,0,0,0.09); pointer-events: none; }
+            .aws-kts-hdr {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 6px 14px;
+                background: rgba(255,255,255,0.12);
+                border-bottom: 2px solid #fcd34d;
+                flex-shrink: 0;
+            }
+            .aws-kts-logo {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: #ffffff;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                flex-shrink: 0;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+            }
+            .aws-kts-logo img { width: 100%; height: 100%; object-fit: contain; display: block; transform: scale(1.62); }
+            .aws-kts-hdr-sub { font-size: 7.5px; font-weight: 700; letter-spacing: 0.1em; color: #d1fae5; text-transform: uppercase; line-height: 1.2; margin: 0; }
+            .aws-kts-hdr-title { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; color: #fcd34d; text-transform: uppercase; line-height: 1.15; margin: 1px 0 0; }
+            .aws-kts-body {
+                position: relative;
+                z-index: 2;
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 14px 18px;
+            }
+            .aws-kts-photo {
+                width: 64px;
+                height: 85px;
+                border-radius: 6px;
+                border: 2px solid rgba(255,255,255,0.88);
+                background: #e2e8f0;
+                overflow: hidden;
+                flex-shrink: 0;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+            }
+            .aws-kts-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+            .aws-kts-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: left; }
+            .aws-kts-lbl { font-size: 6.2px; font-weight: 700; letter-spacing: 0.07em; color: rgba(209,250,229,0.92); text-transform: uppercase; line-height: 1.2; margin: 0 0 1px; }
+            .aws-kts-name { font-size: 10.5px; font-weight: 800; color: #ffffff; text-transform: uppercase; line-height: 1.2; margin: 0; word-break: break-word; }
+            .aws-kts-row2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
+            .aws-kts-val { font-size: 8.8px; font-weight: 700; color: #ffffff; line-height: 1.25; margin: 0; word-break: break-word; }
+            .aws-kts-nisn { font-size: 8.8px; font-weight: 800; color: #fde68a; letter-spacing: 0.03em; line-height: 1.2; margin: 0; }
+            .aws-kts-addr { font-size: 8.6px; font-weight: 700; color: #ecfdf5; line-height: 1.25; margin: 0; word-break: break-word; }
+            .aws-kts-ftr {
+                position: absolute;
+                z-index: 2;
+                left: 0; right: 0; bottom: 5px;
+                text-align: center;
+                font-size: 6px;
+                font-weight: 600;
+                color: rgba(255,255,255,0.78);
+                letter-spacing: 0.03em;
+                pointer-events: none;
+            }
+
+            /* Barcode Portrait Preview (53,98 x 85,60 mm) */
+            .aws-bar-card {
+                width: 100%;
+                max-width: 240px;
+                aspect-ratio: 540 / 856;
+                margin: 0 auto;
+                background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+                border-radius: 12px;
+                border: 2px solid #0f766e;
+                box-shadow: 0 10px 24px rgba(15,118,110,0.16);
+                position: relative;
+                overflow: hidden;
+                color: #0f172a;
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                box-sizing: border-box;
+                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            }
+            .aws-bar-card * { box-sizing: border-box; }
+            .aws-bar-hdr {
+                background: linear-gradient(90deg, #0f766e 0%, #036c6c 100%);
+                border-bottom: 3px solid #f59e0b;
+                padding: 13px 10px 11px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+            .aws-bar-hdr-sub { font-size: 7.4px; font-weight: 700; letter-spacing: 0.05em; color: #ccfbf1; text-transform: uppercase; line-height: 1.25; }
+            .aws-bar-hdr-title { font-size: 12px; font-weight: 900; letter-spacing: 0.03em; color: #ffffff; text-transform: uppercase; line-height: 1.2; margin-top: 2px; }
+            .aws-bar-body {
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                padding: 14px 12px 8px;
+                text-align: center;
+            }
+            .aws-bar-qrbox {
+                width: 156px;
+                height: 156px;
+                background: #ffffff;
+                border: 2px solid #0f766e;
+                border-radius: 10px;
+                padding: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                box-shadow: 0 2px 8px rgba(15,118,110,0.08);
+            }
+            .aws-bar-qrbox canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+            .aws-bar-qrbox canvas.hidden { display: none; }
+            .aws-bar-empty { font-size: 9.5px; font-weight: 600; color: #94a3b8; line-height: 1.3; padding: 0 6px; }
+            .aws-bar-empty.hidden { display: none; }
+            .aws-bar-name { font-size: 12px; font-weight: 900; color: #0f172a; text-transform: uppercase; line-height: 1.22; word-break: break-word; padding: 0 4px; }
+            .aws-bar-meta { font-size: 9.2px; font-weight: 600; color: #475569; line-height: 1.2; }
+            .aws-bar-token {
+                display: inline-block;
+                background: #0f172a;
+                color: #fde047;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-weight: 700;
+                font-size: 11.5px;
+                letter-spacing: 0.08em;
+                padding: 6px 14px;
+                border-radius: 8px;
+                line-height: 1;
+            }
+            .aws-bar-ftr {
+                padding: 0 8px 10px;
+                text-align: center;
+                font-size: 6.5px;
+                font-weight: 600;
+                color: #64748b;
+                flex-shrink: 0;
+            }
+            .aws-dl-btn {
+                width: 100%;
+                max-width: 340px;
+                margin: 0 auto;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: #ffffff;
+                color: #ea580c !important;
+                font-weight: 700;
+                font-size: 12px;
+                padding: 10px 16px;
+                border-radius: 12px;
+                border: 1px solid #fdba74;
+                cursor: pointer;
+                box-shadow: 0 3px 10px rgba(234,88,12,0.14);
+                transition: opacity 0.2s, transform 0.15s;
+            }
+            .aws-dl-btn i { color: #ea580c !important; }
+            .aws-dl-btn.barcode-btn { background: #ffffff; color: #ea580c !important; border: 1px solid #fdba74; max-width: 240px; }
+            .aws-dl-btn:active { transform: scale(0.98); }
+            .aws-dl-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; box-shadow: none; }
+            .aws-dl-note { font-size: 10px; color: #94a3b8; margin-top: 6px; text-align: center; }
+
+            /* Modal zoomed card fit */
+            #aws_modalContentTarget .aws-kts-card { max-width: 100%; width: 100%; }
+            #aws_modalContentTarget .aws-bar-card { max-width: 300px; width: 100%; }
+        </style>
+
+        <div class="border border-gray-300 bg-white p-5 card-shadow rounded-lg">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-1.5 bg-teal-50 text-teal-600 font-bold text-xs rounded">🪪</div>
+                    <h2 class="font-extrabold text-gray-800 text-xs tracking-wide uppercase">KTS &amp; Barcode Santri</h2>
                 </div>
-                
-                <div class="p-4 flex gap-4 h-[calc(100%-52px)] items-center">
-                    <div class="w-[65px] h-[85px] bg-gray-200 border-2 border-white/50 overflow-hidden flex-shrink-0 shadow-md rounded">
-                        <img id="aws_kartuFoto" src="https://i.ibb.co.com/0y67x9br/Screenshot-163-Copy.png" crossOrigin="anonymous" class="w-full h-full object-cover">
-                    </div>
-                    
-                    <div class="flex-1 flex flex-col justify-center space-y-1.5 relative z-10 min-w-0">
-                        <div>
-                            <p class="text-[7px] text-emerald-100/80 font-bold uppercase tracking-wider mb-0.5">Nama Lengkap</p>
-                            <p id="aws_kartuNama" class="text-[10px] font-bold leading-normal uppercase break-words text-white"></p>
+                <span id="aws_cardSizeBadge" class="aws-card-badge">85,60 × 53,98 mm</span>
+            </div>
+
+            <!-- Menu Tab KTS & Barcode -->
+            <div class="aws-card-tabs">
+                <button type="button" id="aws_tabKts" onclick="aws_switchCardTab('kts')" class="aws-card-tab-btn is-active">
+                    <i class="fas fa-id-card"></i> KTS
+                </button>
+                <button type="button" id="aws_tabBarcode" onclick="aws_switchCardTab('barcode')" class="aws-card-tab-btn">
+                    <i class="fas fa-qrcode"></i> Barcode
+                </button>
+            </div>
+
+            <!-- Panel KTS (Landscape 85,60 x 53,98 mm) -->
+            <div id="aws_panelKts">
+                <p class="aws-card-hint">💡 Ketuk kartu di bawah untuk memperbesar tampilan</p>
+
+                <div id="aws_print-area" onclick="aws_bukaModalKartu()" class="aws-kts-card">
+                    <div class="aws-kts-glow-tr"></div>
+                    <div class="aws-kts-glow-bl"></div>
+
+                    <div class="aws-kts-hdr">
+                        <div class="aws-kts-logo">
+                            <img id="aws_ktsLogoImg" src="https://izyportal.github.io/hp/icon-512.png" crossOrigin="anonymous" alt="Logo IZY">
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div style="min-width:0;">
+                            <h4 class="aws-kts-hdr-sub">Kartu Tanda Siswa</h4>
+                            <h3 class="aws-kts-hdr-title">PP. Ibnul Jauzy</h3>
+                        </div>
+                    </div>
+
+                    <div class="aws-kts-body">
+                        <div class="aws-kts-photo">
+                            <img id="aws_kartuFoto" src="https://i.ibb.co.com/0y67x9br/Screenshot-163-Copy.png" crossOrigin="anonymous" alt="Foto Santri">
+                        </div>
+
+                        <div class="aws-kts-info">
                             <div>
-                                <p class="text-[7px] text-emerald-100/80 font-bold uppercase tracking-wider mb-0.5">Tempat, Tgl Lahir</p>
-                                <p id="aws_kartuTTL" class="text-[8px] font-semibold leading-normal">-</p>
+                                <p class="aws-kts-lbl">Nama Lengkap</p>
+                                <p id="aws_kartuNama" class="aws-kts-name">-</p>
+                            </div>
+                            <div class="aws-kts-row2">
+                                <div>
+                                    <p class="aws-kts-lbl">Tempat, Tgl Lahir</p>
+                                    <p id="aws_kartuTTL" class="aws-kts-val">-</p>
+                                </div>
+                                <div>
+                                    <p class="aws-kts-lbl">NISN</p>
+                                    <p id="aws_kartuNISN" class="aws-kts-nisn">-</p>
+                                </div>
                             </div>
                             <div>
-                                <p class="text-[7px] text-emerald-100/80 font-bold uppercase tracking-wider mb-0.5">NISN</p>
-                                <p id="aws_kartuNISN" class="text-[9px] font-bold tracking-wider text-amber-200">-</p>
+                                <p class="aws-kts-lbl">Alamat</p>
+                                <p id="aws_kartuAlamat" class="aws-kts-addr">-</p>
                             </div>
                         </div>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 14px; text-align: center;">
+                    <button type="button" id="aws_btnDownloadKtsPdf" onclick="aws_unduhKtsPdf()" class="aws-dl-btn">
+                        <i class="fas fa-file-pdf" style="color:#ea580c;"></i> Unduh PDF KTS (Kertas A4)
+                    </button>
+                    <p class="aws-dl-note">Ukuran isi kartu di PDF: <b>85,60 mm × 53,98 mm</b> (Landscape • siap cetak &amp; potong)</p>
+                </div>
+            </div>
+
+            <!-- Panel Barcode (Portrait 53,98 x 85,60 mm) -->
+            <div id="aws_panelBarcode" class="hidden">
+                <p class="aws-card-hint">💡 Ketuk kartu di bawah untuk memperbesar tampilan</p>
+
+                <div id="aws_barcode-area" onclick="aws_bukaModalBarcode()" class="aws-bar-card">
+                    <div class="aws-bar-hdr">
+                        <div class="aws-bar-hdr-sub">Pondok Pesantren Ibnul Jauzy</div>
+                        <div class="aws-bar-hdr-title">Kartu Barcode Santri</div>
+                    </div>
+
+                    <div class="aws-bar-body">
+                        <div class="aws-bar-qrbox">
+                            <canvas id="aws_barcodeCanvas" width="140" height="140" class="hidden"></canvas>
+                            <div id="aws_barcodeEmpty" class="aws-bar-empty">Belum ada token QR</div>
+                        </div>
+
+                        <div id="aws_barcodeNama" class="aws-bar-name">-</div>
+                        <div id="aws_barcodeMeta" class="aws-bar-meta">Kelas: - • NIS: -</div>
                         <div>
-                            <p class="text-[7px] text-emerald-100/80 font-bold uppercase tracking-wider mb-0.5">Alamat</p>
-                            <p id="aws_kartuAlamat" class="text-[8px] font-semibold leading-normal break-words text-emerald-50"></p>
+                            <span id="aws_barcodeToken" class="aws-bar-token">-</span>
                         </div>
                     </div>
+
+                </div>
+
+                <div style="margin-top: 14px; text-align: center;">
+                    <button type="button" id="aws_btnDownloadBarcodePdf" onclick="aws_unduhBarcodePdf()" disabled class="aws-dl-btn barcode-btn">
+                        <i class="fas fa-file-pdf" style="color:#ea580c;"></i> Unduh PDF Barcode (Kertas A4)
+                    </button>
+                    <p id="aws_barcodeNote" class="aws-dl-note">Ukuran isi kartu di PDF: <b>53,98 mm × 85,60 mm</b> (Portrait • siap cetak &amp; potong)</p>
                 </div>
             </div>
         </div>
@@ -20949,16 +21246,20 @@ body,
 
       <div id="kqr_tokenBadge" class="kqr-token-pill empty">Belum Ada Token</div>
       <div class="kqr-status-note" id="kqr_statusNote">Token akan disimpan di field qrToken pada identitas_santri.</div>
+      <div class="kqr-size-note"><i class="fas fa-ruler-combined"></i> Ukuran kartu: 53,98 × 85,60 mm (Portrait • siap cetak)</div>
 
       <div class="kqr-actions">
         <button type="button" class="kqr-btn kqr-btn-primary" id="kqr_btnGenerate" onclick="window.kqr_buatAtauRegenerasi()" disabled>
           <i class="fas fa-qrcode"></i> Buat Kode QR
         </button>
-        <button type="button" class="kqr-btn kqr-btn-soft" id="kqr_btnCopy" onclick="window.kqr_salinToken()" disabled>
+        <button type="button" class="kqr-btn kqr-btn-soft kqr-btn-copy-full" id="kqr_btnCopy" onclick="window.kqr_salinToken()" disabled>
           <i class="fas fa-copy"></i> Salin Token
         </button>
         <button type="button" class="kqr-btn kqr-btn-teal" id="kqr_btnDownload" onclick="window.kqr_unduhPng()" disabled>
-          <i class="fas fa-download"></i> Unduh PNG
+          <i class="fas fa-image"></i> Unduh PNG
+        </button>
+        <button type="button" class="kqr-btn kqr-btn-pdf" id="kqr_btnDownloadPdf" onclick="window.kqr_unduhPdf()" disabled>
+          <i class="fas fa-file-pdf"></i> Unduh PDF
         </button>
       </div>
     </div>
@@ -50034,17 +50335,21 @@ async function initAkunWaliView() {
         const sumberKartu = document.getElementById("aws_print-area");
         const modal = document.getElementById("aws_modalKartu");
         const targetWadah = document.getElementById("aws_modalContentTarget");
-        
+        if (!sumberKartu || !modal || !targetWadah) return;
+
         const klonKartu = sumberKartu.cloneNode(true);
         klonKartu.id = "kartu-preview-besar";
         klonKartu.removeAttribute("onclick");
-        
         klonKartu.style.maxWidth = "100%";
         klonKartu.style.width = "100%";
-        
+        klonKartu.style.margin = "0 auto";
+
+        targetWadah.style.background = "transparent";
+        targetWadah.style.border = "none";
+        targetWadah.style.boxShadow = "none";
         targetWadah.innerHTML = "";
         targetWadah.appendChild(klonKartu);
-        
+
         modal.classList.remove("hidden");
         modal.classList.add("flex");
     };
@@ -50053,6 +50358,563 @@ async function initAkunWaliView() {
         const modal = document.getElementById("aws_modalKartu");
         modal.classList.remove("flex");
         modal.classList.add("hidden");
+    };
+
+    const AWS_KTS_LOGO_URL = "https://izyportal.github.io/hp/icon-512.png";
+    const AWS_CARD_W_MM = 85.60;
+    const AWS_CARD_H_MM = 53.98;
+    const AWS_CANVAS_W = 2022; // ~600 DPI (85.60 / 25.4 * 600)
+    const AWS_CANVAS_H = 1275; // ~600 DPI (53.98 / 25.4 * 600)
+    let _awsCurrentCardProfil = null;
+
+    function aws_roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+    }
+
+    function aws_wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || '-').trim().split(/\s+/);
+        let line = '';
+        let lines = [];
+        for (let i = 0; i < words.length; i++) {
+            const testLine = line ? (line + ' ' + words[i]) : words[i];
+            if (ctx.measureText(testLine).width > maxWidth && line) {
+                lines.push(line);
+                line = words[i];
+                if (maxLines && lines.length === maxLines - 1) {
+                    const rest = words.slice(i).join(' ');
+                    let last = rest;
+                    while (last.length > 3 && ctx.measureText(last).width > maxWidth) {
+                        last = last.slice(0, -1);
+                    }
+                    if (last !== rest) last = last.trim() + '…';
+                    lines.push(last);
+                    line = '';
+                    break;
+                }
+            } else {
+                line = testLine;
+            }
+        }
+        if (line) lines.push(line);
+        lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+        return lines.length;
+    }
+
+    function aws_loadImgSafe(url, fallbackDataUrl) {
+        return new Promise((resolve) => {
+            if (!url) {
+                if (!fallbackDataUrl) return resolve(null);
+                const fb = new Image();
+                fb.onload = () => resolve(fb);
+                fb.onerror = () => resolve(null);
+                fb.src = fallbackDataUrl;
+                return;
+            }
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            let done = false;
+            const finish = (res) => { if (!done) { done = true; resolve(res); } };
+            const timer = setTimeout(() => {
+                if (fallbackDataUrl) {
+                    const fb = new Image();
+                    fb.onload = () => finish(fb);
+                    fb.onerror = () => finish(null);
+                    fb.src = fallbackDataUrl;
+                } else {
+                    finish(null);
+                }
+            }, 6000);
+            img.onload = () => { clearTimeout(timer); finish(img); };
+            img.onerror = () => {
+                clearTimeout(timer);
+                if (fallbackDataUrl) {
+                    const fb = new Image();
+                    fb.onload = () => finish(fb);
+                    fb.onerror = () => finish(null);
+                    fb.src = fallbackDataUrl;
+                } else {
+                    finish(null);
+                }
+            };
+            img.src = url;
+        });
+    }
+
+    window.aws_switchCardTab = function(tab) {
+        const isKts = tab === 'kts';
+        const btnKts = document.getElementById('aws_tabKts');
+        const btnBar = document.getElementById('aws_tabBarcode');
+        const pKts = document.getElementById('aws_panelKts');
+        const pBar = document.getElementById('aws_panelBarcode');
+        if (!btnKts || !btnBar || !pKts || !pBar) return;
+
+        const sizeBadge = document.getElementById('aws_cardSizeBadge');
+        if (isKts) {
+            btnKts.className = 'aws-card-tab-btn is-active';
+            btnBar.className = 'aws-card-tab-btn';
+            pKts.classList.remove('hidden');
+            pBar.classList.add('hidden');
+            if (sizeBadge) sizeBadge.textContent = '85,60 × 53,98 mm';
+        } else {
+            btnBar.className = 'aws-card-tab-btn is-active-barcode';
+            btnKts.className = 'aws-card-tab-btn';
+            pBar.classList.remove('hidden');
+            pKts.classList.add('hidden');
+            if (sizeBadge) sizeBadge.textContent = '53,98 × 85,60 mm';
+        }
+    };
+
+    window.aws_renderBarcodePreview = function(nama, profil) {
+        const p = profil || {};
+        _awsCurrentCardProfil = Object.assign({ nama: nama || '-' }, p);
+
+        const namaEl = document.getElementById('aws_barcodeNama');
+        const metaEl = document.getElementById('aws_barcodeMeta');
+        const tokenEl = document.getElementById('aws_barcodeToken');
+        const canvas = document.getElementById('aws_barcodeCanvas');
+        const emptyEl = document.getElementById('aws_barcodeEmpty');
+        const btnPdf = document.getElementById('aws_btnDownloadBarcodePdf');
+        const noteEl = document.getElementById('aws_barcodeNote');
+
+        if (namaEl) namaEl.textContent = nama || '-';
+        if (metaEl) metaEl.textContent = `Kelas: ${p.kelas || '-'} • NIS: ${p.nis || '-'}`;
+
+        const token = String(p.qrToken || '').trim();
+        if (token && typeof window.__izyDrawQrToCanvas === 'function') {
+            try {
+                window.__izyDrawQrToCanvas(canvas, token, 320);
+                if (canvas) canvas.classList.remove('hidden');
+                if (emptyEl) emptyEl.classList.add('hidden');
+                if (tokenEl) tokenEl.textContent = token;
+                if (btnPdf) btnPdf.disabled = false;
+                if (noteEl) noteEl.innerHTML = 'Ukuran isi kartu di PDF: <b>53,98 mm × 85,60 mm</b> (Portrait • siap cetak &amp; potong)';
+            } catch (e) {
+                console.error('Gagal render barcode wali santri:', e);
+                if (canvas) canvas.classList.add('hidden');
+                if (emptyEl) {
+                    emptyEl.textContent = 'Gagal merender QR';
+                    emptyEl.classList.remove('hidden');
+                }
+                if (tokenEl) tokenEl.textContent = '-';
+                if (btnPdf) btnPdf.disabled = true;
+            }
+        } else {
+            if (canvas) canvas.classList.add('hidden');
+            if (emptyEl) {
+                emptyEl.textContent = 'Belum ada token QR';
+                emptyEl.classList.remove('hidden');
+            }
+            if (tokenEl) tokenEl.textContent = 'BELUM TERDAFTAR';
+            if (btnPdf) btnPdf.disabled = true;
+            if (noteEl) noteEl.textContent = 'Token QR santri belum dibuat oleh Admin/Pengurus.';
+        }
+    };
+
+    window.aws_bukaModalBarcode = function() {
+        const sumberKartu = document.getElementById('aws_barcode-area');
+        const modal = document.getElementById('aws_modalKartu');
+        const targetWadah = document.getElementById('aws_modalContentTarget');
+        if (!sumberKartu || !modal || !targetWadah) return;
+
+        const klonKartu = sumberKartu.cloneNode(true);
+        klonKartu.id = 'barcode-preview-besar';
+        klonKartu.removeAttribute('onclick');
+        klonKartu.style.maxWidth = '300px';
+        klonKartu.style.width = '100%';
+        klonKartu.style.margin = '0 auto';
+        targetWadah.style.background = 'transparent';
+        targetWadah.style.border = 'none';
+        targetWadah.style.boxShadow = 'none';
+
+        // Salin piksel canvas QR (cloneNode tidak menyalin isi canvas)
+        const srcCanvas = sumberKartu.querySelector('canvas');
+        const dstCanvas = klonKartu.querySelector('canvas');
+        if (srcCanvas && dstCanvas && !srcCanvas.classList.contains('hidden')) {
+            dstCanvas.width = srcCanvas.width;
+            dstCanvas.height = srcCanvas.height;
+            const dctx = dstCanvas.getContext('2d');
+            dctx.imageSmoothingEnabled = false;
+            dctx.drawImage(srcCanvas, 0, 0);
+        }
+
+        targetWadah.innerHTML = '';
+        targetWadah.appendChild(klonKartu);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    };
+
+    function aws_downloadPdfBlob(pdfBlob, filename, successMsg) {
+        const url = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        aws_showToast(successMsg, 'success');
+    }
+
+    window.aws_unduhKtsPdf = async function() {
+        const btn = document.getElementById('aws_btnDownloadKtsPdf');
+        if (!window.__izyBuildSingleImagePdfBlob) {
+            aws_showToast('Modul PDF belum siap, muat ulang halaman.', 'error');
+            return;
+        }
+        const nama = (document.getElementById('aws_kartuNama')?.textContent || '-').trim();
+        const ttl = (document.getElementById('aws_kartuTTL')?.textContent || '-').trim();
+        const nisn = (document.getElementById('aws_kartuNISN')?.textContent || '-').trim();
+        const alamat = (document.getElementById('aws_kartuAlamat')?.textContent || '-').trim();
+        const fotoUrl = document.getElementById('aws_kartuFoto')?.src || '';
+
+        const oldHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiapkan PDF...';
+        }
+        try {
+            const fallbackLogo = (typeof _IZY_FLYER_LOGO_SRC !== 'undefined') ? _IZY_FLYER_LOGO_SRC : '';
+            const [logoImg, fotoImg] = await Promise.all([
+                aws_loadImgSafe(AWS_KTS_LOGO_URL, fallbackLogo),
+                aws_loadImgSafe(fotoUrl, '')
+            ]);
+
+            const out = document.createElement('canvas');
+            out.width = AWS_CANVAS_W;
+            out.height = AWS_CANVAS_H;
+            const ctx = out.getContext('2d');
+            const W = out.width;
+            const H = out.height;
+
+            // Background gradasi tosca KTS
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, '#0a9898');
+            grad.addColorStop(1, '#036c6c');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Ornamen cahaya halus
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.beginPath();
+            ctx.arc(W - 140, 120, 340, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(0,0,0,0.08)';
+            ctx.beginPath();
+            ctx.arc(160, H - 100, 320, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Header band
+            const hdrH = 290;
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(0, 0, W, hdrH);
+            ctx.fillStyle = '#fcd34d';
+            ctx.fillRect(0, hdrH, W, 12);
+
+            // Logo IZY dalam lingkaran putih bersih (diperbesar & auto-crop margin putih)
+            const logoCx = 182;
+            const logoCy = hdrH / 2;
+            const logoR = 108;
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(logoCx, logoCy, logoR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.clip();
+            if (logoImg) {
+                let drawSrc = logoImg;
+                try {
+                    const tmp = document.createElement('canvas');
+                    tmp.width = logoImg.naturalWidth || logoImg.width || 512;
+                    tmp.height = logoImg.naturalHeight || logoImg.height || 512;
+                    const tctx = tmp.getContext('2d');
+                    tctx.drawImage(logoImg, 0, 0, tmp.width, tmp.height);
+                    const imgData = tctx.getImageData(0, 0, tmp.width, tmp.height).data;
+                    let minX = tmp.width, minY = tmp.height, maxX = 0, maxY = 0;
+                    for (let y = 0; y < tmp.height; y++) {
+                        for (let x = 0; x < tmp.width; x++) {
+                            const i = (y * tmp.width + x) * 4;
+                            const a = imgData[i + 3];
+                            const r = imgData[i], g = imgData[i + 1], b = imgData[i + 2];
+                            if (a > 20 && (r < 245 || g < 245 || b < 245)) {
+                                if (x < minX) minX = x;
+                                if (y < minY) minY = y;
+                                if (x > maxX) maxX = x;
+                                if (y > maxY) maxY = y;
+                            }
+                        }
+                    }
+                    if (maxX > minX && maxY > minY) {
+                        const cw = maxX - minX + 1;
+                        const ch = maxY - minY + 1;
+                        const side = Math.max(cw, ch);
+                        const padCrop = Math.round(side * 0.02);
+                        const outSide = side + padCrop * 2;
+                        const cropped = document.createElement('canvas');
+                        cropped.width = outSide;
+                        cropped.height = outSide;
+                        const cctx = cropped.getContext('2d');
+                        cctx.fillStyle = '#ffffff';
+                        cctx.fillRect(0, 0, outSide, outSide);
+                        cctx.drawImage(tmp, minX, minY, cw, ch, Math.round((outSide - cw) / 2), Math.round((outSide - ch) / 2), cw, ch);
+                        drawSrc = cropped;
+                    }
+                } catch (_) {}
+                const pad = 2;
+                const d = (logoR - pad) * 2;
+                ctx.drawImage(drawSrc, logoCx - d / 2, logoCy - d / 2, d, d);
+            }
+            ctx.restore();
+
+            // Judul Header
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#d1fae5';
+            ctx.font = 'bold 46px sans-serif';
+            ctx.fillText('KARTU TANDA SISWA', 350, 124);
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = '900 78px sans-serif';
+            ctx.fillText('PP. IBNUL JAUZY', 350, 218);
+
+            // Frame Foto Santri
+            const fx = 96, fy = 378, fw = 370, fh = 492;
+            ctx.save();
+            ctx.fillStyle = '#e2e8f0';
+            aws_roundRectPath(ctx, fx, fy, fw, fh, 26);
+            ctx.fill();
+            ctx.clip();
+            if (fotoImg) {
+                const imgRatio = fotoImg.width / Math.max(1, fotoImg.height);
+                const boxRatio = fw / fh;
+                let dw = fw, dh = fh, dx = fx, dy = fy;
+                if (imgRatio > boxRatio) {
+                    dw = fh * imgRatio;
+                    dx = fx - (dw - fw) / 2;
+                } else {
+                    dh = fw / imgRatio;
+                    dy = fy - (dh - fh) / 2;
+                }
+                ctx.drawImage(fotoImg, dx, dy, dw, dh);
+            } else {
+                // Placeholder siluet sederhana
+                ctx.fillStyle = '#94a3b8';
+                ctx.beginPath();
+                ctx.arc(fx + fw / 2, fy + fh * 0.36, 78, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(fx + fw / 2, fy + fh * 0.92, 145, Math.PI, 0);
+                ctx.fill();
+            }
+            ctx.restore();
+            ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+            ctx.lineWidth = 10;
+            aws_roundRectPath(ctx, fx, fy, fw, fh, 26);
+            ctx.stroke();
+
+            // Kolom Biodata
+            const tx = 532;
+            const maxW = W - tx - 82;
+
+            ctx.fillStyle = 'rgba(209,250,229,0.9)';
+            ctx.font = 'bold 34px sans-serif';
+            ctx.fillText('NAMA LENGKAP', tx, 418);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 58px sans-serif';
+            const nameLines = aws_wrapCanvasText(ctx, nama.toUpperCase(), tx, 488, maxW, 68, 2);
+
+            const row2Y = 488 + (nameLines * 68) + 32;
+            const col2X = tx + Math.round(maxW * 0.56);
+            ctx.fillStyle = 'rgba(209,250,229,0.9)';
+            ctx.font = 'bold 32px sans-serif';
+            ctx.fillText('TEMPAT, TGL LAHIR', tx, row2Y);
+            ctx.fillText('NISN', col2X, row2Y);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 52px sans-serif';
+            const ttlLines = aws_wrapCanvasText(ctx, ttl, tx, row2Y + 60, Math.round(maxW * 0.53), 60, 2);
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '900 50px sans-serif';
+            ctx.fillText(nisn, col2X, row2Y + 60);
+
+            const row3Y = row2Y + (ttlLines > 1 ? 185 : 165);
+            ctx.fillStyle = 'rgba(209,250,229,0.9)';
+            ctx.font = 'bold 32px sans-serif';
+            ctx.fillText('ALAMAT', tx, row3Y);
+            ctx.fillStyle = '#ecfdf5';
+            ctx.font = 'bold 48px sans-serif';
+            aws_wrapCanvasText(ctx, alamat, tx, row3Y + 58, maxW, 58, 3);
+
+            // Footer tipis kartu
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.font = '600 28px sans-serif';
+            ctx.textAlign = 'center';
+
+            // Garis potong rapi di tepi kartu
+            ctx.strokeStyle = '#036c6c';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(5, 5, W - 10, H - 10);
+
+            const jpegDataUrl = out.toDataURL('image/jpeg', 0.95);
+            const pdfBlob = window.__izyBuildSingleImagePdfBlob(jpegDataUrl, W, H, AWS_CARD_W_MM, AWS_CARD_H_MM, 210, 297);
+            const safeName = nama.replace(/[^a-zA-Z0-9]+/g, '_');
+            aws_downloadPdfBlob(pdfBlob, `KTS_${safeName}_A4_85.60x53.98mm.pdf`, 'PDF KTS A4 (85,60 × 53,98 mm) berhasil diunduh!');
+        } catch (err) {
+            console.error('Gagal membuat PDF KTS:', err);
+            aws_showToast('Gagal membuat PDF KTS: ' + (err.message || err), 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
+    };
+
+    window.aws_unduhBarcodePdf = async function() {
+        const p = _awsCurrentCardProfil || {};
+        const token = String(p.qrToken || '').trim();
+        const nama = String(p.nama || document.getElementById('aws_barcodeNama')?.textContent || '-').trim();
+        const kelas = String(p.kelas || '-').trim();
+        const nis = String(p.nis || '-').trim();
+
+        if (!token) {
+            aws_showToast('Token QR santri belum tersedia.', 'error');
+            return;
+        }
+        if (!window.__izyDrawQrToCanvas || !window.__izyBuildSingleImagePdfBlob) {
+            aws_showToast('Modul QR/PDF belum siap, muat ulang halaman.', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('aws_btnDownloadBarcodePdf');
+        const oldHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiapkan PDF...';
+        }
+        try {
+            const fallbackLogo = (typeof _IZY_FLYER_LOGO_SRC !== 'undefined') ? _IZY_FLYER_LOGO_SRC : '';
+            const logoImg = await aws_loadImgSafe(AWS_KTS_LOGO_URL, fallbackLogo);
+
+            const PORTRAIT_W_MM = 53.98;
+            const PORTRAIT_H_MM = 85.60;
+            const out = document.createElement('canvas');
+            out.width = 1275; // ~600 DPI Portrait
+            out.height = 2022;
+            const ctx = out.getContext('2d');
+            const W = out.width;
+            const H = out.height;
+
+            // Background gradasi lembut
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#ffffff');
+            bgGrad.addColorStop(1, '#f0fdfa');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Header band
+            const hdrH = 340;
+            const hdrGrad = ctx.createLinearGradient(0, 0, W, hdrH);
+            hdrGrad.addColorStop(0, '#0f766e');
+            hdrGrad.addColorStop(1, '#036c6c');
+            ctx.fillStyle = hdrGrad;
+            ctx.fillRect(0, 0, W, hdrH);
+
+            // Garis aksen emas tipis di bawah header
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(0, hdrH, W, 16);
+
+            // Teks header
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#ccfbf1';
+            ctx.font = 'bold 42px sans-serif';
+            ctx.fillText('PONDOK PESANTREN IBNUL JAUZY', W / 2, 138);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 64px sans-serif';
+            ctx.fillText('KARTU BARCODE SANTRI', W / 2, 245);
+
+            // QR frame di tengah (quiet zone lega agar cepat discan)
+            const qrCanvas = document.createElement('canvas');
+            window.__izyDrawQrToCanvas(qrCanvas, token, 820);
+            const qSize = qrCanvas.width;
+            const qPad = 56;
+            const frameW = qSize + qPad * 2;
+            const frameX = Math.round((W - frameW) / 2);
+            const frameY = 445;
+
+            ctx.fillStyle = '#ffffff';
+            aws_roundRectPath(ctx, frameX, frameY, frameW, frameW, 40);
+            ctx.fill();
+            ctx.strokeStyle = '#0f766e';
+            ctx.lineWidth = 10;
+            ctx.stroke();
+
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(qrCanvas, frameX + qPad, frameY + qPad, qSize, qSize);
+            ctx.imageSmoothingEnabled = true;
+
+            // Nama santri (auto-fit agar nama panjang tidak terpotong)
+            const maxNameW = W - 130;
+            const namaUp = nama.toUpperCase();
+            let nameFontSize = 62;
+            ctx.fillStyle = '#0f172a';
+            while (nameFontSize > 34) {
+                ctx.font = `bold ${nameFontSize}px sans-serif`;
+                if (ctx.measureText(namaUp).width <= maxNameW) break;
+                nameFontSize -= 2;
+            }
+            ctx.fillText(namaUp, W / 2, frameY + frameW + 120);
+
+            // Kelas & NIS
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 42px sans-serif';
+            ctx.fillText(`Kelas: ${kelas}  •  NIS: ${nis}`, W / 2, frameY + frameW + 190);
+
+            // Token pill
+            const pillW = 740;
+            const pillH = 128;
+            const pillX = Math.round((W - pillW) / 2);
+            const pillY = frameY + frameW + 245;
+            ctx.fillStyle = '#0f172a';
+            aws_roundRectPath(ctx, pillX, pillY, pillW, pillH, 30);
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 62px monospace';
+            ctx.fillText(token, W / 2, pillY + 86);
+
+            // Footer tipis info ukuran cetak
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 28px sans-serif';
+
+            // Border luar kartu rapi
+            ctx.strokeStyle = '#0f766e';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(6, 6, W - 12, H - 12);
+
+            const jpegDataUrl = out.toDataURL('image/jpeg', 0.95);
+            const pdfBlob = window.__izyBuildSingleImagePdfBlob(jpegDataUrl, W, H, PORTRAIT_W_MM, PORTRAIT_H_MM, 210, 297);
+            const safeName = nama.replace(/[^a-zA-Z0-9]+/g, '_');
+            aws_downloadPdfBlob(pdfBlob, `Barcode_${safeName}_${token}_A4_53.98x85.60mm.pdf`, 'PDF Barcode A4 (53,98 × 85,60 mm Portrait) berhasil diunduh!');
+        } catch (err) {
+            console.error('Gagal membuat PDF Barcode:', err);
+            aws_showToast('Gagal membuat PDF Barcode: ' + (err.message || err), 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
     };
 
     function tentukanJuz(namaSurat, ayat) {
@@ -50248,7 +51110,12 @@ async function initAkunWaliView() {
                         DATABASE_SANTRI_PROFIL[u].lahir = anakDitemukan.tglLahir || "";
                         DATABASE_SANTRI_PROFIL[u].kec = anakDitemukan.kecamatan || "-";
                         DATABASE_SANTRI_PROFIL[u].kab = anakDitemukan.kabupaten || "-";
+                        DATABASE_SANTRI_PROFIL[u].prov = anakDitemukan.provinsi || "-";
                         DATABASE_SANTRI_PROFIL[u].foto = anakDitemukan.fotoProfil || "https://i.ibb.co.com/0y67x9br/Screenshot-163-Copy.png";
+                        DATABASE_SANTRI_PROFIL[u].nis = anakDitemukan.nis || "-";
+                        DATABASE_SANTRI_PROFIL[u].kelas = anakDitemukan.sekarangKelas || anakDitemukan.kelas || "-";
+                        DATABASE_SANTRI_PROFIL[u].qrToken = String(anakDitemukan.qrToken || "").trim();
+                        DATABASE_SANTRI_PROFIL[u].nama = u;
                         klsNumTarget = anakDitemukan.sekarangKelas ? String(anakDitemukan.sekarangKelas).replace(/\D/g, '') : "";
                     }
                 }
@@ -50288,9 +51155,17 @@ async function initAkunWaliView() {
             document.getElementById("aws_kartuNISN").textContent = nisnSantri;
             document.getElementById("aws_kartuFoto").src = linkFoto;
             
-            const textKecamatan = dataProfil.kec ? "Kec. " + dataProfil.kec : "Kec. -";
-            const textKabupaten = dataProfil.kab ? "Kab. " + dataProfil.kab : "Kab. -";
-            document.getElementById("aws_kartuAlamat").textContent = `${textKecamatan}, ${textKabupaten}`;
+            const textKecamatan = dataProfil.kec && dataProfil.kec !== "-" ? "Kec. " + dataProfil.kec : "Kec. -";
+            const textKabupaten = dataProfil.kab && dataProfil.kab !== "-" ? "Kab. " + dataProfil.kab : "Kab. -";
+            const rawProv = String(dataProfil.prov || "").trim();
+            const cleanProv = rawProv && rawProv !== "-" ? rawProv.replace(/\b\w/g, c => c.toUpperCase()) : "";
+            const textProvinsi = cleanProv ? (cleanProv.toLowerCase().startsWith("prov") ? cleanProv : "Prov. " + cleanProv) : "";
+            const alamatParts = [textKecamatan, textKabupaten];
+            if (textProvinsi) alamatParts.push(textProvinsi);
+            document.getElementById("aws_kartuAlamat").textContent = alamatParts.join(", ");
+            if (typeof window.aws_renderBarcodePreview === "function") {
+                window.aws_renderBarcodePreview(u, dataProfil);
+            }
 
             loadData(u, {
                 dataBioPusat,
@@ -50305,7 +51180,7 @@ async function initAkunWaliView() {
         }
     };
 
-    function renderMapelChart(labels, dataNilai) {
+    function renderMapelChart(labels, dataNilai, datasetLabel = 'Rata-rata PH') {
         ensureChartPlugin();
         const ctx = document.getElementById("aws_nilaiMapelChart").getContext('2d');
         const wrapper = document.getElementById("aws_chartContainerWrapper");
@@ -50336,7 +51211,7 @@ async function initAkunWaliView() {
             data: {
                 labels: labels,
                 datasets: [{
-                    label: 'Rata-rata PH',
+                    label: datasetLabel,
                     data: dataNilai,
                     backgroundColor: bgColors,
                     borderColor: borderColors,
@@ -50379,7 +51254,7 @@ async function initAkunWaliView() {
                         displayColors: false,
                         callbacks: {
                             label: function(context) {
-                                return 'Rata-rata PH: ' + context.parsed.x;
+                                return datasetLabel + ': ' + context.parsed.x;
                             }
                         }
                     }
@@ -50439,7 +51314,7 @@ async function initAkunWaliView() {
                 const pemasukan = mSnap.val() || {};
                 const pengeluaran = kSnap.val() || {};
 
-            const sppLunasIdx = new Set();
+            const sppLunasByYear = { '2026': new Set(), '2027': new Set() };
             let tabungan = 0;
             let totalBayarPangkal = sudahBayar[namaTarget] || 0;
             const targetPangkalSantri = getPangkal(namaTarget);
@@ -50452,11 +51327,14 @@ async function initAkunWaliView() {
                 
                 if(uraian.includes("spp")) {
                     const statusSubsidi = (item.statusSubsidi || "").replace(/[\s\-]/g, "").toLowerCase();
-                    const bulanSPPRaw = item.bulanSPP || item.bulan || "";
+                    const bulanSPPRaw = String(item.bulanSPP || item.bulan || "");
 
-                    if((statusSubsidi === "nonsubsidi" || statusSubsidi === "") && bulanSPPRaw.includes("2026")) {
+                    if(statusSubsidi === "nonsubsidi" || statusSubsidi === "") {
                         const idxBulan = parseBulanIndex(bulanSPPRaw);
-                        if(idxBulan !== undefined) sppLunasIdx.add(idxBulan);
+                        if(idxBulan !== undefined) {
+                            if(bulanSPPRaw.includes("2026")) sppLunasByYear['2026'].add(idxBulan);
+                            if(bulanSPPRaw.includes("2027")) sppLunasByYear['2027'].add(idxBulan);
+                        }
                     }
                 } 
                 else if(uraian.includes("tabungan")) {
@@ -50488,30 +51366,47 @@ async function initAkunWaliView() {
                     </div>`;
             }
 
-            const sppTableBody = document.getElementById("aws_sppTableBody");
-            sppTableBody.innerHTML = "";
-            let tableHTML = "";
-            
-            for(let i=0; i<3; i++) {
-                tableHTML += "<tr>";
-                for(let j=0; j<4; j++) {
-                    let index = i * 4 + j;
-                    let bln = LIST_BULAN[index];
-                    let lunas = sppLunasIdx.has(index);
-                    
-                    let textStatus = lunas ? "✔️ LUNAS" : "BELUM";
-                    let colorClass = lunas ? "text-emerald-700 font-bold" : "text-gray-400";
-                    let bgClass = lunas ? "bg-emerald-50/50" : "";
-                    
-                    tableHTML += `
-                        <td class="border border-gray-300 p-2 ${bgClass}">
-                            <div class="font-bold text-gray-700 text-[11px] mb-0.5">${bln.substring(0,3).toUpperCase()}</div>
-                            <div class="${colorClass} text-[9px] uppercase">${textStatus}</div>
-                        </td>`;
+            window._awsSppLunasByYear = sppLunasByYear;
+            window.aws_renderSppYear = function(year) {
+                const yr = String(year || '2026');
+                const setLunas = (window._awsSppLunasByYear && window._awsSppLunasByYear[yr]) ? window._awsSppLunasByYear[yr] : new Set();
+                const sppTableBody = document.getElementById("aws_sppTableBody");
+                if (!sppTableBody) return;
+                let tableHTML = "";
+                for(let i=0; i<3; i++) {
+                    tableHTML += "<tr>";
+                    for(let j=0; j<4; j++) {
+                        let index = i * 4 + j;
+                        let bln = LIST_BULAN[index];
+                        let lunas = setLunas.has(index);
+                        let textStatus = lunas ? "✔️ LUNAS" : "BELUM";
+                        let colorClass = lunas ? "text-emerald-700 font-bold" : "text-gray-400";
+                        let bgClass = lunas ? "bg-emerald-50/50" : "";
+                        tableHTML += `
+                            <td class="border border-gray-300 p-2 ${bgClass}">
+                                <div class="font-bold text-gray-700 text-[11px] mb-0.5">${bln.substring(0,3).toUpperCase()}</div>
+                                <div class="${colorClass} text-[9px] uppercase">${textStatus}</div>
+                            </td>`;
+                    }
+                    tableHTML += "</tr>";
                 }
-                tableHTML += "</tr>";
-            }
-            sppTableBody.innerHTML = tableHTML;
+                sppTableBody.innerHTML = tableHTML;
+            };
+            window.aws_setSppYear = function(year) {
+                const yr = String(year || '2026');
+                window._awsActiveSppYear = yr;
+                ['2026', '2027'].forEach(y => {
+                    const btn = document.getElementById('aws_sppBtn' + y);
+                    if (!btn) return;
+                    if (y === yr) {
+                        btn.className = 'px-2.5 py-1 text-[11px] font-extrabold rounded border border-emerald-600 bg-emerald-600 text-white shadow-sm transition cursor-pointer';
+                    } else {
+                        btn.className = 'px-2.5 py-1 text-[11px] font-extrabold rounded border border-gray-300 bg-white text-gray-600 transition cursor-pointer';
+                    }
+                });
+                window.aws_renderSppYear(yr);
+            };
+            window.aws_setSppYear(window._awsActiveSppYear || '2026');
             });
 
             const pTahfizh = (preloaded.pHafalan || get(ref(dbH, "setoran_hafalan"))).then((hSnap) => {
@@ -50698,6 +51593,7 @@ async function initAkunWaliView() {
 
             let chartLabels = [];
             let chartData = [];
+            let scoresCache = { PH: { labels: [], data: [] }, PTS: { labels: [], data: [] }, PAS: { labels: [], data: [] } };
 
             Object.keys(masterDataAkademik).forEach(gKey => {
                 const mapelList = masterDataAkademik[gKey].mapels;
@@ -50705,7 +51601,9 @@ async function initAkunWaliView() {
 
                 let rankFinal = Object.keys(santriData).map(namaKey => {
                     const s = santriData[namaKey];
-                    let scoresPHMap = {}; 
+                    let scoresPHMap = {};
+                    let scoresPTSMap = {};
+                    let scoresPASMap = {};
                     
                     let sumTotalRapor = 0;
                     let sumPHAvg = 0;
@@ -50725,6 +51623,8 @@ async function initAkunWaliView() {
                         
                         const valPTS = s.pts[m] || 0;
                         const valPAS = s.pas[m] || 0;
+                        scoresPTSMap[m] = parseFloat(Number(valPTS).toFixed(1));
+                        scoresPASMap[m] = parseFloat(Number(valPAS).toFixed(1));
                         sumTotalRapor += ((avgPH + valPTS + valPAS) / 3);
                     });
 
@@ -50738,7 +51638,9 @@ async function initAkunWaliView() {
                         nama: s.namaTampil, 
                         sortKey: totalKolomPeringkat, 
                         mean: avgTotalRapor,
-                        scoresPHMap: scoresPHMap 
+                        scoresPHMap: scoresPHMap,
+                        scoresPTSMap: scoresPTSMap,
+                        scoresPASMap: scoresPASMap
                     };
                 });
 
@@ -50768,20 +51670,44 @@ async function initAkunWaliView() {
 
                     chartLabels = Object.keys(dataSiswa.scoresPHMap);
                     chartData = Object.values(dataSiswa.scoresPHMap);
+                    scoresCache.PH = { labels: Object.keys(dataSiswa.scoresPHMap), data: Object.values(dataSiswa.scoresPHMap) };
+                    scoresCache.PTS = { labels: Object.keys(dataSiswa.scoresPTSMap), data: Object.values(dataSiswa.scoresPTSMap) };
+                    scoresCache.PAS = { labels: Object.keys(dataSiswa.scoresPASMap), data: Object.values(dataSiswa.scoresPASMap) };
                 }
             });
-            
-            if (chartLabels.length > 0) {
-                renderMapelChart(chartLabels, chartData);
-            } else {
-                const ctx = document.getElementById("aws_nilaiMapelChart").getContext('2d');
+
+            window._awsAkademikScoresCache = scoresCache;
+            window.aws_setAkademikMode = function(mode) {
+                const m = (mode === 'PTS' || mode === 'PAS') ? mode : 'PH';
+                window._awsActiveAkademikMode = m;
+                const labelMap = { PH: 'Rata-rata PH', PTS: 'Nilai PTS', PAS: 'Nilai PAS' };
+                ['PH', 'PTS', 'PAS'].forEach(k => {
+                    const btn = document.getElementById('aws_akaBtn' + k);
+                    if (!btn) return;
+                    if (k === m) {
+                        btn.className = 'px-2.5 py-1 text-[11px] font-extrabold rounded border border-emerald-600 bg-emerald-600 text-white shadow-sm transition cursor-pointer';
+                    } else {
+                        btn.className = 'px-2.5 py-1 text-[11px] font-extrabold rounded border border-gray-300 bg-white text-gray-600 transition cursor-pointer';
+                    }
+                });
+                const cache = window._awsAkademikScoresCache || {};
+                const entry = cache[m] || { labels: [], data: [] };
+                const canvasEl = document.getElementById("aws_nilaiMapelChart");
                 const wrapper = document.getElementById("aws_chartContainerWrapper");
-                wrapper.style.height = '150px';
-                ctx.font = "14px 'Plus Jakarta Sans'";
-                ctx.fillStyle = "#9ca3af";
-                ctx.textAlign = "center";
-                ctx.fillText("- Belum ada data nilai akademik -", ctx.canvas.width / 2, 75);
-            }
+                if (entry.labels && entry.labels.length > 0) {
+                    renderMapelChart(entry.labels, entry.data, labelMap[m]);
+                } else if (canvasEl && wrapper) {
+                    if (mapelChartInstance) { mapelChartInstance.destroy(); mapelChartInstance = null; }
+                    wrapper.style.height = '150px';
+                    const ctx = canvasEl.getContext('2d');
+                    ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                    ctx.font = "14px 'Plus Jakarta Sans'";
+                    ctx.fillStyle = "#9ca3af";
+                    ctx.textAlign = "center";
+                    ctx.fillText(`- Belum ada data nilai ${m} -`, canvasEl.width / 2, 75);
+                }
+            };
+            window.aws_setAkademikMode(window._awsActiveAkademikMode || 'PH');
             });
 
             await Promise.all([pKeuangan, pTahfizh, pAdabTask, pAkademikTask]);
@@ -63438,6 +64364,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const btnGen = document.getElementById('kqr_btnGenerate');
     const btnCopy = document.getElementById('kqr_btnCopy');
     const btnDl = document.getElementById('kqr_btnDownload');
+    const btnPdf = document.getElementById('kqr_btnDownloadPdf');
 
     if (!s) {
       prevNama.textContent = 'Pilih Santri';
@@ -63452,6 +64379,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       btnGen.innerHTML = '<i class="fas fa-qrcode"></i> Buat Kode QR';
       btnCopy.disabled = true;
       btnDl.disabled = true;
+      if (btnPdf) btnPdf.disabled = true;
       return;
     }
 
@@ -63477,6 +64405,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       btnGen.innerHTML = '<i class="fas fa-rotate"></i> Regenerasi Token Baru';
       btnCopy.disabled = false;
       btnDl.disabled = false;
+      if (btnPdf) btnPdf.disabled = false;
     } else {
       canvas.style.display = 'none';
       emptyEl.style.display = 'block';
@@ -63487,6 +64416,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       btnGen.innerHTML = '<i class="fas fa-qrcode"></i> Buat Kode QR';
       btnCopy.disabled = true;
       btnDl.disabled = true;
+      if (btnPdf) btnPdf.disabled = true;
     }
   }
 
@@ -63596,63 +64526,234 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     }
   };
 
+  // Dimensi kartu standar ID-1 Portrait: 53,98 mm x 85,60 mm
+  const KQR_CARD_W_MM = 53.98;
+  const KQR_CARD_H_MM = 85.60;
+  const KQR_CANVAS_W = 1275; // ~600 DPI (53.98 / 25.4 * 600)
+  const KQR_CANVAS_H = 2022; // ~600 DPI (85.60 / 25.4 * 600)
+
+  function kqr_roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function kqr_renderCardCanvas(s) {
+    const out = document.createElement('canvas');
+    out.width = KQR_CANVAS_W;
+    out.height = KQR_CANVAS_H;
+    const ctx = out.getContext('2d');
+    const W = out.width;
+    const H = out.height;
+
+    // Background gradasi halus
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#ffffff');
+    bgGrad.addColorStop(1, '#f0fdfa');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header band
+    const hdrH = 340;
+    const hdrGrad = ctx.createLinearGradient(0, 0, W, hdrH);
+    hdrGrad.addColorStop(0, '#0f766e');
+    hdrGrad.addColorStop(1, '#036c6c');
+    ctx.fillStyle = hdrGrad;
+    ctx.fillRect(0, 0, W, hdrH);
+
+    // Garis aksen emas tipis di bawah header
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillRect(0, hdrH, W, 16);
+
+    // Teks header
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ccfbf1';
+    ctx.font = 'bold 42px sans-serif';
+    ctx.fillText('PONDOK PESANTREN IBNUL JAUZY', W / 2, 138);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 64px sans-serif';
+    ctx.fillText('KARTU KODE QR SANTRI', W / 2, 245);
+
+    // QR frame di tengah (quiet zone lega agar cepat discan)
+    const qrCanvas = document.createElement('canvas');
+    drawQrToCanvas(qrCanvas, s.qrToken, 820);
+    const qSize = qrCanvas.width;
+    const qPad = 56;
+    const frameW = qSize + qPad * 2;
+    const frameX = Math.round((W - frameW) / 2);
+    const frameY = 445;
+
+    ctx.fillStyle = '#ffffff';
+    kqr_roundRectPath(ctx, frameX, frameY, frameW, frameW, 40);
+    ctx.fill();
+    ctx.strokeStyle = '#0f766e';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(qrCanvas, frameX + qPad, frameY + qPad, qSize, qSize);
+    ctx.imageSmoothingEnabled = true;
+
+    // Nama santri (auto-fit agar nama panjang tidak terpotong)
+    const maxNameW = W - 130;
+    let nameFontSize = 62;
+    ctx.fillStyle = '#0f172a';
+    while (nameFontSize > 34) {
+      ctx.font = `bold ${nameFontSize}px sans-serif`;
+      if (ctx.measureText(s.nama).width <= maxNameW) break;
+      nameFontSize -= 2;
+    }
+    ctx.fillText(s.nama, W / 2, frameY + frameW + 120);
+
+    // Kelas & NIS
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 42px sans-serif';
+    ctx.fillText(`Kelas: ${s.kelas}  •  NIS: ${s.nis}`, W / 2, frameY + frameW + 190);
+
+    // Token pill
+    const pillW = 740;
+    const pillH = 128;
+    const pillX = Math.round((W - pillW) / 2);
+    const pillY = frameY + frameW + 245;
+    ctx.fillStyle = '#0f172a';
+    kqr_roundRectPath(ctx, pillX, pillY, pillW, pillH, 30);
+    ctx.fill();
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 62px monospace';
+    ctx.fillText(s.qrToken, W / 2, pillY + 86);
+
+    // Footer tipis info ukuran cetak
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 28px sans-serif';
+    ctx.fillText('Ukuran Cetak: 53,98 × 85,60 mm (Portrait)', W / 2, H - 72);
+
+    // Border luar kartu rapi
+    ctx.strokeStyle = '#0f766e';
+    ctx.lineWidth = 12;
+    ctx.strokeRect(6, 6, W - 12, H - 12);
+
+    return out;
+  }
+
+  function kqr_buildSingleImagePdfBlob(jpegDataUrl, imgW, imgH, cardWMm, cardHMm, pageWMm, pageHMm) {
+    // Konversi mm ke PDF point (1 in = 25.4 mm = 72 pt)
+    const mmToPt = (mm) => mm * 72 / 25.4;
+    const pWMm = pageWMm || cardWMm;
+    const pHMm = pageHMm || cardHMm;
+    const pagePtW = +mmToPt(pWMm).toFixed(3);
+    const pagePtH = +mmToPt(pHMm).toFixed(3);
+    const cardPtW = +mmToPt(cardWMm).toFixed(3);
+    const cardPtH = +mmToPt(cardHMm).toFixed(3);
+
+    // Posisi kartu: tengah horizontal, margin atas 20 mm (jika di atas kertas A4)
+    const posX = +((pagePtW - cardPtW) / 2).toFixed(3);
+    const posY = (pHMm > cardHMm + 40)
+      ? +(pagePtH - mmToPt(20) - cardPtH).toFixed(3)
+      : +((pagePtH - cardPtH) / 2).toFixed(3);
+
+    const b64 = jpegDataUrl.split(',')[1] || '';
+    const binStr = atob(b64);
+    const imgBytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+    const enc = new TextEncoder();
+    const parts = [];
+    const offsets = [0];
+    let pos = 0;
+
+    const pushStr = (str) => {
+      const b = enc.encode(str);
+      parts.push(b);
+      pos += b.length;
+    };
+    const pushBytes = (bytes) => {
+      parts.push(bytes);
+      pos += bytes.length;
+    };
+
+    pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+    // 1: Catalog
+    offsets.push(pos);
+    pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    // 2: Pages
+    offsets.push(pos);
+    pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+    // 3: Page (A4 210 x 297 mm, isi kartu tetap 53,98 x 85,60 mm)
+    offsets.push(pos);
+    pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pagePtW} ${pagePtH}] /CropBox [0 0 ${pagePtW} ${pagePtH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+    // 4: Image XObject (DCTDecode / JPEG)
+    offsets.push(pos);
+    pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+    pushBytes(imgBytes);
+    pushStr('\nendstream\nendobj\n');
+
+    // 5: Content stream
+    const content = `q\n${cardPtW} 0 0 ${cardPtH} ${posX} ${posY} cm\n/Im0 Do\nQ\n`;
+    offsets.push(pos);
+    pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+
+    // XRef table
+    const xrefPos = pos;
+    pushStr(`xref\n0 ${offsets.length}\n`);
+    pushStr('0000000000 65535 f \n');
+    for (let i = 1; i < offsets.length; i++) {
+      pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+    }
+    pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
   window.kqr_unduhPng = function() {
     const s = _kqrList.find(item => item.key === _kqrSelectedKey);
     if (!s || !s.qrToken) return;
-    const out = document.createElement('canvas');
-    out.width = 600;
-    out.height = 760;
-    const ctx = out.getContext('2d');
-
-    ctx.fillStyle = '#f0fdfa';
-    ctx.fillRect(0, 0, out.width, out.height);
-
-    // Header band
-    ctx.fillStyle = '#036c6c';
-    ctx.fillRect(0, 0, out.width, 120);
-    ctx.fillStyle = '#ccfbf1';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('PONDOK PESANTREN IBNUL JAUZY', 300, 52);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 30px sans-serif';
-    ctx.fillText('KARTU KODE QR SANTRI', 300, 94);
-
-    // QR frame
-    const qrCanvas = document.createElement('canvas');
-    drawQrToCanvas(qrCanvas, s.qrToken, 380);
-    const qSize = qrCanvas.width;
-    const qx = Math.round((600 - qSize) / 2);
-    const qy = 160;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(qx - 18, qy - 18, qSize + 36, qSize + 36);
-    ctx.strokeStyle = '#0f766e';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(qx - 18, qy - 18, qSize + 36, qSize + 36);
-    ctx.drawImage(qrCanvas, qx, qy);
-
-    // Student info
-    ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 28px sans-serif';
-    ctx.fillText(s.nama.slice(0, 32), 300, qy + qSize + 68);
-    ctx.fillStyle = '#475569';
-    ctx.font = '600 20px sans-serif';
-    ctx.fillText(`Kelas: ${s.kelas}  •  NIS: ${s.nis}`, 300, qy + qSize + 104);
-
-    // Token pill
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(150, qy + qSize + 128, 300, 52);
-    ctx.fillStyle = '#fde047';
-    ctx.font = 'bold 26px monospace';
-    ctx.fillText(s.qrToken, 300, qy + qSize + 163);
-
+    const out = kqr_renderCardCanvas(s);
     const a = document.createElement('a');
     const safeName = s.nama.replace(/[^a-zA-Z0-9]+/g, '_');
-    a.download = `QR_${safeName}_${s.qrToken}.png`;
+    a.download = `QR_${safeName}_${s.qrToken}_53.98x85.60mm.png`;
     a.href = out.toDataURL('image/png');
     a.click();
-    showToast('Gambar PNG Kode QR berhasil diunduh.');
+    showToast('Gambar PNG (53,98 × 85,60 mm Portrait) berhasil diunduh.');
   };
+
+  window.kqr_unduhPdf = function() {
+    const s = _kqrList.find(item => item.key === _kqrSelectedKey);
+    if (!s || !s.qrToken) return;
+    try {
+      const out = kqr_renderCardCanvas(s);
+      const jpegDataUrl = out.toDataURL('image/jpeg', 0.95);
+      const pdfBlob = kqr_buildSingleImagePdfBlob(jpegDataUrl, out.width, out.height, KQR_CARD_W_MM, KQR_CARD_H_MM, 210, 297);
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement('a');
+      const safeName = s.nama.replace(/[^a-zA-Z0-9]+/g, '_');
+      a.download = `QR_${safeName}_${s.qrToken}_A4_53.98x85.60mm.pdf`;
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('PDF A4 (ukuran kartu 53,98 × 85,60 mm) berhasil diunduh.');
+    } catch (err) {
+      console.error('Gagal membuat PDF QR:', err);
+      showToast('Gagal membuat PDF: ' + (err.message || err));
+    }
+  };
+
+  window.__izyDrawQrToCanvas = drawQrToCanvas;
+  window.__izyBuildSingleImagePdfBlob = kqr_buildSingleImagePdfBlob;
 
   window.initKodeQrView = function() {
     if (typeof window.__izyIsAdminAuthOk === 'function' && !window.__izyIsAdminAuthOk()) {
