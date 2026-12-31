@@ -44277,7 +44277,7 @@ async function initInputNilaiView() {
             for (let key in passStafRaw) {
                 const st = passStafRaw[key];
                 if (!st || typeof st !== 'object') continue;
-                const rawNama = st.namaAsli || st.namaUstadz || '';
+                const rawNama = st.namaStaf || st.namaAsli || st.namaUstadz || '';
                 const normNama = String(rawNama).trim().toLowerCase();
                 if (normNama) {
                     passStafByNorm[normNama] = {
@@ -62482,7 +62482,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     Object.keys(raw || {}).forEach(k => {
       const v = raw[k];
       if (!v || typeof v !== "object") return;
-      const nama = String(v.namaUstadz || v.namaAsli || "").trim();
+      const nama = String(v.namaStaf || v.namaUstadz || v.namaAsli || "").trim();
       if (!nama) return;
       if (window.__izyIsStafInactive && window.__izyIsStafInactive(nama)) return;
       if (inactiveSet.has(normKey(nama))) return;
@@ -63974,7 +63974,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     Object.keys(raw || {}).forEach(k => {
       const v = raw[k];
       if (!v || typeof v !== "object") return;
-      const nama = String(v.namaUstadz || v.namaAsli || "").trim();
+      const nama = String(v.namaStaf || v.namaUstadz || v.namaAsli || "").trim();
       if (!nama || !isNurWalad(nama)) return;
       list.push({
         key: k,
@@ -65101,7 +65101,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       .map(([key, v]) => {
         if (_kqrMode === 'staf') {
           const nama = String(v.namaStaf || v.namaUstadz || v.namaAsli || v.nama || '').trim();
-          const kode = String(v.kodeUstadz !== undefined ? v.kodeUstadz : (v.id || '-')).trim() || '-';
+          const kode = String(v.kodeStaf !== undefined && v.kodeStaf !== null ? v.kodeStaf : (v.kodeUstadz !== undefined ? v.kodeUstadz : (v.id || '-'))).trim() || '-';
           const tugas = String(v.tugas || v.jabatan || v.amanah || [v.statusJob1, v.statusJob2, v.statusJob3].filter(Boolean).join(', ') || '').trim();
           return {
             key,
@@ -66993,7 +66993,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       Object.keys(_stafMap).forEach(k => {
         const v = _stafMap[k];
         if (!v || typeof v !== 'object') return;
-        const nama = String(v.namaUstadz || v.namaAsli || '').trim();
+        const nama = String(v.namaStaf || v.namaUstadz || v.namaAsli || '').trim();
         const pass = v.password !== undefined && v.password !== null ? String(v.password).trim() : '';
         if (!nama || !pass) return;
         const nk = normNama(nama);
@@ -67087,7 +67087,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       Object.keys(_stafMap).forEach(k => {
         const v = _stafMap[k];
         if (!v || typeof v !== 'object') return;
-        const n = String(v.namaUstadz || v.namaAsli || '').trim();
+        const n = String(v.namaStaf || v.namaUstadz || v.namaAsli || '').trim();
         if (normNama(n) === targetNorm && v.password !== undefined && String(v.password) === pass) {
           verified = n;
         }
@@ -67375,11 +67375,11 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     Object.keys(raw || {}).forEach(k => {
       const v = raw[k];
       if (!v || typeof v !== 'object') return;
-      const nama = String(v.namaUstadz || v.namaAsli || '').trim();
+      const nama = String(v.namaStaf || v.namaUstadz || v.namaAsli || '').trim();
       if (!nama) return;
       const token = String(v.qrToken || '').trim().toUpperCase();
       const pass = (v.password !== undefined && v.password !== null) ? String(v.password) : '';
-      const info = { key: k, nama, norm: normName(nama), token, pass, kode: String(v.kodeUstadz || v.id || '').trim() };
+      const info = { key: k, nama, norm: normName(nama), token, pass, kode: String(v.kodeStaf || v.kodeUstadz || v.id || '').trim() };
       nameToInfo.set(info.norm, info);
       if (token) tokenToInfo.set(token, info);
     });
@@ -67453,7 +67453,13 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 
     _onCode = async (scanned) => {
       if (!scanned) return 'Kode QR kosong atau tidak terbaca.';
-      const info = map.tokenToInfo.get(scanned);
+      let info = map.tokenToInfo.get(scanned);
+      if (!info) {
+        try {
+          map = await loadMap(true);
+          info = map.tokenToInfo.get(scanned);
+        } catch (_) {}
+      }
       if (!info) return 'Barcode tidak dikenali di sistem guru.';
       if (o.expectedGuru) {
         const expNorm = normName(o.expectedGuru);
