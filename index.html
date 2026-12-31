@@ -17412,6 +17412,7 @@ body,
                   <i class="fas fa-eye" id="iconEyePass"></i>
               </button>
           </div>
+<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:6px 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('jurnal-kbm')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
           <div class="btn-group-pass">
               <button type="button" class="btn-cancel" onclick="ij_tutupModal()">Batal</button>
               <button type="button" class="btn-verify" onclick="ij_verifikasiLaluSimpan()">Verifikasi</button>
@@ -17534,6 +17535,7 @@ body,
                     <i class="bi bi-eye position-absolute" id="toggleEye" onclick="in_togglePass()" style="right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d;"></i>
                 </div>
 
+<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:0 0 8px;"><button type="button" onclick="window.izy_scanGuruFor('input-nilai')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
                 <button type="button" class="btn btn-tosca btn-sm w-100" id="btnAuthSubmit" style="font-weight:700;padding:8px 12px;" onclick="in_checkAuth()">SIMPAN</button>
             </div>
         </div>
@@ -17834,6 +17836,7 @@ body,
         <input type="password" id="inputGuruPassword" placeholder="Password Anda..." autocomplete="off">
       </div>
 
+<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:0 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('bank-soal')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="btnCancelModal">Batal</button>
         <button type="button" class="btn btn-primary" id="btnConfirmAction">Oke</button>
@@ -18426,6 +18429,7 @@ body,
         <h3>Verifikasi Keamanan</h3>
         <p id="labelPelaporModal">Pelapor: -</p>
         <input type="password" id="adabInputPass" placeholder="Masukkan Password" />
+        <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:4px 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('adab')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
         <div class="btn-group-pass">
             <button type="button" class="btn-cancel" onclick="adab_tutupModal()">Batal</button>
             <button type="button" class="btn-verify" onclick="adab_verifikasiLaluSimpan()">Verifikasi</button>
@@ -18875,6 +18879,7 @@ body,
                 <input type="password" id="staffPasswordInput" placeholder="Masukkan Password..." 
                     class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-center tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-tosca-500 transition-all">
                 <p id="passwordErrorMsg" class="text-xs text-red-500 text-center mt-2 hidden"></p>
+                <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:10px 0 0;"><button type="button" onclick="window.izy_scanGuruFor('rab')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
             </div>
             <div class="flex gap-2.5">
                 <button onclick="rab_closePasswordModal()" id="btnCancelPassword" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-semibold transition-colors">
@@ -19127,6 +19132,9 @@ body,
             
             <button type="submit" class="w-full btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform mt-2">
                 Masuk Ke Portal
+            </button>
+            <button type="button" onclick="window.izy_scanGuruFor('akun-guru')" class="w-full py-3.5 rounded-lg text-sm font-extrabold active:scale-[0.98] transition-transform mt-2" style="background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+                <i class="fas fa-qrcode"></i> Masuk dengan Scan Barcode Guru
             </button>
         </form>
         
@@ -22744,6 +22752,7 @@ body,
         <input type="password" id="akbmIn_inputPass" placeholder="Password Anda" autocomplete="off">
         <i class="fa-solid fa-eye" id="akbmIn_toggleEye" onclick="window.akbmIn_togglePass()"></i>
       </div>
+<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:8px 0 8px;"><button type="button" onclick="window.izy_scanGuruFor('absensi-kbm')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
       <button type="button" id="akbmIn_btnAuthSubmit" onclick="window.akbmIn_checkAuth()">Verifikasi &amp; Simpan</button>
     </div>
   </div>
@@ -53469,11 +53478,12 @@ async function initInputSetoranHarianView() {
       else { if (!val) miss = true; payload[f] = val; }
     });
     if (miss) return kstf_notif("ish_notif", "⚠️ Harap isi semua kolom formulir!", true);
-    const savedPass = bio?.passMap.get(kstf_norm(payload.ustadz));
-    if (savedPass === undefined) return kstf_notif("ish_notif", "Ustadz/ah ini belum memiliki password di sistem. Hubungi Admin.", true);
+    const baseNorm = kstf_norm(payload.ustadz);
+    const savedPass = bio?.passMap.get(baseNorm);
+    const savedQrToken = bio?.qrTokenMap?.get(baseNorm) || "";
+    if (savedPass === undefined && !savedQrToken) return kstf_notif("ish_notif", "Ustadz/ah ini belum memiliki password atau barcode QR di sistem. Hubungi Admin.", true);
 
-    kstf_openPassModal("Verifikasi Keamanan", `Kirim sebagai: ${payload.ustadz}`, async (pwd) => {
-      if (pwd !== savedPass) return "Password salah!";
+    const doSaveIsh = async () => {
       payload.waktuInput = new Intl.DateTimeFormat("id-ID", {
         timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
         hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
@@ -53493,7 +53503,29 @@ async function initInputSetoranHarianView() {
         btn.disabled = false; btn.innerText = "Kirim Laporan";
       }
       return true;
-    });
+    };
+
+    kstf_openPassModal(
+      "Verifikasi Keamanan",
+      `Kirim sebagai: ${payload.ustadz}`,
+      async (pwd) => {
+        if (savedPass === undefined) return "Password belum terdaftar. Gunakan Scan Barcode Guru.";
+        if (pwd !== savedPass) return "Password salah!";
+        return await doSaveIsh();
+      },
+      {
+        onQrVerify: async (rawCode) => {
+          const scanned = String(rawCode || "").trim().toUpperCase();
+          if (!scanned) return "Kode QR kosong atau tidak terbaca.";
+          if (!savedQrToken) return `Ustadz/ah ${payload.ustadz} belum memiliki Barcode QR di sistem.`;
+          if (scanned !== savedQrToken) {
+            const ownerName = bio?.qrTokenToNameMap?.get(scanned);
+            return ownerName ? `Barcode ditolak! Barcode ini milik ${ownerName}, bukan ${payload.ustadz}.` : `Barcode ditolak! Kode QR tidak dikenali atau bukan milik ${payload.ustadz}.`;
+          }
+          return await doSaveIsh();
+        }
+      }
+    );
   });
 }
 
@@ -53524,9 +53556,11 @@ async function initInputSetoranTasmiView() {
     const ustadz = uSel.value.trim();
     const juzArray = document.getElementById("ist_juzTasmi").value.split(",").map(x => Number(x.trim())).filter(x => !isNaN(x) && x >= 1 && x <= 30);
     if (!juzArray.length) return kstf_notif("ist_notif", "Input Juz tidak valid! Masukkan angka 1–30.", true);
-    const savedPass = bio?.passMap.get(kstf_norm(ustadz));
-    if (savedPass === undefined) {
-      return kstf_notif("ist_notif", `Ustadz/ah ini belum memiliki password. Hubungi <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 8000);
+    const baseNorm = kstf_norm(ustadz);
+    const savedPass = bio?.passMap.get(baseNorm);
+    const savedQrToken = bio?.qrTokenMap?.get(baseNorm) || "";
+    if (savedPass === undefined && !savedQrToken) {
+      return kstf_notif("ist_notif", `Ustadz/ah ini belum memiliki password atau barcode QR. Hubungi <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 8000);
     }
     const payload = {
       namaSantri: sSel.value,
@@ -53537,8 +53571,7 @@ async function initInputSetoranTasmiView() {
       nilai: document.getElementById("ist_nilai").value,
       waktuInput: Date.now()
     };
-    kstf_openPassModal("Verifikasi Keamanan", `Ustadz: ${ustadz}`, async (pwd) => {
-      if (pwd !== savedPass) return "Password salah!";
+    const doSaveIst = async () => {
       const btn = document.getElementById("ist_btnSimpan");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
@@ -53556,7 +53589,28 @@ async function initInputSetoranTasmiView() {
         btn.disabled = false; btn.innerText = "💾 Simpan Data Tasmi'";
       }
       return true;
-    });
+    };
+    kstf_openPassModal(
+      "Verifikasi Keamanan",
+      `Ustadz: ${ustadz}`,
+      async (pwd) => {
+        if (savedPass === undefined) return "Password belum terdaftar. Gunakan Scan Barcode Guru.";
+        if (pwd !== savedPass) return "Password salah!";
+        return await doSaveIst();
+      },
+      {
+        onQrVerify: async (rawCode) => {
+          const scanned = String(rawCode || "").trim().toUpperCase();
+          if (!scanned) return "Kode QR kosong atau tidak terbaca.";
+          if (!savedQrToken) return `Ustadz/ah ${ustadz} belum memiliki Barcode QR di sistem.`;
+          if (scanned !== savedQrToken) {
+            const ownerName = bio?.qrTokenToNameMap?.get(scanned);
+            return ownerName ? `Barcode ditolak! Barcode ini milik ${ownerName}, bukan ${ustadz}.` : `Barcode ditolak! Kode QR tidak dikenali atau bukan milik ${ustadz}.`;
+          }
+          return await doSaveIst();
+        }
+      }
+    );
   });
 }
 
@@ -53591,8 +53645,10 @@ async function initInputTilawahRamadhanView() {
   document.getElementById("itr_form").addEventListener("submit", (e) => {
     e.preventDefault();
     const pemb = pSel.value;
-    const savedPass = bio?.passMap.get(kstf_norm(pemb));
-    if (savedPass === undefined) return kstf_notif("itr_notif", "Password pembimbing belum terdaftar di identitas_staf.", true);
+    const baseNorm = kstf_norm(pemb);
+    const savedPass = bio?.passMap.get(baseNorm);
+    const savedQrToken = bio?.qrTokenMap?.get(baseNorm) || "";
+    if (savedPass === undefined && !savedQrToken) return kstf_notif("itr_notif", "Password atau barcode QR pembimbing belum terdaftar di identitas_staf.", true);
     const now = new Date();
     const jam = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
     const payload = {
@@ -53605,8 +53661,7 @@ async function initInputTilawahRamadhanView() {
         ayat: document.getElementById("itr_mulaiAyat").value
       }
     };
-    kstf_openPassModal("Verifikasi Pembimbing", `Pembimbing: ${pemb}`, async (pwd) => {
-      if (pwd !== savedPass) return "Password salah!";
+    const doSaveItr = async () => {
       const btn = document.getElementById("itr_btnSimpan");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
@@ -53623,7 +53678,28 @@ async function initInputTilawahRamadhanView() {
         btn.disabled = false; btn.innerText = "Simpan Setoran";
       }
       return true;
-    });
+    };
+    kstf_openPassModal(
+      "Verifikasi Pembimbing",
+      `Pembimbing: ${pemb}`,
+      async (pwd) => {
+        if (savedPass === undefined) return "Password belum terdaftar. Gunakan Scan Barcode Guru.";
+        if (pwd !== savedPass) return "Password salah!";
+        return await doSaveItr();
+      },
+      {
+        onQrVerify: async (rawCode) => {
+          const scanned = String(rawCode || "").trim().toUpperCase();
+          if (!scanned) return "Kode QR kosong atau tidak terbaca.";
+          if (!savedQrToken) return `Pembimbing ${pemb} belum memiliki Barcode QR di sistem.`;
+          if (scanned !== savedQrToken) {
+            const ownerName = bio?.qrTokenToNameMap?.get(scanned);
+            return ownerName ? `Barcode ditolak! Barcode ini milik ${ownerName}, bukan ${pemb}.` : `Barcode ditolak! Kode QR tidak dikenali atau bukan milik ${pemb}.`;
+          }
+          return await doSaveItr();
+        }
+      }
+    );
   });
 }
 
@@ -53656,8 +53732,10 @@ async function initNilaiUjianTahfizhView() {
   document.getElementById("nut_form").addEventListener("submit", (e) => {
     e.preventDefault();
     const penguji = pSel.value;
-    const savedPass = bio?.passMap.get(kstf_norm(penguji));
-    if (savedPass === undefined) return kstf_notif("nut_notif", "Password untuk penguji ini belum terdaftar di identitas_staf.", true);
+    const baseNorm = kstf_norm(penguji);
+    const savedPass = bio?.passMap.get(baseNorm);
+    const savedQrToken = bio?.qrTokenMap?.get(baseNorm) || "";
+    if (savedPass === undefined && !savedQrToken) return kstf_notif("nut_notif", "Password atau barcode QR untuk penguji ini belum terdaftar di identitas_staf.", true);
     const iso = tglIn.value;
     const parts = iso.split("-");
     const tglFormatted = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
@@ -53672,8 +53750,7 @@ async function initNilaiUjianTahfizhView() {
       nilai: nSel.value,
       catatan: document.getElementById("nut_catatan").value
     };
-    kstf_openPassModal("Verifikasi Penguji", `Penguji: ${penguji}`, async (pwd) => {
-      if (pwd !== savedPass) return "Password salah!";
+    const doSaveNut = async () => {
       const btn = document.getElementById("nut_btnSimpan");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
@@ -53690,7 +53767,28 @@ async function initNilaiUjianTahfizhView() {
         btn.disabled = false; btn.innerText = "Simpan";
       }
       return true;
-    });
+    };
+    kstf_openPassModal(
+      "Verifikasi Penguji",
+      `Penguji: ${penguji}`,
+      async (pwd) => {
+        if (savedPass === undefined) return "Password belum terdaftar. Gunakan Scan Barcode Guru.";
+        if (pwd !== savedPass) return "Password salah!";
+        return await doSaveNut();
+      },
+      {
+        onQrVerify: async (rawCode) => {
+          const scanned = String(rawCode || "").trim().toUpperCase();
+          if (!scanned) return "Kode QR kosong atau tidak terbaca.";
+          if (!savedQrToken) return `Penguji ${penguji} belum memiliki Barcode QR di sistem.`;
+          if (scanned !== savedQrToken) {
+            const ownerName = bio?.qrTokenToNameMap?.get(scanned);
+            return ownerName ? `Barcode ditolak! Barcode ini milik ${ownerName}, bukan ${penguji}.` : `Barcode ditolak! Kode QR tidak dikenali atau bukan milik ${penguji}.`;
+          }
+          return await doSaveNut();
+        }
+      }
+    );
   });
 }
 </script>
@@ -53970,6 +54068,7 @@ async function initNilaiUjianTahfizhView() {
         <input type="password" id="izyModAuthPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') window.izymodConfirmAuth()">
       </div>
       <div id="izyModAuthErr" class="izymod-auth-err"></div>
+      <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:8px 0 8px;"><button type="button" onclick="window.izy_scanGuruFor('izymod')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
       <div class="izymod-auth-actions">
         <button type="button" class="izymod-btn-cancel" onclick="window.izymodCancelAuth()">Batal</button>
         <button type="button" class="izymod-btn-ok" onclick="window.izymodConfirmAuth()">Verifikasi</button>
@@ -60479,6 +60578,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         </button>
       </div>
     </div>
+<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:6px 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('tarik-anggota')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
     <div class="ta-modal-actions">
       <button type="button" class="ta-btn-primary" id="ta_pm_submitBtn" onclick="window.ta_executePwdConfirm()">Simpan</button>
     </div>
@@ -62060,6 +62160,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       <button type="button" id="blj_btnLogin" class="blj-btn-primary" onclick="blj_loginStaf()">
         <i class="fa-solid fa-right-to-bracket"></i> Masuk Belanjaku
       </button>
+      <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:10px 0 0;"><button type="button" onclick="window.izy_scanGuruFor('belanjaku')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
     </div>
   </div>
 
@@ -66659,6 +66760,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       <button type="button" id="ingLoginBtn" class="ing-btn" onclick="window.ing_verifyStaff()">
         <i class="fas fa-sign-in-alt"></i> Masuk sebagai Staf
       </button>
+      <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:10px 0 0;"><button type="button" onclick="window.izy_scanGuruFor('ingatkan')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
     </div>
 
     <!-- Step 2: Form Kirim Pengingat -->
@@ -67196,6 +67298,482 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   } else {
     startIngatkanWatcher();
   }
+})();
+</script>
+
+
+<!-- ==================== MODAL GLOBAL SCAN BARCODE GURU ==================== -->
+<div id="izyGuruQrModal" style="display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,0.72);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)window.__izyGuruQr.close()">
+  <div style="width:100%;max-width:360px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,0.35);font-family:inherit;">
+    <div style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="min-width:0;">
+        <div id="izyGuruQrTitle" style="font-size:14px;font-weight:800;line-height:1.2;">Scan Barcode Guru</div>
+        <div id="izyGuruQrSub" style="font-size:11px;opacity:0.9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Arahkan kamera ke Kartu Barcode Guru</div>
+      </div>
+      <button type="button" onclick="window.__izyGuruQr.close()" style="background:rgba(255,255,255,0.18);border:none;color:#fff;width:30px;height:30px;border-radius:8px;font-size:18px;line-height:1;cursor:pointer;flex-shrink:0;">&times;</button>
+    </div>
+    <div style="padding:14px 16px 16px;text-align:center;">
+      <div id="izyGuruQrVideoWrap" style="position:relative;width:100%;max-width:270px;aspect-ratio:1/1;margin:0 auto;border-radius:12px;overflow:hidden;border:2px solid #0d9488;background:#0f172a;">
+        <video id="izyGuruQrVideo" playsinline muted autoplay style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        <div style="position:absolute;inset:16%;border:2px solid rgba(255,255,255,0.88);border-radius:10px;box-shadow:0 0 0 999px rgba(15,23,42,0.35);pointer-events:none;"></div>
+      </div>
+      <div id="izyGuruQrStatus" style="margin-top:10px;font-size:12px;font-weight:600;color:#334155;min-height:18px;">Menyiapkan kamera...</div>
+      <div id="izyGuruQrErr" style="margin-top:6px;font-size:11.5px;font-weight:700;color:#dc2626;min-height:16px;"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <label for="izyGuruQrFile" style="flex:1;padding:10px 12px;background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;">
+          <i class="fas fa-image"></i> Foto QR
+        </label>
+        <input type="file" id="izyGuruQrFile" accept="image/*" style="display:none;" onchange="window.__izyGuruQr.scanFile(this)">
+        <button type="button" onclick="window.__izyGuruQr.close()" style="padding:10px 16px;background:#e2e8f0;border:none;color:#334155;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="izy-guru-qr-global">
+(function() {
+  let _cache = null;
+  let _cacheAt = 0;
+  let _stream = null;
+  let _raf = null;
+  let _busy = false;
+  let _lastRejectAt = 0;
+  let _onCode = null;
+  let _jsQrPromise = null;
+
+  function normName(s) {
+    return String(s || '').toLowerCase().replace(/-[a-z]$/i, '').replace(/[^a-z0-9]/g, '');
+  }
+
+  function ensureJsQr() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (_jsQrPromise) return _jsQrPromise;
+    _jsQrPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+      s.async = true;
+      s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error('jsQR gagal dimuat'));
+      s.onerror = () => { _jsQrPromise = null; reject(new Error('Gagal memuat pembaca QR')); };
+      document.head.appendChild(s);
+    });
+    return _jsQrPromise;
+  }
+
+  async function loadMap(force) {
+    if (!force && _cache && (Date.now() - _cacheAt < 120000)) return _cache;
+    let raw = null;
+    if (window.dbBiodata && typeof window.dbBiodata.ref === 'function') {
+      const snap = await window.dbBiodata.ref('identitas_staf').once('value');
+      raw = snap && snap.exists ? (snap.exists() ? snap.val() : {}) : (snap && snap.val ? snap.val() : {});
+    } else {
+      const res = await fetch('https://__izy_proxy__/biodata/identitas_staf.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Gagal memuat data guru (' + res.status + ')');
+      raw = await res.json();
+    }
+    const tokenToInfo = new Map();
+    const nameToInfo = new Map();
+    Object.keys(raw || {}).forEach(k => {
+      const v = raw[k];
+      if (!v || typeof v !== 'object') return;
+      const nama = String(v.namaUstadz || v.namaAsli || '').trim();
+      if (!nama) return;
+      const token = String(v.qrToken || '').trim().toUpperCase();
+      const pass = (v.password !== undefined && v.password !== null) ? String(v.password) : '';
+      const info = { key: k, nama, norm: normName(nama), token, pass, kode: String(v.kodeUstadz || v.id || '').trim() };
+      nameToInfo.set(info.norm, info);
+      if (token) tokenToInfo.set(token, info);
+    });
+    _cache = { tokenToInfo, nameToInfo };
+    _cacheAt = Date.now();
+    return _cache;
+  }
+
+  function stopCamera() {
+    if (_raf) { cancelAnimationFrame(_raf); _raf = null; }
+    if (_stream) {
+      try { _stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      _stream = null;
+    }
+    const v = document.getElementById('izyGuruQrVideo');
+    if (v) v.srcObject = null;
+    _busy = false;
+  }
+
+  async function handleDecoded(code) {
+    if (typeof _onCode !== 'function') return false;
+    const statusEl = document.getElementById('izyGuruQrStatus');
+    const errEl = document.getElementById('izyGuruQrErr');
+    const res = await _onCode(String(code || '').trim().toUpperCase());
+    if (res === true) {
+      if (statusEl) statusEl.textContent = '✅ Barcode terverifikasi!';
+      close();
+      return true;
+    }
+    if (typeof res === 'string') {
+      if (errEl) errEl.textContent = res;
+      if (statusEl) statusEl.textContent = 'Arahkan kembali ke barcode yang sesuai.';
+      _lastRejectAt = Date.now();
+    }
+    return false;
+  }
+
+  function close() {
+    stopCamera();
+    const modal = document.getElementById('izyGuruQrModal');
+    if (modal) modal.style.display = 'none';
+    const fi = document.getElementById('izyGuruQrFile');
+    if (fi) fi.value = '';
+    _onCode = null;
+  }
+
+  async function open(opts) {
+    const o = opts || {};
+    const modal = document.getElementById('izyGuruQrModal');
+    const titleEl = document.getElementById('izyGuruQrTitle');
+    const subEl = document.getElementById('izyGuruQrSub');
+    const statusEl = document.getElementById('izyGuruQrStatus');
+    const errEl = document.getElementById('izyGuruQrErr');
+    if (!modal) return;
+    stopCamera();
+    _lastRejectAt = 0;
+    if (titleEl) titleEl.textContent = o.title || 'Scan Barcode Guru';
+    if (subEl) subEl.textContent = o.subtitle || 'Arahkan kamera ke Kartu Barcode Guru';
+    if (errEl) errEl.textContent = '';
+    if (statusEl) statusEl.textContent = 'Memuat data guru & membuka kamera...';
+    modal.style.display = 'flex';
+
+    let map;
+    try {
+      map = await loadMap(false);
+    } catch (e) {
+      if (errEl) errEl.textContent = e.message || 'Gagal memuat data guru.';
+      if (statusEl) statusEl.textContent = '';
+      return;
+    }
+
+    _onCode = async (scanned) => {
+      if (!scanned) return 'Kode QR kosong atau tidak terbaca.';
+      const info = map.tokenToInfo.get(scanned);
+      if (!info) return 'Barcode tidak dikenali di sistem guru.';
+      if (o.expectedGuru) {
+        const expNorm = normName(o.expectedGuru);
+        if (info.norm !== expNorm) {
+          return 'Barcode ditolak! Milik ' + info.nama + ', bukan ' + o.expectedGuru + '.';
+        }
+      }
+      if (typeof o.filter === 'function') {
+        const msg = o.filter(info);
+        if (typeof msg === 'string' && msg) return msg;
+      }
+      if (typeof o.onMatched === 'function') {
+        const r = await o.onMatched(info);
+        if (typeof r === 'string') return r;
+      }
+      return true;
+    };
+
+    const video = document.getElementById('izyGuruQrVideo');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (statusEl) statusEl.textContent = 'Kamera tidak tersedia. Gunakan tombol Foto QR.';
+      return;
+    }
+    try {
+      _stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = _stream;
+      await video.play();
+    } catch (e) {
+      if (statusEl) statusEl.textContent = 'Izin kamera ditolak. Gunakan tombol Foto QR.';
+      return;
+    }
+
+    let detector = null;
+    if ('BarcodeDetector' in window) {
+      try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (_) { detector = null; }
+    }
+    if (!detector) {
+      try { await ensureJsQr(); } catch (_) {
+        stopCamera();
+        if (statusEl) statusEl.textContent = 'Gagal memuat pembaca QR. Gunakan password.';
+        return;
+      }
+    }
+
+    if (statusEl) statusEl.textContent = 'Arahkan kamera ke Barcode QR guru...';
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const tick = async () => {
+      if (!_stream || modal.style.display !== 'flex') return;
+      if (video.readyState >= 2 && !_busy && (Date.now() - _lastRejectAt > 1400)) {
+        _busy = true;
+        try {
+          let decoded = '';
+          if (detector) {
+            const codes = await detector.detect(video);
+            if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+          } else if (window.jsQR) {
+            const vw = video.videoWidth || 320, vh = video.videoHeight || 320;
+            const scale = Math.min(1, 480 / Math.max(vw, vh));
+            canvas.width = Math.max(1, Math.floor(vw * scale));
+            canvas.height = Math.max(1, Math.floor(vh * scale));
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+            if (res && res.data) decoded = res.data;
+          }
+          if (decoded && await handleDecoded(decoded)) return;
+        } catch (_) {} finally { _busy = false; }
+      }
+      _raf = requestAnimationFrame(tick);
+    };
+    _raf = requestAnimationFrame(tick);
+  }
+
+  async function scanFile(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById('izyGuruQrStatus');
+    const errEl = document.getElementById('izyGuruQrErr');
+    if (errEl) errEl.textContent = '';
+    if (statusEl) statusEl.textContent = 'Membaca gambar Barcode QR...';
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error('Gambar tidak valid'));
+          i.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file'));
+        reader.readAsDataURL(file);
+      });
+      let decoded = '';
+      if ('BarcodeDetector' in window) {
+        try {
+          const detector = new BarcodeDetector({ formats: ['qr_code'] });
+          const codes = await detector.detect(img);
+          if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+        } catch (_) {}
+      }
+      if (!decoded) {
+        await ensureJsQr();
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 960 / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+        canvas.width = Math.max(1, Math.floor((img.naturalWidth || img.width) * scale));
+        canvas.height = Math.max(1, Math.floor((img.naturalHeight || img.height) * scale));
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = window.jsQR(data.data, data.width, data.height, { inversionAttempts: 'attemptBoth' });
+        if (res && res.data) decoded = res.data;
+      }
+      if (!decoded) {
+        if (statusEl) statusEl.textContent = '';
+        if (errEl) errEl.textContent = 'Kode QR tidak ditemukan pada gambar.';
+      } else {
+        await handleDecoded(decoded);
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = '';
+      if (errEl) errEl.textContent = 'Gagal membaca foto QR: ' + (e.message || e);
+    } finally {
+      input.value = '';
+    }
+  }
+
+  function selectOptionByGuru(selectEl, namaGuru) {
+    if (!selectEl || !namaGuru) return false;
+    const tNorm = normName(namaGuru);
+    for (const opt of Array.from(selectEl.options)) {
+      if (normName(opt.textContent) === tNorm || normName(opt.value) === tNorm) {
+        selectEl.value = opt.value;
+        selectEl.dispatchEvent(new Event('change'));
+        return true;
+      }
+    }
+    return false;
+  }
+
+  window.__izyGuruQr = { open, close, scanFile, loadMap, normName, selectOptionByGuru };
+
+  window.izy_scanGuruFor = function(mode) {
+    const cleanLabel = (el, prefixRe) => {
+      if (!el) return '';
+      return String(el.textContent || '').replace(prefixRe, '').trim();
+    };
+    const needPass = (info) => {
+      if (!info.pass) return 'Barcode valid (' + info.nama + '), namun password akun belum disetel di identitas_staf.';
+      return null;
+    };
+
+    if (mode === 'tarik-anggota') {
+      open({
+        title: 'Scan Barcode Simpan',
+        subtitle: 'Tarik Anggota',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('ta_pm_input').value = info.pass;
+          setTimeout(() => window.ta_executePwdConfirm(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'rab') {
+      const ttl = String(document.getElementById('passwordModalTitle')?.textContent || '');
+      const isSetuju = ttl.toLowerCase().includes('setuju');
+      open({
+        title: isSetuju ? 'Scan Barcode Penyetuju RAB' : 'Scan Barcode Staf RAB',
+        subtitle: isSetuju ? 'Khusus Ust. Suharman, A.Md.' : 'Input RAB',
+        filter: isSetuju ? (info => info.nama.toLowerCase().includes('suharman') ? null : 'Hanya barcode Ust. Suharman, A.Md. yang diizinkan untuk menyetujui.') : null,
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('staffPasswordInput').value = info.pass;
+          setTimeout(() => window.rab_verifyAndExecutePassword(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'adab') {
+      const expected = cleanLabel(document.getElementById('labelPelaporModal'), /^pelapor\s*:\s*/i);
+      open({
+        title: 'Scan Barcode Pelapor',
+        subtitle: expected ? ('Pelapor: ' + expected) : 'Input Adab',
+        expectedGuru: expected && expected !== '-' ? expected : '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('adabInputPass').value = info.pass;
+          setTimeout(() => window.adab_verifikasiLaluSimpan(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'absensi-kbm') {
+      const expected = cleanLabel(document.getElementById('akbmIn_displayNamaGuru'), /^$/);
+      open({
+        title: 'Scan Barcode Guru',
+        subtitle: expected || 'Absensi KBM',
+        expectedGuru: expected && expected !== 'Nama Guru' ? expected : '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('akbmIn_inputPass').value = info.pass;
+          setTimeout(() => window.akbmIn_checkAuth(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'jurnal-kbm') {
+      const expected = cleanLabel(document.getElementById('labelGuruModal'), /^guru\s*:\s*/i);
+      open({
+        title: 'Scan Barcode Guru',
+        subtitle: expected ? ('Guru: ' + expected) : 'Jurnal KBM',
+        expectedGuru: expected && expected !== '-' ? expected : '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('ijInputPass').value = info.pass;
+          setTimeout(() => window.ij_verifikasiLaluSimpan(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'input-nilai') {
+      const expected = cleanLabel(document.getElementById('displayNamaGuru'), /^$/);
+      open({
+        title: 'Scan Barcode Guru',
+        subtitle: expected || 'Input Nilai',
+        expectedGuru: expected && expected !== 'Nama Guru' ? expected : '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('inInputPass').value = info.pass;
+          setTimeout(() => window.in_checkAuth(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'bank-soal') {
+      open({
+        title: 'Scan Barcode Guru',
+        subtitle: 'Bank Soal',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('inputGuruPassword').value = info.pass;
+          setTimeout(() => document.getElementById('btnConfirmAction')?.click(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'izymod') {
+      const sel = document.getElementById('izyModAuthUser');
+      const selectedVal = sel && sel.value ? String(sel.value).trim() : '';
+      open({
+        title: 'Scan Barcode Otorisasi',
+        subtitle: selectedVal || 'Pilih otomatis dari barcode guru',
+        expectedGuru: selectedVal || '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          if (!selectedVal && sel) {
+            if (!selectOptionByGuru(sel, info.nama)) {
+              return 'Akun ' + info.nama + ' tidak termasuk daftar otorisasi ini.';
+            }
+          }
+          document.getElementById('izyModAuthPass').value = info.pass;
+          setTimeout(() => window.izymodConfirmAuth(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'belanjaku') {
+      const sel = document.getElementById('blj_stafSelect');
+      const selectedOpt = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex] : null;
+      const expected = (sel && sel.value && selectedOpt) ? selectedOpt.textContent.trim() : '';
+      open({
+        title: 'Scan Barcode Staf',
+        subtitle: expected || 'Masuk Belanjaku',
+        expectedGuru: expected || '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          if (!selectOptionByGuru(sel, info.nama)) {
+            return 'Nama ' + info.nama + ' tidak ditemukan di daftar staf Belanjaku.';
+          }
+          document.getElementById('blj_stafPass').value = info.pass;
+          setTimeout(() => window.blj_loginStaf(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'ingatkan') {
+      const sel = document.getElementById('ingStafSelect');
+      const expected = (sel && sel.value) ? sel.value.trim() : '';
+      open({
+        title: 'Scan Barcode Staf',
+        subtitle: expected || 'Masuk Ingatkan',
+        expectedGuru: expected || '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          if (!selectOptionByGuru(sel, info.nama)) {
+            return 'Nama ' + info.nama + ' tidak ditemukan di daftar staf Ingatkan.';
+          }
+          document.getElementById('ingStafPass').value = info.pass;
+          setTimeout(() => window.ing_verifyStaff(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'akun-guru') {
+      const sel = document.getElementById('ag_username');
+      const expected = (sel && sel.value) ? sel.value.trim() : '';
+      open({
+        title: 'Scan Barcode Guru',
+        subtitle: expected || 'Masuk Akun Guru',
+        expectedGuru: expected || '',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          if (!selectOptionByGuru(sel, info.nama)) {
+            return 'Nama ' + info.nama + ' tidak ditemukan di daftar Akun Guru.';
+          }
+          document.getElementById('ag_password').value = info.pass;
+          const form = sel ? sel.closest('form') : null;
+          setTimeout(() => {
+            if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
+            else if (typeof window.ag_handleLogin === 'function') window.ag_handleLogin({ preventDefault: () => {} });
+          }, 50);
+          return true;
+        }
+      });
+    }
+  };
 })();
 </script>
 
