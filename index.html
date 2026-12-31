@@ -10807,6 +10807,42 @@ body.full-page-view #view-monitoring-ujian .wrap {
   flex-shrink: 0;
 }
 #view-kode-qr .kqr-icon-btn:active { transform: scale(0.95); }
+#view-kode-qr .kqr-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+#view-kode-qr .kqr-mode-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#view-kode-qr .kqr-mode-btn {
+  height: 34px;
+  min-width: 48px;
+  padding: 0 9px;
+  border-radius: 0;
+  border: 1px solid rgba(255,255,255,0.42);
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#view-kode-qr .kqr-mode-btn.active {
+  background: #ffffff;
+  color: #0f766e;
+  border-color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+}
+#view-kode-qr .kqr-mode-btn:active { transform: scale(0.95); }
 #view-kode-qr .kqr-topbar-title {
   font-size: 15px;
   font-weight: 800;
@@ -21195,21 +21231,27 @@ body,
       <button type="button" class="kqr-icon-btn" onclick="switchMainView('akun', event)" title="Kembali ke Akun">
         <i class="fas fa-arrow-left"></i>
       </button>
-      <div>
-        <div class="kqr-topbar-title"><i class="fas fa-qrcode"></i> KODE QR SANTRI</div>
-        <div class="kqr-topbar-sub">Token tersimpan di identitas_santri</div>
+      <div style="min-width:0;">
+        <div class="kqr-topbar-title" id="kqr_topbarTitle"><i class="fas fa-qrcode"></i> KODE QR SANTRI</div>
+        <div class="kqr-topbar-sub" id="kqr_topbarSub">Token tersimpan di identitas_santri</div>
       </div>
     </div>
-    <button type="button" class="kqr-icon-btn" onclick="window.kqr_muatData(true)" title="Refresh Data">
-      <i class="fas fa-rotate-right" id="kqr_refreshIcon"></i>
-    </button>
+    <div class="kqr-topbar-right">
+      <div class="kqr-mode-group" role="tablist" aria-label="Pilih Kategori QR">
+        <button type="button" class="kqr-mode-btn" id="kqr_tabStaf" onclick="window.kqr_switchMode('staf')" role="tab" aria-selected="false">Staf</button>
+        <button type="button" class="kqr-mode-btn active" id="kqr_tabSantri" onclick="window.kqr_switchMode('santri')" role="tab" aria-selected="true">Santri</button>
+      </div>
+      <button type="button" class="kqr-icon-btn" onclick="window.kqr_muatData(true)" title="Refresh Data">
+        <i class="fas fa-rotate-right" id="kqr_refreshIcon"></i>
+      </button>
+    </div>
   </div>
 
   <div class="kqr-wrap">
     <div class="kqr-stats">
       <div class="kqr-stat-box">
         <div class="kqr-stat-val" id="kqr_statTotal">0</div>
-        <div class="kqr-stat-lbl">Total Santri</div>
+        <div class="kqr-stat-lbl" id="kqr_statTotalLbl">Total Santri</div>
       </div>
       <div class="kqr-stat-box">
         <div class="kqr-stat-val" id="kqr_statAda">0</div>
@@ -21228,7 +21270,7 @@ body,
           <option value="">Semua Kelas</option>
         </select>
       </div>
-      <label class="kqr-label" for="kqr_selectSantri">Pilih Santri</label>
+      <label class="kqr-label" for="kqr_selectSantri" id="kqr_selectLbl">Pilih Santri</label>
       <select id="kqr_selectSantri" class="kqr-select" onchange="window.kqr_selectChanged(this.value)">
         <option value="">Memuat data santri...</option>
       </select>
@@ -21272,7 +21314,7 @@ body,
 
     <div class="kqr-card">
       <div class="kqr-list-head">
-        <div class="kqr-list-title">Daftar Santri (<span id="kqr_listCount">0</span>)</div>
+        <div class="kqr-list-title" id="kqr_listTitle">Daftar Santri (<span id="kqr_listCount">0</span>)</div>
       </div>
       <div class="kqr-list" id="kqr_list">
         <div style="text-align:center;color:#94a3b8;font-size:12px;padding:16px;">Memuat...</div>
@@ -64005,10 +64047,102 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 
 <script>
 (function() {
-  let _kqrRaw = {};
-  let _kqrList = [];
+  let _kqrMode = 'santri'; // 'santri' | 'staf'
+  const _kqrStore = {
+    santri: { raw: {}, list: [], selectedKey: '', loaded: false },
+    staf: { raw: {}, list: [], selectedKey: '', loaded: false }
+  };
+  let _kqrRaw = _kqrStore.santri.raw;
+  let _kqrList = _kqrStore.santri.list;
   let _kqrSelectedKey = '';
   let _kqrLoaded = false;
+
+  function kqr_cfg() {
+    if (_kqrMode === 'staf') {
+      return {
+        mode: 'staf',
+        node: 'identitas_staf',
+        label: 'Staf',
+        labelLower: 'staf',
+        title: 'KODE QR STAF',
+        cardTitle: 'KARTU KODE QR STAF',
+        sub: 'Token tersimpan di identitas_staf',
+        totalLbl: 'Total Staf'
+      };
+    }
+    return {
+      mode: 'santri',
+      node: 'identitas_santri',
+      label: 'Santri',
+      labelLower: 'santri',
+      title: 'KODE QR SANTRI',
+      cardTitle: 'KARTU KODE QR SANTRI',
+      sub: 'Token tersimpan di identitas_santri',
+      totalLbl: 'Total Santri'
+    };
+  }
+
+  function kqr_syncModeUi() {
+    const cfg = kqr_cfg();
+    const tTitle = document.getElementById('kqr_topbarTitle');
+    const tSub = document.getElementById('kqr_topbarSub');
+    const sLbl = document.getElementById('kqr_statTotalLbl');
+    const selLbl = document.getElementById('kqr_selectLbl');
+    const searchEl = document.getElementById('kqr_search');
+    const filterKelas = document.getElementById('kqr_filterKelas');
+    const tabSantri = document.getElementById('kqr_tabSantri');
+    const tabStaf = document.getElementById('kqr_tabStaf');
+    const listTitle = document.getElementById('kqr_listTitle');
+
+    if (tTitle) tTitle.innerHTML = `<i class="fas fa-qrcode"></i> ${cfg.title}`;
+    if (tSub) tSub.textContent = cfg.sub;
+    if (sLbl) sLbl.textContent = cfg.totalLbl;
+    if (selLbl) selLbl.textContent = `Pilih ${cfg.label}`;
+    if (searchEl) searchEl.placeholder = `Cari nama ${cfg.labelLower}...`;
+    if (filterKelas) filterKelas.style.display = (_kqrMode === 'santri') ? '' : 'none';
+    if (tabSantri) {
+      tabSantri.classList.toggle('active', _kqrMode === 'santri');
+      tabSantri.setAttribute('aria-selected', _kqrMode === 'santri' ? 'true' : 'false');
+    }
+    if (tabStaf) {
+      tabStaf.classList.toggle('active', _kqrMode === 'staf');
+      tabStaf.setAttribute('aria-selected', _kqrMode === 'staf' ? 'true' : 'false');
+    }
+    if (listTitle) {
+      const cnt = (document.getElementById('kqr_listCount') || {}).textContent || '0';
+      listTitle.innerHTML = `Daftar ${cfg.label} (<span id="kqr_listCount">${cnt}</span>)`;
+    }
+  }
+
+  window.kqr_switchMode = function(mode) {
+    const next = (mode === 'staf') ? 'staf' : 'santri';
+    if (_kqrMode === next) return;
+    _kqrStore[_kqrMode].raw = _kqrRaw;
+    _kqrStore[_kqrMode].list = _kqrList;
+    _kqrStore[_kqrMode].selectedKey = _kqrSelectedKey;
+    _kqrStore[_kqrMode].loaded = _kqrLoaded;
+
+    _kqrMode = next;
+    _kqrRaw = _kqrStore[_kqrMode].raw;
+    _kqrList = _kqrStore[_kqrMode].list;
+    _kqrSelectedKey = _kqrStore[_kqrMode].selectedKey;
+    _kqrLoaded = _kqrStore[_kqrMode].loaded;
+
+    const searchEl = document.getElementById('kqr_search');
+    if (searchEl) searchEl.value = '';
+    kqr_syncModeUi();
+
+    if (!_kqrLoaded) {
+      buildListFromRaw();
+      window.kqr_renderFilter();
+      renderPreview();
+      window.kqr_muatData(false);
+    } else {
+      buildListFromRaw();
+      window.kqr_renderFilter();
+      renderPreview();
+    }
+  };
   let _kqrToastTimer = null;
 
   function showToast(msg, isErr) {
@@ -64275,18 +64409,40 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   }
 
   function buildListFromRaw() {
+    const cfg = kqr_cfg();
     _kqrList = Object.entries(_kqrRaw || {})
       .filter(([, v]) => v && typeof v === 'object')
-      .map(([key, v]) => ({
-        key,
-        nama: String(v.namaSantri || v.namaAsli || v.nama || '').trim(),
-        kelas: String(v.sekarangKelas || v.kelas || '-').trim().replace(/^kelas\s*/i, '') || '-',
-        nis: String(v.nis || '-').trim() || '-',
-        qrToken: v.qrToken ? String(v.qrToken).trim() : '',
-        qrTokenUpdatedAt: v.qrTokenUpdatedAt ? String(v.qrTokenUpdatedAt).trim() : ''
-      }))
+      .map(([key, v]) => {
+        if (_kqrMode === 'staf') {
+          const nama = String(v.namaStaf || v.namaUstadz || v.namaAsli || v.nama || '').trim();
+          const kode = String(v.kodeUstadz !== undefined ? v.kodeUstadz : (v.id || '-')).trim() || '-';
+          const tugas = String(v.tugas || v.jabatan || v.amanah || [v.statusJob1, v.statusJob2, v.statusJob3].filter(Boolean).join(', ') || '').trim();
+          return {
+            key,
+            nama,
+            kelas: '-',
+            nis: kode,
+            kode,
+            tugas,
+            qrToken: v.qrToken ? String(v.qrToken).trim() : '',
+            qrTokenUpdatedAt: v.qrTokenUpdatedAt ? String(v.qrTokenUpdatedAt).trim() : ''
+          };
+        }
+        return {
+          key,
+          nama: String(v.namaSantri || v.namaAsli || v.nama || '').trim(),
+          kelas: String(v.sekarangKelas || v.kelas || '-').trim().replace(/^kelas\s*/i, '') || '-',
+          nis: String(v.nis || '-').trim() || '-',
+          kode: '',
+          tugas: '',
+          qrToken: v.qrToken ? String(v.qrToken).trim() : '',
+          qrTokenUpdatedAt: v.qrTokenUpdatedAt ? String(v.qrTokenUpdatedAt).trim() : ''
+        };
+      })
       .filter(s => s.nama)
       .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+
+    _kqrStore[_kqrMode].list = _kqrList;
 
     // Update stats
     const total = _kqrList.length;
@@ -64298,36 +64454,43 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const btnBatch = document.getElementById('kqr_btnBatch');
     btnBatch.disabled = belum === 0;
     btnBatch.innerHTML = belum === 0
-      ? '<i class="fas fa-check-circle"></i> Semua Santri Sudah Punya Token QR'
-      : `<i class="fas fa-wand-magic-sparkles"></i> Buat Token untuk ${belum} Santri yang Belum Ada`;
+      ? `<i class="fas fa-check-circle"></i> Semua ${cfg.label} Sudah Punya Token QR`
+      : `<i class="fas fa-wand-magic-sparkles"></i> Buat Token untuk ${belum} ${cfg.label} yang Belum Ada`;
 
-    // Populate kelas filter
+    // Populate kelas filter (khusus Santri)
     const kelasSel = document.getElementById('kqr_filterKelas');
-    const prevKelas = kelasSel.value;
-    const kelasSet = Array.from(new Set(_kqrList.map(s => s.kelas).filter(k => k && k !== '-'))).sort((a, b) => a.localeCompare(b, 'id-ID', { numeric: true }));
-    kelasSel.innerHTML = '<option value="">Semua Kelas</option>' + kelasSet.map(k => `<option value="${k}">Kelas ${k}</option>`).join('');
-    if (prevKelas && kelasSet.includes(prevKelas)) kelasSel.value = prevKelas;
+    if (kelasSel && _kqrMode === 'santri') {
+      const prevKelas = kelasSel.value;
+      const kelasSet = Array.from(new Set(_kqrList.map(s => s.kelas).filter(k => k && k !== '-'))).sort((a, b) => a.localeCompare(b, 'id-ID', { numeric: true }));
+      kelasSel.innerHTML = '<option value="">Semua Kelas</option>' + kelasSet.map(k => `<option value="${k}">Kelas ${k}</option>`).join('');
+      if (prevKelas && kelasSet.includes(prevKelas)) kelasSel.value = prevKelas;
+    }
   }
 
   window.kqr_renderFilter = function() {
+    const cfg = kqr_cfg();
     const q = (document.getElementById('kqr_search').value || '').trim().toLowerCase();
-    const kf = document.getElementById('kqr_filterKelas').value;
+    const kf = (_kqrMode === 'santri') ? document.getElementById('kqr_filterKelas').value : '';
     const filtered = _kqrList.filter(s => {
       if (kf && s.kelas !== kf) return false;
-      if (q && !s.nama.toLowerCase().includes(q) && !s.qrToken.toLowerCase().includes(q)) return false;
+      if (q && !s.nama.toLowerCase().includes(q) && !s.qrToken.toLowerCase().includes(q) && !(s.kode || '').toLowerCase().includes(q)) return false;
       return true;
     });
 
     const sel = document.getElementById('kqr_selectSantri');
-    sel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>' + filtered.map(s => {
+    sel.innerHTML = `<option value="">-- Pilih Nama ${cfg.label} --</option>` + filtered.map(s => {
       const mark = s.qrToken ? '✓ ' : '';
-      return `<option value="${s.key}" ${s.key === _kqrSelectedKey ? 'selected' : ''}>${mark}${s.nama} (Kls ${s.kelas})</option>`;
+      const suffix = (_kqrMode === 'staf')
+        ? (s.kode && s.kode !== '-' ? ` (Kode ${s.kode})` : '')
+        : ` (Kls ${s.kelas})`;
+      return `<option value="${s.key}" ${s.key === _kqrSelectedKey ? 'selected' : ''}>${mark}${s.nama}${suffix}</option>`;
     }).join('');
 
-    document.getElementById('kqr_listCount').textContent = filtered.length;
+    const countEl = document.getElementById('kqr_listCount');
+    if (countEl) countEl.textContent = filtered.length;
     const listEl = document.getElementById('kqr_list');
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:12px;padding:16px;">Tidak ada santri cocok.</div>';
+      listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12px;padding:16px;">Tidak ada ${cfg.labelLower} cocok.</div>`;
       return;
     }
     listEl.innerHTML = filtered.map(s => {
@@ -64335,10 +64498,13 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       const pill = s.qrToken
         ? `<span class="kqr-pill ok">${s.qrToken}</span>`
         : `<span class="kqr-pill no">Belum Ada</span>`;
+      const subText = (_kqrMode === 'staf')
+        ? (`Kode ${s.kode}` + (s.tugas ? ` &bull; ${s.tugas}` : ''))
+        : `Kelas ${s.kelas} &bull; NIS ${s.nis}`;
       return `<div class="kqr-item${activeCls}" onclick="window.kqr_selectChanged('${s.key}')">
         <div>
           <div class="kqr-item-name">${s.nama}</div>
-          <div class="kqr-item-sub">Kelas ${s.kelas} &bull; NIS ${s.nis}</div>
+          <div class="kqr-item-sub">${subText}</div>
         </div>
         ${pill}
       </div>`;
@@ -64347,6 +64513,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 
   window.kqr_selectChanged = function(key) {
     _kqrSelectedKey = key || '';
+    _kqrStore[_kqrMode].selectedKey = _kqrSelectedKey;
     const sel = document.getElementById('kqr_selectSantri');
     if (sel && sel.value !== _kqrSelectedKey) sel.value = _kqrSelectedKey;
     renderPreview();
@@ -64366,15 +64533,16 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const btnDl = document.getElementById('kqr_btnDownload');
     const btnPdf = document.getElementById('kqr_btnDownloadPdf');
 
+    const cfg = kqr_cfg();
     if (!s) {
-      prevNama.textContent = 'Pilih Santri';
-      prevMeta.textContent = 'Kelas: - • NIS: -';
+      prevNama.textContent = `Pilih ${cfg.label}`;
+      prevMeta.textContent = (_kqrMode === 'staf') ? 'Kode Ustadz: -' : 'Kelas: - • NIS: -';
       canvas.style.display = 'none';
       emptyEl.style.display = 'block';
-      emptyEl.textContent = 'Pilih santri untuk melihat atau membuat Kode QR';
+      emptyEl.textContent = `Pilih ${cfg.labelLower} untuk melihat atau membuat Kode QR`;
       badge.className = 'kqr-token-pill empty';
       badge.textContent = 'Belum Ada Token';
-      note.textContent = 'Token akan disimpan di field qrToken pada identitas_santri.';
+      note.textContent = `Token akan disimpan di field qrToken pada ${cfg.node}.`;
       btnGen.disabled = true;
       btnGen.innerHTML = '<i class="fas fa-qrcode"></i> Buat Kode QR';
       btnCopy.disabled = true;
@@ -64384,7 +64552,9 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     }
 
     prevNama.textContent = s.nama;
-    prevMeta.textContent = `Kelas: ${s.kelas} • NIS: ${s.nis}`;
+    prevMeta.textContent = (_kqrMode === 'staf')
+      ? (`Kode Ustadz: ${s.kode}` + (s.tugas ? ` • ${s.tugas}` : ''))
+      : `Kelas: ${s.kelas} • NIS: ${s.nis}`;
     btnGen.disabled = false;
 
     if (s.qrToken) {
@@ -64400,8 +64570,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       badge.className = 'kqr-token-pill';
       badge.textContent = s.qrToken;
       note.textContent = s.qrTokenUpdatedAt
-        ? `Tersimpan di identitas_santri • Update: ${s.qrTokenUpdatedAt}`
-        : 'Tersimpan di identitas_santri';
+        ? `Tersimpan di ${cfg.node} • Update: ${s.qrTokenUpdatedAt}`
+        : `Tersimpan di ${cfg.node}`;
       btnGen.innerHTML = '<i class="fas fa-rotate"></i> Regenerasi Token Baru';
       btnCopy.disabled = false;
       btnDl.disabled = false;
@@ -64409,10 +64579,10 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     } else {
       canvas.style.display = 'none';
       emptyEl.style.display = 'block';
-      emptyEl.textContent = 'Santri ini belum memiliki token QR. Tekan "Buat Kode QR" di bawah.';
+      emptyEl.textContent = `${cfg.label} ini belum memiliki token QR. Tekan "Buat Kode QR" di bawah.`;
       badge.className = 'kqr-token-pill empty';
       badge.textContent = 'Belum Ada Token';
-      note.textContent = 'Tekan "Buat Kode QR" untuk membuat token unik & simpan ke identitas_santri.';
+      note.textContent = `Tekan "Buat Kode QR" untuk membuat token unik & simpan ke ${cfg.node}.`;
       btnGen.innerHTML = '<i class="fas fa-qrcode"></i> Buat Kode QR';
       btnCopy.disabled = true;
       btnDl.disabled = true;
@@ -64421,21 +64591,28 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   }
 
   window.kqr_muatData = async function(force) {
+    const cfg = kqr_cfg();
+    const targetMode = cfg.mode;
     if (!window.dbBiodata) {
       showToast('Database biodata belum siap, coba beberapa saat lagi.', true);
       return;
     }
-    if (!force && _kqrLoaded) return;
+    if (!force && _kqrStore[targetMode].loaded) return;
     const icon = document.getElementById('kqr_refreshIcon');
     if (icon) icon.classList.add('fa-spin');
     try {
-      const snap = await window.dbBiodata.ref('identitas_santri').once('value');
-      _kqrRaw = snap.exists() && snap.val() ? snap.val() : {};
-      _kqrLoaded = true;
-      buildListFromRaw();
-      window.kqr_renderFilter();
-      renderPreview();
-      if (force) showToast('Data identitas_santri berhasil diperbarui.');
+      const snap = await window.dbBiodata.ref(cfg.node).once('value');
+      const data = snap.exists() && snap.val() ? snap.val() : {};
+      _kqrStore[targetMode].raw = data;
+      _kqrStore[targetMode].loaded = true;
+      if (_kqrMode === targetMode) {
+        _kqrRaw = data;
+        _kqrLoaded = true;
+        buildListFromRaw();
+        window.kqr_renderFilter();
+        renderPreview();
+      }
+      if (force) showToast(`Data ${cfg.node} berhasil diperbarui.`);
     } catch (e) {
       showToast('Gagal memuat data: ' + e.message, true);
     } finally {
@@ -64443,11 +64620,24 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     }
   };
 
+  function kqr_collectUsedTokens() {
+    const used = new Set();
+    ['santri', 'staf'].forEach(m => {
+      const raw = _kqrStore[m].raw || {};
+      Object.values(raw).forEach(v => {
+        if (v && v.qrToken) used.add(String(v.qrToken).trim());
+      });
+    });
+    _kqrList.forEach(x => { if (x.qrToken) used.add(x.qrToken); });
+    return used;
+  }
+
   window.kqr_buatAtauRegenerasi = async function() {
+    const cfg = kqr_cfg();
     const s = _kqrList.find(item => item.key === _kqrSelectedKey);
     if (!s) return;
     if (s.qrToken) {
-      const ok = confirm(`Santri "${s.nama}" sudah punya token (${s.qrToken}).
+      const ok = confirm(`${cfg.label} "${s.nama}" sudah punya token (${s.qrToken}).
 
 Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       if (!ok) return;
@@ -64456,10 +64646,10 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
     try {
-      const used = new Set(_kqrList.map(x => x.qrToken).filter(Boolean));
+      const used = kqr_collectUsedTokens();
       const newToken = generateUniqueToken(used);
       const updatedAt = getWaktuWib();
-      await window.dbBiodata.ref('identitas_santri/' + s.key).update({
+      await window.dbBiodata.ref(cfg.node + '/' + s.key).update({
         qrToken: newToken,
         qrTokenUpdatedAt: updatedAt
       });
@@ -64470,7 +64660,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       buildListFromRaw();
       window.kqr_renderFilter();
       renderPreview();
-      showToast(`Token ${newToken} disimpan ke identitas_santri!`);
+      showToast(`Token ${newToken} disimpan ke ${cfg.node}!`);
     } catch (e) {
       showToast('Gagal menyimpan token: ' + e.message, true);
       renderPreview();
@@ -64478,15 +64668,16 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   };
 
   window.kqr_buatSemuaBelumAda = async function() {
+    const cfg = kqr_cfg();
     const missing = _kqrList.filter(s => !s.qrToken);
     if (missing.length === 0) return;
-    const ok = confirm(`Buat token QR unik untuk ${missing.length} santri yang belum memiliki token dan simpan ke identitas_santri?`);
+    const ok = confirm(`Buat token QR unik untuk ${missing.length} ${cfg.labelLower} yang belum memiliki token dan simpan ke ${cfg.node}?`);
     if (!ok) return;
     const btn = document.getElementById('kqr_btnBatch');
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat & menyimpan...';
     try {
-      const used = new Set(_kqrList.map(x => x.qrToken).filter(Boolean));
+      const used = kqr_collectUsedTokens();
       const updatedAt = getWaktuWib();
       const patch = {};
       missing.forEach(s => {
@@ -64498,11 +64689,11 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
           _kqrRaw[s.key].qrTokenUpdatedAt = updatedAt;
         }
       });
-      await window.dbBiodata.ref('identitas_santri').update(patch);
+      await window.dbBiodata.ref(cfg.node).update(patch);
       buildListFromRaw();
       window.kqr_renderFilter();
       renderPreview();
-      showToast(`${missing.length} token QR berhasil disimpan ke identitas_santri!`);
+      showToast(`${missing.length} token QR berhasil disimpan ke ${cfg.node}!`);
     } catch (e) {
       showToast('Gagal batch simpan: ' + e.message, true);
       buildListFromRaw();
@@ -64581,7 +64772,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     ctx.fillText('PONDOK PESANTREN IBNUL JAUZY', W / 2, 138);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 64px sans-serif';
-    ctx.fillText('KARTU KODE QR SANTRI', W / 2, 245);
+    ctx.fillText(kqr_cfg().cardTitle, W / 2, 245);
 
     // QR frame di tengah (quiet zone lega agar cepat discan)
     const qrCanvas = document.createElement('canvas');
@@ -64617,7 +64808,8 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     // Kelas & NIS
     ctx.fillStyle = '#475569';
     ctx.font = '600 42px sans-serif';
-    ctx.fillText(`Kelas: ${s.kelas}  •  NIS: ${s.nis}`, W / 2, frameY + frameW + 190);
+    const cardMetaText = (_kqrMode === 'staf') ? (`Kode Ustadz: ${s.kode}` + (s.tugas ? `  •  ${s.tugas}` : '')) : `Kelas: ${s.kelas}  •  NIS: ${s.nis}`;
+    ctx.fillText(cardMetaText, W / 2, frameY + frameW + 190);
 
     // Token pill
     const pillW = 740;
@@ -64723,7 +64915,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     const out = kqr_renderCardCanvas(s);
     const a = document.createElement('a');
     const safeName = s.nama.replace(/[^a-zA-Z0-9]+/g, '_');
-    a.download = `QR_${safeName}_${s.qrToken}_53.98x85.60mm.png`;
+    a.download = `QR_${_kqrMode === 'staf' ? 'STAF_' : ''}${safeName}_${s.qrToken}_53.98x85.60mm.png`;
     a.href = out.toDataURL('image/png');
     a.click();
     showToast('Gambar PNG (53,98 × 85,60 mm Portrait) berhasil diunduh.');
@@ -64739,7 +64931,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       const url = URL.createObjectURL(pdfBlob);
       const a = document.createElement('a');
       const safeName = s.nama.replace(/[^a-zA-Z0-9]+/g, '_');
-      a.download = `QR_${safeName}_${s.qrToken}_A4_53.98x85.60mm.pdf`;
+      a.download = `QR_${_kqrMode === 'staf' ? 'STAF_' : ''}${safeName}_${s.qrToken}_A4_53.98x85.60mm.pdf`;
       a.href = url;
       document.body.appendChild(a);
       a.click();
@@ -64756,6 +64948,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   window.__izyBuildSingleImagePdfBlob = kqr_buildSingleImagePdfBlob;
 
   window.initKodeQrView = function() {
+    kqr_syncModeUi();
     if (typeof window.__izyIsAdminAuthOk === 'function' && !window.__izyIsAdminAuthOk()) {
       if (typeof switchMainView === 'function') switchMainView('akun');
       if (typeof window.ch_openAuth === 'function') window.ch_openAuth('kode-qr');
