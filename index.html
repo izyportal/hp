@@ -45559,8 +45559,9 @@ async function initBankSoalView() {
             const promises = pendingSoalDataList.map(data => push(dbRefBankSoal, data));
             await Promise.all(promises);
             
-            if (pendingSoalDataList.length > 1) alert(`${pendingSoalDataList.length} Soal essay berhasil disimpan!`);
-            else alert('Soal berhasil disimpan!');
+            if (window.izyShowSyukron) window.izyShowSyukron();
+            else if (pendingSoalDataList.length > 1) alert(`${pendingSoalDataList.length} Soal essay berhasil disimpan!`);
+            else alert('Syukron');
           }
           resetEditMode(); 
         } catch (err) { alert('Gagal memproses ke Firebase: ' + err.message); }
@@ -55266,8 +55267,9 @@ window.initAbsensiKbmView = function() {
       }
     });
 
-    if (window.Swal) Swal.fire('Syukron', 'Data kehadiran berhasil disimpan!', 'success');
-    else alert('Data kehadiran berhasil disimpan!');
+    if (window.izyShowSyukron) window.izyShowSyukron();
+    else if (window.Swal) Swal.fire('Syukron', 'Data kehadiran berhasil disimpan!', 'success');
+    else alert('Syukron');
   }
 
   window.akbmIn_showInfoAbsensi = function() {
@@ -67779,6 +67781,131 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
         }
       });
     }
+  };
+})();
+</script>
+
+
+<!-- NOTIF SUKSES SYUKRON -->
+<style>
+  #izySyukronOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+    cursor: pointer;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+  #izySyukronOverlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .izy-syukron-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 30px 42px 26px;
+    min-width: 210px;
+    box-shadow: 0 22px 50px rgba(6, 78, 59, 0.24), 0 4px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: scale(0.78) translateY(12px);
+    transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.36, 1);
+  }
+  #izySyukronOverlay.open .izy-syukron-card {
+    transform: scale(1) translateY(0);
+  }
+  .izy-syukron-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #34d399, #10b981 55%, #059669);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.38);
+    position: relative;
+  }
+  .izy-syukron-circle::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(16, 185, 129, 0.38);
+    opacity: 0;
+  }
+  #izySyukronOverlay.open .izy-syukron-circle::after {
+    animation: izySyukronRing 0.9s ease-out 0.12s forwards;
+  }
+  .izy-syukron-svg {
+    width: 40px;
+    height: 40px;
+    overflow: visible;
+  }
+  .izy-syukron-check {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 4.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+  }
+  #izySyukronOverlay.open .izy-syukron-check {
+    animation: izySyukronDraw 0.42s cubic-bezier(0.65, 0, 0.45, 1) 0.16s forwards;
+  }
+  .izy-syukron-text {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #065f46;
+    line-height: 1.2;
+  }
+  @keyframes izySyukronDraw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes izySyukronRing {
+    0% { transform: scale(0.86); opacity: 0.85; }
+    100% { transform: scale(1.22); opacity: 0; }
+  }
+</style>
+<div id="izySyukronOverlay" role="status" aria-live="polite" onclick="window.izyHideSyukron && window.izyHideSyukron()">
+  <div class="izy-syukron-card">
+    <div class="izy-syukron-circle">
+      <svg class="izy-syukron-svg" viewBox="0 0 36 36">
+        <path class="izy-syukron-check" d="M7.5 18.5 L14.8 25.8 L28.5 10.5"/>
+      </svg>
+    </div>
+    <div class="izy-syukron-text">Syukron</div>
+  </div>
+</div>
+<script>
+(function() {
+  let _syukronTimer = null;
+  window.izyHideSyukron = function() {
+    const el = document.getElementById('izySyukronOverlay');
+    if (el) el.classList.remove('open');
+    if (_syukronTimer) { clearTimeout(_syukronTimer); _syukronTimer = null; }
+  };
+  window.izyShowSyukron = function(durationMs) {
+    const el = document.getElementById('izySyukronOverlay');
+    if (!el) return;
+    if (_syukronTimer) { clearTimeout(_syukronTimer); _syukronTimer = null; }
+    // Restart animation cleanly if called repeatedly
+    el.classList.remove('open');
+    void el.offsetWidth;
+    el.classList.add('open');
+    const wait = (typeof durationMs === 'number' && durationMs > 0) ? durationMs : 1850;
+    _syukronTimer = setTimeout(window.izyHideSyukron, wait);
   };
 })();
 </script>
