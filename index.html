@@ -19158,6 +19158,7 @@ body,
                         <div id="ag_dropdownMenu" class="dropdown-menu">
                             <a onclick="window.ag_switchTab('dashboard'); window.ag_toggleMenu(event)" class="dropdown-item"><i class="bi bi-grid-1x2"></i> Dashboard Utama</a>
                             <a onclick="window.ag_switchTab('slipgaji'); window.ag_toggleMenu(event)" class="dropdown-item"><i class="bi bi-receipt"></i> Slip Gaji</a>
+                            <a onclick="window.ag_switchTab('barcode'); window.ag_toggleMenu(event)" class="dropdown-item"><i class="bi bi-qr-code"></i> Barcode / QR</a>
                             <a onclick="window.ag_switchTab('password'); window.ag_toggleMenu(event)" class="dropdown-item"><i class="bi bi-shield-lock"></i> Ubah Password</a>
                             <a onclick="window.ag_switchTab('izin'); window.ag_toggleMenu(event)" class="dropdown-item"><i class="bi bi-envelope-paper"></i> Pengajuan Izin</a>
                             <a href="https://6ab22e995df5b270cbc75913--singular-sunflower-19b51e.netlify.app/" target="_blank" onclick="window.ag_toggleMenu(event)" class="dropdown-item"><i class="bi bi-box-arrow-up-right"></i> Input Nilai</a>
@@ -19327,6 +19328,51 @@ body,
             </div>
             <div id="ag_containerRincianGaji" class="w-full">
                 <div class="p-8 text-center text-xs text-primary font-bold tracking-widest border border-dashed border-gray-300 bg-white rounded-lg">MEMUAT SLIP GAJI...</div>
+            </div>
+        </div>
+
+        <!-- TAB BARCODE / QR GURU -->
+        <div id="ag_tabBarcode" class="hidden animate-in fade-in duration-300">
+            <div class="border border-gray-300 bg-white card-shadow rounded-lg p-5">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-5">
+                    <div class="flex items-center gap-3">
+                        <div class="p-1.5 bg-teal-100 text-teal-700 font-bold text-xs rounded"><i class="bi bi-qr-code"></i></div>
+                        <h2 class="font-extrabold text-gray-800 text-xs tracking-wide uppercase">Kartu Barcode Guru</h2>
+                    </div>
+                    <button type="button" onclick="window.ag_switchTab('dashboard')" class="text-xs text-gray-500 hover:text-danger font-bold bg-gray-100 px-3 py-1.5 rounded transition-colors">Kembali</button>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <!-- Preview Kartu Barcode Portrait (53,98 x 85,60 mm) -->
+                    <div id="ag_barcodeCard" style="width:236px;max-width:100%;border:2px solid #036c6c;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#f0fdfa 100%);box-shadow:0 8px 24px rgba(3,108,108,0.14);text-align:center;">
+                        <div style="background:linear-gradient(135deg,#0f766e 0%,#036c6c 100%);padding:12px 10px 10px;border-bottom:3px solid #f59e0b;">
+                            <div style="font-size:8.5px;font-weight:800;color:#ccfbf1;letter-spacing:0.06em;">PONDOK PESANTREN IBNUL JAUZY</div>
+                            <div style="font-size:12px;font-weight:900;color:#ffffff;letter-spacing:0.03em;margin-top:2px;">KARTU BARCODE GURU</div>
+                        </div>
+                        <div style="padding:16px 14px 18px;display:flex;flex-direction:column;align-items:center;">
+                            <div style="background:#ffffff;border:2px solid #0f766e;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;width:164px;height:164px;">
+                                <canvas id="ag_barcodeCanvas" width="144" height="144" class="hidden" style="width:144px;height:144px;image-rendering:pixelated;"></canvas>
+                                <div id="ag_barcodeEmpty" style="font-size:11px;color:#64748b;font-weight:600;line-height:1.4;padding:8px;">Belum ada token QR</div>
+                            </div>
+                            <div id="ag_barcodeNama" style="margin-top:12px;font-size:12.5px;font-weight:900;color:#0f172a;text-transform:uppercase;line-height:1.3;word-break:break-word;">-</div>
+                            <div id="ag_barcodeMeta" style="margin-top:4px;font-size:10px;font-weight:600;color:#475569;">Kode: -</div>
+                            <div id="ag_barcodeToken" style="margin-top:10px;background:#0f172a;color:#fde047;font-family:monospace;font-weight:800;font-size:12px;letter-spacing:0.08em;padding:5px 14px;border-radius:999px;">-</div>
+                        </div>
+                    </div>
+
+                    <div class="w-full max-w-[260px] mt-5 space-y-2.5">
+                        <button type="button" id="ag_btnDownloadBarcodePdf" onclick="window.ag_unduhBarcodePdf()" disabled class="w-full py-2.5 px-4 rounded-lg text-xs font-extrabold flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed" style="background:#036c6c;color:#ffffff;box-shadow:0 4px 12px rgba(3,108,108,0.25);">
+                            <i class="bi bi-file-earmark-pdf-fill"></i> Unduh PDF Barcode (Kertas A4)
+                        </button>
+                        <button type="button" id="ag_btnCopyToken" onclick="window.ag_salinTokenQr()" disabled class="w-full py-2 px-4 rounded-lg text-xs font-bold flex items-center justify-center gap-2 border border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="bi bi-clipboard"></i> Salin Token QR
+                        </button>
+                    </div>
+
+                    <p id="ag_barcodeNote" class="mt-3 text-[10.5px] text-gray-500 text-center leading-relaxed">
+                        Ukuran isi kartu di PDF: <b>53,98 mm × 85,60 mm</b> (Portrait • siap cetak &amp; potong)
+                    </p>
+                </div>
             </div>
         </div>
 
@@ -48979,7 +49025,7 @@ async function initAkunGuruView() {
     }
 
     function switchTab(tabName) {
-        ['ag_tabDashboard', 'ag_tabPassword', 'ag_tabIzin', 'ag_tabSlipGaji'].forEach(id => {
+        ['ag_tabDashboard', 'ag_tabPassword', 'ag_tabIzin', 'ag_tabSlipGaji', 'ag_tabBarcode'].forEach(id => {
             const el = document.getElementById(id);
             if (el) { el.classList.add('hidden'); el.classList.remove('block'); }
         });
@@ -49010,6 +49056,10 @@ async function initAkunGuruView() {
             document.getElementById("ag_tabSlipGaji").classList.remove('hidden');
             document.getElementById("ag_tabSlipGaji").classList.add('block');
             loadRincianGaji();
+        } else if (tabName === 'barcode') {
+            document.getElementById("ag_tabBarcode").classList.remove('hidden');
+            document.getElementById("ag_tabBarcode").classList.add('block');
+            renderBarcodeGuru();
         }
         
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -50052,6 +50102,9 @@ async function initAkunGuruView() {
                         g: parseInt(info.gajiPokok) || 0,
                         p: info.password || "",
                         role: info.role || "staf",
+                        jabatan: info.jabatan || info.status || info.posisi || "",
+                        qrToken: info.qrToken ? String(info.qrToken).trim() : "",
+                        qrTokenUpdatedAt: info.qrTokenUpdatedAt ? String(info.qrTokenUpdatedAt).trim() : "",
                         tglLahir: identitasMap[namaLow] || info.tglLahir || info.tanggalLahir || info.tanggal_lahir || ""
                     };
                 }
@@ -50080,6 +50133,266 @@ async function initAkunGuruView() {
     // ==========================================
     window.ag_handleLogin = handleLogin;
     window.ag_handleLogout = handleLogout;
+    // ==========================================
+    // TAB KARTU BARCODE / QR GURU
+    // ==========================================
+    function ag_roundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+    }
+
+    async function renderBarcodeGuru() {
+        const user = STAFF_DATA[loggedInUser];
+        if (!user) return;
+
+        const namaEl = document.getElementById('ag_barcodeNama');
+        const metaEl = document.getElementById('ag_barcodeMeta');
+        const tokenEl = document.getElementById('ag_barcodeToken');
+        const canvas = document.getElementById('ag_barcodeCanvas');
+        const emptyEl = document.getElementById('ag_barcodeEmpty');
+        const btnPdf = document.getElementById('ag_btnDownloadBarcodePdf');
+        const btnCopy = document.getElementById('ag_btnCopyToken');
+        const noteEl = document.getElementById('ag_barcodeNote');
+
+        const nama = String(user.n || '-').trim();
+        const kode = String(user.kodeStaf || user.id || '-').trim();
+        const jabatan = String(user.jabatan || '').trim();
+        let token = String(user.qrToken || '').trim();
+
+        if (namaEl) namaEl.textContent = nama;
+        if (metaEl) metaEl.textContent = jabatan ? `Kode: ${kode} • ${jabatan}` : `Kode: ${kode}`;
+
+        // Cek ulang ke identitas_staf jika token belum ada di memori lokal
+        if (!token) {
+            try {
+                let snap = await get(ref(dbBiodata, 'identitas_staf/' + loggedInUser));
+                let rec = snap.exists() ? snap.val() : null;
+                if (!rec) {
+                    const allSnap = await get(ref(dbBiodata, 'identitas_staf'));
+                    const allVal = allSnap.exists() ? (allSnap.val() || {}) : {};
+                    const fk = window.__izyFindStafKey ? window.__izyFindStafKey(allVal, nama) : null;
+                    if (fk && allVal[fk]) rec = allVal[fk];
+                }
+                if (rec && rec.qrToken) {
+                    token = String(rec.qrToken).trim();
+                    user.qrToken = token;
+                    user.qrTokenUpdatedAt = rec.qrTokenUpdatedAt ? String(rec.qrTokenUpdatedAt).trim() : '';
+                }
+            } catch (_) {}
+        }
+
+        if (token) {
+            if (tokenEl) tokenEl.textContent = token;
+            if (canvas && window.__izyDrawQrToCanvas) {
+                try {
+                    window.__izyDrawQrToCanvas(canvas, token, 144);
+                    canvas.classList.remove('hidden');
+                    if (emptyEl) emptyEl.classList.add('hidden');
+                } catch (e) {
+                    console.error('Gagal render QR guru:', e);
+                    canvas.classList.add('hidden');
+                    if (emptyEl) {
+                        emptyEl.textContent = 'Gagal menampilkan QR';
+                        emptyEl.classList.remove('hidden');
+                    }
+                }
+            }
+            if (btnPdf) btnPdf.disabled = false;
+            if (btnCopy) btnCopy.disabled = false;
+            if (noteEl) {
+                noteEl.innerHTML = 'Ukuran isi kartu di PDF: <b>53,98 mm × 85,60 mm</b> (Portrait • siap cetak &amp; potong)';
+            }
+        } else {
+            if (tokenEl) tokenEl.textContent = '-';
+            if (canvas) canvas.classList.add('hidden');
+            if (emptyEl) {
+                emptyEl.textContent = 'Belum ada token QR. Hubungi admin untuk membuat Kode QR.';
+                emptyEl.classList.remove('hidden');
+            }
+            if (btnPdf) btnPdf.disabled = true;
+            if (btnCopy) btnCopy.disabled = true;
+            if (noteEl) {
+                noteEl.innerHTML = 'Token QR belum dibuat di menu <b>Kode QR Staf</b>.';
+            }
+        }
+    }
+
+    function salinTokenQr() {
+        const user = STAFF_DATA[loggedInUser];
+        const token = user ? String(user.qrToken || '').trim() : '';
+        if (!token) return window.ag_showToast('Token QR belum tersedia.', 'error');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(token)
+                .then(() => window.ag_showToast('Token QR disalin: ' + token, 'success'))
+                .catch(() => window.ag_showToast('Gagal menyalin token.', 'error'));
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = token;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); window.ag_showToast('Token QR disalin: ' + token, 'success'); }
+            catch (_) { window.ag_showToast('Gagal menyalin token.', 'error'); }
+            document.body.removeChild(ta);
+        }
+    }
+
+    async function unduhBarcodePdf() {
+        const user = STAFF_DATA[loggedInUser];
+        if (!user) return;
+        const token = String(user.qrToken || '').trim();
+        const nama = String(user.n || '-').trim();
+        const kode = String(user.kodeStaf || user.id || '-').trim();
+        const jabatan = String(user.jabatan || '').trim();
+
+        if (!token) {
+            window.ag_showToast('Token QR guru belum tersedia.', 'error');
+            return;
+        }
+        if (!window.__izyDrawQrToCanvas || !window.__izyBuildSingleImagePdfBlob) {
+            window.ag_showToast('Modul QR/PDF belum siap, muat ulang halaman.', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('ag_btnDownloadBarcodePdf');
+        const oldHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Menyiapkan PDF...';
+        }
+        try {
+            const PORTRAIT_W_MM = 53.98;
+            const PORTRAIT_H_MM = 85.60;
+            const out = document.createElement('canvas');
+            out.width = 1275; // ~600 DPI Portrait
+            out.height = 2022;
+            const ctx = out.getContext('2d');
+            const W = out.width;
+            const H = out.height;
+
+            // Background gradasi lembut
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#ffffff');
+            bgGrad.addColorStop(1, '#f0fdfa');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Header band
+            const hdrH = 340;
+            const hdrGrad = ctx.createLinearGradient(0, 0, W, hdrH);
+            hdrGrad.addColorStop(0, '#0f766e');
+            hdrGrad.addColorStop(1, '#036c6c');
+            ctx.fillStyle = hdrGrad;
+            ctx.fillRect(0, 0, W, hdrH);
+
+            // Garis aksen emas tipis di bawah header
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(0, hdrH, W, 16);
+
+            // Teks header
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#ccfbf1';
+            ctx.font = 'bold 42px sans-serif';
+            ctx.fillText('PONDOK PESANTREN IBNUL JAUZY', W / 2, 138);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 64px sans-serif';
+            ctx.fillText('KARTU BARCODE GURU', W / 2, 245);
+
+            // QR frame di tengah (quiet zone lega agar cepat discan)
+            const qrCanvas = document.createElement('canvas');
+            window.__izyDrawQrToCanvas(qrCanvas, token, 820);
+            const qSize = qrCanvas.width;
+            const qPad = 56;
+            const frameW = qSize + qPad * 2;
+            const frameX = Math.round((W - frameW) / 2);
+            const frameY = 445;
+
+            ctx.fillStyle = '#ffffff';
+            ag_roundRectPath(ctx, frameX, frameY, frameW, frameW, 40);
+            ctx.fill();
+            ctx.strokeStyle = '#0f766e';
+            ctx.lineWidth = 10;
+            ctx.stroke();
+
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(qrCanvas, frameX + qPad, frameY + qPad, qSize, qSize);
+            ctx.imageSmoothingEnabled = true;
+
+            // Nama guru (auto-fit agar nama panjang tidak terpotong)
+            const maxNameW = W - 130;
+            const namaUp = nama.toUpperCase();
+            let nameFontSize = 60;
+            ctx.fillStyle = '#0f172a';
+            while (nameFontSize > 30) {
+                ctx.font = `bold ${nameFontSize}px sans-serif`;
+                if (ctx.measureText(namaUp).width <= maxNameW) break;
+                nameFontSize -= 2;
+            }
+            ctx.fillText(namaUp, W / 2, frameY + frameW + 120);
+
+            // Kode & Jabatan
+            const metaText = jabatan ? `Kode: ${kode}  •  ${jabatan}` : `Kode: ${kode}`;
+            ctx.fillStyle = '#475569';
+            let metaFontSize = 40;
+            while (metaFontSize > 26) {
+                ctx.font = `600 ${metaFontSize}px sans-serif`;
+                if (ctx.measureText(metaText).width <= maxNameW) break;
+                metaFontSize -= 2;
+            }
+            ctx.fillText(metaText, W / 2, frameY + frameW + 190);
+
+            // Token pill
+            const pillW = 740;
+            const pillH = 128;
+            const pillX = Math.round((W - pillW) / 2);
+            const pillY = frameY + frameW + 245;
+            ctx.fillStyle = '#0f172a';
+            ag_roundRectPath(ctx, pillX, pillY, pillW, pillH, 30);
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 62px monospace';
+            ctx.fillText(token, W / 2, pillY + 86);
+
+            // Border luar kartu rapi
+            ctx.strokeStyle = '#0f766e';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(6, 6, W - 12, H - 12);
+
+            const jpegDataUrl = out.toDataURL('image/jpeg', 0.95);
+            const pdfBlob = window.__izyBuildSingleImagePdfBlob(jpegDataUrl, W, H, PORTRAIT_W_MM, PORTRAIT_H_MM, 210, 297);
+            const safeName = nama.replace(/[^a-zA-Z0-9]+/g, '_');
+            const filename = `Barcode_Guru_${safeName}_${token}_A4_53.98x85.60mm.pdf`;
+
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+            window.ag_showToast('PDF Barcode Guru (53,98 × 85,60 mm Portrait) berhasil diunduh!', 'success');
+        } catch (err) {
+            console.error('Gagal membuat PDF Barcode Guru:', err);
+            window.ag_showToast('Gagal membuat PDF Barcode: ' + (err.message || err), 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
+    }
+
+    window.ag_renderBarcodePreview = renderBarcodeGuru;
+    window.ag_salinTokenQr = salinTokenQr;
+    window.ag_unduhBarcodePdf = unduhBarcodePdf;
     window.ag_switchTab = switchTab;
     window.ag_togglePass = togglePass;
     window.ag_simpanPasswordBaru = simpanPasswordBaru;
