@@ -24502,6 +24502,27 @@ body,
     <h3 id="kstf_passTitle">Verifikasi Keamanan</h3>
     <p id="kstf_passSubtitle">-</p>
     <input type="password" id="kstf_passInput" placeholder="Password Ustadz" autocomplete="off">
+    <div id="kstf_qrSection" style="display:none;margin-top:10px;text-align:center;">
+      <div style="display:flex;align-items:center;gap:8px;margin:6px 0 10px;">
+        <div style="flex:1;height:1px;background:#e2e8f0;"></div>
+        <span style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;">atau scan barcode guru</span>
+        <div style="flex:1;height:1px;background:#e2e8f0;"></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button type="button" id="kstf_qrScanBtn" onclick="window.kstf_toggleQrScan()" class="kstf-btn kstf-btn-teal" style="flex:1;font-size:12px;padding:9px 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+          <i class="fas fa-qrcode"></i> Scan Barcode
+        </button>
+        <label for="kstf_qrFileInput" class="kstf-btn kstf-btn-gray" style="font-size:12px;padding:9px 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;margin:0;white-space:nowrap;">
+          <i class="fas fa-image"></i> Foto QR
+        </label>
+        <input type="file" id="kstf_qrFileInput" accept="image/*" style="display:none;" onchange="window.kstf_scanQrFile(this)">
+      </div>
+      <div id="kstf_qrVideoWrap" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:2px solid #0d9488;background:#0f172a;position:relative;aspect-ratio:1/1;max-height:230px;margin-left:auto;margin-right:auto;">
+        <video id="kstf_qrVideo" playsinline muted autoplay style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        <div style="position:absolute;inset:16%;border:2px solid rgba(255,255,255,0.85);border-radius:10px;box-shadow:0 0 0 999px rgba(15,23,42,0.35);pointer-events:none;"></div>
+      </div>
+      <div id="kstf_qrStatus" style="font-size:11px;color:#475569;margin-top:6px;min-height:14px;font-weight:600;"></div>
+    </div>
     <div id="kstf_passErr" class="kstf-modal-err"></div>
     <div class="kstf-btn-row" style="margin-top:6px;">
       <button type="button" class="kstf-btn kstf-btn-gray" onclick="kstf_closePassModal()">Batal</button>
@@ -52787,22 +52808,236 @@ function kstf_notif(elId, html, isErr = false, ms = 4500) {
   el._t = setTimeout(() => { el.style.display = "none"; }, ms);
 }
 
-// Modal password bersama
+// Modal password bersama (+ opsional scan barcode guru)
 let kstf_passCallback = null;
-function kstf_openPassModal(title, subtitle, onVerify) {
+let kstf_qrCallback = null;
+let kstf_qrStream = null;
+let kstf_qrRaf = null;
+let kstf_qrBusy = false;
+let kstf_qrLastRejectAt = 0;
+let kstf_jsQrPromise = null;
+
+function kstf_ensureJsQr() {
+  if (window.jsQR) return Promise.resolve(window.jsQR);
+  if (kstf_jsQrPromise) return kstf_jsQrPromise;
+  kstf_jsQrPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+    s.async = true;
+    s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error("jsQR gagal dimuat"));
+    s.onerror = () => { kstf_jsQrPromise = null; reject(new Error("Gagal memuat pembaca QR")); };
+    document.head.appendChild(s);
+  });
+  return kstf_jsQrPromise;
+}
+
+function kstf_stopQrCamera() {
+  if (kstf_qrRaf) { cancelAnimationFrame(kstf_qrRaf); kstf_qrRaf = null; }
+  if (kstf_qrStream) {
+    try { kstf_qrStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+    kstf_qrStream = null;
+  }
+  const v = document.getElementById("kstf_qrVideo");
+  if (v) v.srcObject = null;
+  const wrap = document.getElementById("kstf_qrVideoWrap");
+  if (wrap) wrap.style.display = "none";
+  const btn = document.getElementById("kstf_qrScanBtn");
+  if (btn) btn.innerHTML = '<i class="fas fa-qrcode"></i> Scan Barcode';
+  kstf_qrBusy = false;
+}
+
+async function kstf_processDecodedQr(rawCode) {
+  if (typeof kstf_qrCallback !== "function") return false;
+  const statusEl = document.getElementById("kstf_qrStatus");
+  const errEl = document.getElementById("kstf_passErr");
+  const res = await kstf_qrCallback(rawCode);
+  if (res === true) {
+    kstf_stopQrCamera();
+    if (statusEl) statusEl.textContent = "✅ Barcode sesuai!";
+    kstf_closePassModal();
+    return true;
+  }
+  if (typeof res === "string") {
+    if (errEl) errEl.innerText = res;
+    if (statusEl) statusEl.textContent = "Scan ulang dengan barcode muhafizh yang sesuai.";
+    kstf_qrLastRejectAt = Date.now();
+  }
+  return false;
+}
+
+window.kstf_toggleQrScan = async function() {
+  if (kstf_qrStream) {
+    kstf_stopQrCamera();
+    const statusEl = document.getElementById("kstf_qrStatus");
+    if (statusEl) statusEl.textContent = "";
+    return;
+  }
+  const wrap = document.getElementById("kstf_qrVideoWrap");
+  const video = document.getElementById("kstf_qrVideo");
+  const statusEl = document.getElementById("kstf_qrStatus");
+  const errEl = document.getElementById("kstf_passErr");
+  const btn = document.getElementById("kstf_qrScanBtn");
+  if (!wrap || !video) return;
+
+  if (errEl) errEl.innerText = "";
+  wrap.style.display = "block";
+  if (statusEl) statusEl.textContent = "Membuka kamera...";
+  if (btn) btn.innerHTML = '<i class="fas fa-stop"></i> Tutup Kamera';
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    kstf_stopQrCamera();
+    if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan tombol Foto QR.";
+    return;
+  }
+
+  try {
+    kstf_qrStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 640 } },
+      audio: false
+    });
+    video.srcObject = kstf_qrStream;
+    await video.play();
+  } catch (err) {
+    kstf_stopQrCamera();
+    if (statusEl) statusEl.textContent = "Izin kamera ditolak / tidak tersedia. Gunakan tombol Foto QR.";
+    return;
+  }
+
+  let detector = null;
+  if ("BarcodeDetector" in window) {
+    try { detector = new BarcodeDetector({ formats: ["qr_code"] }); } catch (_) { detector = null; }
+  }
+  if (!detector) {
+    try {
+      if (statusEl) statusEl.textContent = "Menyiapkan pembaca QR...";
+      await kstf_ensureJsQr();
+    } catch (e) {
+      kstf_stopQrCamera();
+      if (statusEl) statusEl.textContent = "Gagal memuat scanner QR. Gunakan password atau coba lagi.";
+      return;
+    }
+  }
+
+  if (statusEl) statusEl.textContent = "Arahkan kamera ke Barcode QR guru...";
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+  const tick = async () => {
+    if (!kstf_qrStream || document.getElementById("kstf_passModal").style.display !== "flex") return;
+    if (video.readyState >= 2 && !kstf_qrBusy && (Date.now() - kstf_qrLastRejectAt > 1500)) {
+      kstf_qrBusy = true;
+      try {
+        let decoded = "";
+        if (detector) {
+          const codes = await detector.detect(video);
+          if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+        } else if (window.jsQR) {
+          const vw = video.videoWidth || 320;
+          const vh = video.videoHeight || 320;
+          const scale = Math.min(1, 480 / Math.max(vw, vh));
+          canvas.width = Math.max(1, Math.floor(vw * scale));
+          canvas.height = Math.max(1, Math.floor(vh * scale));
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+          if (res && res.data) decoded = res.data;
+        }
+        if (decoded && await kstf_processDecodedQr(decoded)) return;
+      } catch (_) {
+      } finally {
+        kstf_qrBusy = false;
+      }
+    }
+    kstf_qrRaf = requestAnimationFrame(tick);
+  };
+  kstf_qrRaf = requestAnimationFrame(tick);
+};
+
+window.kstf_scanQrFile = async function(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const statusEl = document.getElementById("kstf_qrStatus");
+  const errEl = document.getElementById("kstf_passErr");
+  if (errEl) errEl.innerText = "";
+  if (statusEl) statusEl.textContent = "Membaca gambar Barcode QR...";
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = () => reject(new Error("Gambar tidak valid"));
+        i.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error("Gagal membaca file"));
+      reader.readAsDataURL(file);
+    });
+    let decoded = "";
+    if ("BarcodeDetector" in window) {
+      try {
+        const detector = new BarcodeDetector({ formats: ["qr_code"] });
+        const codes = await detector.detect(img);
+        if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+      } catch (_) {}
+    }
+    if (!decoded) {
+      await kstf_ensureJsQr();
+      const canvas = document.createElement("canvas");
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+      canvas.width = Math.max(1, Math.floor((img.naturalWidth || img.width) * scale));
+      canvas.height = Math.max(1, Math.floor((img.naturalHeight || img.height) * scale));
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const res = window.jsQR(data.data, data.width, data.height, { inversionAttempts: "attemptBoth" });
+      if (res && res.data) decoded = res.data;
+    }
+    if (!decoded) {
+      if (statusEl) statusEl.textContent = "";
+      if (errEl) errEl.innerText = "Kode QR tidak ditemukan pada gambar tersebut.";
+    } else {
+      await kstf_processDecodedQr(decoded);
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = "";
+    if (errEl) errEl.innerText = "Gagal membaca foto QR: " + (e.message || e);
+  } finally {
+    input.value = "";
+  }
+};
+
+function kstf_openPassModal(title, subtitle, onVerify, options) {
+  kstf_stopQrCamera();
   document.getElementById("kstf_passTitle").innerText = title || "Verifikasi Keamanan";
   document.getElementById("kstf_passSubtitle").innerText = subtitle || "";
   document.getElementById("kstf_passInput").value = "";
   document.getElementById("kstf_passErr").innerText = "";
+  const qrSection = document.getElementById("kstf_qrSection");
+  const qrStatus = document.getElementById("kstf_qrStatus");
+  if (qrStatus) qrStatus.textContent = "";
   kstf_passCallback = onVerify;
+  kstf_qrCallback = (options && typeof options.onQrVerify === "function") ? options.onQrVerify : null;
+  if (qrSection) qrSection.style.display = kstf_qrCallback ? "block" : "none";
+  kstf_qrLastRejectAt = 0;
   document.getElementById("kstf_passModal").style.display = "flex";
-  setTimeout(() => document.getElementById("kstf_passInput")?.focus(), 60);
+  if (!kstf_qrCallback) {
+    setTimeout(() => document.getElementById("kstf_passInput")?.focus(), 60);
+  }
 }
 function kstf_closePassModal() {
+  kstf_stopQrCamera();
   document.getElementById("kstf_passModal").style.display = "none";
   document.getElementById("kstf_passInput").value = "";
   document.getElementById("kstf_passErr").innerText = "";
+  const qrSection = document.getElementById("kstf_qrSection");
+  const qrStatus = document.getElementById("kstf_qrStatus");
+  const qrFile = document.getElementById("kstf_qrFileInput");
+  if (qrSection) qrSection.style.display = "none";
+  if (qrStatus) qrStatus.textContent = "";
+  if (qrFile) qrFile.value = "";
   kstf_passCallback = null;
+  kstf_qrCallback = null;
 }
 async function kstf_confirmPassword() {
   const pwd = document.getElementById("kstf_passInput").value;
@@ -52834,6 +53069,8 @@ async function kstf_loadBiodata() {
       const snap = await get(ref(db, "/"));
       const root = snap.val() || {};
       const passMap = new Map();
+      const qrTokenMap = new Map();
+      const qrTokenToNameMap = new Map();
       const santriList = [];
       const ustadzSet = new Set();
       const halaqohMap = {};
@@ -52901,11 +53138,18 @@ async function kstf_loadBiodata() {
       });
       if (root.identitas_staf) {
         Object.entries(window.__izyNormStafMap(root.identitas_staf)).forEach(([k, st]) => {
-          if (!st || typeof st !== "object" || st.password == null) return;
+          if (!st || typeof st !== "object") return;
           const namaAsli = String(st.namaAsli || k).trim();
           if (!namaAsli) return;
-          passMap.set(kstf_norm(namaAsli), String(st.password));
-          if (!nonAktifStafNormSet.has(kstf_norm(namaAsli))) {
+          if (st.password != null) {
+            passMap.set(kstf_norm(namaAsli), String(st.password));
+          }
+          const qrTok = String(st.qrToken || "").trim().toUpperCase();
+          if (qrTok) {
+            qrTokenMap.set(kstf_norm(namaAsli), qrTok);
+            qrTokenToNameMap.set(qrTok, namaAsli);
+          }
+          if (st.password != null && !nonAktifStafNormSet.has(kstf_norm(namaAsli))) {
             ustadzSet.add(namaAsli);
           }
         });
@@ -52915,6 +53159,8 @@ async function kstf_loadBiodata() {
       const halaqohLengkapKeys = Object.keys(halaqohLengkapMap).sort((a, b) => a.localeCompare(b, "id"));
       return {
         passMap,
+        qrTokenMap,
+        qrTokenToNameMap,
         santriUnique: [...new Set(santriList)].sort((a, b) => a.localeCompare(b, "id")),
         ustadzUnique: [...ustadzSet].sort((a, b) => a.localeCompare(b, "id")),
         halaqohMap,
@@ -53073,9 +53319,11 @@ async function initAbsensiKstView() {
     if (!list.length) return kstf_notif("akst_notif", "Tidak ada santri di halaqoh ini!", true);
 
     const baseName = hName.replace(/-[A-Z]$/i, "").trim();
-    const savedPass = akst_bio.passMap.get(kstf_norm(baseName));
-    if (savedPass === undefined) {
-      return kstf_notif("akst_notif", `Ustadz/ah ini belum memiliki password di sistem. Hubungi Admin via <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 9000);
+    const baseNorm = kstf_norm(baseName);
+    const savedPass = akst_bio.passMap.get(baseNorm);
+    const savedQrToken = akst_bio.qrTokenMap?.get(baseNorm) || "";
+    if (savedPass === undefined && !savedQrToken) {
+      return kstf_notif("akst_notif", `Ustadz/ah ini belum memiliki password atau barcode QR di sistem. Hubungi Admin via <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 9000);
     }
 
     const tanggal = `${tahun}-${bulan}-${String(hari).padStart(2, "0")}`;
@@ -53093,8 +53341,7 @@ async function initAbsensiKstView() {
       waktu_input: new Date().toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" }).replace(" ", "T")
     };
 
-    kstf_openPassModal("Verifikasi Keamanan", `Halaqoh: ${hName}`, async (pwd) => {
-      if (pwd !== savedPass) return "Password salah!";
+    const doSaveAbsensi = async () => {
       const btn = document.getElementById("akst_btnSubmit");
       btn.disabled = true; btn.innerText = "Menyimpan...";
       try {
@@ -53111,7 +53358,32 @@ async function initAbsensiKstView() {
         btn.disabled = false; btn.innerText = "Simpan Absensi";
       }
       return true;
-    });
+    };
+
+    kstf_openPassModal(
+      "Verifikasi Keamanan",
+      `Halaqoh: ${hName}`,
+      async (pwd) => {
+        if (savedPass === undefined) return "Password belum terdaftar. Gunakan Scan Barcode Guru.";
+        if (pwd !== savedPass) return "Password salah!";
+        return await doSaveAbsensi();
+      },
+      {
+        onQrVerify: async (rawCode) => {
+          const scanned = String(rawCode || "").trim().toUpperCase();
+          if (!scanned) return "Kode QR kosong atau tidak terbaca.";
+          if (!savedQrToken) return `Ustadz/ah ${baseName} belum memiliki Barcode QR di sistem.`;
+          if (scanned !== savedQrToken) {
+            const ownerName = akst_bio.qrTokenToNameMap?.get(scanned);
+            if (ownerName) {
+              return `Barcode ditolak! Barcode ini milik ${ownerName}, bukan ${baseName}.`;
+            }
+            return `Barcode ditolak! Kode QR tidak dikenali atau bukan milik ${baseName}.`;
+          }
+          return await doSaveAbsensi();
+        }
+      }
+    );
   });
 }
 
