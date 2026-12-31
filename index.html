@@ -64876,12 +64876,14 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc;
   }
   .scantab-btn {
-    flex: 1; padding: 9px 10px; border-radius: 10px; border: none; font-size: 12px;
+    flex: 1; padding: 10px 12px; border-radius: 10px; border: none; font-size: 12.5px;
     font-weight: 800; cursor: pointer; display: inline-flex; align-items: center;
     justify-content: center; gap: 6px;
   }
   .scantab-btn-primary { background: #008080; color: #ffffff; }
+  .scantab-btn-primary:active { background: #00695c; }
   .scantab-btn-secondary { background: #e2e8f0; color: #334155; }
+  .scantab-btn-secondary:active { background: #cbd5e1; }
   .scantab-manual-row {
     display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
   }
@@ -64890,6 +64892,128 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     font-size: 12px; font-weight: 700; text-transform: uppercase; outline: none;
   }
   .scantab-manual-input:focus { border-color: #008080; }
+
+  /* Full-page (non-floating) layout for Hasil Cek Tabungan Santri */
+  .scantab-page-bg {
+    position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+    background: #f1f5f9; z-index: 99980;
+    display: none; flex-direction: column;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  .scantab-page-head {
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, #00695c 0%, #008080 100%);
+    color: #ffffff;
+    padding: max(12px, env(safe-area-inset-top)) 12px 12px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+  .scantab-page-head-left {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .scantab-page-title {
+    font-size: 15px; font-weight: 800; letter-spacing: 0.1px;
+    display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .scantab-page-scroll {
+    flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+  .scantab-page-inner {
+    width: 100%; max-width: 680px; margin: 0 auto;
+    padding: 12px 10px 20px; box-sizing: border-box;
+  }
+  .scantab-hero {
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-top: 4px solid #008080;
+    border-radius: 14px;
+    padding: 14px 14px 13px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .scantab-hero .scantab-santri-nama {
+    font-size: 16.5px; font-weight: 800; color: #0f172a; line-height: 1.3;
+  }
+  .scantab-hero .scantab-santri-meta {
+    display: inline-block; margin-top: 5px; padding: 3px 10px;
+    background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #0f766e;
+  }
+  .scantab-hero-divider {
+    height: 1px; background: #f1f5f9; margin: 11px 0 9px;
+  }
+  .scantab-hero .scantab-saldo-label {
+    font-size: 10.5px; font-weight: 800; color: #64748b;
+    text-transform: uppercase; letter-spacing: 0.7px; margin-top: 0;
+  }
+  .scantab-hero .scantab-saldo-val {
+    font-size: 27px; font-weight: 900; color: #00695c; margin-top: 2px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.3px;
+  }
+  .scantab-hero .scantab-saldo-val.minus { color: #e11d48; }
+  .scantab-page-inner .scantab-sum-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .scantab-page-inner .scantab-sum-box {
+    border-radius: 12px; padding: 10px 10px; text-align: center;
+    border: 1px solid #e2e8f0; background: #ffffff;
+  }
+  .scantab-page-inner .scantab-sum-box.in { background: #ecfdf5; border-color: #a7f3d0; }
+  .scantab-page-inner .scantab-sum-box.out { background: #fff1f2; border-color: #fecdd3; }
+  .scantab-page-inner .scantab-sum-val {
+    font-size: 14px; font-weight: 800; margin-top: 3px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .scantab-sec-head {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 800; color: #475569;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin: 4px 2px 7px;
+  }
+  .scantab-page-inner .scantab-table-wrap {
+    border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #ffffff;
+  }
+  .scantab-page-inner .scantab-table-scroll {
+    overflow-x: auto; max-height: none; overflow-y: visible;
+  }
+  .scantab-page-inner .scantab-table {
+    width: 100%; border-collapse: collapse; text-align: left;
+    font-size: 11px; table-layout: auto;
+  }
+  .scantab-page-inner .scantab-table thead th {
+    position: sticky; top: 0; background: #f8fafc; color: #475569;
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
+    padding: 9px 6px; border-bottom: 1px solid #e2e8f0; white-space: nowrap;
+  }
+  .scantab-page-inner .scantab-table tbody td {
+    padding: 9px 6px; border-bottom: 1px solid #f1f5f9; color: #334155;
+    vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .scantab-page-inner .scantab-table tbody tr:nth-child(even) td {
+    background: #fafbfc;
+  }
+  .scantab-page-inner .scantab-table tbody tr:last-child td { border-bottom: none; }
+  .scantab-page-inner .scantab-table tfoot td {
+    background: #0d9488; color: #ffffff; font-weight: 800; font-size: 10.5px;
+    padding: 10px 6px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  .scantab-page-inner .scantab-right {
+    text-align: right;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .scantab-page-actions {
+    flex: 0 0 auto; display: flex; gap: 8px;
+    padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid #e2e8f0; background: #ffffff;
+  }
+  .scantab-page-actions-inner {
+    display: flex; gap: 8px; width: 100%; max-width: 680px; margin: 0 auto;
+  }
 </style>
 
 <!-- MODAL SCANNER QR TABUNGAN SANTRI (HOME) -->
@@ -64930,39 +65054,44 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   </div>
 </div>
 
-<!-- MODAL HASIL CEK TABUNGAN SANTRI (KHUSUS 1 SANTRI) -->
-<div id="scanTab_hasilModal" class="scantab-modal-bg" onclick="if(event.target===this) window.scanTab_tutupHasil()">
-  <div class="scantab-modal">
-    <div class="scantab-head">
-      <div class="scantab-head-title">
+<!-- HALAMAN HASIL CEK TABUNGAN SANTRI (TAMPILAN PENUH) -->
+<div id="scanTab_hasilModal" class="scantab-page-bg">
+  <div class="scantab-page-head">
+    <div class="scantab-page-head-left">
+      <button type="button" class="scantab-icon-btn" onclick="window.scanTab_tutupHasil()" title="Kembali">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="scantab-page-title">
         <i class="fa-solid fa-wallet"></i> Tabungan Santri
       </div>
-      <div style="display:inline-flex;gap:6px;">
-        <button type="button" class="scantab-icon-btn" onclick="window.scanTab_refreshHasil()" title="Refresh Saldo">
-          <i class="fa-solid fa-rotate-right"></i>
-        </button>
-        <button type="button" class="scantab-icon-btn" onclick="window.scanTab_tutupHasil()" title="Tutup">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
     </div>
-    <div class="scantab-body">
-      <div class="scantab-saldo-card">
+    <button type="button" class="scantab-icon-btn" onclick="window.scanTab_refreshHasil()" title="Refresh Saldo">
+      <i class="fa-solid fa-rotate-right"></i>
+    </button>
+  </div>
+  <div class="scantab-page-scroll">
+    <div class="scantab-page-inner">
+      <div class="scantab-hero">
         <div class="scantab-santri-nama" id="scanTab_resNama">-</div>
         <div class="scantab-santri-meta" id="scanTab_resMeta">-</div>
+        <div class="scantab-hero-divider"></div>
         <div class="scantab-saldo-label">Sisa Saldo Tabungan</div>
         <div class="scantab-saldo-val" id="scanTab_resSaldo">Rp 0</div>
       </div>
 
       <div class="scantab-sum-grid">
         <div class="scantab-sum-box in">
-          <div class="scantab-sum-lbl">Total Masuk</div>
+          <div class="scantab-sum-lbl"><i class="fa-solid fa-arrow-down" style="margin-right:3px;color:#059669;"></i>Total Masuk</div>
           <div class="scantab-sum-val" id="scanTab_resMasuk">Rp 0</div>
         </div>
         <div class="scantab-sum-box out">
-          <div class="scantab-sum-lbl">Total Keluar</div>
+          <div class="scantab-sum-lbl"><i class="fa-solid fa-arrow-up" style="margin-right:3px;color:#e11d48;"></i>Total Keluar</div>
           <div class="scantab-sum-val" id="scanTab_resKeluar">Rp 0</div>
         </div>
+      </div>
+
+      <div class="scantab-sec-head">
+        <i class="fa-solid fa-clock-rotate-left" style="color:#008080;"></i> Riwayat Transaksi
       </div>
 
       <div class="scantab-table-wrap">
@@ -64977,7 +65106,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
               </tr>
             </thead>
             <tbody id="scanTab_resBody">
-              <tr><td colspan="4" style="text-align:center;padding:16px;color:#64748b;">Memuat rincian transaksi...</td></tr>
+              <tr><td colspan="4" style="text-align:center;padding:20px;color:#64748b;">Memuat rincian transaksi...</td></tr>
             </tbody>
             <tfoot>
               <tr>
@@ -64991,12 +65120,14 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
         </div>
       </div>
     </div>
-    <div class="scantab-actions">
+  </div>
+  <div class="scantab-page-actions">
+    <div class="scantab-page-actions-inner">
       <button type="button" class="scantab-btn scantab-btn-primary" onclick="window.scanTab_scanUlang()">
         <i class="fa-solid fa-qrcode"></i> Scan Ulang
       </button>
       <button type="button" class="scantab-btn scantab-btn-secondary" onclick="window.scanTab_tutupHasil()">
-        Tutup
+        <i class="fa-solid fa-xmark"></i> Tutup
       </button>
     </div>
   </div>
