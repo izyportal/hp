@@ -19135,11 +19135,11 @@ body,
             <input type="password" id="ag_password" required placeholder="Password" 
                    class="w-full p-4 bg-white rounded-lg shadow-sm outline-none focus:ring-2 focus:ring-amber-400 text-gray-800 font-semibold text-sm">
             
-            <div class="flex gap-3 mt-2">
-                <button type="submit" class="flex-1 btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform">
+            <div class="flex gap-3 mt-2 items-center">
+                <button type="submit" class="flex-1 btn-premium text-white rounded-lg text-base font-bold active:scale-[0.98] transition-transform" style="height:56px;padding-top:0;padding-bottom:0;">
                     Masuk
                 </button>
-                <button type="button" onclick="window.izy_scanGuruFor('akun-guru')" title="Masuk dengan Scan Barcode Guru" aria-label="Scan Barcode Guru" class="w-14 flex-shrink-0 rounded-lg text-xl active:scale-[0.98] transition-transform flex items-center justify-center" style="background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;cursor:pointer;">
+                <button type="button" onclick="window.izy_scanGuruFor('akun-guru')" title="Masuk dengan Scan Barcode Guru" aria-label="Scan Barcode Guru" class="flex-shrink-0 rounded-lg text-2xl active:scale-[0.98] transition-transform flex items-center justify-center" style="width:56px;height:56px;flex:0 0 56px;aspect-ratio:1/1;padding:0;box-sizing:border-box;background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;cursor:pointer;">
                     <i class="fas fa-qrcode"></i>
                 </button>
             </div>
@@ -19589,11 +19589,11 @@ body,
             <input type="password" id="aws_password" placeholder="Password" 
                    class="w-full p-4 bg-white rounded-lg shadow-sm outline-none focus:ring-2 focus:ring-amber-400 text-gray-800 font-semibold text-sm">
             
-            <div class="flex gap-3 mt-2">
-                <button onclick="aws_login()" class="flex-1 btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform">
+            <div class="flex gap-3 mt-2 items-center">
+                <button onclick="aws_login()" class="flex-1 btn-premium text-white rounded-lg text-base font-bold active:scale-[0.98] transition-transform" style="height:56px;padding-top:0;padding-bottom:0;">
                     Masuk
                 </button>
-                <button type="button" onclick="window.izy_scanSantriFor('akun-wali')" title="Masuk dengan Scan Barcode Santri" aria-label="Scan Barcode Santri" class="w-14 flex-shrink-0 rounded-lg text-xl active:scale-[0.98] transition-transform flex items-center justify-center" style="background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;cursor:pointer;">
+                <button type="button" onclick="window.izy_scanSantriFor('akun-wali')" title="Masuk dengan Scan Barcode Santri" aria-label="Scan Barcode Santri" class="flex-shrink-0 rounded-lg text-2xl active:scale-[0.98] transition-transform flex items-center justify-center" style="width:56px;height:56px;flex:0 0 56px;aspect-ratio:1/1;padding:0;box-sizing:border-box;background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;cursor:pointer;">
                     <i class="fas fa-qrcode"></i>
                 </button>
             </div>
@@ -62174,10 +62174,10 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         </div>
       </div>
 
-      <button type="button" id="blj_btnLogin" class="blj-btn-primary" onclick="blj_loginStaf()">
-        <i class="fa-solid fa-right-to-bracket"></i> Masuk Belanjaku
-      </button>
-      <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:10px 0 0;"><button type="button" onclick="window.izy_scanGuruFor('belanjaku')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+        <button type="button" id="blj_btnLogin" class="blj-btn-primary" onclick="blj_loginStaf()" style="flex:1;width:auto;height:48px;padding:0 16px;border-radius:12px;">Masuk</button>
+        <button type="button" onclick="window.izy_scanGuruFor('belanjaku')" title="Masuk dengan Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:48px;height:48px;flex:0 0 48px;aspect-ratio:1/1;padding:0;box-sizing:border-box;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:12px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+      </div>
     </div>
   </div>
 
@@ -63062,7 +63062,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       showAlert("blj_loginErr", "Gagal memuat data: " + (e.message || e), "err");
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Belanjaku';
+      btn.innerHTML = 'Masuk';
     }
   };
 
@@ -66774,10 +66774,14 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
         </button>
       </div>
       <div id="ingAuthErr" class="ing-err"></div>
-      <button type="button" id="ingLoginBtn" class="ing-btn" onclick="window.ing_verifyStaff()">
-        <i class="fas fa-sign-in-alt"></i> Masuk sebagai Staf
-      </button>
-      <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:10px 0 0;"><button type="button" onclick="window.izy_scanGuruFor('ingatkan')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+        <button type="button" id="ingLoginBtn" class="ing-btn" onclick="window.ing_verifyStaff()" style="flex:1;width:auto;height:48px;padding:0 14px;border-radius:12px;">
+          <i class="fas fa-sign-in-alt"></i> Masuk sebagai Staf
+        </button>
+        <button type="button" onclick="window.izy_scanGuruFor('ingatkan')" title="Masuk dengan Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:48px;height:48px;flex:0 0 48px;aspect-ratio:1/1;padding:0;box-sizing:border-box;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:12px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;">
+          <i class="fas fa-qrcode"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Step 2: Form Kirim Pengingat -->
