@@ -21612,11 +21612,11 @@ body,
       <div class="ch-auth-head-title"><i class="fa-solid fa-user-shield"></i> Otorisasi Admin</div>
     </div>
     <div class="ch-auth-body">
-      <input type="password" id="ch_authPass" class="ch-auth-input" placeholder="Masukkan password..." autocomplete="off" onkeydown="if(event.key==='Enter') window.ch_verifyAuth()">
+      <input type="password" id="ch_authPass" class="ch-auth-input" placeholder="Masukkan password..." autocomplete="off" onkeydown="if(event.key==='Enter') window.ch_verifyAuth()" style="width:100%;box-sizing:border-box;margin:0 0 10px 0;">
       <div id="ch_authErr" class="ch-auth-err"></div>
-      <div class="ch-auth-btns">
-        <button type="button" class="ch-btn-cancel" onclick="window.ch_closeAuth()">Batal</button>
-        <button type="button" id="ch_authSubmit" class="ch-btn-enter" onclick="window.ch_verifyAuth()">Masuk</button>
+      <div class="ch-auth-btns" style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="ch_authSubmit" class="ch-btn-enter" onclick="window.ch_verifyAuth()" style="flex:1;height:44px;box-sizing:border-box;">Masuk</button>
+        <button type="button" onclick="window.izy_scanGuruFor('control-home')" title="Masuk dengan Scan Barcode Ust. Nur Walad" aria-label="Scan Barcode Ust. Nur Walad" style="width:44px;height:44px;flex:0 0 44px;aspect-ratio:1/1;padding:0;box-sizing:border-box;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:19px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
       </div>
     </div>
   </div>
@@ -58435,6 +58435,7 @@ window.akbmIn_tutupInfoAbsensi = function() {
 
   let _chAuthTarget = 'control-home';
   window.__izyIsAdminAuthOk = function() { return !!_authOk; };
+  window.__izyGetAdminAuthTarget = function() { return _chAuthTarget || 'control-home'; };
 
   window.ch_openAuth = function(targetView) {
     _chAuthTarget = targetView || 'control-home';
@@ -63747,9 +63748,12 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         </div>
       </div>
 
-      <button type="button" id="ttk_btnLogin" class="ttk-btn-primary" onclick="ttk_login()">
-        <i class="fa-solid fa-right-to-bracket"></i> Masuk Tarik Tunai
-      </button>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+        <button type="button" id="ttk_btnLogin" class="ttk-btn-primary" onclick="ttk_login()" style="flex:1;width:auto;height:48px;padding:0 16px;border-radius:12px;margin-top:0;">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk Tarik Tunai
+        </button>
+        <button type="button" onclick="window.izy_scanGuruFor('tarik-tunai')" title="Masuk dengan Scan Barcode Ust. Nur Walad" aria-label="Scan Barcode Ust. Nur Walad" style="width:48px;height:48px;flex:0 0 48px;aspect-ratio:1/1;padding:0;box-sizing:border-box;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:12px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+      </div>
     </div>
   </div>
 
@@ -67831,6 +67835,34 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
             if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
             else if (typeof window.ag_handleLogin === 'function') window.ag_handleLogin({ preventDefault: () => {} });
           }, 50);
+          return true;
+        }
+      });
+    } else if (mode === 'tarik-tunai') {
+      const sel = document.getElementById('ttk_stafSelect');
+      open({
+        title: 'Scan Barcode Ust. Nur Walad',
+        subtitle: 'Tarik Tunai Tabungan Santri',
+        filter: info => info.nama.toLowerCase().includes('nur walad') ? null : 'Hanya barcode Ust. Nur Walad yang diizinkan masuk menu Tarik Tunai.',
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          if (sel) selectOptionByGuru(sel, info.nama);
+          document.getElementById('ttk_stafPass').value = info.pass;
+          setTimeout(() => window.ttk_login(), 50);
+          return true;
+        }
+      });
+    } else if (mode === 'control-home') {
+      const target = typeof window.__izyGetAdminAuthTarget === 'function' ? window.__izyGetAdminAuthTarget() : 'control-home';
+      const namaMenu = target === 'kode-qr' ? 'Kode QR' : 'Admin';
+      open({
+        title: 'Scan Barcode ' + namaMenu,
+        subtitle: 'Khusus Ust. Nur Walad',
+        filter: info => info.nama.toLowerCase().includes('nur walad') ? null : ('Hanya barcode Ust. Nur Walad yang diizinkan masuk menu ' + namaMenu + '.'),
+        onMatched: async (info) => {
+          const err = needPass(info); if (err) return err;
+          document.getElementById('ch_authPass').value = info.pass;
+          setTimeout(() => window.ch_verifyAuth(), 50);
           return true;
         }
       });
