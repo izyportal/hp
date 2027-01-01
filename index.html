@@ -1213,6 +1213,8 @@ window.__izyFindSantriKey = function(raw, namaTarget) {
 .login-btn-group { display: flex; gap: 10px; margin-top: 14px; }
 .btn-masuk-inbox { flex: 1; background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
 .btn-cek-inbox { flex: 1; background: linear-gradient(135deg, #f59e0b, var(--accent-gold)); color: #78350f; border: none; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+.btn-qr-inbox { flex: 0 0 42px; width: 42px; display: flex; align-items: center; justify-content: center; background: #f0fdfa; color: var(--dark-green); border: 1.5px solid var(--primary-green); border-radius: 10px; font-size: 18px; cursor: pointer; padding: 0; transition: transform 0.15s ease, background 0.15s ease; }
+.btn-qr-inbox:active { transform: scale(0.95); background: #ccfbf1; }
 
 .chat-room-container { display: none; flex-direction: column; background: var(--card-white); border-radius: 18px; box-shadow: var(--shadow); border: 1px solid #f1f5f9; overflow: hidden; }
 .chat-room-header { background: #f8fafc; padding: 12px 15px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
@@ -15687,6 +15689,9 @@ body,
                 <button id="btnLogin" class="btn-masuk-inbox" onclick="prosesLogin()">
                     <i class="fas fa-sign-in-alt"></i> Buka
                 </button>
+                <button type="button" class="btn-qr-inbox" onclick="window.izy_scanSantriFor('inbox-form')" title="Masuk dengan Scan Barcode Santri" aria-label="Scan Barcode Santri">
+                    <i class="fas fa-qrcode"></i>
+                </button>
                 <button id="btnCekInbox" class="btn-cek-inbox" onclick="kembaliKeList()">
                     <i class="fas fa-inbox"></i> Cek Inbox
                 </button>
@@ -19130,12 +19135,14 @@ body,
             <input type="password" id="ag_password" required placeholder="Password" 
                    class="w-full p-4 bg-white rounded-lg shadow-sm outline-none focus:ring-2 focus:ring-amber-400 text-gray-800 font-semibold text-sm">
             
-            <button type="submit" class="w-full btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform mt-2">
-                Masuk Ke Portal
-            </button>
-            <button type="button" onclick="window.izy_scanGuruFor('akun-guru')" class="w-full py-3.5 rounded-lg text-sm font-extrabold active:scale-[0.98] transition-transform mt-2" style="background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
-                <i class="fas fa-qrcode"></i> Masuk dengan Scan Barcode Guru
-            </button>
+            <div class="flex gap-3 mt-2">
+                <button type="submit" class="flex-1 btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform">
+                    Masuk
+                </button>
+                <button type="button" onclick="window.izy_scanGuruFor('akun-guru')" title="Masuk dengan Scan Barcode Guru" aria-label="Scan Barcode Guru" class="w-14 flex-shrink-0 rounded-lg text-xl active:scale-[0.98] transition-transform flex items-center justify-center" style="background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;cursor:pointer;">
+                    <i class="fas fa-qrcode"></i>
+                </button>
+            </div>
         </form>
         
         <p class="text-center text-emerald-100/50 text-xs mt-10">© 2026 IZY Management System</p>
@@ -19582,9 +19589,14 @@ body,
             <input type="password" id="aws_password" placeholder="Password" 
                    class="w-full p-4 bg-white rounded-lg shadow-sm outline-none focus:ring-2 focus:ring-amber-400 text-gray-800 font-semibold text-sm">
             
-            <button onclick="aws_login()" class="w-full btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform mt-2">
-                Masuk Ke Portal
-            </button>
+            <div class="flex gap-3 mt-2">
+                <button onclick="aws_login()" class="flex-1 btn-premium text-white py-4 rounded-lg text-base font-bold active:scale-[0.98] transition-transform">
+                    Masuk
+                </button>
+                <button type="button" onclick="window.izy_scanSantriFor('akun-wali')" title="Masuk dengan Scan Barcode Santri" aria-label="Scan Barcode Santri" class="w-14 flex-shrink-0 rounded-lg text-xl active:scale-[0.98] transition-transform flex items-center justify-center" style="background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.55);color:#ffffff;cursor:pointer;">
+                    <i class="fas fa-qrcode"></i>
+                </button>
+            </div>
         </div>
         
         <p class="text-center text-emerald-100/50 text-xs mt-10">© 2026 IZY Management System</p>
@@ -26081,6 +26093,9 @@ body,
         </div>
         <div class="inbox-modal-btn-group">
             <button class="btn-batal-inbox" onclick="tutupModalInbox()">Batal</button>
+            <button type="button" class="btn-qr-inbox" onclick="window.izy_scanSantriFor('inbox-modal')" title="Verifikasi dengan Barcode Santri" aria-label="Scan Barcode Santri">
+                <i class="fas fa-qrcode"></i>
+            </button>
             <button class="btn-lanjut-inbox" id="btnModalVerifikasi" onclick="prosesLoginDariList()">Buka Chat</button>
         </div>
     </div>
@@ -67336,6 +67351,8 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 (function() {
   let _cache = null;
   let _cacheAt = 0;
+  let _santriCache = null;
+  let _santriCacheAt = 0;
   let _stream = null;
   let _raf = null;
   let _busy = false;
@@ -67390,6 +67407,35 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     return _cache;
   }
 
+  async function loadSantriMap(force) {
+    if (!force && _santriCache && (Date.now() - _santriCacheAt < 120000)) return _santriCache;
+    let raw = null;
+    if (window.dbBiodata && typeof window.dbBiodata.ref === 'function') {
+      const snap = await window.dbBiodata.ref('identitas_santri').once('value');
+      raw = snap && snap.exists ? (snap.exists() ? snap.val() : {}) : (snap && snap.val ? snap.val() : {});
+    } else {
+      const res = await fetch('https://__izy_proxy__/biodata/identitas_santri.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Gagal memuat data santri (' + res.status + ')');
+      raw = await res.json();
+    }
+    const tokenToInfo = new Map();
+    const nameToInfo = new Map();
+    Object.keys(raw || {}).forEach(k => {
+      const v = raw[k];
+      if (!v || typeof v !== 'object') return;
+      const nama = String(v.namaSantri || v.namaAsli || '').trim();
+      if (!nama) return;
+      const token = String(v.qrToken || '').trim().toUpperCase();
+      const pass = (v.password !== undefined && v.password !== null) ? String(v.password) : '';
+      const info = { key: k, nama, norm: normName(nama), token, pass };
+      nameToInfo.set(info.norm, info);
+      if (token) tokenToInfo.set(token, info);
+    });
+    _santriCache = { tokenToInfo, nameToInfo };
+    _santriCacheAt = Date.now();
+    return _santriCache;
+  }
+
   function stopCamera() {
     if (_raf) { cancelAnimationFrame(_raf); _raf = null; }
     if (_stream) {
@@ -67430,6 +67476,9 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 
   async function open(opts) {
     const o = opts || {};
+    const isSantri = o.source === 'santri';
+    const loader = isSantri ? loadSantriMap : loadMap;
+    const roleLabel = isSantri ? 'santri' : 'guru';
     const modal = document.getElementById('izyGuruQrModal');
     const titleEl = document.getElementById('izyGuruQrTitle');
     const subEl = document.getElementById('izyGuruQrSub');
@@ -67438,17 +67487,17 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     if (!modal) return;
     stopCamera();
     _lastRejectAt = 0;
-    if (titleEl) titleEl.textContent = o.title || 'Scan Barcode Guru';
-    if (subEl) subEl.textContent = o.subtitle || 'Arahkan kamera ke Kartu Barcode Guru';
+    if (titleEl) titleEl.textContent = o.title || (isSantri ? 'Scan Barcode Santri' : 'Scan Barcode Guru');
+    if (subEl) subEl.textContent = o.subtitle || (isSantri ? 'Arahkan kamera ke Kartu Barcode Santri' : 'Arahkan kamera ke Kartu Barcode Guru');
     if (errEl) errEl.textContent = '';
-    if (statusEl) statusEl.textContent = 'Memuat data guru & membuka kamera...';
+    if (statusEl) statusEl.textContent = 'Memuat data ' + roleLabel + ' & membuka kamera...';
     modal.style.display = 'flex';
 
     let map;
     try {
-      map = await loadMap(false);
+      map = await loader(false);
     } catch (e) {
-      if (errEl) errEl.textContent = e.message || 'Gagal memuat data guru.';
+      if (errEl) errEl.textContent = e.message || ('Gagal memuat data ' + roleLabel + '.');
       if (statusEl) statusEl.textContent = '';
       return;
     }
@@ -67458,15 +67507,16 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       let info = map.tokenToInfo.get(scanned);
       if (!info) {
         try {
-          map = await loadMap(true);
+          map = await loader(true);
           info = map.tokenToInfo.get(scanned);
         } catch (_) {}
       }
-      if (!info) return 'Barcode tidak dikenali di sistem guru.';
-      if (o.expectedGuru) {
-        const expNorm = normName(o.expectedGuru);
+      if (!info) return 'Barcode tidak dikenali di sistem ' + roleLabel + '.';
+      const expectedTarget = isSantri ? o.expectedSantri : o.expectedGuru;
+      if (expectedTarget) {
+        const expNorm = normName(expectedTarget);
         if (info.norm !== expNorm) {
-          return 'Barcode ditolak! Milik ' + info.nama + ', bukan ' + o.expectedGuru + '.';
+          return 'Barcode ditolak! Milik ' + info.nama + ', bukan ' + expectedTarget + '.';
         }
       }
       if (typeof o.filter === 'function') {
@@ -67509,7 +67559,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       }
     }
 
-    if (statusEl) statusEl.textContent = 'Arahkan kamera ke Barcode QR guru...';
+    if (statusEl) statusEl.textContent = 'Arahkan kamera ke Barcode QR ' + roleLabel + '...';
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const tick = async () => {
@@ -67605,7 +67655,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     return false;
   }
 
-  window.__izyGuruQr = { open, close, scanFile, loadMap, normName, selectOptionByGuru };
+  window.__izyGuruQr = { open, close, scanFile, loadMap, loadSantriMap, normName, selectOptionByGuru };
 
   window.izy_scanGuruFor = function(mode) {
     const cleanLabel = (el, prefixRe) => {
@@ -67776,6 +67826,74 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
           setTimeout(() => {
             if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
             else if (typeof window.ag_handleLogin === 'function') window.ag_handleLogin({ preventDefault: () => {} });
+          }, 50);
+          return true;
+        }
+      });
+    }
+  };
+
+  window.izy_scanSantriFor = function(mode) {
+    const needSantriPass = (info) => {
+      if (!info.pass) return 'Barcode valid (' + info.nama + '), namun password akun belum disetel di identitas_santri.';
+      return null;
+    };
+
+    if (mode === 'inbox-modal') {
+      const target = (typeof targetNamaDariList !== 'undefined' && targetNamaDariList) ? String(targetNamaDariList).trim() : '';
+      open({
+        source: 'santri',
+        title: 'Scan Barcode Santri',
+        subtitle: target ? ('Akses chat: ' + target) : 'Verifikasi Keamanan Inbox',
+        expectedSantri: target || '',
+        onMatched: async (info) => {
+          const err = needSantriPass(info); if (err) return err;
+          const inp = document.getElementById('inputModalPassword');
+          if (inp) inp.value = info.pass;
+          setTimeout(() => {
+            if (typeof prosesLoginDariList === 'function') prosesLoginDariList();
+          }, 50);
+          return true;
+        }
+      });
+    } else if (mode === 'inbox-form') {
+      const sel = document.getElementById('inputNama');
+      const expected = (sel && sel.value) ? sel.value.trim() : '';
+      open({
+        source: 'santri',
+        title: 'Scan Barcode Santri',
+        subtitle: expected || 'Masuk Chat Santri / Wali',
+        expectedSantri: expected || '',
+        onMatched: async (info) => {
+          const err = needSantriPass(info); if (err) return err;
+          if (!selectOptionByGuru(sel, info.nama)) {
+            return 'Nama ' + info.nama + ' tidak ditemukan di daftar santri Inbox.';
+          }
+          const inp = document.getElementById('inputPassword');
+          if (inp) inp.value = info.pass;
+          setTimeout(() => {
+            if (typeof prosesLogin === 'function') prosesLogin();
+          }, 50);
+          return true;
+        }
+      });
+    } else if (mode === 'akun-wali') {
+      const sel = document.getElementById('aws_username');
+      const expected = (sel && sel.value) ? sel.value.trim() : '';
+      open({
+        source: 'santri',
+        title: 'Scan Barcode Santri',
+        subtitle: expected || 'Masuk Akun Wali Santri',
+        expectedSantri: expected || '',
+        onMatched: async (info) => {
+          const err = needSantriPass(info); if (err) return err;
+          if (!selectOptionByGuru(sel, info.nama)) {
+            return 'Nama ' + info.nama + ' tidak ditemukan di daftar Akun Wali Santri.';
+          }
+          const inp = document.getElementById('aws_password');
+          if (inp) inp.value = info.pass;
+          setTimeout(() => {
+            if (typeof window.aws_login === 'function') window.aws_login();
           }, 50);
           return true;
         }
