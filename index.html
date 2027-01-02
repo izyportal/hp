@@ -17417,10 +17417,10 @@ body,
                   <i class="fas fa-eye" id="iconEyePass"></i>
               </button>
           </div>
-<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:6px 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('jurnal-kbm')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-          <div class="btn-group-pass">
-              <button type="button" class="btn-cancel" onclick="ij_tutupModal()">Batal</button>
-              <button type="button" class="btn-verify" onclick="ij_verifikasiLaluSimpan()">Verifikasi</button>
+          <div class="btn-group-pass" style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:8px;">
+              <button type="button" onclick="window.izy_scanGuruFor('jurnal-kbm')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+              <button type="button" class="btn-cancel" style="flex:1;min-width:0;" onclick="ij_tutupModal()">Batal</button>
+              <button type="button" class="btn-verify" style="flex:1.25;min-width:0;" onclick="ij_verifikasiLaluSimpan()">Masuk</button>
           </div>
       </div>
   </div>
@@ -17540,8 +17540,10 @@ body,
                     <i class="bi bi-eye position-absolute" id="toggleEye" onclick="in_togglePass()" style="right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d;"></i>
                 </div>
 
-<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:0 0 8px;"><button type="button" onclick="window.izy_scanGuruFor('input-nilai')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-                <button type="button" class="btn btn-tosca btn-sm w-100" id="btnAuthSubmit" style="font-weight:700;padding:8px 12px;" onclick="in_checkAuth()">SIMPAN</button>
+                <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;">
+                    <button type="button" onclick="window.izy_scanGuruFor('input-nilai')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+                    <button type="button" class="btn btn-tosca btn-sm" id="btnAuthSubmit" style="flex:1;min-width:0;font-weight:700;padding:8px 12px;" onclick="in_checkAuth()">SIMPAN</button>
+                </div>
             </div>
         </div>
     </div>
@@ -17841,10 +17843,10 @@ body,
         <input type="password" id="inputGuruPassword" placeholder="Password Anda..." autocomplete="off">
       </div>
 
-<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:0 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('bank-soal')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" id="btnCancelModal">Batal</button>
-        <button type="button" class="btn btn-primary" id="btnConfirmAction">Oke</button>
+      <div class="modal-actions" style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;">
+        <button type="button" onclick="window.izy_scanGuruFor('bank-soal')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+        <button type="button" class="btn btn-secondary" id="btnCancelModal" style="flex:1;min-width:0;">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmAction" style="flex:1.25;min-width:0;">Masuk</button>
       </div>
     </div>
   </div>
@@ -18145,7 +18147,10 @@ body,
                     <label for="loginPassword">Password</label>
                     <input type="password" id="loginPassword" placeholder="Masukkan password" required>
                 </div>
-                <button type="submit" class="btn-action" id="loginBtn" disabled>Menyiapkan Form...</button>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+                    <button type="submit" class="btn-action" id="loginBtn" disabled style="flex:1;width:auto;height:50px;padding:0 16px;border-radius:10px;">Menyiapkan Form...</button>
+                    <button type="button" onclick="window.izy_scanSantriFor('amal-yaumi')" title="Masuk dengan Scan Barcode Santri" aria-label="Scan Barcode Santri" style="width:50px;height:50px;flex:0 0 50px;aspect-ratio:1/1;padding:0;box-sizing:border-box;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:21px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+                </div>
             </form>
         </div>
 
@@ -18434,10 +18439,10 @@ body,
         <h3>Verifikasi Keamanan</h3>
         <p id="labelPelaporModal">Pelapor: -</p>
         <input type="password" id="adabInputPass" placeholder="Masukkan Password" />
-        <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:4px 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('adab')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-        <div class="btn-group-pass">
-            <button type="button" class="btn-cancel" onclick="adab_tutupModal()">Batal</button>
-            <button type="button" class="btn-verify" onclick="adab_verifikasiLaluSimpan()">Verifikasi</button>
+        <div class="btn-group-pass" style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:8px;">
+            <button type="button" onclick="window.izy_scanGuruFor('adab')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+            <button type="button" class="btn-cancel" style="flex:1;min-width:0;" onclick="adab_tutupModal()">Batal</button>
+            <button type="button" class="btn-verify" style="flex:1.25;min-width:0;" onclick="adab_verifikasiLaluSimpan()">Masuk</button>
         </div>
     </div>
 </div>
@@ -18884,14 +18889,14 @@ body,
                 <input type="password" id="staffPasswordInput" placeholder="Masukkan Password..." 
                     class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-center tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-tosca-500 transition-all">
                 <p id="passwordErrorMsg" class="text-xs text-red-500 text-center mt-2 hidden"></p>
-                <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:10px 0 0;"><button type="button" onclick="window.izy_scanGuruFor('rab')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
             </div>
-            <div class="flex gap-2.5">
-                <button onclick="rab_closePasswordModal()" id="btnCancelPassword" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-semibold transition-colors">
+            <div class="flex gap-2 items-stretch flex-nowrap">
+                <button type="button" onclick="window.izy_scanGuruFor('rab')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+                <button onclick="rab_closePasswordModal()" id="btnCancelPassword" class="flex-1 min-w-0 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-semibold transition-colors">
                     Batal
                 </button>
-                <button onclick="rab_verifyAndExecutePassword()" id="btnSubmitPassword" class="flex-1 bg-tosca-600 hover:bg-tosca-700 text-white py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-                    <i class="fas fa-key"></i> Konfirmasi
+                <button onclick="rab_verifyAndExecutePassword()" id="btnSubmitPassword" class="flex-1 min-w-0 bg-tosca-600 hover:bg-tosca-700 text-white py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                    <i class="fas fa-key"></i> Masuk
                 </button>
             </div>
         </div>
@@ -22764,8 +22769,10 @@ body,
         <input type="password" id="akbmIn_inputPass" placeholder="Password Anda" autocomplete="off">
         <i class="fa-solid fa-eye" id="akbmIn_toggleEye" onclick="window.akbmIn_togglePass()"></i>
       </div>
-<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:8px 0 8px;"><button type="button" onclick="window.izy_scanGuruFor('absensi-kbm')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-      <button type="button" id="akbmIn_btnAuthSubmit" onclick="window.akbmIn_checkAuth()">Verifikasi &amp; Simpan</button>
+      <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:8px;">
+        <button type="button" onclick="window.izy_scanGuruFor('absensi-kbm')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+        <button type="button" id="akbmIn_btnAuthSubmit" style="flex:1;min-width:0;margin-top:0;" onclick="window.akbmIn_checkAuth()">Masuk</button>
+      </div>
     </div>
   </div>
 </div>
@@ -24523,31 +24530,19 @@ body,
     <h3 id="kstf_passTitle">Verifikasi Keamanan</h3>
     <p id="kstf_passSubtitle">-</p>
     <input type="password" id="kstf_passInput" placeholder="Password Ustadz" autocomplete="off">
-    <div id="kstf_qrSection" style="display:none;margin-top:10px;text-align:center;">
-      <div style="display:flex;align-items:center;gap:8px;margin:6px 0 10px;">
-        <div style="flex:1;height:1px;background:#e2e8f0;"></div>
-        <span style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;">atau scan barcode guru</span>
-        <div style="flex:1;height:1px;background:#e2e8f0;"></div>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:center;">
-        <button type="button" id="kstf_qrScanBtn" onclick="window.kstf_toggleQrScan()" class="kstf-btn kstf-btn-teal" style="flex:1;font-size:12px;padding:9px 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
-          <i class="fas fa-qrcode"></i> Scan Barcode
-        </button>
-        <label for="kstf_qrFileInput" class="kstf-btn kstf-btn-gray" style="font-size:12px;padding:9px 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;margin:0;white-space:nowrap;">
-          <i class="fas fa-image"></i> Foto QR
-        </label>
-        <input type="file" id="kstf_qrFileInput" accept="image/*" style="display:none;" onchange="window.kstf_scanQrFile(this)">
-      </div>
-      <div id="kstf_qrVideoWrap" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:2px solid #0d9488;background:#0f172a;position:relative;aspect-ratio:1/1;max-height:230px;margin-left:auto;margin-right:auto;">
+    <div id="kstf_qrSection" style="display:none;margin-top:8px;text-align:center;">
+      <div id="kstf_qrVideoWrap" style="display:none;margin-top:6px;border-radius:10px;overflow:hidden;border:2px solid #0d9488;background:#0f172a;position:relative;aspect-ratio:1/1;max-height:230px;margin-left:auto;margin-right:auto;">
         <video id="kstf_qrVideo" playsinline muted autoplay style="width:100%;height:100%;object-fit:cover;display:block;"></video>
         <div style="position:absolute;inset:16%;border:2px solid rgba(255,255,255,0.85);border-radius:10px;box-shadow:0 0 0 999px rgba(15,23,42,0.35);pointer-events:none;"></div>
       </div>
       <div id="kstf_qrStatus" style="font-size:11px;color:#475569;margin-top:6px;min-height:14px;font-weight:600;"></div>
     </div>
     <div id="kstf_passErr" class="kstf-modal-err"></div>
-    <div class="kstf-btn-row" style="margin-top:6px;">
-      <button type="button" class="kstf-btn kstf-btn-gray" onclick="kstf_closePassModal()">Batal</button>
-      <button type="button" class="kstf-btn" id="kstf_passVerifyBtn" onclick="kstf_confirmPassword()">Verifikasi</button>
+    <div class="kstf-btn-row" style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:8px;">
+      <button type="button" id="kstf_qrScanBtn" onclick="window.kstf_toggleQrScan()" title="Scan Barcode" aria-label="Scan Barcode" class="kstf-btn kstf-btn-teal" style="display:none;width:46px;min-width:46px;flex:0 0 46px;padding:0;align-items:center;justify-content:center;font-size:18px;">
+        <i class="fas fa-qrcode"></i>
+      </button>
+      <button type="button" class="kstf-btn" id="kstf_passVerifyBtn" style="flex:1;min-width:0;" onclick="kstf_confirmPassword()">Masuk</button>
     </div>
   </div>
 </div>
@@ -52867,7 +52862,7 @@ function kstf_stopQrCamera() {
   const wrap = document.getElementById("kstf_qrVideoWrap");
   if (wrap) wrap.style.display = "none";
   const btn = document.getElementById("kstf_qrScanBtn");
-  if (btn) btn.innerHTML = '<i class="fas fa-qrcode"></i> Scan Barcode';
+  if (btn) { btn.innerHTML = '<i class="fas fa-qrcode"></i>'; btn.title = 'Scan Barcode'; btn.setAttribute('aria-label', 'Scan Barcode'); }
   kstf_qrBusy = false;
 }
 
@@ -52907,11 +52902,11 @@ window.kstf_toggleQrScan = async function() {
   if (errEl) errEl.innerText = "";
   wrap.style.display = "block";
   if (statusEl) statusEl.textContent = "Membuka kamera...";
-  if (btn) btn.innerHTML = '<i class="fas fa-stop"></i> Tutup Kamera';
+  if (btn) { btn.innerHTML = '<i class="fas fa-stop"></i>'; btn.title = 'Tutup Kamera'; btn.setAttribute('aria-label', 'Tutup Kamera'); }
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     kstf_stopQrCamera();
-    if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan tombol Foto QR.";
+    if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini.";
     return;
   }
 
@@ -52924,7 +52919,7 @@ window.kstf_toggleQrScan = async function() {
     await video.play();
   } catch (err) {
     kstf_stopQrCamera();
-    if (statusEl) statusEl.textContent = "Izin kamera ditolak / tidak tersedia. Gunakan tombol Foto QR.";
+    if (statusEl) statusEl.textContent = "Izin kamera ditolak / tidak tersedia.";
     return;
   }
 
@@ -53044,6 +53039,8 @@ function kstf_openPassModal(title, subtitle, onVerify, options) {
   kstf_passCallback = onVerify;
   kstf_qrCallback = (options && typeof options.onQrVerify === "function") ? options.onQrVerify : null;
   if (qrSection) qrSection.style.display = kstf_qrCallback ? "block" : "none";
+  const qrBtnEl = document.getElementById("kstf_qrScanBtn");
+  if (qrBtnEl) qrBtnEl.style.display = kstf_qrCallback ? "inline-flex" : "none";
   kstf_qrLastRejectAt = 0;
   document.getElementById("kstf_passModal").style.display = "flex";
   if (!kstf_qrCallback) {
@@ -53059,6 +53056,8 @@ function kstf_closePassModal() {
   const qrStatus = document.getElementById("kstf_qrStatus");
   const qrFile = document.getElementById("kstf_qrFileInput");
   if (qrSection) qrSection.style.display = "none";
+  const qrBtnClose = document.getElementById("kstf_qrScanBtn");
+  if (qrBtnClose) qrBtnClose.style.display = "none";
   if (qrStatus) qrStatus.textContent = "";
   if (qrFile) qrFile.value = "";
   kstf_passCallback = null;
@@ -54084,10 +54083,10 @@ async function initNilaiUjianTahfizhView() {
         <input type="password" id="izyModAuthPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') window.izymodConfirmAuth()">
       </div>
       <div id="izyModAuthErr" class="izymod-auth-err"></div>
-      <div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:8px 0 8px;"><button type="button" onclick="window.izy_scanGuruFor('izymod')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-      <div class="izymod-auth-actions">
-        <button type="button" class="izymod-btn-cancel" onclick="window.izymodCancelAuth()">Batal</button>
-        <button type="button" class="izymod-btn-ok" onclick="window.izymodConfirmAuth()">Verifikasi</button>
+      <div class="izymod-auth-actions" style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:8px;">
+        <button type="button" onclick="window.izy_scanGuruFor('izymod')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+        <button type="button" class="izymod-btn-cancel" style="flex:1;min-width:0;" onclick="window.izymodCancelAuth()">Batal</button>
+        <button type="button" class="izymod-btn-ok" style="flex:1.25;min-width:0;" onclick="window.izymodConfirmAuth()">Masuk</button>
       </div>
     </div>
   </div>
@@ -60596,9 +60595,9 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         </button>
       </div>
     </div>
-<div class="izy-qr-inline-row" style="margin:8px 0 10px;text-align:center;margin:6px 0 10px;"><button type="button" onclick="window.izy_scanGuruFor('tarik-anggota')" style="width:100%;padding:9px 12px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="fas fa-qrcode"></i> Scan Barcode Guru</button></div>
-    <div class="ta-modal-actions">
-      <button type="button" class="ta-btn-primary" id="ta_pm_submitBtn" onclick="window.ta_executePwdConfirm()">Simpan</button>
+    <div class="ta-modal-actions" style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:8px;">
+      <button type="button" onclick="window.izy_scanGuruFor('tarik-anggota')" title="Scan Barcode Guru" aria-label="Scan Barcode Guru" style="width:44px;min-width:44px;flex:0 0 44px;padding:0;min-height:40px;border:1.5px solid #0d9488;background:#f0fdfa;color:#0f766e;border-radius:10px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"><i class="fas fa-qrcode"></i></button>
+      <button type="button" class="ta-btn-primary" id="ta_pm_submitBtn" style="flex:1;min-width:0;" onclick="window.ta_executePwdConfirm()">Simpan</button>
     </div>
   </div>
 </div>
@@ -62156,7 +62155,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     <div class="blj-card blj-login-card">
       <div class="blj-login-badge"><i class="fa-solid fa-store"></i></div>
       <h2 class="blj-login-title">Belanjaku</h2>
-      <p class="blj-login-desc">Login untuk memproses jajan santri melalui saldo tabungan.</p>
+      <p class="blj-login-desc">Login untuk memproses belanja/jajan santri.</p>
 
       <div id="blj_loginErr" class="blj-alert err" style="text-align:left;"></div>
 
@@ -62397,12 +62396,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         <div id="blj_qrScanStatus" style="font-size:12px;font-weight:700;color:#475569;text-align:center;margin-bottom:10px;">
           Arahkan kamera ke Kode QR santri...
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <label style="flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">
-            <i class="fa-solid fa-image"></i> Pilih Foto QR
-            <input type="file" id="blj_qrFileInput" accept="image/*" style="display:none;" onchange="blj_scanQrDariFile(this)">
-          </label>
-          <button type="button" onclick="blj_tutupScannerQr()" style="flex:1;min-width:100px;padding:9px 10px;border-radius:10px;border:none;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="blj_tutupScannerQr()" style="flex:1;padding:9px 10px;border-radius:10px;border:none;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">
             Tutup
           </button>
         </div>
@@ -63303,7 +63298,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     stopQrCamera();
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan tombol Pilih Foto QR atau input token manual.";
+      if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan input token manual.";
       return;
     }
 
@@ -63315,7 +63310,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       video.srcObject = qrStream;
       await video.play();
     } catch (err) {
-      if (statusEl) statusEl.textContent = "Izin kamera ditolak / kamera tidak tersedia. Gunakan Pilih Foto QR atau input token manual.";
+      if (statusEl) statusEl.textContent = "Izin kamera ditolak / kamera tidak tersedia. Gunakan input token manual.";
       return;
     }
 
@@ -63894,12 +63889,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         <div id="ttk_qrScanStatus" style="font-size:12px;font-weight:700;color:#475569;text-align:center;margin-bottom:10px;">
           Arahkan kamera ke Kode QR santri...
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <label style="flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">
-            <i class="fa-solid fa-image"></i> Pilih Foto QR
-            <input type="file" id="ttk_qrFileInput" accept="image/*" style="display:none;" onchange="ttk_scanQrDariFile(this)">
-          </label>
-          <button type="button" onclick="ttk_tutupScannerQr()" style="flex:1;min-width:100px;padding:9px 10px;border-radius:10px;border:none;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="ttk_tutupScannerQr()" style="flex:1;padding:9px 10px;border-radius:10px;border:none;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">
             Tutup
           </button>
         </div>
@@ -64495,7 +64486,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     stopQrCamera();
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan tombol Pilih Foto QR atau input token manual.";
+      if (statusEl) statusEl.textContent = "Kamera tidak didukung di browser ini. Gunakan input token manual.";
       return;
     }
 
@@ -64549,7 +64540,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       };
       qrScanRaf = requestAnimationFrame(tick);
     } catch (err) {
-      if (statusEl) statusEl.textContent = "Izin kamera ditolak atau tidak tersedia. Gunakan tombol Pilih Foto QR.";
+      if (statusEl) statusEl.textContent = "Izin kamera ditolak atau tidak tersedia.";
     }
   };
 
@@ -65935,17 +65926,8 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       <div id="scanTab_status" style="font-size:12px;font-weight:700;color:#475569;text-align:center;margin-bottom:10px;">
         Arahkan kamera ke Kode QR santri...
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <label style="flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">
-          <i class="fa-solid fa-image"></i> Pilih Foto QR
-          <input type="file" id="scanTab_fileInput" accept="image/*" style="display:none;" onchange="window.scanTab_scanDariFile(this)">
-        </label>
-        <button type="button" class="scantab-btn scantab-btn-secondary" onclick="window.scanTab_tutupScanner()" style="min-width:100px;">
-          Tutup
-        </button>
-      </div>
-      <div class="scantab-manual-row">
-        <input type="text" id="scanTab_manualToken" class="scantab-manual-input" placeholder="Atau ketik token QR..." onkeydown="if(event.key==='Enter') window.scanTab_cekManual()">
+      <div class="scantab-manual-row" style="margin-top:0;">
+        <input type="text" id="scanTab_manualToken" class="scantab-manual-input" placeholder="Ketikkan Token QR" onkeydown="if(event.key==='Enter') window.scanTab_cekManual()">
         <button type="button" class="scantab-btn scantab-btn-primary" style="flex:0 0 auto;padding:8px 14px;" onclick="window.scanTab_cekManual()">
           Cek
         </button>
@@ -66291,7 +66273,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     stopCamera();
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus("Kamera tidak didukung di browser ini. Gunakan Pilih Foto QR atau ketik token.");
+      setStatus("Kamera tidak didukung di browser ini. Silakan ketik token QR.");
       return;
     }
 
@@ -66303,7 +66285,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       video.srcObject = _stream;
       await video.play();
     } catch (err) {
-      setStatus("Izin kamera ditolak / kamera tidak tersedia. Gunakan Pilih Foto QR atau ketik token.");
+      setStatus("Izin kamera ditolak / kamera tidak tersedia. Silakan ketik token QR.");
       return;
     }
 
@@ -67345,11 +67327,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       <div id="izyGuruQrStatus" style="margin-top:10px;font-size:12px;font-weight:600;color:#334155;min-height:18px;">Menyiapkan kamera...</div>
       <div id="izyGuruQrErr" style="margin-top:6px;font-size:11.5px;font-weight:700;color:#dc2626;min-height:16px;"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <label for="izyGuruQrFile" style="flex:1;padding:10px 12px;background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;">
-          <i class="fas fa-image"></i> Foto QR
-        </label>
-        <input type="file" id="izyGuruQrFile" accept="image/*" style="display:none;" onchange="window.__izyGuruQr.scanFile(this)">
-        <button type="button" onclick="window.__izyGuruQr.close()" style="padding:10px 16px;background:#e2e8f0;border:none;color:#334155;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+        <button type="button" onclick="window.__izyGuruQr.close()" style="flex:1;padding:10px 16px;background:#e2e8f0;border:none;color:#334155;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
       </div>
     </div>
   </div>
@@ -67540,7 +67518,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 
     const video = document.getElementById('izyGuruQrVideo');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (statusEl) statusEl.textContent = 'Kamera tidak tersedia. Gunakan tombol Foto QR.';
+      if (statusEl) statusEl.textContent = 'Kamera tidak tersedia.';
       return;
     }
     try {
@@ -67551,7 +67529,7 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
       video.srcObject = _stream;
       await video.play();
     } catch (e) {
-      if (statusEl) statusEl.textContent = 'Izin kamera ditolak. Gunakan tombol Foto QR.';
+      if (statusEl) statusEl.textContent = 'Izin kamera ditolak.';
       return;
     }
 
@@ -67930,6 +67908,33 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
           if (inp) inp.value = info.pass;
           setTimeout(() => {
             if (typeof window.aws_login === 'function') window.aws_login();
+          }, 50);
+          return true;
+        }
+      });
+    } else if (mode === 'amal-yaumi') {
+      const nameInp = document.getElementById('santriName');
+      const expected = (nameInp && nameInp.value) ? nameInp.value.trim() : '';
+      open({
+        source: 'santri',
+        title: 'Scan Barcode Santri',
+        subtitle: expected || 'Masuk Amal Yaumi Santri',
+        expectedSantri: expected || '',
+        onMatched: async (info) => {
+          const err = needSantriPass(info); if (err) return err;
+          const pwdInp = document.getElementById('loginPassword');
+          const clrBtn = document.getElementById('santriNameClear');
+          const sugList = document.getElementById('santriNameList');
+          if (nameInp) nameInp.value = info.nama;
+          if (clrBtn) clrBtn.style.display = 'block';
+          if (sugList) sugList.style.display = 'none';
+          if (pwdInp) pwdInp.value = info.pass;
+          setTimeout(() => {
+            const form = document.getElementById('loginForm');
+            if (form) {
+              if (typeof form.requestSubmit === 'function') form.requestSubmit();
+              else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+            }
           }, 50);
           return true;
         }
