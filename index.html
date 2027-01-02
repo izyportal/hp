@@ -18049,6 +18049,11 @@ body,
       <span>Tilawah Ramadhan</span>
     </div>
 
+    <div class="menu-item" onclick="switchMainView('perizinan-santri', event)">
+      <i class="fa-solid fa-id-card-clip" style="color: #0a9898;"></i>
+      <span>Perizinan Santri</span>
+    </div>
+
   </div>
 
   <!-- WIDGET AGENDA PENGASUHAN -->
@@ -27848,7 +27853,7 @@ body,
             }
         }
         window.currentMainView = viewName;
-        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'kode-qr', 'akun-guru', 'akun-wali', 'belanjaku', 'tarik-tunai', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota'];
+        const fullViews = ['santri-berprestasi', 'rekap-nilai-mapel', 'ujian-online', 'monitoring-ujian', 'cek-jurnal', 'rekap-jurnal', 'ranking-kelas', 'identitas', 'nilai-rata-akademik', 'mapel', 'setoran-harian', 'tasmi', 'beban-tahfizh', 'belum-setoran', 'cek-keaktifan-tahfizh', 'tahfizh-terbaik', 'rekap-absen-halaqoh', 'absensi-halaqoh-hari-ini', 'rekap-hadir-halaqoh', 'tilawah-ramadhan', 'absensi-kbm', 'absensi-kbm-hari-ini', 'rapor-absensi-kbm', 'data-lembaga', 'data-alumni', 'buku-panduan', 'cek-bank-soal', 'kalender-pendidikan', 'jumlah-input-nilai', 'cek-input-nilai', 'syarat-pendaftaran', 'perlengkapan-putra', 'perlengkapan-putri', 'asesmen-santri-baru', 'asesmen-wali-santri', 'hasil-santri-baru', 'hasil-wali-santri', 'password-asesmen', 'soal-dasar-islam', 'soal-mtk-smp', 'soal-mtk-sma', 'soal-arab-sma', 'hasil-soal-dasar', 'password-soal-dasar', 'absensi-kst', 'input-setoran-harian', 'input-setoran-tasmi', 'input-tilawah-ramadhan', 'nilai-ujian-tahfizh', 'cek-umur', 'input-jurnal', 'input-nilai', 'bank-soal', 'amal-yaumi', 'adab', 'rab', 'catatan-adab', 'klasemen-adab', 'tabungan', 'khotib', 'tunggakan-spp', 'tunggakan-pangkal', 'tunggakan-daftar', 'kontrol-keringanan', 'saldo-pondok', 'kas-masuk', 'kas-keluar', 'gaji-staf', 'bendahara-input', 'hutang', 'hutang-input', 'hutang-laporan', 'hutang-daftar', 'rekap-amal-yaumi', 'belum-amal-yaumi', 'rincian-amal-yaumi', 'sop-kunjungan', 'anggota-asrama', 'anggota-halaqoh', 'password-santri', 'kode-qr', 'akun-guru', 'akun-wali', 'belanjaku', 'tarik-tunai', 'pengembangan-diri', 'lintas-minat', 'nilai-lisan', 'tarik-anggota', 'perizinan-santri'];
         document.body.classList.toggle('full-page-view', fullViews.includes(viewName));
         if (viewName === 'sop-kunjungan' && typeof window.sop_muatData === 'function') {
           window.sop_muatData(false);
@@ -27866,7 +27871,7 @@ body,
 
         // Highlight link kategori atas & footer HOME
         document.querySelectorAll('.link-kategori > a, #tabLinkAudio').forEach(a => a.classList.remove('active-tab'));
-        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', 'ujian-online': 'navKbmBtn', 'monitoring-ujian': 'navKbmBtn', 'input-jurnal': 'navKbmBtn', 'input-nilai': 'navKbmBtn', 'bank-soal': 'navKbmBtn', 'nilai-lisan': 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn', 'amal-yaumi': 'navPngBtn', 'adab': 'navPngBtn', 'rab': 'navPngBtn', 'pengembangan-diri': 'navKbmBtn', 'lintas-minat': 'navKbmBtn', 'tarik-anggota': 'navPngBtn' };
+        const footerMap = { home: 'navHomeBtn', kbm: 'navKbmBtn', 'ujian-online': 'navKbmBtn', 'monitoring-ujian': 'navKbmBtn', 'input-jurnal': 'navKbmBtn', 'input-nilai': 'navKbmBtn', 'bank-soal': 'navKbmBtn', 'nilai-lisan': 'navKbmBtn', kst: 'navKstBtn', png: 'navPngBtn', 'amal-yaumi': 'navPngBtn', 'adab': 'navPngBtn', 'rab': 'navPngBtn', 'pengembangan-diri': 'navKbmBtn', 'lintas-minat': 'navKbmBtn', 'tarik-anggota': 'navPngBtn', 'perizinan-santri': 'navPngBtn' };
         Object.values(footerMap).forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.remove('active');
@@ -27883,6 +27888,8 @@ body,
             window.izymodOpenView('nl');
         } else if (viewName === 'tarik-anggota' && typeof window.ta_openView === 'function') {
             window.ta_openView();
+        } else if (viewName === 'perizinan-santri' && typeof window.prz_openView === 'function') {
+            window.prz_openView();
         }
         if (viewName === 'home') {
         } else {
@@ -68158,6 +68165,1306 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     el.classList.add('open');
     const wait = (typeof durationMs === 'number' && durationMs > 0) ? durationMs : 1850;
     _syukronTimer = setTimeout(window.izyHideSyukron, wait);
+  };
+})();
+</script>
+
+
+<!-- ==================== VIEW: PERIZINAN SANTRI (PNG) ==================== -->
+<style>
+  #view-perizinan-santri {
+    background: #f1f5f9;
+    min-height: 100vh;
+    padding-bottom: 92px;
+    font-family: inherit;
+    color: #0f172a;
+  }
+  .prz-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(135deg, #065f5b 0%, #0a9898 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 3px 12px rgba(6, 95, 91, 0.22);
+  }
+  .prz-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .prz-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .prz-icon-btn:active { transform: scale(0.95); }
+  .prz-topbar-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prz-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .prz-rekap-btn {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .prz-rekap-btn.active {
+    background: #fbbf24;
+    border-color: #f59e0b;
+    color: #0f172a;
+  }
+  .prz-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .prz-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .prz-gate-card {
+    text-align: center;
+    padding: 28px 18px;
+  }
+  .prz-gate-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 12px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+    color: #0f766e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .prz-gate-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .prz-gate-card p {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #475569;
+  }
+  .prz-btn-primary {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    background: linear-gradient(135deg, #0a9898 0%, #0f766e 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(10, 152, 152, 0.28);
+  }
+  .prz-btn-primary:active { transform: scale(0.98); }
+  .prz-btn-secondary {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .prz-btn-warn {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  }
+  .prz-gate-msg {
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 18px;
+  }
+  .prz-staff-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, #ecfeff, #f0fdfa);
+    border: 1px solid #99f6e4;
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .prz-staff-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .prz-staff-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #0f766e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .prz-staff-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prz-staff-role {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0f766e;
+  }
+  .prz-lock-btn {
+    border: 1px solid #fca5a5;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .prz-section-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f766e;
+    margin: 0 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .prz-field {
+    margin-bottom: 11px;
+  }
+  .prz-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  .prz-input, .prz-select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #ffffff;
+    outline: none;
+  }
+  .prz-input:focus, .prz-select:focus {
+    border-color: #0a9898;
+    box-shadow: 0 0 0 3px rgba(10, 152, 152, 0.14);
+  }
+  .prz-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .prz-hint {
+    font-size: 11.5px;
+    color: #64748b;
+    background: #f8fafc;
+    border-left: 3px solid #0a9898;
+    padding: 7px 10px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 2px;
+  }
+  .prz-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .prz-mode-tab {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    border-radius: 11px;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .prz-mode-tab.active-keluar {
+    border-color: #0f766e;
+    background: #ccfbf1;
+    color: #0f766e;
+  }
+  .prz-mode-tab.active-kembali {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .prz-feedback {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    display: none;
+  }
+  .prz-feedback.ok {
+    display: block;
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    color: #166534;
+  }
+  .prz-feedback.warn {
+    display: block;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+  }
+  .prz-feedback.err {
+    display: block;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+  }
+  .prz-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .prz-recent-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .prz-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .prz-badge-diluar { background: #fef3c7; color: #92400e; }
+  .prz-badge-tepat { background: #dcfce7; color: #166534; }
+  .prz-badge-telat { background: #fee2e2; color: #991b1b; }
+  .prz-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .prz-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .prz-stat b {
+    display: block;
+    font-size: 17px;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .prz-stat span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .prz-filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .prz-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .prz-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    min-width: 440px;
+  }
+  .prz-table thead th {
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 800;
+    padding: 9px 7px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .prz-table tbody td {
+    padding: 9px 7px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  .prz-table tbody tr:last-child td { border-bottom: none; }
+  .prz-table tbody tr:nth-child(even) { background: #f8fafc; }
+  .prz-sub-meta {
+    font-size: 10.5px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .prz-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .prz-modal-box {
+    width: 100%;
+    max-width: 390px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .prz-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .prz-modal-head h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .prz-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .prz-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #0f172a;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  #prz_qrVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .prz-scan-frame {
+    position: absolute;
+    inset: 18%;
+    border: 2.5px dashed rgba(45, 212, 191, 0.9);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+  .prz-scan-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f766e;
+    text-align: center;
+    min-height: 18px;
+    margin-bottom: 10px;
+  }
+  .prz-manual-row {
+    display: flex;
+    gap: 7px;
+  }
+  .prz-manual-row input {
+    flex: 1;
+  }
+  .prz-manual-row button {
+    border: none;
+    border-radius: 10px;
+    padding: 0 14px;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .prz-cont-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .prz-spin {
+    animation: przSpin 0.8s linear infinite;
+  }
+  @keyframes przSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<div id="view-perizinan-santri" class="spa-view">
+  <div class="prz-topbar">
+    <div class="prz-topbar-left">
+      <button type="button" class="prz-icon-btn" onclick="switchMainView('png', event)" title="Kembali ke PNG">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="prz-topbar-title">Perizinan Santri</div>
+    </div>
+    <div class="prz-topbar-actions">
+      <button type="button" class="prz-icon-btn" id="prz_btnRefresh" onclick="window.prz_refreshData()" title="Refresh Data">
+        <i class="fa-solid fa-rotate-right" id="prz_refreshIcon"></i>
+      </button>
+      <button type="button" class="prz-rekap-btn" id="prz_btnToggleRekap" onclick="window.prz_toggleRekap()" title="Rekap Perizinan">
+        <i class="fa-solid fa-table-list"></i>
+        <span>Rekap</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="prz-container">
+    <!-- GATE: WAJIB SCAN STAF PENGASUH -->
+    <div id="prz_gateBox" class="prz-card prz-gate-card">
+      <div class="prz-gate-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Portal Perizinan Pengasuhan</h3>
+      <p>Akses menu ini khusus <strong>staf Pengasuh</strong> (bukan Pendidik saja atau Karyawan). Silakan scan barcode / QR kartu Pengasuh terlebih dahulu untuk membuka portal.</p>
+      <button type="button" class="prz-btn-primary" onclick="window.prz_openScanner('pengasuh')">
+        <i class="fa-solid fa-qrcode"></i> Scan Barcode Pengasuh
+      </button>
+      <div id="prz_gateMsg" class="prz-gate-msg"></div>
+    </div>
+
+    <!-- PORTAL AKTIF SETELAH PENGASUH TERVERIFIKASI -->
+    <div id="prz_mainBox" style="display:none; flex-direction:column; gap:12px;">
+      <div class="prz-staff-bar">
+        <div class="prz-staff-info">
+          <div class="prz-staff-avatar"><i class="fa-solid fa-user-shield"></i></div>
+          <div style="min-width:0;">
+            <div class="prz-staff-name" id="prz_staffName">-</div>
+            <div class="prz-staff-role" id="prz_staffRole">Pengasuh</div>
+          </div>
+        </div>
+        <button type="button" class="prz-lock-btn" onclick="window.prz_lockPortal()">
+          <i class="fa-solid fa-lock"></i> Kunci
+        </button>
+      </div>
+
+      <!-- SETTING KEPERLUAN & JADWAL IZIN -->
+      <div class="prz-card" id="prz_formCard">
+        <div class="prz-section-title">
+          <i class="fa-solid fa-sliders"></i> Setting Perizinan
+        </div>
+
+        <div class="prz-field">
+          <label for="prz_keperluan">Keperluan Pulang</label>
+          <select id="prz_keperluan" class="prz-select">
+            <option value="Berobat">Berobat</option>
+            <option value="Urusan Keluarga">Urusan Keluarga</option>
+            <option value="Keluaran Mingguan">Keluaran Mingguan</option>
+            <option value="Liburan Semester">Liburan Semester</option>
+          </select>
+        </div>
+
+        <div class="prz-grid-2">
+          <div class="prz-field">
+            <label for="prz_tglKeluar">Tanggal Keluar</label>
+            <input type="date" id="prz_tglKeluar" class="prz-input">
+          </div>
+          <div class="prz-field">
+            <label for="prz_tglKembali">Tanggal Kembali</label>
+            <input type="date" id="prz_tglKembali" class="prz-input">
+          </div>
+        </div>
+
+        <div class="prz-field">
+          <label for="prz_batasWaktuKembali">Batas Waktu Kembali (WIB)</label>
+          <input type="time" id="prz_batasWaktuKembali" class="prz-input" value="17:00">
+        </div>
+
+        <div class="prz-hint">
+          <i class="fa-solid fa-circle-info" style="color:#0f766e;"></i>
+          Waktu keluar tercatat otomatis saat santri scan barcode masing-masing.
+        </div>
+      </div>
+
+      <!-- SCAN BARCODE SANTRI -->
+      <div class="prz-card" id="prz_scanCard">
+        <div class="prz-section-title">
+          <i class="fa-solid fa-barcode"></i> Scan Barcode Santri
+        </div>
+
+        <div class="prz-mode-tabs">
+          <button type="button" class="prz-mode-tab active-keluar" id="prz_tabKeluar" onclick="window.prz_setMode('keluar')">
+            <i class="fa-solid fa-person-walking-arrow-right"></i> Scan Keluar
+          </button>
+          <button type="button" class="prz-mode-tab" id="prz_tabKembali" onclick="window.prz_setMode('kembali')">
+            <i class="fa-solid fa-person-walking-arrow-loop-left"></i> Scan Kembali
+          </button>
+        </div>
+
+        <button type="button" class="prz-btn-primary" id="prz_btnScanSantri" onclick="window.prz_openScanner('santri')">
+          <i class="fa-solid fa-qrcode"></i> Scan Barcode Santri (Keluar)
+        </button>
+
+        <div id="prz_scanFeedback" class="prz-feedback"></div>
+        <div id="prz_recentList" class="prz-recent-list"></div>
+      </div>
+    </div>
+
+    <!-- PANEL REKAP PERIZINAN (DIBUKA DARI POJOK KANAN ATAS) -->
+    <div id="prz_rekapBox" class="prz-card" style="display:none;">
+      <div class="prz-section-title" style="justify-content:space-between;">
+        <span><i class="fa-solid fa-table-list"></i> Rekap Perizinan Santri</span>
+        <span id="prz_rekapCountLabel" style="font-size:11px; color:#64748b; font-weight:700;">0 data</span>
+      </div>
+
+      <div class="prz-summary-grid">
+        <div class="prz-stat"><b id="prz_statTotal">0</b><span>Total</span></div>
+        <div class="prz-stat"><b id="prz_statDiluar" style="color:#b45309;">0</b><span>Di Luar</span></div>
+        <div class="prz-stat"><b id="prz_statTepat" style="color:#15803d;">0</b><span>Tepat</span></div>
+        <div class="prz-stat"><b id="prz_statTelat" style="color:#b91c1c;">0</b><span>Terlambat</span></div>
+      </div>
+
+      <div class="prz-field">
+        <input type="text" id="prz_searchInput" class="prz-input" placeholder="Cari nama santri..." oninput="window.prz_renderRekap()">
+      </div>
+
+      <div class="prz-filter-row">
+        <select id="prz_filterKeperluan" class="prz-select" onchange="window.prz_renderRekap()">
+          <option value="">Semua Keperluan</option>
+          <option value="Berobat">Berobat</option>
+          <option value="Urusan Keluarga">Urusan Keluarga</option>
+          <option value="Keluaran Mingguan">Keluaran Mingguan</option>
+          <option value="Liburan Semester">Liburan Semester</option>
+        </select>
+        <select id="prz_filterStatus" class="prz-select" onchange="window.prz_renderRekap()">
+          <option value="">Semua Status</option>
+          <option value="Di Luar">Di Luar</option>
+          <option value="Tepat Waktu">Tepat Waktu</option>
+          <option value="Terlambat">Terlambat</option>
+        </select>
+      </div>
+
+      <div class="prz-table-wrap">
+        <table class="prz-table">
+          <thead>
+            <tr>
+              <th style="width:32px; text-align:center;">No</th>
+              <th>Tanggal</th>
+              <th>Waktu Keluar</th>
+              <th>Waktu Kembali</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="prz_rekapBody">
+            <tr><td colspan="5" style="text-align:center;padding:18px;color:#64748b;">Belum ada data perizinan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SCANNER QR / BARCODE -->
+<div id="prz_scanModal" class="prz-modal">
+  <div class="prz-modal-box">
+    <div class="prz-modal-head">
+      <h4 id="prz_modalTitle">Scan Barcode</h4>
+      <button type="button" class="prz-close-btn" onclick="window.prz_closeScanner()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="prz-video-wrap">
+      <video id="prz_qrVideo" playsinline muted></video>
+      <div class="prz-scan-frame"></div>
+    </div>
+    <div id="prz_scanStatus" class="prz-scan-status">Menyiapkan kamera...</div>
+    <div class="prz-manual-row">
+      <input type="text" id="prz_manualToken" class="prz-input" placeholder="Atau ketik token QR/barcode...">
+      <button type="button" onclick="window.prz_submitManualToken()">Proses</button>
+    </div>
+    <label class="prz-cont-row" id="prz_contWrap" style="display:none;">
+      <input type="checkbox" id="prz_contScan" checked>
+      Lanjut scan santri berikutnya otomatis
+    </label>
+  </div>
+</div>
+
+<script>
+(function() {
+  const _dbNode = 'perizinan_santri';
+  let _activePengasuh = null;
+  let _scanTarget = 'pengasuh';
+  let _mode = 'keluar';
+  let _showRekap = false;
+  let _records = [];
+  let _recentSession = [];
+  let _stafMap = null;
+  let _santriMap = null;
+  let _stream = null;
+  let _raf = null;
+  let _busy = false;
+  let _cooldown = false;
+  let _jsQrPromise = null;
+
+  function normToken(t) {
+    return String(t || '').trim().toUpperCase();
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function toTitle(str) {
+    return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  function nowWibParts() {
+    const now = new Date();
+    const wibDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+    const wibTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+    return { date: wibDate, time: wibTime, shortTime: wibTime.slice(0, 5), ms: now.getTime() };
+  }
+
+  function formatTglIndo(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return iso || '-';
+    const parts = String(iso).split('-');
+    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return `${parseInt(parts[2], 10)} ${bulan[parseInt(parts[1], 10) - 1] || parts[1]} ${parts[0]}`;
+  }
+
+  function parseWibEpoch(dateStr, timeStr) {
+    if (!dateStr) return NaN;
+    const t = (timeStr && /^\d{2}:\d{2}/.test(timeStr)) ? timeStr.slice(0, 5) : '23:59';
+    return Date.parse(`${dateStr}T${t}:00+07:00`);
+  }
+
+  function getDbClients() {
+    const proxy = window.__izyProxy;
+    if (!proxy) throw new Error('Koneksi Worker Proxy belum siap.');
+    const appBio = proxy.initializeApp({ databaseURL: 'https://__izy_proxy__/biodata', projectId: 'data-guru-santri' }, 'przBiodataApp');
+    const appInfo = proxy.initializeApp({ databaseURL: 'https://__izy_proxy__/informasi', projectId: 'informasi-72587' }, 'przInfoApp');
+    return {
+      proxy,
+      dbBio: proxy.getDatabase(appBio),
+      dbInfo: proxy.getDatabase(appInfo)
+    };
+  }
+
+  function ensureJsQr() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (_jsQrPromise) return _jsQrPromise;
+    _jsQrPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+      s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error('jsQR gagal dimuat'));
+      s.onerror = () => { _jsQrPromise = null; reject(new Error('Gagal memuat pembaca barcode/QR')); };
+      document.head.appendChild(s);
+    });
+    return _jsQrPromise;
+  }
+
+  function stopCamera() {
+    if (_raf) { cancelAnimationFrame(_raf); _raf = null; }
+    if (_stream) {
+      try { _stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      _stream = null;
+    }
+    const v = document.getElementById('prz_qrVideo');
+    if (v) { try { v.srcObject = null; } catch (_) {} }
+    _busy = false;
+  }
+
+  function setScanStatus(msg, color) {
+    const el = document.getElementById('prz_scanStatus');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = color || '#0f766e';
+  }
+
+  function setFeedback(type, html) {
+    const el = document.getElementById('prz_scanFeedback');
+    if (!el) return;
+    el.className = 'prz-feedback ' + (type || 'ok');
+    el.innerHTML = html;
+  }
+
+  async function loadMasterData(force) {
+    const { proxy, dbBio } = getDbClients();
+    const tasks = [];
+    if (force || !_stafMap) {
+      tasks.push(proxy.get(proxy.ref(dbBio, 'identitas_staf')).then(s => { _stafMap = s.exists() ? (s.val() || {}) : {}; }));
+    }
+    if (force || !_santriMap) {
+      tasks.push(proxy.get(proxy.ref(dbBio, 'identitas_santri')).then(s => { _santriMap = s.exists() ? (s.val() || {}) : {}; }));
+    }
+    if (tasks.length) await Promise.all(tasks);
+  }
+
+  async function loadRecords() {
+    const { proxy, dbInfo } = getDbClients();
+    const snap = await proxy.get(proxy.ref(dbInfo, _dbNode));
+    const raw = snap.exists() ? (snap.val() || {}) : {};
+    _records = Object.entries(raw)
+      .filter(([, v]) => v && typeof v === 'object')
+      .map(([id, v]) => Object.assign({ _id: id }, v))
+      .sort((a, b) => (Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0)));
+  }
+
+  function isPengasuhStaff(v) {
+    if (!v || typeof v !== 'object') return false;
+    const sk = String(v.statusKerja || '').trim().toLowerCase();
+    if (sk === 'tidak aktif' || sk === 'nonaktif' || sk === 'keluar' || sk === 'resign') return false;
+    const jobs = [v.statusJob1, v.statusJob2, v.statusJob3].map(x => String(x || '').trim().toLowerCase());
+    return jobs.some(j => j.includes('pengasuh'));
+  }
+
+  function findStaffByToken(token) {
+    if (!_stafMap) return null;
+    for (const [k, v] of Object.entries(_stafMap)) {
+      if (!v || typeof v !== 'object') continue;
+      if (normToken(v.qrToken) === token) return { key: k, data: v };
+    }
+    return null;
+  }
+
+  function findSantriByToken(token) {
+    if (!_santriMap) return null;
+    for (const [k, v] of Object.entries(_santriMap)) {
+      if (!v || typeof v !== 'object') continue;
+      if (normToken(v.qrToken) === token) {
+        const nama = String(v.namaSantri || v.namaAsli || v.nama || '').trim();
+        return {
+          key: k,
+          nama: nama ? toTitle(nama) : k,
+          kelas: String(v.sekarangKelas || v.kelas || '-').trim(),
+          qrToken: token
+        };
+      }
+    }
+    return null;
+  }
+
+  function computeReturnStatus(rec, returnDate, returnTime) {
+    const deadlineMs = parseWibEpoch(rec.tanggalKembali || rec.tanggalKeluar, rec.batasWaktuKembali || '23:59');
+    const actualMs = parseWibEpoch(returnDate, returnTime);
+    if (isNaN(deadlineMs) || isNaN(actualMs) || actualMs <= deadlineMs) {
+      return { status: 'Tepat Waktu', terlambatMenit: 0 };
+    }
+    const diffMin = Math.max(1, Math.ceil((actualMs - deadlineMs) / 60000));
+    return { status: 'Terlambat', terlambatMenit: diffMin };
+  }
+
+  function formatLateDuration(mins) {
+    const m = Number(mins || 0);
+    if (m <= 0) return '';
+    if (m < 60) return `+${m} mnt`;
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    return r > 0 ? `+${h}j ${r}m` : `+${h} jam`;
+  }
+
+  function renderRecentSession() {
+    const el = document.getElementById('prz_recentList');
+    if (!el) return;
+    if (!_recentSession.length) { el.innerHTML = ''; return; }
+    el.innerHTML = _recentSession.slice(0, 6).map(item => {
+      const cls = item.status === 'Terlambat' ? 'prz-badge-telat' : (item.status === 'Tepat Waktu' ? 'prz-badge-tepat' : 'prz-badge-diluar');
+      const late = item.terlambatMenit ? ` (${formatLateDuration(item.terlambatMenit)})` : '';
+      return `<div class="prz-recent-item">
+        <div style="min-width:0;">
+          <div style="font-weight:800;color:#0f172a;">${escHtml(item.namaSantri)}</div>
+          <div class="prz-sub-meta">${escHtml(item.keperluan)} • Keluar ${escHtml(item.waktuKeluar || '-')} ${item.waktuKembali ? '• Kembali ' + escHtml(item.waktuKembali) : ''}</div>
+        </div>
+        <span class="prz-badge ${cls}">${escHtml(item.status + late)}</span>
+      </div>`;
+    }).join('');
+  }
+
+  window.prz_openView = async function() {
+    const today = nowWibParts().date;
+    const tglK = document.getElementById('prz_tglKeluar');
+    const tglM = document.getElementById('prz_tglKembali');
+    if (tglK && !tglK.value) tglK.value = today;
+    if (tglM && !tglM.value) tglM.value = today;
+    window.prz_updateGateUI();
+    try {
+      await loadMasterData(false);
+    } catch (e) {
+      const gm = document.getElementById('prz_gateMsg');
+      if (gm) { gm.style.color = '#b91c1c'; gm.textContent = 'Gagal memuat data master: ' + e.message; }
+    }
+  };
+
+  window.prz_updateGateUI = function() {
+    const gate = document.getElementById('prz_gateBox');
+    const main = document.getElementById('prz_mainBox');
+    const rekap = document.getElementById('prz_rekapBox');
+    const btnRekap = document.getElementById('prz_btnToggleRekap');
+    if (btnRekap) btnRekap.classList.toggle('active', _showRekap);
+
+    if (_showRekap) {
+      if (gate) gate.style.display = 'none';
+      if (main) main.style.display = 'none';
+      if (rekap) rekap.style.display = 'block';
+      window.prz_renderRekap();
+      return;
+    }
+
+    if (rekap) rekap.style.display = 'none';
+    if (_activePengasuh) {
+      if (gate) gate.style.display = 'none';
+      if (main) main.style.display = 'flex';
+      const nm = document.getElementById('prz_staffName');
+      const rl = document.getElementById('prz_staffRole');
+      if (nm) nm.textContent = _activePengasuh.nama;
+      if (rl) rl.textContent = 'Pengasuh Aktif';
+    } else {
+      if (gate) gate.style.display = 'block';
+      if (main) main.style.display = 'none';
+    }
+  };
+
+  window.prz_lockPortal = function() {
+    _activePengasuh = null;
+    _showRekap = false;
+    _recentSession = [];
+    renderRecentSession();
+    const fb = document.getElementById('prz_scanFeedback');
+    if (fb) fb.style.display = 'none';
+    const gm = document.getElementById('prz_gateMsg');
+    if (gm) gm.textContent = '';
+    window.prz_updateGateUI();
+  };
+
+  window.prz_setMode = function(mode) {
+    _mode = mode === 'kembali' ? 'kembali' : 'keluar';
+    const tK = document.getElementById('prz_tabKeluar');
+    const tM = document.getElementById('prz_tabKembali');
+    const btn = document.getElementById('prz_btnScanSantri');
+    if (tK) tK.className = 'prz-mode-tab' + (_mode === 'keluar' ? ' active-keluar' : '');
+    if (tM) tM.className = 'prz-mode-tab' + (_mode === 'kembali' ? ' active-kembali' : '');
+    if (btn) {
+      btn.className = 'prz-btn-primary' + (_mode === 'kembali' ? ' prz-btn-warn' : '');
+      btn.innerHTML = _mode === 'keluar'
+        ? '<i class="fa-solid fa-qrcode"></i> Scan Barcode Santri (Keluar)'
+        : '<i class="fa-solid fa-qrcode"></i> Scan Barcode Santri (Kembali)';
+    }
+  };
+
+  window.prz_toggleRekap = async function() {
+    _showRekap = !_showRekap;
+    window.prz_updateGateUI();
+    if (_showRekap) {
+      await window.prz_refreshData();
+    }
+  };
+
+  window.prz_refreshData = async function() {
+    const icon = document.getElementById('prz_refreshIcon');
+    if (icon) icon.classList.add('prz-spin');
+    try {
+      await Promise.all([loadMasterData(true), loadRecords()]);
+      if (_showRekap) window.prz_renderRekap();
+    } catch (e) {
+      setFeedback('err', 'Gagal memuat ulang data: ' + escHtml(e.message));
+      if (_showRekap) {
+        const tbody = document.getElementById('prz_rekapBody');
+        if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:18px;color:#b91c1c;">Gagal memuat data: ${escHtml(e.message)}</td></tr>`;
+      }
+    } finally {
+      if (icon) icon.classList.remove('prz-spin');
+    }
+  };
+
+  window.prz_renderRekap = function() {
+    const tbody = document.getElementById('prz_rekapBody');
+    const lbl = document.getElementById('prz_rekapCountLabel');
+    const sTotal = document.getElementById('prz_statTotal');
+    const sDiluar = document.getElementById('prz_statDiluar');
+    const sTepat = document.getElementById('prz_statTepat');
+    const sTelat = document.getElementById('prz_statTelat');
+    if (!tbody) return;
+
+    const q = String((document.getElementById('prz_searchInput') || {}).value || '').trim().toLowerCase();
+    const fKep = String((document.getElementById('prz_filterKeperluan') || {}).value || '');
+    const fStat = String((document.getElementById('prz_filterStatus') || {}).value || '');
+
+    let cDiluar = 0, cTepat = 0, cTelat = 0;
+    _records.forEach(r => {
+      if (r.status === 'Tepat Waktu') cTepat++;
+      else if (r.status === 'Terlambat') cTelat++;
+      else cDiluar++;
+    });
+    if (sTotal) sTotal.textContent = _records.length;
+    if (sDiluar) sDiluar.textContent = cDiluar;
+    if (sTepat) sTepat.textContent = cTepat;
+    if (sTelat) sTelat.textContent = cTelat;
+
+    const filtered = _records.filter(r => {
+      if (fKep && r.keperluan !== fKep) return false;
+      if (fStat && (r.status || 'Di Luar') !== fStat) return false;
+      if (q && !String(r.namaSantri || '').toLowerCase().includes(q) && !String(r.kelas || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (lbl) lbl.textContent = `${filtered.length} data`;
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:18px;color:#64748b;">Tidak ada data perizinan yang cocok.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((r, i) => {
+      const st = r.status || 'Di Luar';
+      const badgeCls = st === 'Terlambat' ? 'prz-badge-telat' : (st === 'Tepat Waktu' ? 'prz-badge-tepat' : 'prz-badge-diluar');
+      const late = r.terlambatMenit ? `<div class="prz-sub-meta" style="color:#b91c1c;font-weight:700;">${escHtml(formatLateDuration(r.terlambatMenit))}</div>` : '';
+      const tglKeluarStr = formatTglIndo(r.tanggalKeluar);
+      const tglKembaliBatas = r.tanggalKembali && r.tanggalKembali !== r.tanggalKeluar ? ` s/d ${formatTglIndo(r.tanggalKembali)}` : '';
+      const kembaliCell = r.waktuKembali
+        ? `<strong>${escHtml(r.waktuKembali)}</strong><div class="prz-sub-meta">${escHtml(formatTglIndo(r.tanggalKembaliAktual || r.tanggalKembali))}</div>`
+        : `<span style="color:#64748b;">Batas ${escHtml(r.batasWaktuKembali || '-')}</span><div class="prz-sub-meta">${escHtml(formatTglIndo(r.tanggalKembali || r.tanggalKeluar))}</div>`;
+
+      return `<tr>
+        <td style="text-align:center;font-weight:700;">${i + 1}</td>
+        <td>
+          <strong>${escHtml(tglKeluarStr)}${escHtml(tglKembaliBatas)}</strong>
+          <div class="prz-sub-meta" style="color:#0f172a;font-weight:700;">${escHtml(r.namaSantri || '-')} <span style="font-weight:600;color:#64748b;">(${escHtml(r.kelas || '-')})</span></div>
+          <div class="prz-sub-meta">${escHtml(r.keperluan || '-')}</div>
+        </td>
+        <td><strong>${escHtml(r.waktuKeluar || '-')}</strong></td>
+        <td>${kembaliCell}</td>
+        <td><span class="prz-badge ${badgeCls}">${escHtml(st)}</span>${late}</td>
+      </tr>`;
+    }).join('');
+  };
+
+  async function processScannedToken(rawToken) {
+    const token = normToken(rawToken);
+    if (!token) {
+      setScanStatus('Masukkan atau scan barcode/QR terlebih dahulu.', '#dc2626');
+      return;
+    }
+
+    try {
+      await loadMasterData(false);
+    } catch (e) {
+      setScanStatus('Gagal memuat data biodata: ' + e.message, '#dc2626');
+      return;
+    }
+
+    if (_scanTarget === 'pengasuh') {
+      const staff = findStaffByToken(token);
+      if (!staff) {
+        setScanStatus(`Barcode "${token}" tidak terdaftar pada data staf.`, '#dc2626');
+        return;
+      }
+      if (!isPengasuhStaff(staff.data)) {
+        const msg = 'Akses ditolak! Hanya staf Pengasuh aktif yang dapat membuka Perizinan Santri (bukan Pendidik saja atau Karyawan).';
+        setScanStatus(msg, '#dc2626');
+        const gm = document.getElementById('prz_gateMsg');
+        if (gm) { gm.style.color = '#b91c1c'; gm.textContent = msg; }
+        return;
+      }
+      const nama = String(staff.data.namaStaf || staff.data.namaAsli || staff.key).trim();
+      _activePengasuh = { key: staff.key, nama, qrToken: token };
+      window.prz_closeScanner();
+      window.prz_updateGateUI();
+      try { await loadRecords(); } catch (_) {}
+      setFeedback('ok', `<i class="fa-solid fa-circle-check"></i> Portal dibuka oleh <strong>${escHtml(nama)}</strong> (Pengasuh). Silakan atur keperluan &amp; scan barcode santri.`);
+      return;
+    }
+
+    // Target: santri
+    if (!_activePengasuh) {
+      setScanStatus('Sesi Pengasuh belum aktif.', '#dc2626');
+      return;
+    }
+    const santri = findSantriByToken(token);
+    if (!santri) {
+      setScanStatus(`Barcode "${token}" tidak ditemukan di data santri.`, '#dc2626');
+      return;
+    }
+
+    const now = nowWibParts();
+    const { proxy, dbInfo } = getDbClients();
+
+    if (_mode === 'keluar') {
+      const keperluan = String((document.getElementById('prz_keperluan') || {}).value || 'Berobat');
+      const tanggalKeluar = String((document.getElementById('prz_tglKeluar') || {}).value || now.date);
+      const tanggalKembali = String((document.getElementById('prz_tglKembali') || {}).value || tanggalKeluar);
+      const batasWaktuKembali = String((document.getElementById('prz_batasWaktuKembali') || {}).value || '17:00');
+
+      const payload = {
+        namaSantri: santri.nama,
+        santriKey: santri.key,
+        kelas: santri.kelas,
+        qrToken: santri.qrToken,
+        keperluan,
+        tanggalKeluar,
+        waktuKeluar: now.shortTime,
+        tanggalKembali,
+        batasWaktuKembali,
+        tanggalKembaliAktual: '',
+        waktuKembali: '',
+        status: 'Di Luar',
+        terlambatMenit: 0,
+        pengasuh: _activePengasuh.nama,
+        createdAtMs: now.ms
+      };
+
+      setScanStatus(`Menyimpan izin keluar ${santri.nama}...`, '#0f766e');
+      try {
+        const res = await proxy.push(proxy.ref(dbInfo, _dbNode), payload);
+        const rec = Object.assign({ _id: res && res.key ? res.key : String(now.ms) }, payload);
+        _records.unshift(rec);
+        _recentSession.unshift(rec);
+        renderRecentSession();
+        const okMsg = `<i class="fa-solid fa-circle-check"></i> <strong>${escHtml(santri.nama)}</strong> (${escHtml(santri.kelas)}) tercatat <strong>KELUAR</strong> pukul <strong>${now.shortTime} WIB</strong> — ${escHtml(keperluan)}. Batas kembali: ${escHtml(formatTglIndo(tanggalKembali))} ${escHtml(batasWaktuKembali)} WIB.`;
+        setFeedback('ok', okMsg);
+        setScanStatus(`Tersimpan: ${santri.nama} (${now.shortTime})`, '#15803d');
+      } catch (e) {
+        setScanStatus('Gagal menyimpan izin: ' + e.message, '#dc2626');
+        setFeedback('err', 'Gagal menyimpan ke database informasi: ' + escHtml(e.message));
+        return;
+      }
+    } else {
+      // Mode KEMBALI
+      setScanStatus(`Mencari izin aktif ${santri.nama}...`, '#0369a1');
+      try { await loadRecords(); } catch (_) {}
+      const openRec = _records.find(r =>
+        (r.qrToken && normToken(r.qrToken) === santri.qrToken || (r.santriKey && r.santriKey === santri.key) || String(r.namaSantri || '').toLowerCase() === santri.nama.toLowerCase()) &&
+        (!r.waktuKembali || r.status === 'Di Luar')
+      );
+      if (!openRec) {
+        setScanStatus(`Tidak ada izin "Di Luar" untuk ${santri.nama}.`, '#b45309');
+        setFeedback('warn', `<i class="fa-solid fa-triangle-exclamation"></i> Tidak ditemukan data izin <strong>Di Luar</strong> untuk <strong>${escHtml(santri.nama)}</strong>.`);
+        return;
+      }
+
+      const evalRes = computeReturnStatus(openRec, now.date, now.shortTime);
+      const upd = {
+        tanggalKembaliAktual: now.date,
+        waktuKembali: now.shortTime,
+        status: evalRes.status,
+        terlambatMenit: evalRes.terlambatMenit,
+        pengasuhKembali: _activePengasuh.nama,
+        updatedAtMs: now.ms
+      };
+
+      try {
+        await proxy.update(proxy.ref(dbInfo, `${_dbNode}/${openRec._id}`), upd);
+        Object.assign(openRec, upd);
+        _recentSession.unshift(openRec);
+        renderRecentSession();
+        const isLate = evalRes.status === 'Terlambat';
+        const lateTxt = isLate ? ` (${formatLateDuration(evalRes.terlambatMenit)})` : '';
+        setFeedback(
+          isLate ? 'warn' : 'ok',
+          `<i class="fa-solid ${isLate ? 'fa-clock' : 'fa-circle-check'}"></i> <strong>${escHtml(santri.nama)}</strong> tercatat <strong>KEMBALI</strong> pukul <strong>${now.shortTime} WIB</strong> — Status: <strong>${escHtml(evalRes.status + lateTxt)}</strong>.`
+        );
+        setScanStatus(`${santri.nama}: ${evalRes.status}${lateTxt}`, isLate ? '#b91c1c' : '#15803d');
+      } catch (e) {
+        setScanStatus('Gagal update kembali: ' + e.message, '#dc2626');
+        setFeedback('err', 'Gagal menyimpan jam kembali: ' + escHtml(e.message));
+        return;
+      }
+    }
+
+    const cont = document.getElementById('prz_contScan');
+    if (cont && cont.checked && document.getElementById('prz_scanModal').style.display === 'flex') {
+      _cooldown = true;
+      setTimeout(() => { _cooldown = false; }, 1600);
+    } else {
+      window.prz_closeScanner();
+    }
+  }
+
+  window.prz_submitManualToken = function() {
+    const inp = document.getElementById('prz_manualToken');
+    const val = inp ? inp.value : '';
+    if (inp) inp.value = '';
+    processScannedToken(val);
+  };
+
+  window.prz_closeScanner = function() {
+    stopCamera();
+    const modal = document.getElementById('prz_scanModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.prz_openScanner = async function(target) {
+    _scanTarget = target === 'santri' ? 'santri' : 'pengasuh';
+    const modal = document.getElementById('prz_scanModal');
+    const video = document.getElementById('prz_qrVideo');
+    const title = document.getElementById('prz_modalTitle');
+    const contWrap = document.getElementById('prz_contWrap');
+    const inp = document.getElementById('prz_manualToken');
+    if (!modal || !video) return;
+
+    if (title) {
+      title.textContent = _scanTarget === 'pengasuh'
+        ? 'Scan Barcode Pengasuh'
+        : (_mode === 'keluar' ? 'Scan Santri (Keluar)' : 'Scan Santri (Kembali)');
+    }
+    if (contWrap) contWrap.style.display = _scanTarget === 'santri' ? 'flex' : 'none';
+    if (inp) inp.value = '';
+    modal.style.display = 'flex';
+    setScanStatus('Membuka kamera...');
+    stopCamera();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setScanStatus('Kamera tidak tersedia. Gunakan kolom input token di bawah.', '#b45309');
+      return;
+    }
+
+    try {
+      _stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = _stream;
+      await video.play();
+    } catch (e) {
+      setScanStatus('Izin kamera ditolak. Gunakan input token manual.', '#b45309');
+      return;
+    }
+
+    let detector = null;
+    if ('BarcodeDetector' in window) {
+      try {
+        detector = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'ean_8', 'codabar'] });
+      } catch (_) {
+        try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (__) { detector = null; }
+      }
+    }
+    if (!detector) {
+      try {
+        setScanStatus('Menyiapkan pembaca QR...');
+        await ensureJsQr();
+      } catch (e) {
+        setScanStatus('Scanner tidak dapat dimuat. Gunakan input manual.', '#dc2626');
+        return;
+      }
+    }
+
+    setScanStatus('Arahkan kamera ke barcode / QR...');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    const tick = async () => {
+      if (!_stream || modal.style.display !== 'flex') return;
+      if (video.readyState >= 2 && !_busy && !_cooldown) {
+        _busy = true;
+        try {
+          let decoded = '';
+          if (detector) {
+            const codes = await detector.detect(video);
+            if (codes && codes.length && codes[0].rawValue) decoded = codes[0].rawValue;
+          } else if (window.jsQR) {
+            const vw = video.videoWidth || 320;
+            const vh = video.videoHeight || 320;
+            const scale = Math.min(1, 480 / Math.max(vw, vh));
+            canvas.width = Math.max(1, Math.floor(vw * scale));
+            canvas.height = Math.max(1, Math.floor(vh * scale));
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+            if (res && res.data) decoded = res.data;
+          }
+          if (decoded) {
+            await processScannedToken(decoded);
+          }
+        } catch (_) {
+        } finally {
+          _busy = false;
+        }
+      }
+      _raf = requestAnimationFrame(tick);
+    };
+    _raf = requestAnimationFrame(tick);
   };
 })();
 </script>
