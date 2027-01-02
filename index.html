@@ -53096,9 +53096,12 @@ async function kstf_loadBiodata() {
       const qrTokenMap = new Map();
       const qrTokenToNameMap = new Map();
       const santriList = [];
+      const santriLengkapList = [];
       const ustadzSet = new Set();
+      const ustadzPembimbingSet = new Set();
       const halaqohMap = {};
       const halaqohLengkapMap = {};
+      const santriHalaqohMap = {};
       const kelasMap = {};
       const kelaminMap = {};
 
@@ -53123,11 +53126,14 @@ async function kstf_loadBiodata() {
           const hasMusyrif = _kstfIsFilled(s.musyrif);
           const hasAsrama = _kstfIsFilled(s.asrama);
           if (hasHalaqoh) {
+            santriHalaqohMap[title] = h;
+            santriHalaqohMap[asli] = h;
             ustadzSet.add(h);
             if (!halaqohMap[h]) halaqohMap[h] = [];
             if (!halaqohMap[h].includes(title)) halaqohMap[h].push(title);
-            // Khusus Absensi KST & Setoran Tahfizh: hanya tampil jika Tarik Anggota lengkap (Halaqoh + Musyrif + Asrama)
+            // Khusus Absensi KST, Setoran Tahfizh & Tasmi': hanya tampil jika Tarik Anggota lengkap (Halaqoh + Musyrif + Asrama)
             if (hasMusyrif && hasAsrama) {
+              santriLengkapList.push(title);
               if (!halaqohLengkapMap[h]) halaqohLengkapMap[h] = [];
               if (!halaqohLengkapMap[h].includes(title)) halaqohLengkapMap[h].push(title);
             }
@@ -53140,19 +53146,28 @@ async function kstf_loadBiodata() {
           window.__izyUpdateInactiveStafFromIdentitas(root.identitas_staf);
         }
         Object.values(root.identitas_staf).forEach(st => {
-          if (!st || !st.namaStaf) return;
-          const nm = String(st.namaStaf).trim();
+          if (!st) return;
+          const nm = String(st.namaStaf || st.namaUstadz || st.namaAsli || '').trim();
+          if (!nm) return;
           const stKerja = String(st.statusKerja || '').trim().toLowerCase();
           if (stKerja === 'tidak aktif') {
             nonAktifStafNormSet.add(kstf_norm(nm));
           } else {
             ustadzSet.add(nm);
+            const j1 = String(st.statusJob1 || '').trim().toLowerCase();
+            const j2 = String(st.statusJob2 || '').trim().toLowerCase();
+            if (j1 === 'pendidik' || j2 === 'pengasuh') {
+              ustadzPembimbingSet.add(nm);
+            }
           }
         });
       }
       // Hapus juga nama staf tidak aktif jika sempat masuk dari field halaqoh santri
       [...ustadzSet].forEach(nm => {
         if (nonAktifStafNormSet.has(kstf_norm(nm))) ustadzSet.delete(nm);
+      });
+      [...ustadzPembimbingSet].forEach(nm => {
+        if (nonAktifStafNormSet.has(kstf_norm(nm))) ustadzPembimbingSet.delete(nm);
       });
       Object.keys(halaqohLengkapMap).forEach(h => {
         const baseH = h.replace(/-[A-Z]$/i, "").trim();
@@ -53186,10 +53201,13 @@ async function kstf_loadBiodata() {
         qrTokenMap,
         qrTokenToNameMap,
         santriUnique: [...new Set(santriList)].sort((a, b) => a.localeCompare(b, "id")),
+        santriLengkapUnique: [...new Set(santriLengkapList)].sort((a, b) => a.localeCompare(b, "id")),
         ustadzUnique: [...ustadzSet].sort((a, b) => a.localeCompare(b, "id")),
+        ustadzPembimbingUnique: [...ustadzPembimbingSet].sort((a, b) => a.localeCompare(b, "id")),
         halaqohMap,
         halaqohLengkapMap,
         halaqohLengkapKeys,
+        santriHalaqohMap,
         kelasMap,
         kelaminMap
       };
@@ -53276,6 +53294,7 @@ window.kstf_refreshTarikFilteredViews = async function() {
     const fresh = await kstf_loadBiodata();
     if (akst_inited) { akst_bio = fresh; akst_fillUstadzDropdown(fresh); }
     if (ish_inited) { ish_bio_ref = fresh; ish_fillUstadzDropdown(fresh); }
+    if (ist_inited) { ist_bio_ref = fresh; ist_fillDropdowns(fresh); }
   } catch (e) {
     console.warn("Gagal menyegarkan daftar KST/Setoran setelah Tarik Anggota:", e);
   }
@@ -53546,8 +53565,79 @@ async function initInputSetoranHarianView() {
 
 // ---------- 3. SETORAN TASMI' ----------
 let ist_inited = false;
+let ist_bio_ref = null;
+
+function ist_applyMuhafizhForSantri(namaSantri, bioObj, uSel) {
+  if (!uSel) return;
+  if (!namaSantri) {
+    uSel.value = "";
+    return;
+  }
+  const rawMuh = String(bioObj?.santriHalaqohMap?.[namaSantri] || "").trim();
+  if (!rawMuh) {
+    uSel.value = "";
+    return;
+  }
+  const baseMuh = rawMuh.replace(/-[A-Z]$/i, "").trim();
+  const normRaw = kstf_norm(rawMuh);
+  const normBase = kstf_norm(baseMuh);
+  let matched = "";
+  for (let i = 0; i < uSel.options.length; i++) {
+    const val = uSel.options[i].value;
+    if (!val) continue;
+    const nv = kstf_norm(val);
+    if (val === rawMuh || val === baseMuh || nv === normRaw || nv === normBase) {
+      matched = val;
+      break;
+    }
+  }
+  if (!matched && baseMuh) {
+    uSel.appendChild(new Option(baseMuh, baseMuh));
+    matched = baseMuh;
+  }
+  uSel.value = matched;
+}
+
+function ist_fillDropdowns(bioObj) {
+  const sSel = document.getElementById("ist_nama"), uSel = document.getElementById("ist_ustadz");
+  const klsIn = document.getElementById("ist_kelas");
+  if (!sSel || !uSel || !bioObj) return;
+  const prevS = sSel.value, prevU = uSel.value;
+
+  const ustadzList = bioObj.ustadzPembimbingUnique || [];
+  if (!ustadzList.length) {
+    uSel.innerHTML = '<option value="">-- Belum ada Pendidik / Pengasuh --</option>';
+  } else {
+    uSel.innerHTML = '<option value="">-- Pilih Ustadz --</option>';
+    ustadzList.forEach(u => uSel.appendChild(new Option(u, u)));
+    if (prevU && ustadzList.includes(prevU)) uSel.value = prevU;
+  }
+
+  const santriList = bioObj.santriLengkapUnique || [];
+  if (!santriList.length) {
+    sSel.innerHTML = '<option value="">-- Belum ada santri lengkap (lengkapi Tarik Anggota) --</option>';
+    if (klsIn) klsIn.value = "";
+  } else {
+    sSel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>';
+    santriList.forEach(n => sSel.appendChild(new Option(n, n)));
+    if (prevS && santriList.includes(prevS)) {
+      sSel.value = prevS;
+      if (klsIn) klsIn.value = bioObj.kelasMap[prevS] || "-";
+      ist_applyMuhafizhForSantri(prevS, bioObj, uSel);
+    } else if (klsIn) {
+      klsIn.value = "";
+    }
+  }
+}
+
 async function initInputSetoranTasmiView() {
-  if (ist_inited) return;
+  if (ist_inited) {
+    try {
+      ist_bio_ref = await kstf_loadBiodata();
+      ist_fillDropdowns(ist_bio_ref);
+    } catch (_) {}
+    return;
+  }
   ist_inited = true;
 
   const sSel = document.getElementById("ist_nama"), uSel = document.getElementById("ist_ustadz");
@@ -53557,23 +53647,26 @@ async function initInputSetoranTasmiView() {
   let bio = null;
   try {
     bio = await kstf_loadBiodata();
-    sSel.innerHTML = '<option value="">-- Pilih Nama Santri --</option>';
-    bio.santriUnique.forEach(n => sSel.appendChild(new Option(n, n)));
-    uSel.innerHTML = '<option value="">-- Pilih Ustadz --</option>';
-    bio.ustadzUnique.forEach(u => uSel.appendChild(new Option(u, u)));
+    ist_bio_ref = bio;
+    ist_fillDropdowns(bio);
   } catch (err) {
     sSel.innerHTML = '<option value="">Gagal memuat data</option>';
   }
-  sSel.addEventListener("change", () => { klsIn.value = sSel.value ? (bio?.kelasMap[sSel.value] || "-") : ""; });
+  sSel.addEventListener("change", () => {
+    const activeBio = ist_bio_ref || bio;
+    klsIn.value = sSel.value ? (activeBio?.kelasMap[sSel.value] || "-") : "";
+    ist_applyMuhafizhForSantri(sSel.value, activeBio, uSel);
+  });
 
   document.getElementById("ist_form").addEventListener("submit", (e) => {
     e.preventDefault();
     const ustadz = uSel.value.trim();
     const juzArray = document.getElementById("ist_juzTasmi").value.split(",").map(x => Number(x.trim())).filter(x => !isNaN(x) && x >= 1 && x <= 30);
     if (!juzArray.length) return kstf_notif("ist_notif", "Input Juz tidak valid! Masukkan angka 1–30.", true);
+    const activeBio = ist_bio_ref || bio;
     const baseNorm = kstf_norm(ustadz);
-    const savedPass = bio?.passMap.get(baseNorm);
-    const savedQrToken = bio?.qrTokenMap?.get(baseNorm) || "";
+    const savedPass = activeBio?.passMap.get(baseNorm);
+    const savedQrToken = activeBio?.qrTokenMap?.get(baseNorm) || "";
     if (savedPass === undefined && !savedQrToken) {
       return kstf_notif("ist_notif", `Ustadz/ah ini belum memiliki password atau barcode QR. Hubungi <a href="https://wa.me/6285270455277" target="_blank" style="color:#0f766e;font-weight:800;text-decoration:underline;">WhatsApp Admin</a>`, true, 8000);
     }
@@ -53619,7 +53712,7 @@ async function initInputSetoranTasmiView() {
           if (!scanned) return "Kode QR kosong atau tidak terbaca.";
           if (!savedQrToken) return `Ustadz/ah ${ustadz} belum memiliki Barcode QR di sistem.`;
           if (scanned !== savedQrToken) {
-            const ownerName = bio?.qrTokenToNameMap?.get(scanned);
+            const ownerName = activeBio?.qrTokenToNameMap?.get(scanned);
             return ownerName ? `Barcode ditolak! Barcode ini milik ${ownerName}, bukan ${ustadz}.` : `Barcode ditolak! Kode QR tidak dikenali atau bukan milik ${ustadz}.`;
           }
           return await doSaveIst();
@@ -63705,8 +63798,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
         <i class="fa-solid fa-arrow-left"></i>
       </button>
       <div style="min-width:0;">
-        <div class="ttk-topbar-title" id="ttk_topbarTitle">Tarik Tunai</div>
-        <div class="ttk-topbar-sub" id="ttk_topbarSub">Penarikan Tunai Tabungan Santri</div>
+        <div class="ttk-topbar-title" id="ttk_topbarTitle">Tarik Uang Tunai Tabungan Santri</div>
+        <div class="ttk-topbar-sub" id="ttk_topbarSub">Pondok Pesantren Ibnul Jauzy</div>
       </div>
     </div>
     <div class="ttk-topbar-actions">
@@ -63724,7 +63817,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     <div class="ttk-card ttk-login-card">
       <div class="ttk-login-badge"><i class="fa-solid fa-money-bill-wave"></i></div>
       <h2 class="ttk-login-title">Tarik Tunai</h2>
-      <p class="ttk-login-desc">Khusus akun <strong>Ust. Nur Walad</strong> untuk memproses penarikan tunai tabungan santri.</p>
+      <p class="ttk-login-desc">Khusus Akun Bendahara</p>
 
       <div id="ttk_loginErr" class="ttk-alert err" style="text-align:left;"></div>
 
@@ -63738,7 +63831,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       <div class="ttk-field">
         <label class="ttk-label" for="ttk_stafPass">Password</label>
         <div class="ttk-pass-wrap">
-          <input type="password" id="ttk_stafPass" class="ttk-input" placeholder="Masukkan password Ust. Nur Walad..." autocomplete="off" onkeydown="if(event.key==='Enter') ttk_login()">
+          <input type="password" id="ttk_stafPass" class="ttk-input" placeholder="Password..." autocomplete="off" onkeydown="if(event.key==='Enter') ttk_login()">
           <button type="button" class="ttk-eye" onclick="ttk_toggleEye('ttk_stafPass', this)"><i class="fa-solid fa-eye"></i></button>
         </div>
       </div>
@@ -64319,8 +64412,8 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     if (!currentStaf) {
       if (loginP) loginP.style.display = "block";
       if (kasirP) kasirP.style.display = "none";
-      if (titleEl) titleEl.textContent = "Tarik Tunai";
-      if (subEl) subEl.textContent = "Penarikan Tunai Tabungan Santri";
+      if (titleEl) titleEl.textContent = "Tarik Uang Tunai Tabungan Santri";
+      if (subEl) subEl.textContent = "Pondok Pesantren Ibnul Jauzy";
       if (btnRef) btnRef.style.display = "none";
       if (btnOut) btnOut.style.display = "none";
       return;
