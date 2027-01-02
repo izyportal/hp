@@ -8036,6 +8036,33 @@ body.full-page-view #view-monitoring-ujian .wrap {
 #view-tabungan .transition-all, #view-tabungan .transition-colors { transition: all 0.2s ease; }
 #view-tabungan button { border: 0; cursor: pointer; }
 #view-tabungan h1, #view-tabungan p { margin: 0; }
+#view-tabungan .tab-gate-wrap { padding: 24px 14px; max-width: 440px; margin: 0 auto; }
+#view-tabungan .tab-gate-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px 20px; text-align: center; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+#view-tabungan .tab-gate-icon { width: 136px; height: 136px; margin: 0 auto 10px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#view-tabungan .tab-gate-icon img { width: 100%; height: 100%; object-fit: contain; display: block; transform: scale(1.38); transform-origin: center center; }
+#view-tabungan .tab-gate-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+#view-tabungan .tab-gate-sub { font-size: 12.5px; color: #475569; line-height: 1.5; margin-bottom: 18px; }
+#view-tabungan .tab-gate-btn { width: 100%; border: 0; border-radius: 12px; padding: 12px 16px; background: #008080; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,128,128,0.25); }
+#view-tabungan .tab-gate-btn:hover { background: #006666; }
+#view-tabungan .tab-gate-btn-sec { width: 100%; margin-top: 10px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; background: #f8fafc; color: #0f766e; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+#view-tabungan .tab-gate-note { margin-top: 12px; font-size: 11px; color: #64748b; }
+#view-tabungan .tab-gate-msg { margin-top: 12px; font-size: 12px; font-weight: 600; min-height: 16px; line-height: 1.4; }
+#view-tabungan .tab-staff-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #f0fdfa; border-bottom: 1px solid #99f6e4; }
+#view-tabungan .tab-staff-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#view-tabungan .tab-staff-avatar { width: 30px; height: 30px; border-radius: 999px; background: #0d9488; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+#view-tabungan .tab-staff-name { font-size: 12px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-tabungan .tab-staff-role { font-size: 10.5px; font-weight: 600; color: #0f766e; }
+#view-tabungan .tab-lock-btn { border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+#tab_scanModal { position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 16px; }
+#tab_scanModal .tab-scan-box { width: 100%; max-width: 380px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+#tab_scanModal .tab-scan-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #008080; color: #fff; font-weight: 700; font-size: 13.5px; }
+#tab_scanModal .tab-scan-close { border: 0; background: rgba(255,255,255,0.2); color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+#tab_scanModal .tab-scan-body { padding: 14px; }
+#tab_scanModal .tab-scan-video-wrap { position: relative; width: 100%; aspect-ratio: 1/1; background: #0f172a; border-radius: 12px; overflow: hidden; }
+#tab_scanModal video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#tab_scanModal .tab-scan-frame { position: absolute; inset: 16%; border: 2.5px solid #2dd4bf; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.32); pointer-events: none; }
+#tab_scanModal .tab-scan-status { margin-top: 10px; text-align: center; font-size: 12px; font-weight: 600; color: #0f766e; min-height: 18px; }
+#tab_scanModal .tab-scan-file-btn { width: 100%; margin-top: 10px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; background: #f8fafc; color: #0f766e; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
 /* === KHOTIB === */
 
@@ -18981,6 +19008,55 @@ body,
 </div>
 
 <div id="view-tabungan" class="spa-view">
+<!-- GATE: WAJIB SCAN BARCODE PENDIDIK / PENGASUH (TANPA PASSWORD) -->
+<div id="tab_gateBox" class="tab-gate-wrap">
+  <div class="tab-gate-card">
+    <div class="tab-gate-icon"><img src="https://izyportal.github.io/hp/icon-512.png" alt="Logo Pondok Pesantren Ibnul Jauzy"></div>
+    <div class="tab-gate-title">Saldo Kolektif Tabungan Santri</div>
+    <p class="tab-gate-sub">Silakan Scan Menggunakan Barcode</p>
+    <button type="button" class="tab-gate-btn" onclick="window.tabAuth_openScanner()">
+      <i class="fa-solid fa-camera"></i> Scan Barcode
+    </button>
+    <input type="file" id="tab_qrFileInput" accept="image/*" style="display:none;" onchange="window.tabAuth_scanFile(this)">
+    <div id="tab_gateMsg" class="tab-gate-msg"></div>
+    <div class="tab-gate-note"><i class="fa-solid fa-shield-halved"></i> Menu akan otomatis terkunci kembali saat Anda keluar dari halaman ini.</div>
+  </div>
+</div>
+
+<!-- MODAL SCANNER BARCODE TABUNGAN -->
+<div id="tab_scanModal" onclick="if(event.target===this) window.tabAuth_closeScanner()">
+  <div class="tab-scan-box">
+    <div class="tab-scan-head">
+      <span><i class="fa-solid fa-qrcode"></i> Scan Barcode Pendidik / Pengasuh</span>
+      <button type="button" class="tab-scan-close" onclick="window.tabAuth_closeScanner()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="tab-scan-body">
+      <div class="tab-scan-video-wrap">
+        <video id="tab_qrVideo" playsinline muted></video>
+        <div class="tab-scan-frame"></div>
+      </div>
+      <div id="tab_scanStatus" class="tab-scan-status">Menyiapkan kamera...</div>
+      <button type="button" class="tab-scan-file-btn" onclick="document.getElementById('tab_qrFileInput').click()">
+        <i class="fa-solid fa-image"></i> Pilih Foto Barcode dari Galeri
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- KONTEN UTAMA (TERBUKA SETELAH SCAN BARCODE VALID) -->
+<div id="tab_mainBox" style="display:none;">
+<div class="tab-staff-bar">
+  <div class="tab-staff-info">
+    <div class="tab-staff-avatar"><i class="fa-solid fa-user-shield"></i></div>
+    <div style="min-width:0;">
+      <div class="tab-staff-name" id="tab_staffName">-</div>
+      <div class="tab-staff-role" id="tab_staffRole">Pendidik / Pengasuh</div>
+    </div>
+  </div>
+  <button type="button" class="tab-lock-btn" onclick="window.tabAuth_lock()">
+    <i class="fa-solid fa-lock"></i> Kunci
+  </button>
+</div>
 <div class="tab-topbar" style="gap:6px;flex-wrap:wrap;">
   <span style="font-weight:700;font-size:13.5px;white-space:nowrap;">Tabungan Santri</span>
   <div style="display:inline-flex;align-items:center;gap:6px;">
@@ -19052,6 +19128,7 @@ body,
     </div>
 
   </div>
+</div>
 </div>
 
 <!-- ==================== VIEW: KHOTIB JUMAT ==================== -->
@@ -19155,7 +19232,7 @@ body,
             </div>
         </form>
         
-        <p class="text-center text-emerald-100/50 text-xs mt-10">© 2026 IZY Management System</p>
+        <p class="text-center text-emerald-100/50 text-xs mt-10">© 2027 IZY Management System</p>
     </div>
 </div>
 
@@ -19609,7 +19686,7 @@ body,
             </div>
         </div>
         
-        <p class="text-center text-emerald-100/50 text-xs mt-10">© 2026 IZY Management System</p>
+        <p class="text-center text-emerald-100/50 text-xs mt-10">© 2027 IZY Management System</p>
     </div>
 </div>
 
@@ -27836,6 +27913,7 @@ body,
     });
 
     function switchMainView(viewName, event, skipHistory) {
+        if (viewName !== 'tabungan' && window.tabAuth_lock) { window.tabAuth_lock(true); }
         if (event) event.preventDefault();
         if (typeof window.ch_isMenuClosed === 'function' && window.ch_isMenuClosed(viewName)) {
             if (typeof showIzyModal === 'function') {
@@ -28049,7 +28127,7 @@ body,
         } else if (viewName === 'klasemen-adab') {
             initKlasemenAdabView();
         } else if (viewName === 'tabungan') {
-            initTabunganView();
+            if (window.tabAuth_onEnter) window.tabAuth_onEnter();
         } else if (viewName === 'khotib') {
             initKhotibView();
         } else if (viewName === 'tunggakan-spp') {
@@ -68267,16 +68345,23 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
     padding: 28px 18px;
   }
   .prz-gate-icon {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 12px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #ccfbf1, #99f6e4);
-    color: #0f766e;
+    width: 136px;
+    height: 136px;
+    margin: 0 auto 10px;
+    border-radius: 24px;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
+    overflow: hidden;
+  }
+  .prz-gate-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transform: scale(1.38);
+    transform-origin: center center;
   }
   .prz-gate-card h3 {
     margin: 0 0 6px;
@@ -68708,9 +68793,9 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
   <div class="prz-container">
     <!-- GATE: WAJIB SCAN STAF PENGASUH -->
     <div id="prz_gateBox" class="prz-card prz-gate-card">
-      <div class="prz-gate-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="prz-gate-icon"><img src="https://izyportal.github.io/hp/icon-512.png" alt="Logo Pondok Pesantren Ibnul Jauzy"></div>
       <h3>Portal Perizinan Pengasuhan</h3>
-      <p>Akses menu ini khusus <strong>staf Pengasuh</strong> (bukan Pendidik saja atau Karyawan). Silakan scan barcode / QR kartu Pengasuh terlebih dahulu untuk membuka portal.</p>
+      <p>Silakan scan barcode Pengasuh untuk membuka portal</p>
       <button type="button" class="prz-btn-primary" onclick="window.prz_openScanner('pengasuh')">
         <i class="fa-solid fa-qrcode"></i> Scan Barcode Pengasuh
       </button>
@@ -69469,5 +69554,304 @@ Buat token baru? Kode QR lama tidak akan berlaku lagi.`);
 })();
 </script>
 
+
+<!-- TABUNGAN SANTRI: KUNCI BARCODE PENDIDIK & PENGASUH (TANPA PASSWORD) -->
+<script>
+(function() {
+  let _tabActiveStaff = null;
+  let _tabStafMap = null;
+  let _tabStream = null;
+  let _tabRaf = null;
+  let _tabBusy = false;
+  let _tabCooldown = false;
+  let _tabJsQrPromise = null;
+
+  function normToken(t) {
+    return String(t || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  }
+
+  function setGateMsg(text, color) {
+    const el = document.getElementById('tab_gateMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = color || '#475569';
+  }
+
+  function setScanStatus(text, color) {
+    const el = document.getElementById('tab_scanStatus');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = color || '#0f766e';
+  }
+
+  function ensureJsQr() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (_tabJsQrPromise) return _tabJsQrPromise;
+    _tabJsQrPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+      s.onload = () => window.jsQR ? resolve(window.jsQR) : reject(new Error('jsQR gagal dimuat'));
+      s.onerror = () => { _tabJsQrPromise = null; reject(new Error('Gagal memuat pembaca barcode/QR')); };
+      document.head.appendChild(s);
+    });
+    return _tabJsQrPromise;
+  }
+
+  function stopCamera() {
+    if (_tabRaf) { cancelAnimationFrame(_tabRaf); _tabRaf = null; }
+    if (_tabStream) {
+      try { _tabStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      _tabStream = null;
+    }
+    const v = document.getElementById('tab_qrVideo');
+    if (v) { try { v.srcObject = null; } catch (_) {} }
+    _tabBusy = false;
+  }
+
+  function getStaffRoleLabel(v) {
+    if (!v || typeof v !== 'object') return null;
+    const sk = String(v.statusKerja || '').trim().toLowerCase();
+    if (sk === 'tidak aktif' || sk === 'nonaktif' || sk === 'keluar' || sk === 'resign') return null;
+    const jobs = [v.statusJob1, v.statusJob2, v.statusJob3].map(x => String(x || '').trim().toLowerCase());
+    const isPendidik = jobs.some(j => j.includes('pendidik'));
+    const isPengasuh = jobs.some(j => j.includes('pengasuh'));
+    if (isPendidik && isPengasuh) return 'Pendidik & Pengasuh';
+    if (isPendidik) return 'Pendidik';
+    if (isPengasuh) return 'Pengasuh';
+    return null;
+  }
+
+  async function loadStafMap() {
+    if (_tabStafMap && Object.keys(_tabStafMap).length > 0) return _tabStafMap;
+    const proxy = window.__izyProxy;
+    if (!proxy) throw new Error('Koneksi database belum siap.');
+    const appBio = proxy.initializeApp({ databaseURL: 'https://__izy_proxy__/biodata', projectId: 'data-guru-santri' }, 'tabunganGateBiodataApp');
+    const dbBio = proxy.getDatabase(appBio);
+    const snap = await proxy.get(proxy.ref(dbBio, 'identitas_staf'));
+    _tabStafMap = snap.exists() ? (snap.val() || {}) : {};
+    return _tabStafMap;
+  }
+
+  function findStaffByToken(stafMap, token) {
+    if (!stafMap || !token) return null;
+    for (const [k, v] of Object.entries(stafMap)) {
+      if (!v || typeof v !== 'object') continue;
+      if (normToken(v.qrToken) === token) return { key: k, data: v };
+    }
+    return null;
+  }
+
+  function updateUI() {
+    const gate = document.getElementById('tab_gateBox');
+    const main = document.getElementById('tab_mainBox');
+    const nm = document.getElementById('tab_staffName');
+    const rl = document.getElementById('tab_staffRole');
+    if (_tabActiveStaff) {
+      if (gate) gate.style.display = 'none';
+      if (main) main.style.display = 'block';
+      if (nm) nm.textContent = _tabActiveStaff.nama;
+      if (rl) rl.textContent = _tabActiveStaff.role;
+    } else {
+      if (gate) gate.style.display = 'block';
+      if (main) main.style.display = 'none';
+    }
+  }
+
+  async function processScannedToken(raw) {
+    const token = normToken(raw);
+    if (!token) {
+      const msg = 'Barcode tidak terbaca. Silakan coba scan ulang.';
+      setScanStatus(msg, '#dc2626');
+      setGateMsg(msg, '#b91c1c');
+      return;
+    }
+    setScanStatus('Memverifikasi barcode...', '#0f766e');
+    try {
+      const stafMap = await loadStafMap();
+      const found = findStaffByToken(stafMap, token);
+      if (!found) {
+        const msg = 'Barcode tidak terdaftar pada data staf.';
+        setScanStatus(msg, '#dc2626');
+        setGateMsg(msg, '#b91c1c');
+        return;
+      }
+      const role = getStaffRoleLabel(found.data);
+      if (!role) {
+        const msg = 'Akses ditolak! Menu Tabungan Santri hanya untuk Pendidik dan Pengasuh aktif.';
+        setScanStatus(msg, '#dc2626');
+        setGateMsg(msg, '#b91c1c');
+        return;
+      }
+      const nama = String(found.data.namaStaf || found.data.namaUstadz || found.data.namaAsli || found.key).trim();
+      _tabActiveStaff = { key: found.key, nama, role, qrToken: token };
+      window.tabAuth_closeScanner();
+      setGateMsg('', '#475569');
+      updateUI();
+      if (typeof initTabunganView === 'function') initTabunganView();
+    } catch (err) {
+      const msg = 'Gagal memverifikasi barcode: ' + (err && err.message ? err.message : err);
+      setScanStatus(msg, '#dc2626');
+      setGateMsg(msg, '#b91c1c');
+    }
+  }
+
+  window.tabAuth_onEnter = function() {
+    if (_tabActiveStaff) {
+      updateUI();
+      if (typeof initTabunganView === 'function') initTabunganView();
+    } else {
+      setGateMsg('', '#475569');
+      updateUI();
+    }
+  };
+
+  window.tabAuth_lock = function(silent) {
+    _tabActiveStaff = null;
+    window.tabAuth_closeScanner();
+    if (!silent) setGateMsg('Menu Tabungan Santri dikunci.', '#475569');
+    updateUI();
+  };
+
+  window.tabAuth_closeScanner = function() {
+    stopCamera();
+    const modal = document.getElementById('tab_scanModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.tabAuth_openScanner = async function() {
+    const modal = document.getElementById('tab_scanModal');
+    const video = document.getElementById('tab_qrVideo');
+    if (!modal || !video) return;
+    modal.style.display = 'flex';
+    setGateMsg('', '#475569');
+    setScanStatus('Membuka kamera...', '#0f766e');
+    stopCamera();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setScanStatus('Kamera tidak tersedia. Silakan gunakan tombol Pilih Foto Barcode.', '#b45309');
+      return;
+    }
+
+    try {
+      _tabStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = _tabStream;
+      await video.play();
+    } catch (e) {
+      setScanStatus('Izin kamera ditolak. Silakan izinkan kamera atau pilih foto barcode.', '#b45309');
+      return;
+    }
+
+    let detector = null;
+    if ('BarcodeDetector' in window) {
+      try {
+        detector = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'ean_8', 'codabar'] });
+      } catch (_) {
+        try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (__) { detector = null; }
+      }
+    }
+    if (!detector) {
+      try {
+        setScanStatus('Menyiapkan pembaca barcode...', '#0f766e');
+        await ensureJsQr();
+      } catch (e) {
+        setScanStatus('Pembaca barcode gagal dimuat. Coba periksa koneksi internet.', '#dc2626');
+        return;
+      }
+    }
+
+    setScanStatus('Arahkan kamera ke barcode Pendidik / Pengasuh...', '#0f766e');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    const tick = async () => {
+      if (!_tabStream || modal.style.display !== 'flex') return;
+      if (video.readyState >= 2 && !_tabBusy && !_tabCooldown) {
+        _tabBusy = true;
+        try {
+          let decoded = '';
+          if (detector) {
+            const codes = await detector.detect(video);
+            if (codes && codes.length > 0 && codes[0].rawValue) decoded = codes[0].rawValue;
+          } else if (window.jsQR) {
+            const w = video.videoWidth || 480;
+            const h = video.videoHeight || 480;
+            const scale = Math.min(1, 560 / Math.max(w, h));
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = window.jsQR(img.data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' });
+            if (res && res.data) decoded = res.data;
+          }
+          if (decoded) {
+            _tabCooldown = true;
+            await processScannedToken(decoded);
+            setTimeout(() => { _tabCooldown = false; }, 1400);
+          }
+        } catch (_) {}
+        _tabBusy = false;
+      }
+      _tabRaf = requestAnimationFrame(tick);
+    };
+    _tabRaf = requestAnimationFrame(tick);
+  };
+
+  window.tabAuth_scanFile = async function(input) {
+    const file = input && input.files && input.files[0];
+    if (input) input.value = '';
+    if (!file) return;
+    setGateMsg('Membaca gambar barcode...', '#0f766e');
+    setScanStatus('Membaca gambar barcode...', '#0f766e');
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('Format gambar tidak valid'));
+        im.src = dataUrl;
+      });
+      let decoded = '';
+      if ('BarcodeDetector' in window) {
+        try {
+          const det = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'ean_8', 'codabar'] });
+          const codes = await det.detect(img);
+          if (codes && codes.length > 0 && codes[0].rawValue) decoded = codes[0].rawValue;
+        } catch (_) {}
+      }
+      if (!decoded) {
+        await ensureJsQr();
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const imd = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = window.jsQR(imd.data, canvas.width, canvas.height, { inversionAttempts: 'attemptBoth' });
+        if (res && res.data) decoded = res.data;
+      }
+      if (!decoded) {
+        const msg = 'Tidak ada barcode / QR yang terbaca dari foto tersebut.';
+        setGateMsg(msg, '#b91c1c');
+        setScanStatus(msg, '#dc2626');
+        return;
+      }
+      await processScannedToken(decoded);
+    } catch (err) {
+      const msg = 'Gagal memproses foto barcode: ' + (err && err.message ? err.message : err);
+      setGateMsg(msg, '#b91c1c');
+      setScanStatus(msg, '#dc2626');
+    }
+  };
+})();
+</script>
 </body>
 </html>
